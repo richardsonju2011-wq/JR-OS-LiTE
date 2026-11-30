@@ -31,7 +31,9 @@ jobs:
             for archive in ./*.deb; do dpkg-deb -x "$archive" .; done
           )
           export PYTHONPATH="$tk_dir/usr/lib/python3.12:$tk_dir/usr/lib/python3.12/lib-dynload"
-          export LD_LIBRARY_PATH="$tk_dir/usr/lib/$(gcc -print-multiarch)"
+          blt_dir="$(find "$tk_dir/usr/lib" -name libBLT.2.5.so.8.6 -printf '%h\n' -quit)"
+          test -n "$blt_dir"
+          export LD_LIBRARY_PATH="$blt_dir:$tk_dir/usr/lib/$(gcc -print-multiarch)"
           xvfb-run -a env JR_TEST_GUI=1 /usr/bin/python3 -B scripts/test_desktop.py
       - name: Report KVM access
         run: |

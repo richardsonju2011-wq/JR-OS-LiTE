@@ -1,38 +1,50 @@
 # JR OS Lite · Build 002
 
-JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK with a ChromiumOS base. The target is Skywalker / Obiwan Rev 3, MediaTek MT8189 ARM64.
-
-Build 002 preserves the Build 001 history and adds a pinned Linux build pipeline and a read-only image inspector. Component tests cover the build wrapper and synthetic GPT images. Compiling a full Skywalker image and testing it on the Chromebook are pending.
+JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 002 continues the Build 001 Git history.
 
 | Area | Status |
 | --- | --- |
-| ChromiumOS | Pinned public snapshot, job-limited build wrapper, build logs and structural image inspection |
-| JR desktop | Browser preview from Build 001, with Try JR OS and Install JR OS screens |
-| Graphics and peripherals | Upstream board configuration identified, on-device tests pending |
-| Android | Off in the preview, with no JR runtime service. AOSP guest feasibility is still open |
-| Live USB and installation | External boot, internal-storage isolation and installer backend pending |
+| Native JR desktop | Standalone Python/Tk application with image installer, Android controls, and a system snapshot |
+| Graphical image installer | Creates a new regular disk image file after checking GPT and an expected SHA-256 |
+| Android | Explicit start, status, and stop for a crosvm monitor on Linux. App shortcuts support an existing loopback guest connection. Real guest boot remains unverified |
+| ChromiumOS | Public Skywalker snapshot pinned, build script and artifact inspector available. Full image compilation and Chromebook boot are pending |
+| Build 001 preview | Separate HTML preview of the Try and Install screens |
 
-## Preview and component tests
+## Run the desktop
 
-Serve the Build 001 browser preview locally, then open `http://127.0.0.1:8010`.
+Use Python 3.10 or later with Tk and a graphical session. On the ThinkPad, run this from the repository.
 
-```sh
-python3 -m http.server --bind 127.0.0.1 --directory preview 8010
+```powershell
+py -3.12 -B scripts/desktop.py
 ```
 
-Run the validation workflow commands with Python and Node.js.
+On Linux, use `python3 -B scripts/desktop.py`. The **Open image installer** button opens the file installer. Supply a source raw image, a new `.img` or `.bin` target on a local filesystem supporting hard links, and a SHA-256 obtained from a trusted source. The installer displays progress, supports cancellation, and preserves an existing destination. Its layout and checksum checks leave boot compatibility to separate testing. It can also be invoked without a display.
+
+```sh
+python3 -B scripts/installer.py --headless --source source.bin \
+  --destination new-copy.img --sha256 EXPECTED_SHA256
+```
+
+See [Android guest controls](docs/android.md) and [no-purchase build and packaging options](docs/alternatives.md).
+
+## Run validation
 
 ```sh
 python3 -B scripts/validate.py
 python3 -B scripts/test_inspect_image.py
+python3 -B scripts/test_installer.py
+python3 -B scripts/test_android_runtime.py
+python3 -B scripts/test_desktop.py
 node --check preview/preview.js
 node scripts/check-preview.cjs
 ```
 
-## Build an upstream base image
+Set `JR_TEST_GUI=1` when running the desktop tests with a display. Ubuntu CI supplies Xvfb. To serve the separate Build 001 preview, run `python3 -m http.server --bind 127.0.0.1 --directory preview 8010` and visit `http://127.0.0.1:8010`.
+
+## Plan an upstream base image
 
 ```sh
 python3 -B scripts/build.py --checkout /path/to/chromiumos --jobs 2
 ```
 
-See [host setup, execution and acceptance criteria](docs/build.md), [hardware findings](docs/hardware.md), and [Android runtime investigation](docs/android.md).
+See [host setup, execution and acceptance criteria](docs/build.md) and [hardware findings](docs/hardware.md).
