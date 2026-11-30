@@ -1,37 +1,38 @@
-# JR OS Lite · Build 001
+# JR OS Lite · Build 002
 
-Build 001 starts a ChromiumOS-based project for the Lenovo Chromebook 100e Gen 5 MTK, targeting Skywalker / Obiwan Rev 3 and MediaTek MT8189 ARM64. This milestone is a source scaffold and browser preview.
+JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK with a ChromiumOS base. The target is Skywalker / Obiwan Rev 3, MediaTek MT8189 ARM64.
 
-| Area | Implemented in Build 001 | Pending |
-| --- | --- | --- |
-| ChromiumOS | Skywalker target profile and host wrapper for an upstream base image | Pinned public manifest, full build and artifact inspection |
-| Desktop | JR branding and interactive Try JR OS and Install JR OS preview screens | Integration into the ChromiumOS desktop and idle CPU, memory and wakeup measurements |
-| Graphics | Upstream board defaults | On-device display, compositor and GPU acceleration validation |
-| Android | Off in the JR preview, with zero JR runtime services | ARM64 runtime compatibility, explicit start/stop and resource reclamation |
-| USB and installation | Browser navigation and an installation status screen | Supported external boot, live session integration and a graphical installer backend |
+Build 002 preserves the Build 001 history and adds a pinned Linux build pipeline and a read-only image inspector. Component tests cover the build wrapper and synthetic GPT images. Compiling a full Skywalker image and testing it on the Chromebook are pending.
 
-The repository contains no disk-writing or firmware tooling. The wrapper builds on a separate Linux host. Build 001's hardware workflow keeps Chromebook internal storage untouched.
+| Area | Status |
+| --- | --- |
+| ChromiumOS | Pinned public snapshot, job-limited build wrapper, build logs and structural image inspection |
+| JR desktop | Browser preview from Build 001, with Try JR OS and Install JR OS screens |
+| Graphics and peripherals | Upstream board configuration identified, on-device tests pending |
+| Android | Off in the preview, with no JR runtime service. AOSP guest feasibility is still open |
+| Live USB and installation | External boot, internal-storage isolation and installer backend pending |
 
-## Preview and validate
+## Preview and component tests
 
-Serve the preview locally, then open `http://127.0.0.1:8010`.
+Serve the Build 001 browser preview locally, then open `http://127.0.0.1:8010`.
 
 ```sh
 python3 -m http.server --bind 127.0.0.1 --directory preview 8010
 ```
 
-Run the same scaffold checks as GitHub Actions.
+Run the validation workflow commands with Python and Node.js.
 
 ```sh
 python3 -B scripts/validate.py
+python3 -B scripts/test_inspect_image.py
 node --check preview/preview.js
 node scripts/check-preview.cjs
 ```
 
-## Plan a build
+## Build an upstream base image
 
 ```sh
-python3 scripts/build.py --checkout /path/to/chromiumos
+python3 -B scripts/build.py --checkout /path/to/chromiumos --jobs 2
 ```
 
-See [host build and acceptance criteria](docs/build.md), [hardware findings](docs/hardware.md) and [Android runtime investigation](docs/android.md).
+See [host setup, execution and acceptance criteria](docs/build.md), [hardware findings](docs/hardware.md), and [Android runtime investigation](docs/android.md).

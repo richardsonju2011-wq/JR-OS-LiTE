@@ -1,0 +1,9 @@
+# Project memory
+
+Build 001 is recovered from the original bundle. GitHub has `main` at `f1f0fd67119f8fc1934e7ee58b465636c49d5a62` and `build-001` at `e458a15c61ba9bfa45b432ecdb64f3638e101f9f`. Build 002 continues on `build-002`, descended from `e458a15`. The exact Build 001 validation workflow passed on Ubuntu. The historical handoff reports ChromeOS kernel 6.6.141, MediaTek DRM and Mali drivers, three Binder device nodes, working memfd, no detected BinderFS, and enabled USB boot permission. These observations were supplied by the user and were not rerun in Build 002.
+
+The target is Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3, MediaTek MT8189 ARM64. Build 002 pins the public ChromiumOS manifest to `87429e3b36a337391ad4bd02c58535f3393bf1d3` (snapshot 89130), with Chromite `0ebfdd6bf627b1b3b3f3c9a60a4163e4f3785c9e`, board overlays `5e9aa5037f8a3cdacc8592caeb8ca6d268a93d99`, and v6.6 checkout `4e3f40946663203016c05594b3001fc50890be5b`. The effective kernel package and FIT require artifact-level inspection. [Pinned manifest](https://chromium.googlesource.com/chromiumos/manifest/+/87429e3b36a337391ad4bd02c58535f3393bf1d3/snapshot.xml)
+
+The base-image wrapper uses a clean default-group checkout and records its verified manifest, resource data, logs and image hash. The ThinkPad is suitable for source and component work. No authorized Linux builder with enough resources and the required privileges was found.
+
+Evaluate an ARM64 AOSP VirtIO guest with crosvm using a supported host KVM and compositor. AOSP Trout is an Automotive reference for the guest device model. Keep Android stopped at boot and keep guest storage off internal Chromebook storage. Measure idle and guest-on CPU and memory, launch time, and resource reclamation. [AOSP Trout reference](https://source.android.com/docs/automotive/virtualization/reference_platform) · [crosvm host requirements](https://crosvm.dev/book/running_crosvm/requirements.html)

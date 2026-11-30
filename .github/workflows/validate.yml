@@ -1,4 +1,4 @@
-name: Validate Build 001
+name: Validate Build 002
 
 on: [push, pull_request]
 
@@ -6,7 +6,7 @@ permissions:
   contents: read
 
 jobs:
-  scaffold:
+  components:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -14,5 +14,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B scripts/validate.py
+      - run: python3 -B scripts/test_inspect_image.py
       - run: node --check preview/preview.js
       - run: node scripts/check-preview.cjs
