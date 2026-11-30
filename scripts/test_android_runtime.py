@@ -35,8 +35,8 @@ assert '--net' not in args
 kernel = args[-1]
 initrd = args[args.index('--initrd') + 1]
 disk_flags = args[args.index('--block') + 1]
-disk, readonly, image_format = disk_flags.removeprefix('path=').split(',')
-assert (readonly, image_format) == ('ro=true', 'format=raw')
+disk, readonly = disk_flags.removeprefix('path=').split(',')
+assert readonly == 'ro=true'
 for path, expected in [(kernel, b'kernel'), (initrd, b'initrd'), (disk, b'disk')]:
     descriptor = int(path.rsplit('/', 1)[1])
     assert os.pread(descriptor, len(expected), 0) == expected
@@ -65,8 +65,9 @@ class AndroidRuntimeTests(unittest.TestCase):
         self.assertEqual(command[:2], ["crosvm", "run"])
         self.assertEqual(command[-1], "/proc/self/fd/3")
         self.assertIn("/proc/self/fd/4", command)
-        self.assertIn("path=/proc/self/fd/5,ro=true,format=raw", command)
-        self.assertIn("path=/proc/self/fd/6,ro=true,format=raw", command)
+        self.assertIn("size=1024", command)
+        self.assertIn("path=/proc/self/fd/5,ro=true", command)
+        self.assertIn("path=/proc/self/fd/6,ro=true", command)
         self.assertIn("root=/dev/vda ro", command)
         self.assertIn("backend=2d", command)
         self.assertIn("--display-window-keyboard", command)
@@ -101,7 +102,8 @@ class LinuxRuntimeTests(unittest.TestCase):
         self.root = Path(workspace.name)
         self.directory = self.root / "session"
         for filename in ("kernel", "initrd", "disk"):
-            (self.root / filename).write_bytes(filename.encode("ascii"))
+            data = filename.encode("ascii")
+            (self.root / filename).write_bytes(data.ljust(512, b"\0") if filename == "disk" else data)
         fake = self.root / "crosvm"
         fake.write_text(FAKE_CROSVM, encoding="utf-8")
         fake.chmod(0o700)
@@ -166,6 +168,16 @@ class LinuxRuntimeTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "nonempty regular file"):
                     with runtime.read_only_asset(candidate):
                         self.fail("non-regular input was opened")
+
+    def test_rejects_recognized_non_raw_disk_formats(self):
+        path = self.root / "disk"
+        for header in (b"composite_disk\x1d", b"QFI\xfb", b"\x3a\xff\x26\xed",
+                       b"\x28\xb5\x2f\xfd", b"\x5f\x2a\x4d\x18"):
+            with self.subTest(header=header):
+                path.write_bytes(header.ljust(512, b"\0"))
+                with runtime.read_only_asset(path) as descriptor:
+                    with self.assertRaisesRegex(ValueError, "sector-aligned raw"):
+                        runtime.validate_raw_disk(descriptor, path)
 
     def test_rejects_untrusted_or_unmanaged_session(self):
         self.directory.mkdir(mode=0o755)

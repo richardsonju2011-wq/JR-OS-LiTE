@@ -21,7 +21,18 @@ jobs:
       - run: python3 -B scripts/test_inspect_image.py
       - run: python3 -B scripts/test_installer.py
       - run: python3 -B scripts/test_android_runtime.py
-      - run: xvfb-run -a env JR_TEST_GUI=1 python3 -B scripts/test_desktop.py
+      - name: Test native desktop under Xvfb
+        run: |
+          tk_dir="$RUNNER_TEMP/jr-python-tk"
+          mkdir "$tk_dir"
+          (
+            cd "$tk_dir"
+            apt-get download python3-tk tk8.6-blt2.5
+            for archive in ./*.deb; do dpkg-deb -x "$archive" .; done
+          )
+          export PYTHONPATH="$tk_dir/usr/lib/python3.12:$tk_dir/usr/lib/python3.12/lib-dynload"
+          export LD_LIBRARY_PATH="$tk_dir/usr/lib/$(gcc -print-multiarch)"
+          xvfb-run -a env JR_TEST_GUI=1 /usr/bin/python3 -B scripts/test_desktop.py
       - name: Report KVM access
         run: |
           if test -c /dev/kvm && test -r /dev/kvm && test -w /dev/kvm; then

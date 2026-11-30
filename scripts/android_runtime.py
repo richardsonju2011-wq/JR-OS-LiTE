@@ -152,9 +152,21 @@ def read_only_asset(path):
         os.close(descriptor)
 
 
+def validate_raw_disk(descriptor, path):
+    # The pinned crosvm auto-detects these formats. Composite and QCOW can open
+    # other host files, so accept raw disks only.
+    header = os.pread(descriptor, 15, 0)
+    signature = int.from_bytes(header[:4], "little")
+    if (header.startswith((b"QFI\xfb", b"composite_disk\x1d"))
+            or signature in (0xED26FF3A, 0xFD2FB528)
+            or 0x184D2A50 <= signature <= 0x184D2A5F
+            or os.fstat(descriptor).st_size % 512):
+        raise ValueError(f"guest disk must be a sector-aligned raw image: {path}")
+
+
 def build_command(executable, control, kernel, initrd, disks, args, wayland):
     command = [
-        executable, "run", "--socket", str(control), "--mem", str(args.memory_mib),
+        executable, "run", "--socket", str(control), "--mem", f"size={args.memory_mib}",
         "--cpus", str(args.cpus), "--no-usb",
     ]
     if wayland is not None:
@@ -163,7 +175,7 @@ def build_command(executable, control, kernel, initrd, disks, args, wayland):
     if initrd is not None:
         command.extend(["--initrd", f"/proc/self/fd/{initrd}"])
     for descriptor in disks:
-        command.extend(["--block", f"path=/proc/self/fd/{descriptor},ro=true,format=raw"])
+        command.extend(["--block", f"path=/proc/self/fd/{descriptor},ro=true"])
     if args.kernel_params:
         command.extend(["--params", args.kernel_params])
     return [*command, f"/proc/self/fd/{kernel}"]
@@ -238,7 +250,11 @@ def start_session(directory, args):
             raise ValueError("a control reference exists without a managed session")
         kernel = assets.enter_context(read_only_asset(args.kernel))
         initrd = assets.enter_context(read_only_asset(args.initrd)) if args.initrd else None
-        disks = [assets.enter_context(read_only_asset(path)) for path in args.disk]
+        disks = []
+        for path in args.disk:
+            descriptor = assets.enter_context(read_only_asset(path))
+            validate_raw_disk(descriptor, path)
+            disks.append(descriptor)
         descriptors = [lock, kernel, *disks]
         if initrd is not None:
             descriptors.append(initrd)
