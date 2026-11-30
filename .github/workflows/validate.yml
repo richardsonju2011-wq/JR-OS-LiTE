@@ -1,0 +1,18 @@
+name: Validate Build 001
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/validate.py
+      - run: node --check preview/preview.js
+      - run: node scripts/check-preview.cjs
