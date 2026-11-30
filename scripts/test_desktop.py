@@ -1,5 +1,6 @@
 """Exercise JR desktop routing, local ADB and optional native widgets."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,8 @@ from unittest.mock import Mock, patch
 
 import android_apps
 import desktop
+import installer
+from test_inspect_image import raw_image
 
 
 class ProfileTests(unittest.TestCase):
@@ -100,6 +103,48 @@ class AdbTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("JR_TEST_GUI") == "1", "native display test is opt-in")
 class GuiTests(unittest.TestCase):
+    def test_native_installer_copies_disposable_image(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source.bin"
+            target = Path(directory) / "output.img"
+            contents = raw_image()
+            source.write_bytes(contents)
+            window = tkinter.Tk()
+            self.addCleanup(window.destroy)
+            outcomes = []
+
+            def find_widgets(parent):
+                for child in parent.winfo_children():
+                    yield child
+                    yield from find_widgets(child)
+
+            def wait_for_result():
+                for widget in find_widgets(window):
+                    if widget.winfo_class() == "TLabel" and widget.cget("textvariable"):
+                        status = window.getvar(widget.cget("textvariable"))
+                        if status.endswith("GPT and SHA-256 matched."):
+                            outcomes.append(status)
+                            window.quit()
+                            return
+                window.after(25, wait_for_result)
+
+            def start_copy():
+                button = next(widget for widget in find_widgets(window)
+                              if widget.winfo_class() == "TButton"
+                              and widget.cget("text") == "Create image file")
+                button.invoke()
+                wait_for_result()
+
+            window.after(0, start_copy)
+            timeout = window.after(5000, window.quit)
+            with patch("tkinter.Tk", return_value=window):
+                installer.launch_installer(str(source), str(target),
+                                           hashlib.sha256(contents).hexdigest())
+            window.after_cancel(timeout)
+            self.assertEqual(len(outcomes), 1)
+            self.assertEqual(target.read_bytes(), contents)
+            self.assertEqual(list(Path(directory).glob(".jr-install-*")), [])
+
     def test_native_tabs_and_no_startup_children(self):
         root = tkinter.Tk()
         self.addCleanup(root.destroy)
