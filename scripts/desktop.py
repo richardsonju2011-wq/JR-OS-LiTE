@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""Run the JR OS Lite user-space desktop."""
+
+import argparse
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+import platform
+from queue import Empty, SimpleQueue
+import shutil
+import subprocess
+import sys
+from threading import Thread
+import tkinter as tk
+from tkinter import ttk
+
+from android_apps import check_component, check_serial, launch_activity
+
+
+HERE = Path(__file__).resolve().parent
+PROFILE_LIMIT = 16 * 1024
+BACKGROUND = "#121820"
+PANEL = "#1d2732"
+TEXT = "#edf4f6"
+ACCENT = "#75d6c9"
+MUTED = "#acbdc6"
+
+
+@dataclass(frozen=True)
+class AndroidProfile:
+    start_args: tuple
+    serial: str | None
+    apps: tuple
+
+
+def read_profile(path):
+    with path.open("rb") as source:
+        data = source.read(PROFILE_LIMIT + 1)
+    if len(data) > PROFILE_LIMIT:
+        raise ValueError("Android profile exceeds 16 KiB")
+    profile = json.loads(data)
+    allowed = {"kernel", "initrd", "disks", "kernel_params", "memory_mib",
+               "cpus", "wayland_socket", "adb_serial", "apps"}
+    if not isinstance(profile, dict) or profile.keys() - allowed:
+        raise ValueError("Expected an Android profile with supported settings")
+
+    def local_path(value):
+        if not isinstance(value, str) or not value or "\0" in value:
+            raise ValueError("Android guest paths must be nonempty strings")
+        return str(path.parent / value)
+
+    args = [f"--kernel={local_path(profile.get('kernel'))}"]
+    disks = profile.get("disks", [])
+    if not isinstance(disks, list) or not 1 <= len(disks) <= 8:
+        raise ValueError("Android profile must list one to eight guest disks")
+    args.extend(f"--disk={local_path(disk)}" for disk in disks)
+    for field in ("initrd", "wayland_socket"):
+        if field in profile:
+            args.append(f"--{field.replace('_', '-')}={local_path(profile[field])}")
+    for field in ("memory_mib", "cpus"):
+        if field in profile:
+            value = profile[field]
+            if type(value) is not int or value < 1:
+                raise ValueError(f"{field} must be a positive integer")
+            args.append(f"--{field.replace('_', '-')}={value}")
+    params = profile.get("kernel_params")
+    if params is not None:
+        if not isinstance(params, str) or "\0" in params:
+            raise ValueError("kernel_params must be a string")
+        args.append(f"--kernel-params={params}")
+
+    serial = profile.get("adb_serial")
+    if serial is not None:
+        check_serial(serial)
+    entries = profile.get("apps", [])
+    if not isinstance(entries, list) or len(entries) > 50:
+        raise ValueError("Android profile can list up to 50 apps")
+    apps = []
+    for app in entries:
+        if (not isinstance(app, dict) or set(app) != {"label", "component"}
+                or not isinstance(app["label"], str)
+                or not 1 <= len(app["label"].strip()) <= 80
+                or not app["label"].isprintable()):
+            raise ValueError("Each Android app needs a short label and a component")
+        check_component(app["component"])
+        apps.append((app["label"].strip(), app["component"]))
+    return AndroidProfile(tuple(args), serial, tuple(apps))
+
+
+def script_command(filename, *args):
+    return [sys.executable, "-B", str(HERE / filename), *args]
+
+
+def runtime_command(runtime_dir, action, *args):
+    options = ["--runtime-dir", str(runtime_dir)] if runtime_dir is not None else []
+    return script_command("android_runtime.py", *options, action, *args)
+
+
+def runtime_status(runtime_dir):
+    result = call_runtime(runtime_dir, "status")
+    status = json.loads(result)
+    state = status.get("state") if isinstance(status, dict) else None
+    if state not in ("stopped", "starting", "running", "unmanaged"):
+        raise ValueError("Android runtime returned an unknown state")
+    return state
+
+
+def call_runtime(runtime_dir, action):
+    result = subprocess.run(runtime_command(runtime_dir, action), stdin=subprocess.DEVNULL,
+                            capture_output=True, text=True, timeout=12, check=False)
+    if result.returncode:
+        raise ValueError((result.stderr or result.stdout).strip()[-300:]
+                         or f"Android runtime exited with code {result.returncode}")
+    return result.stdout
+
+
+def open_guest_app(runtime_dir, profile, component):
+    if runtime_status(runtime_dir) != "running":
+        raise ValueError("Start the Android guest first")
+    launch_activity(profile.serial, component)
+
+
+def system_snapshot():
+    free_gib = shutil.disk_usage(Path.cwd()).free / 1024**3
+    times = os.times()
+    return (f"{platform.system()}  {platform.machine()}\n"
+            f"Logical processors   {os.cpu_count() or 'Unknown'}\n"
+            f"Free workspace space   {free_gib:.1f} GiB\n"
+            f"JR process CPU time   {times.user + times.system:.2f} s")
+
+
+class Desktop:
+    def __init__(self, root, profile, runtime_dir):
+        self.root = root
+        self.profile = profile
+        self.runtime_dir = runtime_dir
+        self.guest = None
+        self.installer = None
+        self.results = SimpleQueue()
+        self.busy = False
+        self.linux = platform.system() == "Linux"
+        self.message = tk.StringVar(root, "Ready")
+        self.details = tk.StringVar(root)
+        self.buttons = []
+        self.pages = {}
+
+        root.title("JR OS Lite")
+        root.geometry("760x490")
+        root.minsize(610, 400)
+        root.configure(background=BACKGROUND)
+        style = ttk.Style(root)
+        style.theme_use("clam")
+        style.configure("TButton", padding=(14, 8), background=PANEL, foreground=TEXT,
+                        bordercolor="#3e5261", lightcolor=PANEL, darkcolor=PANEL)
+        style.map("TButton", background=[("active", "#304655"), ("disabled", BACKGROUND)],
+                  foreground=[("disabled", MUTED)])
+        style.configure("JR.TFrame", background=BACKGROUND)
+        style.configure("JR.TLabel", background=BACKGROUND, foreground=TEXT)
+        style.configure("Title.JR.TLabel", font=("TkDefaultFont", 24, "bold"))
+        style.configure("Mark.JR.TLabel", foreground=ACCENT, font=("TkDefaultFont", 13, "bold"))
+        style.configure("Muted.JR.TLabel", foreground=MUTED)
+
+        top = ttk.Frame(root, style="JR.TFrame", padding=(26, 16))
+        top.pack(fill="x")
+        ttk.Label(top, text="JR OS Lite", style="Mark.JR.TLabel").pack(side="left")
+        for name in ("Home", "Android", "System"):
+            ttk.Button(top, text=name, command=lambda page=name: self.show(page)).pack(
+                side="right", padx=(8, 0))
+
+        self.body = ttk.Frame(root, style="JR.TFrame", padding=(26, 15))
+        self.body.pack(fill="both", expand=True)
+        home = self.page("Home", "Welcome to JR OS Lite")
+        ttk.Label(home, text="Create a verified copy of a disk image file.",
+                  style="Muted.JR.TLabel").pack(anchor="w", pady=(0, 14))
+        self.installer_button = ttk.Button(home, text="Open image installer", command=self.install)
+        self.installer_button.pack(anchor="w")
+
+        android = self.page("Android", "Android")
+        controls = ttk.Frame(android, style="JR.TFrame")
+        controls.pack(anchor="w", pady=(0, 10))
+        self.start_button = self.android_button(controls, "Start", self.start, bool(profile))
+        self.stop_button = self.android_button(controls, "Stop", self.stop)
+        self.status_button = self.android_button(controls, "Check status", self.status)
+        if not self.linux:
+            hint = "The Android runtime requires a Linux KVM host."
+        elif not profile:
+            hint = "Supply an Android guest profile to enable Start."
+        elif not profile.serial:
+            hint = "Open apps from the guest display."
+        else:
+            hint = "App shortcuts use the configured local guest connection."
+        ttk.Label(android, text=hint, style="Muted.JR.TLabel").pack(anchor="w", pady=(0, 8))
+        if profile and profile.apps:
+            self.apps = tk.Listbox(android, background=PANEL, foreground=TEXT,
+                                   selectbackground="#375860", height=5)
+            for label, _ in profile.apps:
+                self.apps.insert("end", label)
+            self.apps.pack(fill="x", pady=(0, 10))
+            self.apps.bind("<Double-Button-1>", lambda event: self.launch_app())
+            self.apps.bind("<Return>", lambda event: self.launch_app())
+            buttons = ttk.Frame(android, style="JR.TFrame")
+            buttons.pack(anchor="w")
+            self.android_button(buttons, "Open selected app", self.launch_app, bool(profile.serial))
+
+        system = self.page("System", "System")
+        ttk.Label(system, textvariable=self.details, style="JR.TLabel",
+                  justify="left").pack(anchor="w", pady=(0, 14))
+        ttk.Button(system, text="Refresh", command=self.refresh).pack(anchor="w")
+        ttk.Label(root, textvariable=self.message, padding=(26, 14),
+                  style="Muted.JR.TLabel", wraplength=560).pack(fill="x")
+        self.show("Home")
+
+    def page(self, name, heading):
+        page = ttk.Frame(self.body, style="JR.TFrame")
+        ttk.Label(page, text=heading, style="Title.JR.TLabel").pack(anchor="w", pady=(0, 15))
+        self.pages[name] = page
+        return page
+
+    def show(self, name):
+        for page in self.pages.values():
+            page.pack_forget()
+        self.pages[name].pack(fill="both", expand=True)
+        if name == "System":
+            self.refresh()
+
+    def refresh(self):
+        self.details.set(system_snapshot())
+
+    def android_button(self, parent, text, command, configured=True):
+        button = ttk.Button(parent, text=text, command=command)
+        button.pack(side="left", padx=(0, 8))
+        enabled = self.linux and configured
+        if not enabled:
+            button.state(["disabled"])
+        self.buttons.append((button, enabled))
+        return button
+
+    def install(self):
+        if self.installer and self.installer.poll() is None:
+            self.message.set("The image installer is already open")
+            return
+        try:
+            self.installer = subprocess.Popen(script_command("installer.py"))
+            self.message.set("Image installer opened")
+            process = self.installer
+            self.root.after(700, lambda: self.monitor_installer(process))
+        except OSError as error:
+            self.message.set(f"Could not open installer. {error}")
+
+    def monitor_installer(self, process):
+        if process is not self.installer:
+            return
+        code = process.poll()
+        if code is None:
+            self.root.after(1000, lambda: self.monitor_installer(process))
+        else:
+            self.installer = None
+            if code:
+                self.message.set(f"Image installer exited with code {code}. See terminal output.")
+
+    def start(self):
+        if not self.linux or not self.profile or self.busy:
+            return
+        if self.guest and self.guest.poll() is None:
+            self.message.set("Android launch is already active. Check status for details.")
+            return
+        try:
+            self.guest = subprocess.Popen(
+                runtime_command(self.runtime_dir, "start", *self.profile.start_args),
+                stdin=subprocess.DEVNULL)
+        except OSError as error:
+            self.message.set(f"Could not start Android. {error}")
+            return
+        self.message.set("Android launch requested")
+        process = self.guest
+        self.root.after(700, lambda: self.monitor_guest(process))
+
+    def monitor_guest(self, process):
+        if process is not self.guest:
+            return
+        code = process.poll()
+        if code is None:
+            self.root.after(1000, lambda: self.monitor_guest(process))
+            return
+        self.guest = None
+        if code == 0:
+            self.message.set("Android runtime exited")
+        else:
+            self.message.set(f"Android runtime exited with code {code}. See terminal output.")
+
+    def request(self, label, action):
+        if self.busy or not self.linux:
+            return
+        self.busy = True
+        for button, enabled in self.buttons:
+            if enabled:
+                button.state(["disabled"])
+        self.message.set(label)
+
+        def perform():
+            try:
+                self.results.put(action())
+            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                self.results.put(str(error))
+
+        Thread(target=perform, daemon=True).start()
+        self.root.after(70, self.finish)
+
+    def finish(self):
+        try:
+            result = self.results.get_nowait()
+        except Empty:
+            self.root.after(70, self.finish)
+            return
+        self.message.set(result)
+        self.busy = False
+        for button, enabled in self.buttons:
+            if enabled:
+                button.state(["!disabled"])
+
+    def status(self):
+        self.request("Checking Android status", lambda: f"Android VM {runtime_status(self.runtime_dir)}")
+
+    def stop(self):
+        def action():
+            call_runtime(self.runtime_dir, "stop")
+            return "Android stop requested"
+
+        self.request("Requesting Android stop", action)
+
+    def launch_app(self):
+        if not self.profile or not self.profile.serial:
+            return
+        selected = self.apps.curselection()
+        if not selected:
+            self.message.set("Select an Android app")
+            return
+        label, component = self.profile.apps[selected[0]]
+
+        def action():
+            open_guest_app(self.runtime_dir, self.profile, component)
+            return f"Android accepted the launch of {label}"
+
+        self.request(f"Opening {label}", action)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--android-profile", type=Path, help="optional JSON guest and app profile")
+    parser.add_argument("--runtime-dir", type=Path, help="optional crosvm control directory")
+    args = parser.parse_args()
+    try:
+        profile = read_profile(args.android_profile.resolve()) if args.android_profile else None
+        root = tk.Tk()
+    except (OSError, ValueError, tk.TclError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+    Desktop(root, profile, args.runtime_dir)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()

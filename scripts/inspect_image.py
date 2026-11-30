@@ -122,16 +122,20 @@ def inspect_partitions(gpt):
     return partitions
 
 
-def file_sha256(stream, size):
+def file_sha256(stream, size, progress=None):
     stream.seek(0)
     digest = hashlib.sha256()
     remaining = size
+    if progress is not None:
+        progress(0, size)
     while remaining:
         chunk = stream.read(min(remaining, 1024 * 1024))
         if not chunk:
             raise ValueError("image ended during hashing")
         digest.update(chunk)
         remaining -= len(chunk)
+        if progress is not None:
+            progress(size - remaining, size)
     return digest.hexdigest()
 
 
@@ -141,7 +145,7 @@ def open_image_read_only(path, flags):
                    | getattr(os, "O_NONBLOCK", 0))
 
 
-def inspect_image(path):
+def inspect_image(path, *, progress=None):
     if os.name == "nt" and path.drive.startswith(("\\\\.\\", "\\\\?\\")):
         raise ValueError("expected a regular image file")
     initial = path.lstat()
@@ -161,7 +165,7 @@ def inspect_image(path):
         if primary != backup:
             raise ValueError("primary and backup GPT disagree")
         partitions = inspect_partitions(primary)
-        sha256 = file_sha256(stream, size)
+        sha256 = file_sha256(stream, size, progress)
         after = os.fstat(stream.fileno())
         if (after.st_size, after.st_mtime_ns, after.st_ctime_ns) != (
             size, before.st_mtime_ns, before.st_ctime_ns

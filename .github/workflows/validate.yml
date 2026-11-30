@@ -7,7 +7,11 @@ permissions:
 
 jobs:
   components:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -15,5 +19,15 @@ jobs:
           persist-credentials: false
       - run: python3 -B scripts/validate.py
       - run: python3 -B scripts/test_inspect_image.py
+      - run: python3 -B scripts/test_installer.py
+      - run: python3 -B scripts/test_android_runtime.py
+      - run: xvfb-run -a env JR_TEST_GUI=1 python3 -B scripts/test_desktop.py
+      - name: Report KVM access
+        run: |
+          if test -c /dev/kvm && test -r /dev/kvm && test -w /dev/kvm; then
+            echo "Runner exposes a readable and writable KVM device."
+          else
+            echo "Runner does not expose a usable KVM device to this job."
+          fi
       - run: node --check preview/preview.js
       - run: node scripts/check-preview.cjs
