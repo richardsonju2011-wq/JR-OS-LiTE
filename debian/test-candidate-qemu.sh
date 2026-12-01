@@ -18,7 +18,7 @@ timeout 120 qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 1536
     -display none -serial stdio -monitor none -nic none -no-reboot \
     -drive file=/out/jr-obiwan-external.img,format=raw,if=virtio,snapshot=on \
     -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
-    -append "root=PARTUUID=$root_uuid ro console=ttyAMA0 systemd.unit=multi-user.target" \
+    -append "root=PARTUUID=$root_uuid ro console=ttyAMA0 systemd.unit=multi-user.target systemd.journald.forward_to_console=1" \
     > "$log" 2>&1
 rc=$?
 set -e
