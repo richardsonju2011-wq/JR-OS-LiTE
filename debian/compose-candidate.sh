@@ -13,6 +13,11 @@ printf '%s  %s\n' 19efaf9f3a5833adbe6965b0806c5701f50eee9bd65d77baf58348ce9dd98b
     preserved-build005.tar.gz | sha256sum -c -
 mkdir candidate-root
 tar -xzf preserved-build005.tar.gz -C candidate-root
+# Add the reviewed RC user-space changes to a staging copy, leaving the pinned
+# released rootfs archive intact. Package contents and Android autostart stay unchanged.
+for component in desktop installer inspect_image android_runtime android_apps; do
+    install -m 0644 "/input/scripts/$component.py" candidate-root/usr/share/jr-os-lite/
+done
 # The kernel initially mounts only its selected external root read-only. Let
 # systemd remount that same root for login state; list no other storage/mounts.
 printf '%s\n' '/dev/root / ext4 rw,relatime 0 0' > candidate-root/etc/fstab

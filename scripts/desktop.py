@@ -130,6 +130,15 @@ def system_snapshot():
             f"JR process CPU time   {times.user + times.system:.2f} s")
 
 
+def android_requirements():
+    return (f"Host: {platform.system()} / {platform.machine()}\n"
+            f"crosvm executable: {'found' if shutil.which('crosvm') else 'missing'}\n"
+            f"KVM device: {'present' if Path('/dev/kvm').exists() else 'missing'}\n"
+            f"Wayland session: {'reported' if os.environ.get('WAYLAND_DISPLAY') else 'not reported'}\n"
+            "Metadata only. KVM access, guest boot and graphics remain untested.\n"
+            "Android was not started.")
+
+
 class Desktop:
     def __init__(self, root, profile, runtime_dir):
         self.root = root
@@ -163,15 +172,22 @@ class Desktop:
 
         top = ttk.Frame(root, style="JR.TFrame", padding=(26, 16))
         top.pack(fill="x")
-        ttk.Label(top, text="JR OS Lite", style="Mark.JR.TLabel").pack(side="left")
+        ttk.Label(top, text="JR  /  OS Lite", style="Mark.JR.TLabel").pack(side="left")
         for name in ("Home", "Android", "System"):
             ttk.Button(top, text=name, command=lambda page=name: self.show(page)).pack(
                 side="right", padx=(8, 0))
 
         self.body = ttk.Frame(root, style="JR.TFrame", padding=(26, 15))
         self.body.pack(fill="both", expand=True)
-        home = self.page("Home", "Welcome to JR OS Lite")
-        ttk.Label(home, text="Create a verified copy of a disk image file.",
+        home = self.page("Home", "Your desktop. On your terms.")
+        ttk.Label(home, text="v1.0 RC1 preparation  |  Build 010\n"
+                  "Physical hardware qualification is pending.",
+                  style="Muted.JR.TLabel").pack(anchor="w", pady=(0, 12))
+        ttk.Label(home, text="First steps: review system information, then explore Android\n"
+                  "when a compatible guest is available. Android starts only on request.",
+                  style="JR.TLabel").pack(anchor="w", pady=(0, 12))
+        ttk.Button(home, text="Review this system", command=lambda: self.show("System")).pack(anchor="w")
+        ttk.Label(home, text="Prepare a checksum-verified image copy in a new file.",
                   style="Muted.JR.TLabel").pack(anchor="w", pady=(0, 14))
         self.installer_button = ttk.Button(home, text="Open image installer", command=self.install)
         self.installer_button.pack(anchor="w")
@@ -182,6 +198,8 @@ class Desktop:
         self.start_button = self.android_button(controls, "Start", self.start, bool(profile))
         self.stop_button = self.android_button(controls, "Stop", self.stop)
         self.status_button = self.android_button(controls, "Check status", self.status)
+        self.android_button(controls, "Requirements",
+                            lambda: self.request("Checking requirements", android_requirements))
         if not self.linux:
             hint = "The Android runtime requires a Linux KVM host."
         elif not profile:

@@ -26,3 +26,9 @@ Build 007 supplies the baseline collector, subsystem inventory, kernel-config re
 - Verify the candidate root-remount fix with journal evidence and successful logind startup. Publish preparation reports only after that stricter GPT test passes.
 
 Build 009 offline integration, root-remount fix, signed FIT/GPT compose, stricter virtual startup, rootfs reproducibility and reports publication are verified. Next required inputs are stock read-only storage ancestry, complete boot/FWMP policy, running DT and kernel security baseline. Then qualify a reviewed kernel and final early isolation path; no physical trial while existing USB policy blocks it.
+
+## Build 010 RC1
+
+- Revalidate native installer review/copy and no-Android-startup behavior, rootfs reproducibility/graphical boot, merged DT/FIT/GPT and generic candidate startup.
+- Publish reports only after CI passes. Obtain read-only target ancestry/config/active-policy evidence using docs/build010-hardware-recovery.md.
+- Complete security-qualified kernel reconstruction and early isolation review before any separately authorized device trial. Physical success is required for v1.0 Stable.

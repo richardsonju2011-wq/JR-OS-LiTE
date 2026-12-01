@@ -42,3 +42,10 @@ Build 007 has no connected Chromebook. Its target inventory and all six release-
 - Build 009 follow-up diagnosed login-manager failures as read-only candidate /var/lib. Candidate staging now adds a root-only fstab remount entry; base rootfs archive remains unchanged. The first report workflow failed on a missing disposable-container Python dependency, corrected in fd054eb. Await stricter rerun before treating the login fix as verified.
 
 Build 009 final verification supersedes pending offline integration/remount notes: all final DT checks passed, login management started and report upload succeeded. No service-start failures were reported in the final generic test; this is not full service-health qualification. Physical controller/isolation, firmware acceptance and security-qualified kernel remain blockers. First two review tags failed before releasing anything; build-009-review-3 is the published reports release.
+
+## Build 010 RC1 gates
+
+- Kernel still fails JR Debian prerequisites; stock active-policy baseline, reviewed source/rebuild, key custody and runtime enforcement missing.
+- Target controller ancestry and physical isolation unknown. Metadata assessor rejects unknown/empty evidence and non-USB devices but cannot qualify earlier boot.
+- dev_boot_usb=0 remains preserved and blocks existing external developer boot. No qualified boot binary or Stable release.
+- Android requirements panel is metadata only; controller endpoints remain simulated in tests. Actual Android guest boot and accelerated graphics are untested.

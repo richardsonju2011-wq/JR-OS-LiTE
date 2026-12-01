@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a checksum-checked ChromiumOS image copy as a new regular file."""
+"""Create a checksum-checked raw image copy as a new regular file."""
 
 import argparse
 import json
@@ -201,6 +201,7 @@ def launch_installer(source="", destination="", sha256="", *, output_root=None):
     stop = Event()
     worker = None
     closing = False
+    reviewed = None
 
     def request_cancel():
         stop.set()
@@ -252,6 +253,9 @@ def launch_installer(source="", destination="", sha256="", *, output_root=None):
             return
         selected = (Path(source_value.get().strip()), Path(destination_value.get().strip()),
                     checksum_value.get())
+        if selected != reviewed:
+            status.set("Review the current source, destination and checksum before copying.")
+            return
         stop.clear()
         bar["value"] = 0
         status.set("Preparing image…")
@@ -287,6 +291,22 @@ def launch_installer(source="", destination="", sha256="", *, output_root=None):
     cancel_button = ttk.Button(actions, text="Cancel", command=request_cancel)
     cancel_button.pack(side="left", padx=(0, 8))
     cancel_button.state(["disabled"])
+    def review_selection():
+        nonlocal reviewed
+        selected = (Path(source_value.get().strip()), Path(destination_value.get().strip()),
+                    checksum_value.get())
+        if (not source_value.get().strip() or not destination_value.get().strip()
+                or not re.fullmatch("[0-9a-fA-F]{64}", selected[2].strip())):
+            status.set("Choose both files and enter a 64-digit SHA-256 to review.")
+            return
+        reviewed = selected
+        status.set(f"Source: {selected[0]}\nNew file: {selected[1]}\n"
+                   f"SHA-256: {selected[2].strip()}\n"
+                   "A verified copy will be created. This does not install to a device.")
+
+    review_button = ttk.Button(actions, text="Review selection", command=review_selection)
+    review_button.pack(side="left", padx=(0, 8))
+    fields.append(review_button)
     start_button = ttk.Button(actions, text="Create image file", command=start)
     start_button.pack(side="left")
     window.protocol("WM_DELETE_WINDOW", request_close)

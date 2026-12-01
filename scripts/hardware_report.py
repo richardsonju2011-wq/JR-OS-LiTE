@@ -48,6 +48,7 @@ def inventory(sysfs=Path("/sys"), proc=Path("/proc")):
         location = str((node / "device").resolve())
         blocks.append({
             "name": node.name, "size_sectors": read(node / "size"),
+            "major_minor": read(node / "dev"),
             "read_only": read(node / "ro"), "removable": read(node / "removable"),
             "driver": driver(node), "usb_ancestor": "/usb" in location,
             "device_path": location,
@@ -58,6 +59,9 @@ def inventory(sysfs=Path("/sys"), proc=Path("/proc")):
         fields = line.split()
         if len(fields) > 5 and fields[4] == "/":
             root_mount = {"major_minor": fields[2], "options": fields[5]}
+            device = sysfs / "dev/block" / fields[2]
+            root_mount["sysfs_path"] = str(device.resolve()) if device.exists() else None
+            root_mount["usb_ancestor"] = "/usb" in str(device.resolve()) if device.exists() else None
     storage = {
         "scope": "Linux inventory at collection time, excluding firmware and earlier boot",
         "block_devices": blocks, "root_mount": root_mount,

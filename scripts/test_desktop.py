@@ -133,6 +133,15 @@ class GuiTests(unittest.TestCase):
                               if widget.winfo_class() == "TButton"
                               and widget.cget("text") == "Create image file")
                 button.invoke()
+                self.assertFalse(target.exists())
+                review = next(widget for widget in find_widgets(window)
+                              if widget.winfo_class() == "TButton"
+                              and widget.cget("text") == "Review selection")
+                review.invoke()
+                button = next(widget for widget in find_widgets(window)
+                              if widget.winfo_class() == "TButton"
+                              and widget.cget("text") == "Create image file")
+                button.invoke()
                 wait_for_result()
 
             window.after(0, start_copy)

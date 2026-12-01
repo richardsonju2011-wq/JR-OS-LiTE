@@ -13,3 +13,5 @@ Build 008 records supplied target SKU 0x20003 and FW_CONFIG 0x42400000. Use hard
 Build 009 integrates the two source-matched overlays before isolation. Use hardware/build009-readiness.json; successful offline DT/FIT checks never override kernel, firmware or physical isolation gates. Preserve the Debian rootfs and keep boot binaries withheld.
 
 Build 009 reports release is build-009-review-3; downloaded evidence is in hardware/build009-evidence. A candidate-only root fstab entry fixes login state without altering the preserved rootfs archive. Offline DT/FIT/GPT/QEMU checks passed; security, firmware and physical isolation remain blocked.
+
+Build 010 is v1.0 RC1 preparation only. Use hardware/build010-readiness.json and docs/build010-hardware-recovery.md. Stable requires physical validation. Security/config and inventory passes never waive source, runtime, firmware or physical gates. Preserve the released rootfs archive; stage reviewed JR updates into a copy.

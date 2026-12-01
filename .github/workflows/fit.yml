@@ -2,8 +2,8 @@ name: Prepare and verify the Obiwan research FIT
 
 on:
   push:
-    branches: [build-006, build-007, build-009]
-    tags: [build-006-review, build-007-review, 'build-009-review*']
+    branches: [build-006, build-007, build-009, build-010]
+    tags: [build-006-review, build-007-review, 'build-009-review*', 'build-010-rc1*']
   pull_request:
 
 permissions:
@@ -28,6 +28,12 @@ jobs:
           cat "$RUNNER_TEMP/jr-fit/FIT-SHA256SUMS"
           cat "$RUNNER_TEMP/jr-fit/kernel-security-review.json"
           cat "$RUNNER_TEMP/jr-fit/dt-validation.json"
+          set +e
+          python3 -B scripts/qualify_kernel.py "$RUNNER_TEMP/jr-fit/kernel-input/boot/config-6.6.119-skw-150+" > "$RUNNER_TEMP/jr-fit/kernel-qualification.json"
+          result=$?
+          set -e
+          test "$result" -eq 2
+          cat "$RUNNER_TEMP/jr-fit/kernel-qualification.json"
       - name: Compose the regular-file external candidate
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-fit:/out" \
@@ -38,7 +44,7 @@ jobs:
       - name: Record unresolved hardware release reviews
         run: |
           set +e
-          python3 -B scripts/check_readiness.py hardware/build009-readiness.json \
+          python3 -B scripts/check_readiness.py hardware/build010-readiness.json \
             > "$RUNNER_TEMP/jr-fit/release-readiness.json"
           result=$?
           set -e
@@ -52,9 +58,10 @@ jobs:
       - name: Preserve review reports without boot binaries
         uses: actions/upload-artifact@v4
         with:
-          name: build009-review-reports
+          name: build010-rc1-review-reports
           path: |
             ${{ runner.temp }}/jr-fit/*-review.json
+            ${{ runner.temp }}/jr-fit/kernel-qualification.json
             ${{ runner.temp }}/jr-fit/dt-validation.json
             ${{ runner.temp }}/jr-fit/isolation.json
             ${{ runner.temp }}/jr-fit/candidate-report.json
@@ -66,14 +73,14 @@ jobs:
             ${{ runner.temp }}/jr-fit/fit-inventory.txt
             ${{ runner.temp }}/jr-fit/signed-cmdline.txt
       - name: Publish verified preparation reports
-        if: startsWith(github.ref, 'refs/tags/build-009-review')
+        if: startsWith(github.ref, 'refs/tags/build-010-rc1')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP/jr-fit"
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --prerelease --title "$GITHUB_REF_NAME · external boot preparation reports" \
-            --notes-file "$GITHUB_WORKSPACE/debian/build009-release-notes.md" \
+            --notes-file "$GITHUB_WORKSPACE/debian/build010-release-notes.md" \
             isolation.json signature-check.txt fit-inventory.txt signed-cmdline.txt \
             candidate-report.json kernel-security-review.json release-readiness.json dt-validation.json \
-            FIT-SHA256SUMS IMAGE-SHA256SUMS candidate-qemu-result.json
+            FIT-SHA256SUMS IMAGE-SHA256SUMS candidate-qemu-result.json kernel-qualification.json
