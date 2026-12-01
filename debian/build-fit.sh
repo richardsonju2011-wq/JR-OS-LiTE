@@ -18,6 +18,8 @@ tar -xzf kernel-reference.tar.gz -C kernel-input \
     boot/Image-6.6.119-skw-150+ \
     boot/config-6.6.119-skw-150+ \
     boot/dtb-6.6.119-skw-150+/mt8189-skywalker-obiwan.dtb
+python3 -B /input/scripts/review_kernel.py \
+    kernel-input/boot/config-6.6.119-skw-150+ > kernel-security-review.json
 python3 -B /input/scripts/isolate_dtb.py \
     kernel-input/boot/dtb-6.6.119-skw-150+/mt8189-skywalker-obiwan.dtb \
     isolated-obiwan.dtb > isolation.json

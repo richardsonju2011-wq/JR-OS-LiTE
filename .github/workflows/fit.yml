@@ -2,8 +2,8 @@ name: Prepare and verify the Obiwan research FIT
 
 on:
   push:
-    branches: [build-006]
-    tags: [build-006-review]
+    branches: [build-006, build-007]
+    tags: [build-006-review, build-007-review]
   pull_request:
 
 permissions:
@@ -26,6 +26,7 @@ jobs:
           cat "$RUNNER_TEMP/jr-fit/isolation.json"
           cat "$RUNNER_TEMP/jr-fit/signature-check.txt"
           cat "$RUNNER_TEMP/jr-fit/FIT-SHA256SUMS"
+          cat "$RUNNER_TEMP/jr-fit/kernel-security-review.json"
       - name: Compose the regular-file external candidate
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-fit:/out" \
@@ -39,13 +40,13 @@ jobs:
             docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b \
             /bin/bash /input/debian/test-candidate-qemu.sh
       - name: Publish verified preparation reports
-        if: startsWith(github.ref, 'refs/tags/build-006-review')
+        if: startsWith(github.ref, 'refs/tags/build-006-review') || startsWith(github.ref, 'refs/tags/build-007-review')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP/jr-fit"
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --prerelease --title "Build 006 · external boot preparation reports" \
+            --verify-tag --prerelease --title "$GITHUB_REF_NAME · external boot preparation reports" \
             --notes-file "$GITHUB_WORKSPACE/debian/build006-release-notes.md" \
             isolation.json signature-check.txt fit-inventory.txt signed-cmdline.txt \
-            candidate-report.json FIT-SHA256SUMS IMAGE-SHA256SUMS
+            candidate-report.json kernel-security-review.json FIT-SHA256SUMS IMAGE-SHA256SUMS
