@@ -23,7 +23,7 @@ package USE flags, official compiler and signing inputs remain unverified.
 The script compiles Image, modules, the Obiwan base DT and both selected overlays.
 A narrow source patch changes a JPEG regmap error-pointer argument to PTR_ERR
 when calling dev_err_probe; it fixes a real clang type error without suppressing
-the diagnostic or dropping the driver. The patch hash is recorded.
+the diagnostic or dropping the driver. Both encoder and decoder failure paths need the fix. The patch hash is recorded.
 The keyboard and RT5682S/RT1019P overlay source bytes at the new commit match the
 previously reviewed source hashes exactly. The final compose merges the freshly
 built overlays, applies isolation after merging and checks the reported UFS
@@ -35,14 +35,19 @@ module-signature verification; retain memory hardening. The full Kconfig-resolve
 reference/JR difference is saved rather than hiding compatibility changes.
 QEMU virt/root/display transports are built in so the same kernel can boot and
 be tested without an initrd or a LoadPin exception for switching filesystems.
-Debug sections are compressed to bound disk usage; BTF is retained. WERROR is
+Debug sections are compressed to bound disk usage; BTF is retained.
+CFI and LTO are disabled in the resolved public reference and remain disabled;
+this build does not claim those protections. WERROR is
 disabled for the independent distro compiler, with warnings retained in logs.
 
 ## Keys and qualification limits
 
 Kbuild generates an ephemeral development module-signing key in disposable CI.
 modules_install strips and signs modules with that key; the public certificate
-is built into that same kernel. Private keys are never cached or uploaded.
+is built into that same kernel. Private keys are never cached or uploaded. Only compiler result cache data may
+be reused, limited to 1 GiB; saving is gated on measured repository cache usage
+so it stays under the included 10 GiB without changing quotas or spending. Build
+trees, modules, boot images and signing keys are excluded.
 This tests enforcement with a self-consistent module set; it is not the stock
 trust root, production key custody, or firmware acceptance. Fresh generated keys
 mean fresh CI kernels need not be byte-identical. Source revision, resolved

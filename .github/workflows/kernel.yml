@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 defaults:
   run:
     shell: bash
@@ -25,12 +26,28 @@ jobs:
             echo 'Pipeline error propagation is broken' >&2
             exit 1
           fi
+      - name: Check compiler cache stays below included storage
+        id: cache-budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          size=$(gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq .active_caches_size_in_bytes)
+          if ((size <= 8589934592)); then
+            echo 'allowed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache/restore@v4
+        if: steps.cache-budget.outputs.allowed == 'true'
+        with:
+          path: ${{ runner.temp }}/jr-ccache
+          key: jr012-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
+          restore-keys: jr012-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-
       - name: Reconstruct and compile the public MediaTek ARM64 kernel
         run: |
           mkdir "$RUNNER_TEMP/jr-kernel"
+          mkdir -p "$RUNNER_TEMP/jr-ccache"
           df -h .
           free -m
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" -v "$RUNNER_TEMP/jr-ccache:/ccache" \
             "$BASE" /bin/bash /input/kernel/build.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/build.log"
       - name: Boot this kernel and test enforcement and desktop
         run: |
@@ -52,6 +69,11 @@ jobs:
             ${{ runner.temp }}/jr-kernel/*.txt
             ${{ runner.temp }}/jr-kernel/*SHA256SUMS
           if-no-files-found: warn
+      - uses: actions/cache/save@v4
+        if: always() && steps.cache-budget.outputs.allowed == 'true'
+        with:
+          path: ${{ runner.temp }}/jr-ccache
+          key: jr012-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
       - name: Publish verified Build 012 reports only
         if: success() && startsWith(github.ref, 'refs/tags/build-012-review')
         env:

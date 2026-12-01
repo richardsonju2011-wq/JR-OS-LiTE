@@ -18,3 +18,15 @@ diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c b/drivers/me
  				     "mmap smmu_base failed(%ld)\n",
  				     PTR_ERR(dev->smmu_regmap));
  	}
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
+@@ -747,7 +747,7 @@ static int mtk_jpegdec_smmu_init(struct mtk_jpegdec_comp_dev *dev)
+                 syscon_regmap_lookup_by_phandle(dev->plat_dev->dev.of_node,
+ 						"mediatek,smmu-config");
+         if (IS_ERR(dev->smmu_regmap)) {
+-		return dev_err_probe(dev->dev, dev->smmu_regmap,
++		return dev_err_probe(dev->dev, PTR_ERR(dev->smmu_regmap),
+ 				     "mmap smmu_base failed(%ld)\n",
+ 				     PTR_ERR(dev->smmu_regmap));
+ 	}

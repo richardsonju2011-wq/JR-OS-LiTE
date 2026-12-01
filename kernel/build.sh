@@ -5,7 +5,10 @@ export KBUILD_BUILD_TIMESTAMP='2026-12-01 00:00:00 UTC' KBUILD_BUILD_USER=jr KBU
 apt-get update
 apt-get install -y --no-install-recommends git ca-certificates curl build-essential \
     clang lld llvm flex bison bc libssl-dev libelf-dev dwarves zlib1g-dev \
-    python3 device-tree-compiler openssl kmod
+    python3 device-tree-compiler openssl kmod ccache
+export CCACHE_DIR=/ccache CCACHE_BASEDIR=/out/kernel-source
+ccache --max-size=1G
+trap 'ccache --show-stats > /out/ccache-stats.txt' EXIT
 cd /out
 rev=0e760c82fdf40d3162b8ddd15cb60a03f8b54c49
 mkdir kernel-source
@@ -56,11 +59,12 @@ printf '{"jobs":%s,"mem_available_kib":%s,"disk_free_kib":%s}\n' "$jobs" "$mem_k
 clang --version > /out/toolchain.txt
 ld.lld --version >> /out/toolchain.txt
 dpkg-query -W -f='${binary:Package}\t${Version}\n' > /out/build-packages.txt
-make O="$build" ARCH=arm64 LLVM=1 -j"$jobs" Image modules \
+make -k O="$build" ARCH=arm64 LLVM=1 CC='ccache clang' -j"$jobs" Image modules \
     mediatek/mt8189-skywalker-obiwan.dtb \
     mediatek/mt8189-skywalker-obiwan-kb.dtbo \
     mediatek/mt8189-skywalker-obiwan-rt5682s-rt1019p.dtbo
 version=$(make -s O="$build" ARCH=arm64 LLVM=1 kernelrelease)
+ccache --show-stats > /out/ccache-stats.txt
 printf '%s\n' "$version" > /out/kernel-version.txt
 make O="$build" ARCH=arm64 LLVM=1 INSTALL_MOD_PATH=/out/new-modules INSTALL_MOD_STRIP=1 modules_install
 mkdir /out/probe
