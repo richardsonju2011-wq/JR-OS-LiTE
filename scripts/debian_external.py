@@ -10,6 +10,7 @@ import platform
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 
 from inspect_image import inspect_image
@@ -35,6 +36,8 @@ def verify_root_option(config):
 
 
 def run(*args, **options):
+    if not options.get("capture_output"):
+        options.setdefault("stdout", sys.stderr)
     return subprocess.run(args, check=True, **options)
 
 

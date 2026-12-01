@@ -6,6 +6,7 @@ export DEBIAN_FRONTEND=noninteractive SOURCE_DATE_EPOCH=1796083200
 apt-get update
 apt-get install -y --no-install-recommends ca-certificates curl python3 \
     device-tree-compiler u-boot-tools vboot-kernel-utils lz4
+python3 -B /input/scripts/test_isolate_dtb.py
 cd /out
 test ! -e jr-obiwan-research.kpart
 url=https://github.com/hexdump0815/linux-chromeos-kernel/releases/download/6.6.119-skw-150%2B/6.6.119-skw-150%2B.tar.gz
