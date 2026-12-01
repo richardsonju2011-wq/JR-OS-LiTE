@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+exec > /dev/ttyAMA0 2>&1
+fail() { printf 'JR_KERNEL_SECURITY_FAILED: %s\n' "$*"; systemctl poweroff; exit 1; }
+printf 'JR_KERNEL_RELEASE='; uname -r
+printf 'JR_ACTIVE_LSMS='; cat /sys/kernel/security/lsm
+for lsm in landlock yama loadpin safesetid chromiumos selinux bpf; do
+    tr ',' '\n' < /sys/kernel/security/lsm | grep -qx "$lsm" || fail "missing LSM $lsm"
+done
+test "$(cat /proc/sys/kernel/dmesg_restrict)" = 1 || fail dmesg_restrict
+test "$(cat /sys/module/module/parameters/sig_enforce)" = Y || fail sig_enforce
+insmod /usr/lib/jr-kernel-tests/signed.ko || fail signed_module
+rmmod jr_probe || fail signed_module_unload
+if insmod /usr/lib/jr-kernel-tests/unsigned.ko; then
+    rmmod jr_probe || :
+    fail unsigned_module_accepted
+fi
+printf 'JR_UNSIGNED_MODULE_REJECTED\n'
+cp /usr/lib/jr-kernel-tests/signed.ko /run/jr-signed.ko
+if insmod /run/jr-signed.ko; then
+    rmmod jr_probe || :
+    fail loadpin_other_filesystem_accepted
+fi
+printf 'JR_LOADPIN_OTHER_FILESYSTEM_REJECTED\n'
+mkdir /run/jr-mount-target
+ln -s /run/jr-mount-target /run/jr-mount-link
+if mount -t tmpfs none /run/jr-mount-link; then
+    umount /run/jr-mount-target || :
+    fail symlink_mount_accepted
+fi
+printf 'JR_CHROMIUMOS_SYMLINK_MOUNT_REJECTED\n'
+if runuser -u jr-test -- dmesg >/dev/null 2>&1; then fail unprivileged_dmesg_accepted; fi
+dmesg | tail -90
+printf 'JR_KERNEL_SECURITY_READY\n'
+# Existing desktop checker proves a mapped native JR window, records memory,
+# and powers off. It does not start Android.
+exec /usr/bin/qemu-desktop-check

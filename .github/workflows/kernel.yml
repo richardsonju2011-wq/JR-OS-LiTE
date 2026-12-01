@@ -1,0 +1,45 @@
+name: Build and test the JR security kernel
+on:
+  push:
+    branches: [build-012]
+    tags: ['build-012-review*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    env:
+      BASE: docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct and compile the public MediaTek ARM64 kernel
+        run: |
+          mkdir "$RUNNER_TEMP/jr-kernel"
+          df -h .
+          free -m
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
+            "$BASE" /bin/bash /input/kernel/build.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/build.log"
+      - name: Boot this kernel and test enforcement and desktop
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
+            "$BASE" /bin/bash /input/kernel/test-qemu.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/qemu.log"
+      - name: Build and verify updated FIT and GPT candidate
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
+            "$BASE" /bin/bash /input/kernel/compose.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/compose.log"
+      - name: Keep test reports only; never upload kernels, keys or disk images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-security-reports
+          path: |
+            ${{ runner.temp }}/jr-kernel/*.log
+            ${{ runner.temp }}/jr-kernel/*.json
+            ${{ runner.temp }}/jr-kernel/*.config
+            ${{ runner.temp }}/jr-kernel/*.txt
+            ${{ runner.temp }}/jr-kernel/*SHA256SUMS
+          if-no-files-found: warn
