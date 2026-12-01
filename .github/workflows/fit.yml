@@ -29,3 +29,8 @@ jobs:
             /bin/bash /input/debian/compose-candidate.sh
           cat "$RUNNER_TEMP/jr-fit/candidate-report.json"
           cat "$RUNNER_TEMP/jr-fit/IMAGE-SHA256SUMS"
+      - name: Boot the complete GPT disk with a generic QEMU kernel
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-fit:/out:ro" \
+            docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b \
+            /bin/bash /input/debian/test-candidate-qemu.sh
