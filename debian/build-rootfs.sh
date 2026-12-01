@@ -11,11 +11,14 @@ export DEBIAN_FRONTEND=noninteractive LC_ALL=C
 if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
     printf '%s\n' "$JR_DEBIAN_SNAPSHOT" | grep -Eq '^[0-9]{8}T[0-9]{6}Z$'
     cp /etc/apt/sources.list.d/debian.sources /tmp/jr-debian.sources
-    printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s/ trixie main\n' \
-        "$JR_DEBIAN_SNAPSHOT" > /etc/apt/sources.list
+    {
+        printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s/ trixie main\n' "$JR_DEBIAN_SNAPSHOT"
+        printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s/ trixie-updates main\n' "$JR_DEBIAN_SNAPSHOT"
+        printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/%s/ trixie-security main\n' "$JR_DEBIAN_SNAPSHOT"
+    } > /etc/apt/sources.list
     rm /etc/apt/sources.list.d/debian.sources
 fi
-apt-get update
+apt-get -o Acquire::Retries=2 update
 xargs -r apt-get install -y --no-install-recommends < /input/debian/packages.txt
 if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
     mv /tmp/jr-debian.sources /etc/apt/sources.list.d/debian.sources

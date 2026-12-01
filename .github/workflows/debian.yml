@@ -20,6 +20,7 @@ jobs:
           mkdir "$RUNNER_TEMP/jr-debian"
           docker run --rm --platform linux/arm64 \
             -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-debian:/out" \
+            -e JR_DEBIAN_SNAPSHOT=20261130T000000Z \
             "$BASE" /bin/bash /input/debian/build-rootfs.sh
           ls -lh "$RUNNER_TEMP/jr-debian"
           cat "$RUNNER_TEMP/jr-debian/SHA256SUMS"
