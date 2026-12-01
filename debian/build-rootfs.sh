@@ -37,6 +37,7 @@ install -m 0644 /input/debian/lightdm-jr.conf /etc/lightdm/lightdm.conf.d/50-jr.
 systemctl --root=/ enable lightdm.service
 passwd -l root
 : > /etc/machine-id
+ln -sfn /etc/machine-id /var/lib/dbus/machine-id
 apt-get clean
 
 dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' |
