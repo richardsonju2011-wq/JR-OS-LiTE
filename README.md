@@ -1,13 +1,13 @@
-# JR OS Lite · Build 003
+# JR OS Lite · Build 004
 
-JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 003 continues from Build 002 and adds a ChromiumOS session integration package.
+JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 004 focuses on the first external boot and validates the desktop package with native Portage builds.
 
 | Area | Status |
 | --- | --- |
 | Native JR desktop | Standalone Python/Tk application with image installer, Android controls, and a system snapshot |
 | Graphical image installer | Creates a new regular disk image file after checking GPT and an expected SHA-256 |
 | Android | Explicit start, status, and stop for a crosvm monitor on Linux. App shortcuts support an existing loopback guest connection. Real guest boot remains unverified |
-| ChromiumOS | Pinned Skywalker build wrapper can stage the JR package and a post-login Upstart job. SDK composition and Chromebook boot are pending |
+| ChromiumOS | Pinned Skywalker wrapper has dependency, prebuilt, JR package, and checksum-producing image stages. SDK composition and Chromebook boot are pending |
 | Build 001 preview | Separate HTML preview of the Try and Install screens |
 
 ## Run the desktop
@@ -49,4 +49,4 @@ Set `JR_TEST_GUI=1` when running the desktop tests with a display. Ubuntu CI sup
 python3 -B scripts/build.py --checkout /path/to/chromiumos --jobs 2 --integrate-jr
 ```
 
-See [Skywalker integration and hardware gates](docs/skywalker-build.md) and [host setup and acceptance criteria](docs/build.md).
+See the [first-boot runbook](docs/first-boot.md) and [Skywalker integration and hardware gates](docs/skywalker-build.md).

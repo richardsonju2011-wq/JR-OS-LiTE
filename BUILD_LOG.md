@@ -30,3 +30,10 @@
 - Python tests passed on the ThinkPad, including native Tk, overlay rollback, installer destination limits, Android profile loading, and wrong-architecture and sparse-disk rejection. Bash syntax and both JavaScript checks passed.
 - Checked the available Codex Cloud environment configurations and public CI options. No authorized full builder was verified. No image was composed, booted, or written to physical media. [Build infrastructure](docs/build-infrastructure.md)
 - Build 003 implementation `4ac82098a944f17c4f871ecee887dc7aa200a86d` passed both Ubuntu x86-64 and ARM64 component jobs. Each ran 52 Python tests with one Windows-only skip, both JavaScript checks, and shell syntax checks. Both probes reported no local KVM API or DRM render driver. The pinned ARM64 common kernel fragment enables KVM, while the final Skywalker kernel and Rev 3 hardware remain unverified. [Build 003 CI](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46635297283)
+
+## Build 004 · 2026-12-01
+
+- Branched from published `784ca8f50695551feb7037ca072f7c7759dd0b35`. Measured 31,750,320,128 bytes free on the Windows host. No Linux SDK/sysroot was initialized.
+- Confirmed the pinned Chromite dependency and binary-only flags and the pinned Xwayland ebuild. Anonymous prebuilt bucket listing returned HTTP 401. The public image archive had no Skywalker entry. The complete package closure remains unresolved pending the Skywalker SDK.
+- Added dependency-only, prebuilt-only and JR-package stages and standard `SHA256SUMS` output for a successful compose. Build wrapper tests passed locally. No full compose or image checksum was generated.
+- At `bd6f46e648c383d1c10546fe06012eaeee1dccc1` both Linux component jobs and both genuine Portage package-phase jobs passed. The native ARM64 and x86-64 builds verified the packaged launcher, Upstart job and Python payload. No target login session, firmware, or physical storage was exercised. [Build 004 CI](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46636422170)
