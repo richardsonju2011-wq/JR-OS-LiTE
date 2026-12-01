@@ -71,3 +71,9 @@
 - Local resource observation: 8,138,372 KiB visible RAM, 2,007,244 KiB free. Small Python tests only; no local OS compilation. Budget $0.
 
 - Verified source commit `e263aa67f784314a2892f346a10c57b9b1d133c5`: x86-64 and ARM64 component CI passed, including all five hardware-evidence tests and three overlay tests. Local Windows had two expected symlink-privilege skips; Linux covered them. Pinned upstream YAML was re-fetched and its SHA-256 matched. Fresh ARM64 rootfs repeat comparison and generic-kernel QEMU graphical desktop test passed. No target hardware trial occurred. [Components](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46737634922) / [Rootfs and virtual desktop](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46737634890).
+
+## Build 009
+
+- Branched from 0709a771fa64c94e24b77f70a5cc958043b3c38c. Replayed three overlay tests and five hardware-evidence tests: applicable Windows tests passed, two symlink tests skipped for existing Windows privileges. No settings changed.
+- Retrieved selected DT overlay sources and bindings from kernel a173fb671d8a9e108e106507a0620ce04cd0648d, retaining original bytes, hashes and licenses. Added compilation, merge-before-isolation, final DT checks and a negative missing-keymap regression. Tests on Linux pending at this commit.
+- ThinkPad observed 8,138,372 KiB visible RAM, 1,937,016 KiB free and 35,205,574,656 bytes free disk. Used source/component work locally and existing free public ARM64 CI for disposable Linux builds. Budget $0; no system installs, physical writes or firmware actions.

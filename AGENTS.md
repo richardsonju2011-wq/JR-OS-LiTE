@@ -9,3 +9,5 @@ Keep Android off at startup. Preserve security, thermal protection, and power ma
 Build 007 preserves the Debian 13 ARM64 rootfs. Prioritize the first verified Debian desktop boot on the target. Record rootfs assembly, virtual boot, signing, and physical boot results independently. Follow the Build 007 hardware runbook before any device trial and keep unresolved release reviews pending.
 
 Build 008 records supplied target SKU 0x20003 and FW_CONFIG 0x42400000. Use hardware/build008-readiness.json and docs/build008-compatibility.md. Current dev_boot_usb=0 supersedes historical enabled reports; preserve it. Do not release or trial the base-only FIT or unqualified vendor kernel.
+
+Build 009 integrates the two source-matched overlays before isolation. Use hardware/build009-readiness.json; successful offline DT/FIT checks never override kernel, firmware or physical isolation gates. Preserve the Debian rootfs and keep boot binaries withheld.

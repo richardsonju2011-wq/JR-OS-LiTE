@@ -31,3 +31,10 @@ Build 007 has no connected Chromebook. Its target inventory and all six release-
 - Vendor kernel fails deployment security qualification; current stock baseline and reviewed rebuilt kernel are missing.
 - /dev/sda internal identification is provisional until live bus/driver ancestry is supplied. Final DT and physical isolation remain unverified.
 - No exact firmware/FIT selection or physical peripheral functionality has been verified.
+
+## Build 009
+
+- Source-matched overlay integration is implemented; await Linux compilation/merge validation before treating offline checks as passed.
+- Vendor kernel is rejected for physical release; see hardware/build009-kernel-qualification.json. Completing deployment qualification requires missing stock baseline plus a reviewed rebuild and runtime evidence.
+- No live target connection or raw storage ancestry was supplied. /dev/sda controller and physical isolation cannot be confirmed from the summary.
+- Current USB boot policy remains disabled; Android guest and GPU acceleration remain untested.

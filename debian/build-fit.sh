@@ -5,7 +5,7 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive SOURCE_DATE_EPOCH=1796083200
 apt-get update
 apt-get install -y --no-install-recommends ca-certificates curl python3 \
-    device-tree-compiler u-boot-tools vboot-kernel-utils lz4
+    device-tree-compiler u-boot-tools vboot-kernel-utils lz4 cpp
 python3 -B /input/scripts/test_isolate_dtb.py
 cd /out
 test ! -e jr-obiwan-research.kpart
@@ -22,9 +22,7 @@ printf '%s  %s\n' f9e6cb776b5c5963890406539d8ab0816a7abba646ee2938b20f4fb2f3e17f
     kernel-input/boot/config-6.6.119-skw-150+ | sha256sum -c -
 python3 -B /input/scripts/review_kernel.py \
     kernel-input/boot/config-6.6.119-skw-150+ > kernel-security-review.json
-python3 -B /input/scripts/isolate_dtb.py \
-    kernel-input/boot/dtb-6.6.119-skw-150+/mt8189-skywalker-obiwan.dtb \
-    isolated-obiwan.dtb > isolation.json
+bash /input/debian/merge-obiwan-overlays.sh
 lz4 -f kernel-input/boot/Image-6.6.119-skw-150+ Image.lz4
 mkimage -D "-I dts -O dtb -p 2048" -f auto -A arm64 -O linux \
     -T kernel -C lz4 -a 0 -d Image.lz4 -b isolated-obiwan.dtb jr-obiwan.itb
@@ -40,4 +38,5 @@ vbutil_kernel --verify jr-obiwan-research.kpart --signpubkey jr-developer.vbpubk
     > signature-check.txt
 futility dump_kernel_config jr-obiwan-research.kpart > signed-cmdline.txt
 sha256sum jr-obiwan-research.kpart jr-obiwan.itb isolated-obiwan.dtb \
-    jr-developer.vbpubk isolation.json > FIT-SHA256SUMS
+    jr-developer.vbpubk isolation.json merged-obiwan.dtb dt-validation.json \
+    overlay-build/*.dtbo > FIT-SHA256SUMS

@@ -16,3 +16,9 @@ Build 007 supplies the baseline collector, subsystem inventory, kernel-config re
 - Compile source-matched selected keyboard/audio overlays, merge before isolation, inspect final DT, rebuild and verify FIT.
 - Rebuild a security-qualified kernel against the stock baseline; retain source/license provenance.
 - Keep physical image withheld: current dev_boot_usb=0 blocks external boot, with no security/firmware changes authorized. Follow docs/build008-compatibility.md and Build 007 runbook.
+
+## Build 009
+
+- Run merged DT, FIT signature, GPT inspection and generic-kernel QEMU disk checks on free ARM64 CI. Preserve rootfs repeat and desktop validation.
+- Review actual stock controller ancestry via scripts/collect_storage.sh in an existing authorized shell; no target connection is available to this workspace.
+- Stock security baseline, reviewed kernel reconstruction/rebuild and runtime tests are still required. Current dev_boot_usb=0 blocks physical boot under unchanged policy.

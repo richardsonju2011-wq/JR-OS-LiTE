@@ -31,6 +31,8 @@ jobs:
         run: |
           bash -n chromiumos/jr-os-lite-0.0.3.ebuild
           sh -n chromiumos/jr-session
+          sh -n scripts/collect_storage.sh
+          bash -n debian/merge-obiwan-overlays.sh
       - name: Test native desktop under Xvfb
         run: |
           tk_dir="$RUNNER_TEMP/jr-python-tk"
