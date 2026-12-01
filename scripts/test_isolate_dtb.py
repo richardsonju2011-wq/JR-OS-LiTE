@@ -25,6 +25,8 @@ class IsolationTests(unittest.TestCase):
                     pcie { compatible = "mediatek,mt8189-pcie"; status = "okay"; };
                     usb { compatible = "mediatek,mt8189-xhci"; status = "okay"; };
                     thermal-zones { status = "okay"; };
+                    ufs_pins { status = "okay"; };
+                    ufscfg { compatible = "mediatek,mt8189-ufscfg-ao"; status = "okay"; };
                 };
             ''', encoding="ascii")
             subprocess.run(["dtc", "-I", "dts", "-O", "dtb", "-o", str(blob),
@@ -34,7 +36,7 @@ class IsolationTests(unittest.TestCase):
             self.assertEqual(len(report["disabled_controllers"]), 3)
             for path in ("/ufs", "/mmc", "/pcie"):
                 self.assertEqual(get(result, path, "status"), "disabled")
-            for path in ("/usb", "/thermal-zones"):
+            for path in ("/usb", "/thermal-zones", "/ufs_pins", "/ufscfg"):
                 self.assertEqual(get(result, path, "status"), "okay")
             self.assertEqual(before, blob.read_bytes())
 

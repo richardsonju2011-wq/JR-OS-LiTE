@@ -22,9 +22,11 @@ def nodes(blob, path="/"):
 
 
 def block_controller(path, compatible):
-    identity = (path.rsplit("/", 1)[-1] + " " + compatible).lower()
-    return any(token in identity for token in
-               ("mmc", "sdhci", "msdc", "ufs", "nvme", "pcie", "pci-host"))
+    name = path.rsplit("/", 1)[-1].lower()
+    controller_name = name.split("@", 1)[0] in ("mmc", "sdhci", "msdc", "ufs",
+                                               "ufshci", "nvme", "pcie", "pci")
+    matches = ("-mmc", "-sdhci", "-ufshci", "-pcie", "pci-host-", "nvme")
+    return controller_name or any(token in compatible.lower() for token in matches)
 
 
 def isolate(source, output):
