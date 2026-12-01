@@ -14,7 +14,7 @@ mkdir out
 BASE=docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
 docker run --rm -v "$PWD:/input:ro" -v "$PWD/out:/out" "$BASE" /bin/bash /input/debian/build-fit.sh
 docker run --rm -v "$PWD:/input:ro" -v "$PWD/out:/out" "$BASE" /bin/bash /input/debian/compose-candidate.sh
-docker run --rm -v "$PWD:/input:ro" -v "$PWD/out:/out:ro" "$BASE" /bin/bash /input/debian/test-candidate-qemu.sh
+docker run --rm -v "$PWD:/input:ro" -v "$PWD/out:/out" "$BASE" /bin/bash /input/debian/test-candidate-qemu.sh
 python3 -B scripts/check_readiness.py hardware/build009-readiness.json
 ```
 
@@ -33,6 +33,15 @@ map against the compiled overlay, codec/amplifier status, sound model and link
 phandles, and disabled MMC/UFS/PCIe controllers. A negative test removes the
 keymap and requires rejection. This is bounded structural validation, not full
 binding-schema validation, electrical compatibility or firmware acceptance.
+
+The GPT startup test uses the generic kernel with vendor modules in the disk,
+so its kernel/modules do not match. It reached multi-user startup but logged
+systemd-logind failures in the observed run. The exact failure cause is not yet
+diagnosed. This test does not qualify service health. The pipeline preserves
+candidate-qemu.log and candidate-qemu-result.json with observed failures, and
+checks the original disk hash after snapshot-mode execution. The independent
+rootfs graphical test adds matching generic modules to a temporary test tree;
+its success does not resolve the candidate service failures.
 
 ## Security qualification
 

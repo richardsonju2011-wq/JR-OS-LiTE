@@ -46,7 +46,7 @@ jobs:
           cat "$RUNNER_TEMP/jr-fit/release-readiness.json"
       - name: Boot the complete GPT disk with a generic QEMU kernel
         run: |
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-fit:/out:ro" \
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-fit:/out" \
             docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b \
             /bin/bash /input/debian/test-candidate-qemu.sh
       - name: Preserve review reports without boot binaries
@@ -58,6 +58,8 @@ jobs:
             ${{ runner.temp }}/jr-fit/dt-validation.json
             ${{ runner.temp }}/jr-fit/isolation.json
             ${{ runner.temp }}/jr-fit/candidate-report.json
+            ${{ runner.temp }}/jr-fit/candidate-qemu-result.json
+            ${{ runner.temp }}/jr-fit/candidate-qemu.log
             ${{ runner.temp }}/jr-fit/release-readiness.json
             ${{ runner.temp }}/jr-fit/*SHA256SUMS
             ${{ runner.temp }}/jr-fit/*-check.txt
@@ -74,4 +76,4 @@ jobs:
             --notes-file "$GITHUB_WORKSPACE/debian/build009-release-notes.md" \
             isolation.json signature-check.txt fit-inventory.txt signed-cmdline.txt \
             candidate-report.json kernel-security-review.json release-readiness.json dt-validation.json \
-            FIT-SHA256SUMS IMAGE-SHA256SUMS
+            FIT-SHA256SUMS IMAGE-SHA256SUMS candidate-qemu-result.json

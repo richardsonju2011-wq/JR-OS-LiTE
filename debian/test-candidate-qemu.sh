@@ -28,4 +28,16 @@ grep -q 'Debian GNU/Linux 13' "$log"
 grep -q 'Reached target .*Multi-User System' "$log"
 ! grep -q 'Kernel panic' "$log"
 test "$(sha256sum jr-obiwan-external.img)" = "$before"
+cp "$log" /out/candidate-qemu.log
+python3 - "$log" <<'PY' > /out/candidate-qemu-result.json
+import json, pathlib, re, sys
+text = pathlib.Path(sys.argv[1]).read_text(errors='replace')
+text = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', text)
+failures = sorted(set(line.strip() for line in text.splitlines() if 'Failed to start' in line))
+print(json.dumps({'generic_kernel_gpt_rootfs_startup': True,
+                  'candidate_file_unchanged': True,
+                  'service_failures': failures,
+                  'service_health_qualified': False,
+                  'scope': 'Generic virtual machine startup only; vendor modules do not match the generic test kernel. No MT8189 FIT execution.'}, indent=2))
+PY
 printf 'JR_GPT_ROOTFS_QEMU_VERIFIED\n'
