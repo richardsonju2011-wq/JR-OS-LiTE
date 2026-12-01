@@ -1,6 +1,6 @@
-# JR OS Lite · Build 005
+# JR OS Lite · Build 006
 
-JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 005 uses Debian 13 ARM64 and has booted to the JR desktop in QEMU. Chromebook USB boot remains unverified.
+JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 006 preserves the Build 005 Debian rootfs and prepares a signed research FIT and external GPT disk. Chromebook boot and firmware acceptance remain unverified.
 
 | Area | Status |
 | --- | --- |
@@ -8,7 +8,7 @@ JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 
 | Graphical image installer | Creates a new regular disk image file after checking GPT and an expected SHA-256 |
 | Android | Explicit start, status, and stop for a crosvm monitor on Linux. App shortcuts support an existing loopback guest connection. Real guest boot remains unverified |
 | Debian 13 | ARM64 rootfs with systemd, LightDM, Openbox, and Debian-built dependencies |
-| External boot | File-only Depthcharge composer requires a reviewed signed board kernel. The QEMU disk was tested with a separate generic kernel |
+| External boot | A file-only pipeline builds a signed research FIT and checks its signature and disk layout. Kernel security, exact SKU, firmware policy and physical isolation need review |
 | Build 001 preview | Separate HTML preview of the Try and Install screens |
 
 ## Run the desktop
@@ -48,3 +48,5 @@ Set `JR_TEST_GUI=1` when running the desktop tests with a display. Ubuntu CI sup
 ## Build Debian ARM64
 
 See the [Debian build and virtual-boot instructions](docs/debian-build.md) and [MT8189 hardware review](docs/debian-hardware.md). The [Build 004 runbook](docs/first-boot.md) remains available for the previous ChromiumOS foundation.
+
+See [Build 006 commands and the hardware validation runbook](docs/build006-validation.md) for candidate preparation and the exact remaining gates.

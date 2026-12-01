@@ -1,9 +1,13 @@
 name: Prepare and verify the Obiwan research FIT
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [build-006]
+    tags: [build-006-review]
+  pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fit:
@@ -34,3 +38,14 @@ jobs:
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-fit:/out:ro" \
             docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b \
             /bin/bash /input/debian/test-candidate-qemu.sh
+      - name: Publish verified preparation reports
+        if: startsWith(github.ref, 'refs/tags/build-006-review')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/jr-fit"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --title "Build 006 · external boot preparation reports" \
+            --notes-file "$GITHUB_WORKSPACE/debian/build006-release-notes.md" \
+            isolation.json signature-check.txt fit-inventory.txt signed-cmdline.txt \
+            candidate-report.json FIT-SHA256SUMS IMAGE-SHA256SUMS

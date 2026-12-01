@@ -17,3 +17,7 @@
 | Android | The base image launches no Android runtime. Waydroid requires a Wayland session and verified Binder/container support. crosvm requires verified target KVM and a working guest. |
 | Build history | The ChromiumOS SDK and Portage blockers above refer to Build 004. Debian rootfs and virtual boot use the standard free ARM64 runner. |
 Build 005 repeat builds produce the same package inventory but differing rootfs archive bytes. Normalize remaining package-generated state before claiming byte-for-byte reproducibility.
+
+## Build 006 hardware gates
+
+The public vendor kernel lacks several security modules and has reported audio and keyboard issues. Its generic Obiwan DTB is a family match. The exact Rev 3 SKU, active FIT overlays, current firmware key restrictions, and physical storage isolation remain unverified. DT status changes and an offline developer-key signature do not establish those hardware properties. See the Build 006 runbook for the read-only policy collector and validation steps.

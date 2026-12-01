@@ -1,7 +1,9 @@
-# Build 005 roadmap
+# Build 006 roadmap
 
 1. Preserve Build 004 on its published branch. Build 005 reproduces the JR components in Debian 13 ARM64 and reached the native desktop under offline QEMU.
 2. Identify the physical unit's exact Obiwan SKU and firmware configuration. Review a corresponding MT8189 kernel, modules and FIT. Confirm signing compatibility and prevent any internal-storage writes before an external trial. [Debian build and external-boot path](docs/debian-build.md)
+
+Build 006 adds an offline signed FIT pipeline and storage-disabled DT candidate, while preserving the released rootfs. Finish kernel security review, confirm the existing device signing policy and exact configuration, and verify the actual consumed device tree before any approved physical USB test. Keep offline signature, generic-QEMU disk tests and target boot results distinct.
 3. Match the exact Obiwan Rev 3 SKU and firmware configuration. Establish external boot with the device's existing settings and verify internal storage stays untouched from early boot through shutdown. On-device checks cover display, GPU, Wi-Fi, Bluetooth, audio, keyboard, touchpad, battery, suspend and thermals.
 4. Continue developing the standalone JR components on the ThinkPad and free Linux x64/ARM64 CI. Test the image installer on disposable files and verify storage isolation before any approved external-media workflow. Integrate desktop, Try and Install flows, settings and monitoring into a signed image when a suitable base exists.
 5. Pair the on-demand controller with a prepared AOSP guest on an authorized Linux KVM host. Test graphics, launcher behavior and lifecycle. Measure idle behavior before and after integration. Package the tested image, source, build and installation instructions, checksums and hardware results.
