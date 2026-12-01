@@ -21,7 +21,9 @@ def validate(blob):
     sound = get(blob, "/__symbols__", "sound")
     amplifier = get(blob, "/__symbols__", "rt1019p")
     keymap = get(blob, keyboard, "linux,keymap", "x").split() if keyboard else []
-    checks["keyboard_keymap"] = len(keymap) >= 70
+    expected_keys = get(blob.parent / "overlay-build/mt8189-skywalker-obiwan-kb.dtbo",
+                        "/fragment@0/__overlay__", "linux,keymap", "x").split()
+    checks["keyboard_keymap"] = len(keymap) >= 70 and keymap == expected_keys
     checks["audio_model"] = bool(sound) and get(blob, sound, "model") == "mt8189_1019_rt5682s"
     checks["sound_driver"] = bool(sound) and get(blob, sound, "compatible") == "mediatek,mt8189-rt5682s-sound"
     checks["sound_enabled"] = bool(sound) and get(blob, sound, "status") == "okay"
@@ -32,6 +34,14 @@ def validate(blob):
     checks["audio_links"] = bool(sound) and all(
         get(blob, sound + f"/dai-link-{index}/codec", "sound-dai", "x")
         for index in range(3))
+    if len(codecs) == 1 and amplifier and sound:
+        amp_phandle = get(blob, amplifier, "phandle", "x")
+        codec_phandle = get(blob, codecs[0], "phandle", "x")
+        checks["audio_link_targets"] = bool(amp_phandle and codec_phandle) and [
+            get(blob, sound + f"/dai-link-{index}/codec", "sound-dai", "x")
+            for index in range(3)] == [amp_phandle, codec_phandle, codec_phandle]
+    else:
+        checks["audio_link_targets"] = False
     controllers = [p for p in paths if block_controller(p, get(blob, p, "compatible"))]
     expected_controllers = {"/soc/mmc@11230000", "/soc/mmc@11240000",
                             "/soc/ufshci@112b0000", "/soc/pcie@112f0000"}
