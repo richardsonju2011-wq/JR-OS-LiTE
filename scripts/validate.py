@@ -39,7 +39,7 @@ class BuildTests(unittest.TestCase):
 
     def test_target_and_policy(self):
         target = self.config["target"]
-        self.assertEqual(self.config["build"], "003")
+        self.assertEqual(self.config["build"], "004")
         self.assertEqual((target["board"], target["variant"], target["requested_revision"]),
                          ("skywalker", "obiwan", 3))
         self.assertEqual((target["soc"], target["arch"], target["upstream_kernel_series"]),
@@ -73,6 +73,16 @@ class BuildTests(unittest.TestCase):
         with patch("build.platform.system", return_value="Windows"):
             with self.assertRaisesRegex(ValueError, "requires an x86_64 Linux"):
                 build.run_build(self.checkout, self.config, 1, RUN_ID)
+
+    def test_probe_and_package_stages_do_not_plan_an_image(self):
+        for stage, flags in (("dependencies", ["--pretend"]),
+                             ("prebuilts", ["--pretend", "--usepkgonly"]),
+                             ("jr-package", ["chromeos-base/jr-os-lite"])):
+            with self.subTest(stage=stage):
+                commands = build.build_commands(self.checkout, self.config, 1, RUN_ID, stage)
+                self.assertEqual(len(commands), 1)
+                self.assertEqual(commands[0][1], "build-packages")
+                self.assertEqual(commands[0][-len(flags):], flags)
 
     def test_execute_requires_checkout(self):
         with self.assertRaisesRegex(ValueError, "expected a synced ChromiumOS checkout"):
@@ -129,6 +139,8 @@ class BuildTests(unittest.TestCase):
         self.assertTrue((self.evidence / "packages.log").is_file())
         self.assertTrue((self.evidence / "image.log").is_file())
         self.assertTrue((self.evidence / "image.json").is_file())
+        self.assertEqual((self.evidence / "SHA256SUMS").read_text(encoding="ascii"),
+                         f"{'0' * 64}  images/skywalker/latest/chromiumos_base_image.bin\n")
         self.assertEqual((self.evidence / "manifest.xml").read_text(encoding="utf-8"),
                          MANIFEST)
 

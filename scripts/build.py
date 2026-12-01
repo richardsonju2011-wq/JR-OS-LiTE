@@ -29,14 +29,21 @@ def read_config():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 
 
-def build_commands(checkout, config, jobs, run_id):
+def build_commands(checkout, config, jobs, run_id, stage="image"):
     cros = str(checkout / "chromite/bin/cros")
     board_arg = f'--board={config["target"]["board"]}'
     profile = config["build_profile"]
     jobs_arg = f"--jobs={jobs}"
     run_dir = CHROOT_CHECKOUT / "src/build/jr-os-lite" / run_id
+    packages = [cros, "build-packages", board_arg, f'--{profile["browser"]}', jobs_arg]
+    if stage == "dependencies":
+        return [packages + ["--pretend"]]
+    if stage == "prebuilts":
+        return [packages + ["--pretend", "--usepkgonly"]]
+    if stage == "jr-package":
+        return [packages + ["chromeos-base/jr-os-lite"]]
     return [
-        [cros, "build-packages", board_arg, f'--{profile["browser"]}', jobs_arg],
+        packages,
         [cros, "build-image", board_arg, jobs_arg, profile["image"],
          f"--build-root={run_dir / 'compose'}", f"--output-root={run_dir / 'images'}"],
     ]
@@ -59,10 +66,10 @@ def host_resources(checkout):
     }
 
 
-def check_capacity(resources, jobs):
-    if resources["ram_bytes"] < MIN_RAM_BYTES:
+def check_capacity(resources, jobs, full_image=True):
+    if full_image and resources["ram_bytes"] < MIN_RAM_BYTES:
         raise ValueError("the builder needs at least 32 GB of effective RAM")
-    if resources["free_checkout_bytes"] < MIN_DISK_BYTES:
+    if full_image and resources["free_checkout_bytes"] < MIN_DISK_BYTES:
         raise ValueError("the checkout filesystem needs at least 200 GB free")
     job_limit = min(resources["logical_cpus"],
                     resources["available_ram_bytes"] // RAM_PER_PACKAGE_JOB)
@@ -124,9 +131,9 @@ def verify_checkout(checkout, config):
     return resolved
 
 
-def run_build(checkout, config, jobs, run_id, integrate=False):
+def run_build(checkout, config, jobs, run_id, integrate=False, stage="image"):
     resources = host_resources(checkout)
-    check_capacity(resources, jobs)
+    check_capacity(resources, jobs, full_image=(stage == "image"))
     resolved_manifest = verify_checkout(checkout, config)
     evidence = checkout / "src/build/jr-os-lite" / run_id
     evidence.mkdir(parents=True, exist_ok=False)
@@ -136,16 +143,20 @@ def run_build(checkout, config, jobs, run_id, integrate=False):
         "host": resources,
         "package_jobs": jobs,
         "jr_session_package": integrate,
+        "stage": stage,
     }, indent=2) + "\n", encoding="utf-8")
     integration = stage_integration(checkout, evidence) if integrate else nullcontext()
     with integration:
-        for command, filename in zip(build_commands(checkout, config, jobs, run_id),
+        for command, filename in zip(build_commands(checkout, config, jobs, run_id, stage),
                                      ("packages.log", "image.log")):
             log = evidence / filename
             print(f"Running {shlex.join(command)}\nLog file {log}", flush=True)
             with log.open("xb") as output:
                 subprocess.run(command, cwd=checkout, stdout=output,
                                stderr=subprocess.STDOUT, check=True)
+    if stage != "image":
+        print(f"Completed {stage} stage. See {evidence / 'packages.log'}")
+        return
 
     board = config["target"]["board"]
     image_root = (evidence / "images" / board).resolve(strict=True)
@@ -156,6 +167,8 @@ def run_build(checkout, config, jobs, run_id, integrate=False):
     report["image"] = image_path.relative_to(evidence).as_posix()
     report_path = evidence / "image.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (evidence / "SHA256SUMS").write_text(
+        f"{report['sha256']}  {report['image']}\n", encoding="ascii")
     print(f"Inspected image {image_path}\nImage report {report_path}")
 
 
@@ -169,22 +182,27 @@ def main():
                         help="run the build on an x86_64 Linux SDK host")
     parser.add_argument("--integrate-jr", action="store_true",
                         help="include the JR session package")
+    parser.add_argument("--stage", choices=("image", "dependencies", "prebuilts", "jr-package"),
+                        default="image", help="run a dependency, package, or image stage")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be a positive integer")
+    if args.stage == "prebuilts" and args.integrate_jr:
+        parser.error("check upstream prebuilts before adding the local JR package")
+    integrate = args.integrate_jr or args.stage == "jr-package"
     checkout = args.checkout.resolve()
     config = read_config()
     run_id = uuid4().hex if args.execute else "RUN_ID"
     print(f"Host build directory: {checkout}", flush=True)
     print(f'Public manifest commit: {config["upstream"]["revision"]}', flush=True)
-    if args.integrate_jr:
+    if integrate:
         print("Skywalker BSP will include the JR desktop package", flush=True)
     if not args.execute:
-        for command in build_commands(checkout, config, args.jobs, run_id):
+        for command in build_commands(checkout, config, args.jobs, run_id, args.stage):
             print(shlex.join(command))
         return
     try:
-        run_build(checkout, config, args.jobs, run_id, integrate=args.integrate_jr)
+        run_build(checkout, config, args.jobs, run_id, integrate, args.stage)
     except subprocess.CalledProcessError as exc:
         parser.exit(1, f"Upstream command failed ({exc.returncode}): "
                     f"{shlex.join(exc.cmd)}\n")
