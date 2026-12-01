@@ -36,8 +36,12 @@ binding-schema validation, electrical compatibility or firmware acceptance.
 
 The GPT startup test uses the generic kernel with vendor modules in the disk,
 so its kernel/modules do not match. It reached multi-user startup but logged
-systemd-logind failures in the observed run. The exact failure cause is not yet
-diagnosed. This test does not qualify service health. The pipeline preserves
+systemd-logind failures in the first observed run. Journal forwarding identified
+the immediate cause: /var/lib remained read-only. The candidate staging step now
+adds a root-only fstab entry to remount the already selected external root writable;
+the preserved rootfs archive is unchanged. The test requires successful login
+management startup and rejects read-only filesystem errors. It does not qualify
+all service health. The pipeline preserves
 candidate-qemu.log and candidate-qemu-result.json with observed failures, and
 checks the original disk hash after snapshot-mode execution. The independent
 rootfs graphical test adds matching generic modules to a temporary test tree;

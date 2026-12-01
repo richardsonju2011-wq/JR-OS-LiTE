@@ -3,7 +3,7 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends qemu-system-arm linux-image-arm64 \
-    initramfs-tools cgpt
+    initramfs-tools cgpt python3
 cd /out
 sha256sum -c IMAGE-SHA256SUMS
 before=$(sha256sum jr-obiwan-external.img)
@@ -27,6 +27,9 @@ test "$rc" -eq 124
 grep -q 'Debian GNU/Linux 13' "$log"
 grep -q 'Reached target .*Multi-User System' "$log"
 ! grep -q 'Kernel panic' "$log"
+! grep -q 'Read-only file system' "$log"
+! grep -q 'Failed to start .*systemd-logind' "$log"
+grep -q 'Started .*User Login Management' "$log"
 test "$(sha256sum jr-obiwan-external.img)" = "$before"
 cp "$log" /out/candidate-qemu.log
 python3 - "$log" <<'PY' > /out/candidate-qemu-result.json

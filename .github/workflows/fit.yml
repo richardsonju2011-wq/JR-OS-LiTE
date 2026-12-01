@@ -3,7 +3,7 @@ name: Prepare and verify the Obiwan research FIT
 on:
   push:
     branches: [build-006, build-007, build-009]
-    tags: [build-006-review, build-007-review, build-009-review]
+    tags: [build-006-review, build-007-review, 'build-009-review*']
   pull_request:
 
 permissions:
@@ -66,7 +66,7 @@ jobs:
             ${{ runner.temp }}/jr-fit/fit-inventory.txt
             ${{ runner.temp }}/jr-fit/signed-cmdline.txt
       - name: Publish verified preparation reports
-        if: github.ref == 'refs/tags/build-009-review'
+        if: startsWith(github.ref, 'refs/tags/build-009-review')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
