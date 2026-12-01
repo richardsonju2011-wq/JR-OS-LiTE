@@ -82,6 +82,7 @@ def compose(root, kernel, key, output, root_mib):
             "-t", "kernel", "-l", "KERN-A", "-P", "1", "-T", "1", "-S", "0", str(image))
         run("cgpt", "add", "-i", "3", "-b", str(root_start), "-s", str(root_sectors),
             "-t", "rootfs", "-l", "ROOT-A", str(image))
+        run("cgpt", "boot", "-p", str(image))
         with image.open("r+b") as disk:
             for position, source in ((START, kernel), (root_start, fs)):
                 disk.seek(position * SECTOR)

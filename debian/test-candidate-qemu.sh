@@ -9,7 +9,7 @@ sha256sum -c IMAGE-SHA256SUMS
 before=$(sha256sum jr-obiwan-external.img)
 kernel=$(ls -1 /boot/vmlinuz-* | sort -V | tail -1)
 version=${kernel#/boot/vmlinuz-}
-root_uuid=$(cgpt show -i 3 -u jr-obiwan-external.img)
+root_uuid=$(cgpt show -i 3 -u jr-obiwan-external.img | tr 'A-F' 'a-f')
 log=$(mktemp)
 set +e
 # Direct boot of the generic kernel tests the GPT disk/rootfs only.
