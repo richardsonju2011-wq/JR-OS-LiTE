@@ -1,0 +1,51 @@
+#!/bin/bash
+set -euo pipefail
+
+# Run inside the pinned Debian ARM64 build container with a fresh output folder.
+[ "$(dpkg --print-architecture)" = arm64 ]
+[ -d /out ] && [ -w /out ]
+test ! -e /out/jr-os-lite-arm64.tar.gz
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C
+# The package inventory records the exact versions obtained from the signed mirror.
+# Supply a UTC Debian snapshot stamp to restore matching inputs for repeat builds.
+if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
+    printf '%s\n' "$JR_DEBIAN_SNAPSHOT" | grep -Eq '^[0-9]{8}T[0-9]{6}Z$'
+    cp /etc/apt/sources.list.d/debian.sources /tmp/jr-debian.sources
+    printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s/ trixie main\n' \
+        "$JR_DEBIAN_SNAPSHOT" > /etc/apt/sources.list
+    rm /etc/apt/sources.list.d/debian.sources
+fi
+apt-get update
+xargs -r apt-get install -y --no-install-recommends < /input/debian/packages.txt
+if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
+    mv /tmp/jr-debian.sources /etc/apt/sources.list.d/debian.sources
+    rm /etc/apt/sources.list
+fi
+
+install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions \
+    /etc/lightdm/lightdm.conf.d
+for component in desktop installer inspect_image android_runtime android_apps; do
+    install -m 0644 "/input/scripts/$component.py" /usr/share/jr-os-lite/
+done
+install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
+install -m 0644 /input/debian/jr-desktop.service /usr/lib/systemd/user/
+install -m 0644 /input/debian/jr-os-lite.desktop /usr/share/xsessions/
+install -m 0644 /input/debian/lightdm-jr.conf /etc/lightdm/lightdm.conf.d/50-jr.conf
+systemctl --root=/ enable lightdm.service
+passwd -l root
+: > /etc/machine-id
+apt-get clean
+
+dpkg-query -W -f='${binary:Package}\t${Version}\n' | sort > /out/packages.tsv
+printf '%s\n' "${JR_DEBIAN_SNAPSHOT:-signed-stable-mirror}" > /out/package-source.txt
+# POSIX archive preserves numeric owners, permissions and links. Omit container
+# mounts and transient package state. Keep directory entries needed by Linux.
+tar -C / --one-file-system --sort=name --numeric-owner --format=gnu \
+    --mtime="@${SOURCE_DATE_EPOCH:-1796083200}" \
+    --exclude='./out' --exclude='./input' --exclude='./.dockerenv' \
+    --exclude='./dev/*' --exclude='./proc/*' --exclude='./sys/*' --exclude='./run/*' \
+    --exclude='./tmp/*' --exclude='./var/tmp/*' --exclude='./var/log/*' \
+    --exclude='./var/lib/apt/lists/*' --exclude='./var/cache/apt/*' \
+    --exclude='./etc/resolv.conf' \
+    -cf - . | gzip -n -1 > /out/jr-os-lite-arm64.tar.gz
+(cd /out && sha256sum jr-os-lite-arm64.tar.gz packages.tsv package-source.txt > SHA256SUMS)

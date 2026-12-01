@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+openbox-session &
+wm=$!
+cleanup() {
+    systemctl --user stop jr-desktop.service 2>/dev/null || :
+    kill "$wm" 2>/dev/null || :
+    wait "$wm" 2>/dev/null || :
+}
+trap cleanup EXIT
+trap 'exit 0' TERM INT HUP
+
+# LightDM PAM establishes the user bus and runtime directory.
+systemctl --user import-environment DISPLAY
+if [ -n "${XAUTHORITY:-}" ]; then
+    systemctl --user import-environment XAUTHORITY
+fi
+systemctl --user start --wait jr-desktop.service

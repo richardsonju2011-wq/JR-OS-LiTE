@@ -1,0 +1,42 @@
+#!/bin/bash
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+test "$(dpkg --print-architecture)" = arm64
+cd /out
+sha256sum -c SHA256SUMS
+apt-get update
+apt-get install -y --no-install-recommends qemu-system-arm linux-image-arm64 \
+    initramfs-tools e2fsprogs
+work=$(mktemp -d)
+root=$work/root
+mkdir "$root"
+tar -xzf /out/jr-os-lite-arm64.tar.gz -C "$root"
+kernel=$(ls -1 /boot/vmlinuz-* | sort -V | tail -1)
+version=${kernel#/boot/vmlinuz-}
+mkdir -p "$root/usr/lib/modules"
+cp -a "/lib/modules/$version" "$root/usr/lib/modules/"
+# This temporary, isolated VM login is excluded from the distributable rootfs.
+chroot "$root" useradd -m jr-test
+printf 'jr-test:*\n' | chroot "$root" chpasswd -e
+cat > "$root/etc/lightdm/lightdm.conf.d/90-jr-ci.conf" <<'EOF'
+[Seat:*]
+autologin-user=jr-test
+autologin-session=jr-os-lite
+autologin-user-timeout=0
+EOF
+install -m 0755 /input/debian/qemu-desktop-check "$root/usr/bin/"
+install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
+systemctl --root="$root" enable qemu-desktop-check.service
+truncate -s 1536M "$work/root.ext4"
+mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
+set +e
+timeout 300 qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 1536 \
+    -display none -serial stdio -monitor none -nic none -no-reboot \
+    -device virtio-gpu-pci \
+    -drive "file=$work/root.ext4,format=raw,if=virtio" \
+    -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
+    -append "root=/dev/vda rw console=ttyAMA0" | tee "$work/boot.log"
+rc=${PIPESTATUS[0]}
+set -e
+test "$rc" -eq 0
+tr -d '\r' < "$work/boot.log" | grep -Fx JR_DEBIAN_DESKTOP_READY

@@ -1,0 +1,30 @@
+name: Build Debian ARM64 and boot the JR desktop
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  qemu:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    env:
+      BASE: docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build native Debian ARM64 rootfs
+        run: |
+          mkdir "$RUNNER_TEMP/jr-debian"
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-debian:/out" \
+            "$BASE" /bin/bash /input/debian/build-rootfs.sh
+          ls -lh "$RUNNER_TEMP/jr-debian"
+          cat "$RUNNER_TEMP/jr-debian/SHA256SUMS"
+      - name: Boot Debian and verify its graphical session under QEMU TCG
+        run: |
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-debian:/out:ro" \
+            "$BASE" /bin/bash /input/debian/test-qemu.sh

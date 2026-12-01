@@ -1,0 +1,11 @@
+[Unit]
+Description=Validate the JR desktop in the offline QEMU smoke test
+Wants=display-manager.service
+After=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/qemu-desktop-check
+
+[Install]
+WantedBy=graphical.target
