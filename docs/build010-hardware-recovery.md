@@ -156,3 +156,9 @@ Waydroid needs a Wayland session; the preserved desktop uses Openbox/Xorg. No
 Android packages or background service have been enabled.
 [crosvm requirements](https://crosvm.dev/book/running_crosvm/requirements.html) /
 [Waydroid requirements](https://docs.waydro.id/usage/install-on-desktops)
+
+## Verified RC1 preparation results
+
+Source `79114b28dcfc9b983864a31af71cee9524b33237` passed x86-64/ARM64 native component tests, repeated ARM64 rootfs comparison and graphical desktop boot, final DT/FIT/GPT checks and generic-kernel disk startup. [Published reports](https://github.com/richardsonju2011-wq/JR-OS-LiTE/releases/tag/build-010-rc1) contain 12 report/checksum files with no boot binary. Downloaded evidence and exact run provenance are in hardware/build010-evidence. No service-start failures were reported in the final generic disk test; full service health is not qualified.
+
+The vendor kernel fails five JR prerequisites and lacks a stock baseline. No target diagnostics were collected during this build. Firmware acceptance, storage-controller identification, physical isolation and peripherals remain unverified. v1.0 Stable is not designated.

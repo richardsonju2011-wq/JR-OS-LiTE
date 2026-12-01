@@ -15,3 +15,5 @@ Build 009 integrates the two source-matched overlays before isolation. Use hardw
 Build 009 reports release is build-009-review-3; downloaded evidence is in hardware/build009-evidence. A candidate-only root fstab entry fixes login state without altering the preserved rootfs archive. Offline DT/FIT/GPT/QEMU checks passed; security, firmware and physical isolation remain blocked.
 
 Build 010 is v1.0 RC1 preparation only. Use hardware/build010-readiness.json and docs/build010-hardware-recovery.md. Stable requires physical validation. Security/config and inventory passes never waive source, runtime, firmware or physical gates. Preserve the released rootfs archive; stage reviewed JR updates into a copy.
+
+Build 010 reports-only prerelease is build-010-rc1; hardware/build010-evidence retains downloaded results. Offline/virtual tests passed for source 79114b28dcfc9b983864a31af71cee9524b33237. Kernel prerequisites and baseline, target ancestry/isolation and firmware remain blocked. No physical binary or Stable release is authorized by RC1.

@@ -49,3 +49,5 @@ Build 009 final verification supersedes pending offline integration/remount note
 - Target controller ancestry and physical isolation unknown. Metadata assessor rejects unknown/empty evidence and non-USB devices but cannot qualify earlier boot.
 - dev_boot_usb=0 remains preserved and blocks existing external developer boot. No qualified boot binary or Stable release.
 - Android requirements panel is metadata only; controller endpoints remain simulated in tests. Actual Android guest boot and accelerated graphics are untested.
+
+Build 010 final CI supersedes pending virtual checks: native GUI, repeat rootfs, final DT/FIT/GPT and generic disk startup passed. Final QEMU report has no service-start failures, but full service health and MT8189 execution are unqualified. All physical/security gates listed above remain unresolved; no Stable designation. Exact diagnostic commands and recovery limitations are in docs/build010-hardware-recovery.md.

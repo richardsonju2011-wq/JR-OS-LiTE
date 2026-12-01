@@ -32,3 +32,5 @@ Build 009 offline integration, root-remount fix, signed FIT/GPT compose, stricte
 - Revalidate native installer review/copy and no-Android-startup behavior, rootfs reproducibility/graphical boot, merged DT/FIT/GPT and generic candidate startup.
 - Publish reports only after CI passes. Obtain read-only target ancestry/config/active-policy evidence using docs/build010-hardware-recovery.md.
 - Complete security-qualified kernel reconstruction and early isolation review before any separately authorized device trial. Physical success is required for v1.0 Stable.
+
+Build 010 verification and reports publication are complete. Next required inputs: actual stock controller ancestry, current kernel config and active policy. Then review corresponding sources/patches and security-preserving replacement config, rebuild reproducibly, test enforcement, and complete firmware/early-isolation review. Only a separately authorized, policy-compatible physical trial can establish target compatibility; Stable remains blocked.
