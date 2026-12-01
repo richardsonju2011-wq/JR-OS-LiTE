@@ -6,4 +6,4 @@ Keep PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, and KNOWN_ISSUES.md current. R
 
 Keep Android off at startup. Preserve security, thermal protection, and power management. Obtain approval for system installs, spending, firmware or security changes, and physical disk writes. Keep Chromebook internal storage untouched during development.
 
-Prioritize the first verified external boot in Build 004. Record package, image compose, signing, and hardware results independently. Follow the first-boot runbook before any device trial.
+Build 005 uses Debian 13 ARM64. Prioritize the first verified Debian desktop boot on the target. Record rootfs assembly, virtual boot, signing, and physical boot results independently. Follow the Debian runbook before any device trial.

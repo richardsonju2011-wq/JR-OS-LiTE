@@ -1,0 +1,39 @@
+name: Publish Build 005 Debian root filesystem
+
+on:
+  push:
+    tags: [build-005-debian]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    env:
+      BASE: docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and boot-check the release root filesystem
+        run: |
+          mkdir "$RUNNER_TEMP/jr-debian"
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-debian:/out" \
+            -e JR_DEBIAN_SNAPSHOT=20261130T000000Z \
+            "$BASE" /bin/bash /input/debian/build-rootfs.sh
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-debian:/out:ro" \
+            "$BASE" /bin/bash /input/debian/test-qemu.sh
+      - name: Publish root filesystem and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/jr-debian"
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --title "JR OS Lite Build 005 · Debian ARM64 root filesystem" \
+            --notes-file "$GITHUB_WORKSPACE/debian/release-notes.md" \
+            jr-os-lite-arm64.tar.gz SHA256SUMS packages.tsv package-source.txt

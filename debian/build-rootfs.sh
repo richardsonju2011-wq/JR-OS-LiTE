@@ -39,7 +39,8 @@ passwd -l root
 : > /etc/machine-id
 apt-get clean
 
-dpkg-query -W -f='${binary:Package}\t${Version}\n' | sort > /out/packages.tsv
+dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' |
+    sort > /out/packages.tsv
 printf '%s\n' "${JR_DEBIAN_SNAPSHOT:-signed-stable-mirror}" > /out/package-source.txt
 # POSIX archive preserves numeric owners, permissions and links. Omit container
 # mounts and transient package state. Keep directory entries needed by Linux.

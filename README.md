@@ -1,13 +1,14 @@
-# JR OS Lite · Build 004
+# JR OS Lite · Build 005
 
-JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 004 focuses on the first external boot and validates the desktop package with native Portage builds.
+JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 005 uses Debian 13 ARM64 and has booted to the JR desktop in QEMU. Chromebook USB boot remains unverified.
 
 | Area | Status |
 | --- | --- |
 | Native JR desktop | Standalone Python/Tk application with image installer, Android controls, and a system snapshot |
 | Graphical image installer | Creates a new regular disk image file after checking GPT and an expected SHA-256 |
 | Android | Explicit start, status, and stop for a crosvm monitor on Linux. App shortcuts support an existing loopback guest connection. Real guest boot remains unverified |
-| ChromiumOS | Pinned Skywalker wrapper has dependency, prebuilt, JR package, and checksum-producing image stages. SDK composition and Chromebook boot are pending |
+| Debian 13 | ARM64 rootfs with systemd, LightDM, Openbox, and Debian-built dependencies |
+| External boot | File-only Depthcharge composer requires a reviewed signed board kernel. The QEMU disk was tested with a separate generic kernel |
 | Build 001 preview | Separate HTML preview of the Try and Install screens |
 
 ## Run the desktop
@@ -35,6 +36,7 @@ python3 -B scripts/test_inspect_image.py
 python3 -B scripts/test_installer.py
 python3 -B scripts/test_android_runtime.py
 python3 -B scripts/test_chromiumos_integration.py
+python3 -B scripts/test_debian_external.py
 python3 -B scripts/test_desktop.py
 python3 -B scripts/test_guest_profile.py
 node --check preview/preview.js
@@ -43,10 +45,6 @@ node scripts/check-preview.cjs
 
 Set `JR_TEST_GUI=1` when running the desktop tests with a display. Ubuntu CI supplies Xvfb. To serve the separate Build 001 preview, run `python3 -m http.server --bind 127.0.0.1 --directory preview 8010` and visit `http://127.0.0.1:8010`.
 
-## Plan a Skywalker image with JR integration
+## Build Debian ARM64
 
-```sh
-python3 -B scripts/build.py --checkout /path/to/chromiumos --jobs 2 --integrate-jr
-```
-
-See the [first-boot runbook](docs/first-boot.md) and [Skywalker integration and hardware gates](docs/skywalker-build.md).
+See the [Debian build and virtual-boot instructions](docs/debian-build.md) and [MT8189 hardware review](docs/debian-hardware.md). The [Build 004 runbook](docs/first-boot.md) remains available for the previous ChromiumOS foundation.

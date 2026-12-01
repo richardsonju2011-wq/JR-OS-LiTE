@@ -7,3 +7,12 @@
 | Rev 3 external boot | The handoff reports enabled USB boot permission. The exact SKU, firmware signing policy and internal-storage isolation remain open. Physical boot and all target hardware tests are pending. |
 | Desktop and installer | Native Portage jobs built and verified the JR package payload on ARM64 and x86-64. The ChromiumOS integration still needs Skywalker dependency resolution and an Exo/Sommelier/Xwayland login test. The image session limits the installer to temporary files. |
 | Android | ARM64 artifact and profile checks are tested. The guest artifacts, actual boot, KVM on the Chromebook, and guest display and graphics acceleration remain unverified. |
+
+## Debian Build 005
+
+| Issue | Remaining requirement |
+| --- | --- |
+| Physical boot | Obtain the exact Obiwan Rev 3 SKU, a reviewed board kernel/FIT accepted under the existing firmware policy, and proof of internal-storage isolation before a USB trial. |
+| Input, audio and GPU | The vendor candidate's publisher reports built-in-keyboard issues and an audio-driver startup crash. The referenced Quigon port does not verify the 100e. Test the exact hardware and qualify the kernel and Mesa stack before promising acceleration. |
+| Android | The base image launches no Android runtime. Waydroid requires a Wayland session and verified Binder/container support. crosvm requires verified target KVM and a working guest. |
+| Build history | The ChromiumOS SDK and Portage blockers above refer to Build 004. Debian rootfs and virtual boot use the standard free ARM64 runner. |

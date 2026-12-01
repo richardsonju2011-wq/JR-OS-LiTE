@@ -1,7 +1,7 @@
-# Build 004 roadmap
+# Build 005 roadmap
 
-1. Completed Build 003 package and session wiring. Build 004 verified the actual Portage package payload on ARM64 and x86-64 and added dependency and binary-package probes.
-2. Obtain an authorized x86-64 Linux builder meeting space and privilege requirements. Create the matching SDK and Skywalker sysroot, resolve the upstream and JR dependency graphs, build the JR package, and compose the integrated image. Keep the manifest, logs, package inventory and hash. Inspect its kernel/FIT, rootfs verification, signing and redistribution terms. [First-boot runbook](docs/first-boot.md)
+1. Preserve Build 004 on its published branch. Build 005 reproduces the JR components in Debian 13 ARM64 and reached the native desktop under offline QEMU.
+2. Identify the physical unit's exact Obiwan SKU and firmware configuration. Review a corresponding MT8189 kernel, modules and FIT. Confirm signing compatibility and prevent any internal-storage writes before an external trial. [Debian build and external-boot path](docs/debian-build.md)
 3. Match the exact Obiwan Rev 3 SKU and firmware configuration. Establish external boot with the device's existing settings and verify internal storage stays untouched from early boot through shutdown. On-device checks cover display, GPU, Wi-Fi, Bluetooth, audio, keyboard, touchpad, battery, suspend and thermals.
 4. Continue developing the standalone JR components on the ThinkPad and free Linux x64/ARM64 CI. Test the image installer on disposable files and verify storage isolation before any approved external-media workflow. Integrate desktop, Try and Install flows, settings and monitoring into a signed image when a suitable base exists.
 5. Pair the on-demand controller with a prepared AOSP guest on an authorized Linux KVM host. Test graphics, launcher behavior and lifecycle. Measure idle behavior before and after integration. Package the tested image, source, build and installation instructions, checksums and hardware results.
