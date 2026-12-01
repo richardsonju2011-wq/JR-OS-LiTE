@@ -57,3 +57,5 @@ Build 010 final CI supersedes pending virtual checks: native GUI, repeat rootfs,
 - Waiting for complete live round-1 output; no controller identification or physical isolation result available. Do not assume UFS solely from sda.
 - Historical claim that local dev_boot_usb=0 alone conclusively blocks every effective USB path is superseded: FWMP and applicable firmware overrides must be evaluated. Current permission is unknown, not approved. Preserve all flags.
 - Vendor security prerequisite failures remain; stock baseline and active policy are missing, as are reviewed rebuild and enforcement tests. Collection alone cannot qualify that kernel.
+
+Build 011 user update: no authorized Chromebook shell is available. Round-one commands were not executed. Do not enable developer mode or change security/firmware to obtain access. Hardware qualification and physical USB testing remain paused. Previously collected raw outputs may be reviewed if supplied; otherwise an authorized non-shell evidence source must be established before further hardware conclusions. No controller, isolation or firmware acceptance pass is assigned.

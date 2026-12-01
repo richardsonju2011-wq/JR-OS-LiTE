@@ -109,3 +109,7 @@ and completion of all other release reviews.
 Waiting for the user's round-1 live output. Controller identity, effective firmware
 acceptance, physical isolation and kernel deployment qualification remain open.
 Budget $0. No target actions have been performed by this session.
+
+## User access update
+
+No authorized shell is available, as reported by the user after this handoff. Do not execute the collection or enable developer mode to obtain access. Physical qualification remains paused; existing diagnostic outputs may still be reviewed if provided. No new target evidence has been collected.

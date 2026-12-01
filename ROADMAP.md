@@ -41,3 +41,5 @@ Build 010 verification and reports publication are complete. Next required input
 2. Identify actual controller ancestry and evaluate mode/FWMP/key restrictions from evidence. Request only the appropriate readable stock config in round 2.
 3. Compare exact baseline; complete source/key/config/rebuild and runtime security reviews. Match final DT and early isolation path to actual buses.
 4. Revalidate only changed inputs as justified. Seek separate USB write/trial permission only after concrete pretrial reviews pass. Never alter firmware/security or internal storage. No Stable or qualified binary until real hardware validation.
+
+Build 011 user update: no authorized Chromebook shell is available. Round-one commands were not executed. Do not enable developer mode or change security/firmware to obtain access. Hardware qualification and physical USB testing remain paused. Previously collected raw outputs may be reviewed if supplied; otherwise an authorized non-shell evidence source must be established before further hardware conclusions. No controller, isolation or firmware acceptance pass is assigned.
