@@ -21,3 +21,5 @@ Build 005 repeat builds produced differing D-Bus machine IDs. Build 006 correcte
 ## Build 006 hardware gates
 
 The public vendor kernel lacks several security modules and has reported audio and keyboard issues. Its generic Obiwan DTB is a family match. The exact Rev 3 SKU, active FIT overlays, current firmware key restrictions, and physical storage isolation remain unverified. DT status changes and an offline developer-key signature do not establish those hardware properties. See the Build 006 runbook for the read-only policy collector and validation steps.
+
+Build 007 has no connected Chromebook. Its target inventory and all six release-review categories remain unresolved. The FWMP key-data hash must be compared correctly with the candidate signing material; the hash of a public-key file alone cannot establish that match. PCI Wi-Fi is intentionally unavailable in the storage-isolation candidate. Kernel and overlay qualification must precede physical testing. [Current hardware runbook](docs/build007-hardware.md)

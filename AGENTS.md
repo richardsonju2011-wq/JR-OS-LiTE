@@ -6,4 +6,4 @@ Keep PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, and KNOWN_ISSUES.md current. R
 
 Keep Android off at startup. Preserve security, thermal protection, and power management. Obtain approval for system installs, spending, firmware or security changes, and physical disk writes. Keep Chromebook internal storage untouched during development.
 
-Build 006 preserves the Debian 13 ARM64 rootfs from Build 005. Prioritize the first verified Debian desktop boot on the target. Record rootfs assembly, virtual boot, signing, and physical boot results independently. Follow the Build 006 hardware runbook before any device trial.
+Build 007 preserves the Debian 13 ARM64 rootfs. Prioritize the first verified Debian desktop boot on the target. Record rootfs assembly, virtual boot, signing, and physical boot results independently. Follow the Build 007 hardware runbook before any device trial and keep unresolved release reviews pending.

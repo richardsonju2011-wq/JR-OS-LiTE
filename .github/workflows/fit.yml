@@ -34,6 +34,15 @@ jobs:
             /bin/bash /input/debian/compose-candidate.sh
           cat "$RUNNER_TEMP/jr-fit/candidate-report.json"
           cat "$RUNNER_TEMP/jr-fit/IMAGE-SHA256SUMS"
+      - name: Record unresolved hardware release reviews
+        run: |
+          set +e
+          python3 -B scripts/check_readiness.py hardware/build007-readiness.json \
+            > "$RUNNER_TEMP/jr-fit/release-readiness.json"
+          result=$?
+          set -e
+          test "$result" -eq 0 || test "$result" -eq 2
+          cat "$RUNNER_TEMP/jr-fit/release-readiness.json"
       - name: Boot the complete GPT disk with a generic QEMU kernel
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-fit:/out:ro" \
@@ -49,4 +58,5 @@ jobs:
             --verify-tag --prerelease --title "$GITHUB_REF_NAME · external boot preparation reports" \
             --notes-file "$GITHUB_WORKSPACE/debian/build006-release-notes.md" \
             isolation.json signature-check.txt fit-inventory.txt signed-cmdline.txt \
-            candidate-report.json kernel-security-review.json FIT-SHA256SUMS IMAGE-SHA256SUMS
+            candidate-report.json kernel-security-review.json release-readiness.json \
+            FIT-SHA256SUMS IMAGE-SHA256SUMS
