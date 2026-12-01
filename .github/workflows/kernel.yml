@@ -5,7 +5,10 @@ on:
     tags: ['build-012-review*']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+defaults:
+  run:
+    shell: bash
 jobs:
   kernel:
     runs-on: ubuntu-24.04-arm
@@ -16,6 +19,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Require logging pipelines to propagate failure
+        run: |
+          if (false | cat); then
+            echo 'Pipeline error propagation is broken' >&2
+            exit 1
+          fi
       - name: Reconstruct and compile the public MediaTek ARM64 kernel
         run: |
           mkdir "$RUNNER_TEMP/jr-kernel"
@@ -43,3 +52,18 @@ jobs:
             ${{ runner.temp }}/jr-kernel/*.txt
             ${{ runner.temp }}/jr-kernel/*SHA256SUMS
           if-no-files-found: warn
+      - name: Publish verified Build 012 reports only
+        if: success() && startsWith(github.ref, 'refs/tags/build-012-review')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/jr-kernel"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --title "Build 012 · source-built kernel verification reports" \
+            --notes-file "$GITHUB_WORKSPACE/kernel/release-notes.md" \
+            build-resources.json config-review.json kernel-security-review.json \
+            kernel-qualification.json runtime-security.json dt-validation.json \
+            isolation.json storage-mapping.json candidate-report.json gpt-test.json \
+            reference.config jr.config toolchain.txt kernel-version.txt probe-signer.txt \
+            signature-check.txt fit-inventory.txt signed-cmdline.txt \
+            KERNEL-SHA256SUMS FIT-SHA256SUMS IMAGE-SHA256SUMS

@@ -1,0 +1,20 @@
+From: JR OS Lite development
+Subject: [PATCH] media: mediatek: jpeg: pass error code to dev_err_probe
+
+The regmap lookup failure path passes an error pointer as dev_err_probe's
+integer error argument. Use PTR_ERR consistently with the diagnostic argument.
+This fixes a clang type error without suppressing the warning or removing a
+driver. Source revision: 0e760c82fdf40d3162b8ddd15cb60a03f8b54c49.
+
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
+@@ -490,7 +490,7 @@ static int mtk_jpegenc_smmu_init(struct mtk_jpegenc_comp_dev *dev)
+                 syscon_regmap_lookup_by_phandle(dev->plat_dev->dev.of_node,
+ 						"mediatek,smmu-config");
+         if (IS_ERR(dev->smmu_regmap)) {
+-		return dev_err_probe(dev->dev, dev->smmu_regmap,
++		return dev_err_probe(dev->dev, PTR_ERR(dev->smmu_regmap),
+ 				     "mmap smmu_base failed(%ld)\n",
+ 				     PTR_ERR(dev->smmu_regmap));
+ 	}

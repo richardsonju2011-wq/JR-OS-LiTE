@@ -15,6 +15,22 @@ git remote add origin https://chromium.googlesource.com/chromiumos/third_party/k
 git -c http.version=HTTP/1.1 fetch --depth=1 origin "$rev"
 git checkout -q --detach FETCH_HEAD
 test "$(git rev-parse HEAD)" = "$rev"
+git apply --check /input/kernel/jpeg-error-code.patch
+git apply /input/kernel/jpeg-error-code.patch
+sha256sum /input/kernel/jpeg-error-code.patch > /out/source-patch-SHA256SUMS
+sha256sum chromeos/config/chromeos/base.config \
+    chromeos/config/chromeos/arm64/common.config \
+    chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config > /out/config-fragments-SHA256SUMS
+# Preserve the previously verified overlay source bytes while compiling them
+# with the new kernel's own headers and DT compiler.
+python3 - <<'PY'
+import hashlib, json, pathlib
+manifest = json.loads(pathlib.Path('/input/hardware/overlay-source/manifest.json').read_text())
+for name in ('mt8189-skywalker-obiwan-kb.dtso', 'mt8189-skywalker-obiwan-rt5682s-rt1019p.dtso'):
+    path = 'arch/arm64/boot/dts/mediatek/' + name
+    if hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest() != manifest['files'][path]:
+        raise SystemExit('review changed overlay before building: ' + path)
+PY
 build=/out/kernel-build
 mkdir "$build"
 CHROMEOS_KERNEL_FAMILY=chromeos bash chromeos/scripts/prepareconfig chromiumos-mediatek "$build/.config"
@@ -39,6 +55,7 @@ test "$free_kib" -ge 8388608
 printf '{"jobs":%s,"mem_available_kib":%s,"disk_free_kib":%s}\n' "$jobs" "$mem_kib" "$free_kib" > /out/build-resources.json
 clang --version > /out/toolchain.txt
 ld.lld --version >> /out/toolchain.txt
+dpkg-query -W -f='${binary:Package}\t${Version}\n' > /out/build-packages.txt
 make O="$build" ARCH=arm64 LLVM=1 -j"$jobs" Image modules \
     mediatek/mt8189-skywalker-obiwan.dtb \
     mediatek/mt8189-skywalker-obiwan-kb.dtbo \

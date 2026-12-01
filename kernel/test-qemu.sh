@@ -42,6 +42,7 @@ set -e
 cat security-boot.log
 test "$rc" -eq 0
 grep -qx 'JR_KERNEL_SECURITY_READY' <(tr -d '\r' < security-boot.log)
+grep -qx 'JR_ORDINARY_MOUNT_CONTROL_PASSED' <(tr -d '\r' < security-boot.log)
 grep -qx 'JR_DEBIAN_DESKTOP_READY' <(tr -d '\r' < security-boot.log)
 ! grep -q 'JR_KERNEL_SECURITY_FAILED\|Kernel panic' security-boot.log
 python3 - <<'PY' > runtime-security.json
@@ -49,6 +50,7 @@ import json
 print(json.dumps({'compiled_kernel_qemu_boot':True, 'signed_module_load':True,
  'unsigned_module_rejected':True,'loadpin_other_filesystem_rejected':True,
  'chromiumos_symlink_mount_rejected':True,'unprivileged_dmesg_rejected':True,
+ 'ordinary_mount_control':True,
  'native_graphical_desktop':True,'target_hardware_qualified':False,
  'scope':'Same newly compiled ARM64 kernel on QEMU virt, not MT8189 hardware. LSM presence does not qualify SELinux/AppArmor/SafeSetID/BPF policy coverage.'},indent=2))
 PY
