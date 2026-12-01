@@ -32,6 +32,7 @@ grep -q 'Reached target .*Multi-User System' "$log"
 grep -q 'Started .*User Login Management' "$log"
 test "$(sha256sum jr-obiwan-external.img)" = "$before"
 cp "$log" /out/candidate-qemu.log
+chmod 0644 /out/candidate-qemu.log
 python3 - "$log" <<'PY' > /out/candidate-qemu-result.json
 import json, pathlib, re, sys
 text = pathlib.Path(sys.argv[1]).read_text(errors='replace')
