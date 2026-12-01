@@ -15,7 +15,7 @@ while [ "$i" -lt 90 ]; do
             xwininfo -root -tree 2>/dev/null | grep -q '"JR OS Lite"'; then
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
                 /proc/meminfo > /dev/ttyAMA0
-            printf 'JR_DEBIAN_DESKTOP_READY\n' > /dev/ttyAMA0
+            printf '\nJR_DEBIAN_DESKTOP_READY\n' > /dev/ttyAMA0
             systemctl poweroff
             exit
         fi

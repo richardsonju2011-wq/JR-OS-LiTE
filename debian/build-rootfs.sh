@@ -49,6 +49,7 @@ tar -C / --one-file-system --sort=name --numeric-owner --format=gnu \
     --exclude='./dev/*' --exclude='./proc/*' --exclude='./sys/*' --exclude='./run/*' \
     --exclude='./tmp/*' --exclude='./var/tmp/*' --exclude='./var/log/*' \
     --exclude='./var/lib/apt/lists/*' --exclude='./var/cache/apt/*' \
-    --exclude='./etc/resolv.conf' \
+    --exclude='./etc/resolv.conf' --exclude='./etc/hostname' --exclude='./etc/hosts' \
+    --exclude='./var/cache/ldconfig/*' --exclude='./var/cache/fontconfig/*' \
     -cf - . | gzip -n -1 > /out/jr-os-lite-arm64.tar.gz
 (cd /out && sha256sum jr-os-lite-arm64.tar.gz packages.tsv package-source.txt > SHA256SUMS)
