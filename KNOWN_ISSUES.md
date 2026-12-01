@@ -16,3 +16,4 @@
 | Input, audio and GPU | The vendor candidate's publisher reports built-in-keyboard issues and an audio-driver startup crash. The referenced Quigon port does not verify the 100e. Test the exact hardware and qualify the kernel and Mesa stack before promising acceleration. |
 | Android | The base image launches no Android runtime. Waydroid requires a Wayland session and verified Binder/container support. crosvm requires verified target KVM and a working guest. |
 | Build history | The ChromiumOS SDK and Portage blockers above refer to Build 004. Debian rootfs and virtual boot use the standard free ARM64 runner. |
+Build 005 repeat builds produce the same package inventory but differing rootfs archive bytes. Normalize remaining package-generated state before claiming byte-for-byte reproducibility.
