@@ -25,6 +25,21 @@ def driver(path):
     return link.resolve().name if link.is_symlink() else None
 
 
+def ancestors(path, sysfs):
+    """Report controller drivers, including UFS behind the SCSI disk driver."""
+    boundary = sysfs.resolve()
+    node = path.resolve()
+    result = []
+    while node.is_relative_to(boundary) and node != boundary:
+        link = node / "driver"
+        if link.is_symlink():
+            result.append({"path": str(node.relative_to(boundary)),
+                           "driver": link.resolve().name,
+                           "compatible": read(node / "of_node/compatible")})
+        node = node.parent
+    return result
+
+
 def inventory(sysfs=Path("/sys"), proc=Path("/proc")):
     blocks = []
     for node in sorted((sysfs / "class/block").glob("*")):
@@ -36,6 +51,7 @@ def inventory(sysfs=Path("/sys"), proc=Path("/proc")):
             "read_only": read(node / "ro"), "removable": read(node / "removable"),
             "driver": driver(node), "usb_ancestor": "/usb" in location,
             "device_path": location,
+            "controller_ancestry": ancestors(node / "device", sysfs),
         })
     root_mount = None
     for line in (read(proc / "self/mountinfo") or "").splitlines():

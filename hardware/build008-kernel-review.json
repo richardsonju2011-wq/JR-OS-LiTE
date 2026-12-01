@@ -1,0 +1,73 @@
+{
+  "format": "jr-kernel-review-v1",
+  "config_sha256": "f9e6cb776b5c5963890406539d8ab0816a7abba646ee2938b20f4fb2f3e17f3b",
+  "settings": {
+    "CONFIG_SECURITY": {
+      "purpose": "LSM framework",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_APPARMOR": {
+      "purpose": "Debian application confinement support",
+      "value": "n"
+    },
+    "CONFIG_SECURITY_YAMA": {
+      "purpose": "ptrace restrictions",
+      "value": "n"
+    },
+    "CONFIG_SECURITY_LOADPIN": {
+      "purpose": "module and firmware source restrictions",
+      "value": "n"
+    },
+    "CONFIG_SECURITY_CHROMIUMOS": {
+      "purpose": "ChromeOS-specific kernel policies",
+      "value": "n"
+    },
+    "CONFIG_SECURITY_DMESG_RESTRICT": {
+      "purpose": "kernel log restrictions",
+      "value": "n"
+    },
+    "CONFIG_STRICT_KERNEL_RWX": {
+      "purpose": "kernel memory permissions",
+      "value": "y"
+    },
+    "CONFIG_STRICT_MODULE_RWX": {
+      "purpose": "module memory permissions",
+      "value": "y"
+    },
+    "CONFIG_RANDOMIZE_BASE": {
+      "purpose": "kernel address randomization",
+      "value": "y"
+    },
+    "CONFIG_HARDENED_USERCOPY": {
+      "purpose": "bounds checks for userspace copies",
+      "value": "y"
+    },
+    "CONFIG_FORTIFY_SOURCE": {
+      "purpose": "compiler-assisted memory bounds checking",
+      "value": "y"
+    },
+    "CONFIG_STACKPROTECTOR_STRONG": {
+      "purpose": "stack corruption detection",
+      "value": "y"
+    },
+    "CONFIG_MODULE_SIG": {
+      "purpose": "module signature verification capability",
+      "value": "n"
+    },
+    "CONFIG_MODULE_SIG_FORCE": {
+      "purpose": "enforced module signatures",
+      "value": "unknown"
+    },
+    "CONFIG_BLK_DEV_INITRD": {
+      "purpose": "initial ramdisk support",
+      "value": "y"
+    },
+    "CONFIG_DEVTMPFS": {
+      "purpose": "Linux device filesystem",
+      "value": "y"
+    }
+  },
+  "default_lsm": "\"landlock,lockdown,yama,loadpin,safesetid,integrity,chromiumos,selinux,bpf\"",
+  "security_review": "pending human review against the current device baseline",
+  "notes": "A compiled feature alone does not prove runtime enforcement. These review points do not each constitute a universal boot requirement."
+}

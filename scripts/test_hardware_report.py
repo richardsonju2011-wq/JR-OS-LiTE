@@ -4,12 +4,28 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from hardware_report import inventory
+from hardware_report import inventory, ancestors
 from review_kernel import review
 from check_readiness import assess, CHECKS
 
 
 class HardwareEvidenceTests(unittest.TestCase):
+    def test_storage_ancestor_driver_reveals_ufs_behind_scsi(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            host = root / "devices/platform/112b0000.ufshci"
+            disk = host / "host0/target0/scsi-disk"
+            disk.mkdir(parents=True)
+            ufs = root / "bus/platform/drivers/ufshcd"
+            ufs.mkdir(parents=True)
+            try:
+                (host / "driver").symlink_to(ufs, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"symlinks unavailable: {error}")
+            result = ancestors(disk, root)
+            self.assertEqual(result[0]["driver"], "ufshcd")
+            self.assertEqual(result[0]["path"], "devices/platform/112b0000.ufshci")
+
     def test_unresolved_and_missing_release_evidence_blocks_completion(self):
         with tempfile.TemporaryDirectory() as directory:
             doc = {"checks": {name: {"status": "verified", "evidence": None}

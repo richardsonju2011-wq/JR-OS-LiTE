@@ -9,3 +9,10 @@ Build 007 supplies the baseline collector, subsystem inventory, kernel-config re
 3. Match the exact Obiwan Rev 3 SKU and firmware configuration. Establish external boot with the device's existing settings and verify internal storage stays untouched from early boot through shutdown. On-device checks cover display, GPU, Wi-Fi, Bluetooth, audio, keyboard, touchpad, battery, suspend and thermals.
 4. Continue developing the standalone JR components on the ThinkPad and free Linux x64/ARM64 CI. Test the image installer on disposable files and verify storage isolation before any approved external-media workflow. Integrate desktop, Try and Install flows, settings and monitoring into a signed image when a suitable base exists.
 5. Pair the on-demand controller with a prepared AOSP guest on an authorized Linux KVM host. Test graphics, launcher behavior and lifecycle. Measure idle behavior before and after integration. Package the tested image, source, build and installation instructions, checksums and hardware results.
+
+## Build 008 next requirements
+
+- Obtain read-only stock controller ancestry, running DT, kernel config and complete firmware/FWMP policy evidence.
+- Compile source-matched selected keyboard/audio overlays, merge before isolation, inspect final DT, rebuild and verify FIT.
+- Rebuild a security-qualified kernel against the stock baseline; retain source/license provenance.
+- Keep physical image withheld: current dev_boot_usb=0 blocks external boot, with no security/firmware changes authorized. Follow docs/build008-compatibility.md and Build 007 runbook.

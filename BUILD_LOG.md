@@ -63,3 +63,9 @@
 - Commit `85a6b400fe268e9c73f958882c0f033bd11f4c72` passed both x86-64 and ARM64 component jobs, including all four hardware-evidence tests and native Linux inventory invocation. The rootfs repeat and desktop job passed, as did FIT preparation, composition and generic-kernel GPT boot. These tests provide no new target hardware evidence. [Components](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46721816765) · [Rootfs](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46721817111) · [Preparation](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46721816622)
 
 - Published `build-007-review` after tagged preparation job `46722401251` passed. Downloaded the published kernel review and readiness reports and confirmed all six hardware review categories remain unresolved. The release contains reports and checksums only; no external USB binary was released. [Build 007 reports](https://github.com/richardsonju2011-wq/JR-OS-LiTE/releases/tag/build-007-review)
+
+## Build 008
+
+- Continued from `8a022b3e62843ee159d4614d772b8c40a8e3320c` on build-008. Recorded the user diagnostic summary with explicit provenance and missing raw evidence. Resolved FW_CONFIG rules into a reproducible selection report and added regression tests. Added read-only controller ancestry for UFS/SCSI identification.
+- Completed offline vendor config assessment: deployment qualification fails pending baseline and reviewed rebuild. Candidate FIT lacks both selected overlays. Reported USB boot policy blocks a trial under unchanged settings. No firmware, settings, device nodes or physical disks were modified. No new rootfs, FIT or hardware boot result is claimed.
+- Local resource observation: 8,138,372 KiB visible RAM, 2,007,244 KiB free. Small Python tests only; no local OS compilation. Budget $0.

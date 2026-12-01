@@ -7,3 +7,5 @@ Keep PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, and KNOWN_ISSUES.md current. R
 Keep Android off at startup. Preserve security, thermal protection, and power management. Obtain approval for system installs, spending, firmware or security changes, and physical disk writes. Keep Chromebook internal storage untouched during development.
 
 Build 007 preserves the Debian 13 ARM64 rootfs. Prioritize the first verified Debian desktop boot on the target. Record rootfs assembly, virtual boot, signing, and physical boot results independently. Follow the Build 007 hardware runbook before any device trial and keep unresolved release reviews pending.
+
+Build 008 records supplied target SKU 0x20003 and FW_CONFIG 0x42400000. Use hardware/build008-readiness.json and docs/build008-compatibility.md. Current dev_boot_usb=0 supersedes historical enabled reports; preserve it. Do not release or trial the base-only FIT or unqualified vendor kernel.
