@@ -23,11 +23,11 @@ if insmod /run/jr-signed.ko; then
 fi
 printf 'JR_LOADPIN_OTHER_FILESYSTEM_REJECTED\n'
 mkdir /run/jr-mount-target
-mount -t tmpfs none /run/jr-mount-target || fail ordinary_mount_control
+jr-mount-probe /run/jr-mount-target || fail ordinary_mount_control
 umount /run/jr-mount-target || fail ordinary_unmount_control
 printf 'JR_ORDINARY_MOUNT_CONTROL_PASSED\n'
 ln -s /run/jr-mount-target /run/jr-mount-link
-if mount -t tmpfs none /run/jr-mount-link; then
+if jr-mount-probe /run/jr-mount-link; then
     umount /run/jr-mount-target || :
     fail symlink_mount_accepted
 fi

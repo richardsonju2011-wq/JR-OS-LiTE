@@ -1,0 +1,28 @@
+From: JR OS Lite development
+Subject: [PATCH] remoteproc: mediatek: explicitly encode VCP core token
+
+The existing void-pointer callback data carries a core index, not an address to
+dereference. Convert through uintptr_t to make that representation explicit
+without truncation or suppressing the compiler's integer/pointer diagnostic.
+Source revision: 0e760c82fdf40d3162b8ddd15cb60a03f8b54c49.
+
+diff --git a/drivers/remoteproc/mtk_vcp_rproc.c b/drivers/remoteproc/mtk_vcp_rproc.c
+--- a/drivers/remoteproc/mtk_vcp_rproc.c
++++ b/drivers/remoteproc/mtk_vcp_rproc.c
+@@ -21,6 +21,7 @@
+ #include <linux/suspend.h>
+ #include <linux/slab.h>
+ #include <linux/timer.h>
++#include <linux/types.h>
+ #include <linux/vmalloc.h>
+ #include <linux/remoteproc.h>
+ #include <linux/rpmsg/mtk_rpmsg.h>
+@@ -410,7 +411,7 @@ static void vcp_A_notify_ws(struct work_struct *ws)
+ 	if (core_id < VCP_CORE_TOTAL) {
+ 		mutex_lock(&vcp_ready_mutex);
+ 		vcp_ready[core_id] = 1;
+-		vcp_ipidev.prdata = core_id;
++		vcp_ipidev.prdata = (void *)(uintptr_t)core_id;
+ 		mutex_unlock(&vcp_ready_mutex);
+ 
+ 		mutex_lock(&vcp_A_notify_mutex);

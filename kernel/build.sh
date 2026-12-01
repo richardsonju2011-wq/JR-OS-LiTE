@@ -7,7 +7,7 @@ apt-get install -y --no-install-recommends git ca-certificates curl build-essent
     clang lld llvm flex bison bc libssl-dev libelf-dev dwarves zlib1g-dev \
     python3 device-tree-compiler openssl kmod ccache
 export CCACHE_DIR=/ccache CCACHE_BASEDIR=/out/kernel-source
-ccache --max-size=1G
+ccache --max-size=4G
 trap 'ccache --show-stats > /out/ccache-stats.txt' EXIT
 cd /out
 rev=0e760c82fdf40d3162b8ddd15cb60a03f8b54c49
@@ -20,7 +20,9 @@ git checkout -q --detach FETCH_HEAD
 test "$(git rev-parse HEAD)" = "$rev"
 git apply --check /input/kernel/jpeg-error-code.patch
 git apply /input/kernel/jpeg-error-code.patch
-sha256sum /input/kernel/jpeg-error-code.patch > /out/source-patch-SHA256SUMS
+git apply --check /input/kernel/vcp-core-token.patch
+git apply /input/kernel/vcp-core-token.patch
+sha256sum /input/kernel/*.patch > /out/source-patch-SHA256SUMS
 sha256sum chromeos/config/chromeos/base.config \
     chromeos/config/chromeos/arm64/common.config \
     chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config > /out/config-fragments-SHA256SUMS
@@ -76,4 +78,5 @@ cp /out/probe/jr_probe.ko /out/jr-probe-signed.ko
     "$build/certs/signing_key.x509" /out/jr-probe-signed.ko
 modinfo -F signer /out/jr-probe-signed.ko > /out/probe-signer.txt
 test -s /out/probe-signer.txt
+clang -O2 -static /input/kernel/mount-probe.c -o /out/jr-mount-probe
 sha256sum "$build/arch/arm64/boot/Image" /out/jr.config /out/reference.config > /out/KERNEL-SHA256SUMS

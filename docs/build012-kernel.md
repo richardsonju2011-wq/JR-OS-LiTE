@@ -23,7 +23,10 @@ package USE flags, official compiler and signing inputs remain unverified.
 The script compiles Image, modules, the Obiwan base DT and both selected overlays.
 A narrow source patch changes a JPEG regmap error-pointer argument to PTR_ERR
 when calling dev_err_probe; it fixes a real clang type error without suppressing
-the diagnostic or dropping the driver. Both encoder and decoder failure paths need the fix. The patch hash is recorded.
+the diagnostic or dropping the driver. Both encoder and decoder failure paths need the fix. A second narrow patch
+explicitly encodes the VCP core index as uintptr_t for its pointer-valued
+callback-data field; existing pre/post callbacks consume it as a core token.
+Both patch hashes are recorded.
 The keyboard and RT5682S/RT1019P overlay source bytes at the new commit match the
 previously reviewed source hashes exactly. The final compose merges the freshly
 built overlays, applies isolation after merging and checks the reported UFS
@@ -45,8 +48,8 @@ disabled for the independent distro compiler, with warnings retained in logs.
 Kbuild generates an ephemeral development module-signing key in disposable CI.
 modules_install strips and signs modules with that key; the public certificate
 is built into that same kernel. Private keys are never cached or uploaded. Only compiler result cache data may
-be reused, limited to 1 GiB; saving is gated on measured repository cache usage
-so it stays under the included 10 GiB without changing quotas or spending. Build
+be reused, limited to 4 GiB; saving requires measured existing usage at most 4 GiB
+so the combined size stays under the included 10 GB without changing quotas or spending. Build
 trees, modules, boot images and signing keys are excluded.
 This tests enforcement with a self-consistent module set; it is not the stock
 trust root, production key custody, or firmware acceptance. Fresh generated keys
@@ -72,8 +75,8 @@ kernel/test-qemu.sh boots this newly compiled Image on virtual ARM64 hardware.
 It uses a temporary copy of the pinned Debian rootfs with matching signed modules
 and a VM-only login. The security check requires the observed stock LSMs, enforced
 module signatures and restricted dmesg; loads a signed probe; rejects an unsigned
-probe; rejects a signed probe from /run on a different filesystem; rejects a mount
-through a symlink; and rejects unprivileged kernel-log reads. It then runs the
+probe; rejects a signed probe from /run on a different filesystem; uses a direct mount(2) helper with a successful ordinary-mount control and
+rejects a mount through a symlink; and rejects unprivileged kernel-log reads. It then runs the
 existing actual native graphical desktop check. Results are not claimed until
 these tests pass. Error output is retained for diagnosis.
 

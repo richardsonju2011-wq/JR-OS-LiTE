@@ -28,15 +28,16 @@ jobs:
           fi
       - name: Check compiler cache stays below included storage
         id: cache-budget
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           size=$(gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq .active_caches_size_in_bytes)
-          if ((size <= 8589934592)); then
+          if ((size <= 4294967296)); then
             echo 'allowed=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/cache/restore@v4
-        if: steps.cache-budget.outputs.allowed == 'true'
+        continue-on-error: true
         with:
           path: ${{ runner.temp }}/jr-ccache
           key: jr012-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
@@ -71,6 +72,7 @@ jobs:
           if-no-files-found: warn
       - uses: actions/cache/save@v4
         if: always() && steps.cache-budget.outputs.allowed == 'true'
+        continue-on-error: true
         with:
           path: ${{ runner.temp }}/jr-ccache
           key: jr012-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
@@ -86,6 +88,6 @@ jobs:
             build-resources.json config-review.json kernel-security-review.json \
             kernel-qualification.json runtime-security.json dt-validation.json \
             isolation.json storage-mapping.json candidate-report.json gpt-test.json \
-            reference.config jr.config toolchain.txt kernel-version.txt probe-signer.txt \
+            reference.config jr.config toolchain.txt kernel-version.txt probe-signer.txt build-packages.txt ccache-stats.txt \
             signature-check.txt fit-inventory.txt signed-cmdline.txt \
-            KERNEL-SHA256SUMS FIT-SHA256SUMS IMAGE-SHA256SUMS
+            KERNEL-SHA256SUMS FIT-SHA256SUMS IMAGE-SHA256SUMS config-fragments-SHA256SUMS source-patch-SHA256SUMS
