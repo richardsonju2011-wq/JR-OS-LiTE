@@ -33,6 +33,6 @@ vbutil_kernel --pack jr-obiwan-research.kpart --keyblock "$keydir/kernel.keybloc
 cp "$keydir/kernel_subkey.vbpubk" jr-developer.vbpubk
 vbutil_kernel --verify jr-obiwan-research.kpart --signpubkey jr-developer.vbpubk \
     > signature-check.txt
-dump_kernel_config jr-obiwan-research.kpart > signed-cmdline.txt
+futility dump_kernel_config jr-obiwan-research.kpart > signed-cmdline.txt
 sha256sum jr-obiwan-research.kpart jr-obiwan.itb isolated-obiwan.dtb \
     jr-developer.vbpubk isolation.json > FIT-SHA256SUMS

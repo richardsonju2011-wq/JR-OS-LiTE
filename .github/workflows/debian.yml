@@ -37,6 +37,9 @@ jobs:
           else
             echo "::warning::Package inputs matched, but rootfs bytes differed."
             cat "$RUNNER_TEMP/jr-debian-repeat/SHA256SUMS"
+            python3 -B scripts/compare_rootfs.py \
+              "$RUNNER_TEMP/jr-debian/jr-os-lite-arm64.tar.gz" \
+              "$RUNNER_TEMP/jr-debian-repeat/jr-os-lite-arm64.tar.gz"
           fi
       - name: Boot Debian and verify its graphical session under QEMU TCG
         run: |

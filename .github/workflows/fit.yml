@@ -22,3 +22,10 @@ jobs:
           cat "$RUNNER_TEMP/jr-fit/isolation.json"
           cat "$RUNNER_TEMP/jr-fit/signature-check.txt"
           cat "$RUNNER_TEMP/jr-fit/FIT-SHA256SUMS"
+      - name: Compose the regular-file external candidate
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-fit:/out" \
+            docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b \
+            /bin/bash /input/debian/compose-candidate.sh
+          cat "$RUNNER_TEMP/jr-fit/candidate-report.json"
+          cat "$RUNNER_TEMP/jr-fit/IMAGE-SHA256SUMS"

@@ -57,7 +57,8 @@ def compose(root, kernel, key, output, root_mib):
     if kernel.stat().st_size > limit:
         raise ValueError("signed kernel exceeds the 64 MiB partition")
     run("vbutil_kernel", "--verify", str(kernel), "--signpubkey", str(key))
-    config = run("dump_kernel_config", str(kernel), capture_output=True, text=True).stdout
+    config = run("futility", "dump_kernel_config", str(kernel),
+                 capture_output=True, text=True).stdout
     verify_root_option(config)
 
     root_sectors = root_mib * 1024**2 // SECTOR
