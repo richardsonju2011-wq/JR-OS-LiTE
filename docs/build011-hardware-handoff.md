@@ -113,3 +113,5 @@ Budget $0. No target actions have been performed by this session.
 ## User access update
 
 No authorized shell is available, as reported by the user after this handoff. Do not execute the collection or enable developer mode to obtain access. Physical qualification remains paused; existing diagnostic outputs may still be reviewed if provided. No new target evidence has been collected.
+
+Build 011 photo evidence: user photographs show Developer Mode, an alternate-bootloader-not-found error, and entry into the stock external-disk media-wait flow. SHA-256 and provenance are recorded in hardware/build011-photo-evidence.json without republishing images. The external flow is reachable; candidate FIT/key/version acceptance and actual USB boot remain untested. Do not infer effective policy solely from the older local flag or this screen. No changes/actions were performed on the target by this session. Controller, kernel and isolation gates remain pending; do not insert unqualified media into the auto-boot waiting screen.
