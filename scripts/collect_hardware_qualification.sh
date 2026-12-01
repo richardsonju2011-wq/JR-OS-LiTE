@@ -11,9 +11,7 @@ for field in model compatible; do
         printf '%s=unavailable\n' "$field"
     fi
 done
-if command -v cros_config >/dev/null 2>&1; then
-    printf 'sku='; cros_config /identity sku-id
-fi
+printf 'Firmware mode/flags, FWMP and SKU are not queried by this metadata collector.\n'
 for block in /sys/class/block/*; do
     [ -e "$block" ] || continue
     [ -e "$block/partition" ] && continue
@@ -36,14 +34,6 @@ for block in /sys/class/block/*; do
     done
 done
 awk '$5 == "/" {print "root_major_minor=" $3, "options=" $6}' /proc/self/mountinfo
-for property in fwid ro_fwid mainfw_type devsw_boot dev_boot_usb dev_boot_signed_only kernkey_vfy; do
-    printf '%s=' "$property"; crossystem "$property"; printf '\n'
-done
-if command -v device_management_client >/dev/null 2>&1; then
-    device_management_client --action=get_firmware_management_parameters
-else
-    printf 'FWMP reader unavailable\n'
-fi
 for file in /sys/kernel/security/lsm /proc/sys/kernel/dmesg_restrict /proc/sys/kernel/modules_disabled /sys/module/module/parameters/sig_enforce /sys/kernel/security/lockdown; do
     if [ -r "$file" ]; then
         printf '%s=' "$file"; cat "$file"

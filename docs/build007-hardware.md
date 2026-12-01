@@ -4,7 +4,7 @@ Build 007 continues from `11c7972fe24fcd8f4950491852a9f9032259801d`. The target 
 
 ## Collect the current baseline
 
-In an already authorized ChromeOS shell, run `sh scripts/collect_boot_policy.sh` and retain its output. The collector queries current values using `crossystem`, `cros_config` where present, and the read-only FWMP getter. Missing commands or denied reads leave evidence missing. Keep the environment's existing permissions.
+In an already authorized ChromeOS shell, run `sh scripts/collect_boot_policy.sh` and retain its output. The current replacement collector reads procfs/sysfs metadata only. Earlier utility-based queries were retired after reported indirect probing in Guest Mode. Firmware values must remain unknown when unavailable. Missing commands or denied reads leave evidence missing. Keep the environment's existing permissions.
 
 The useful evidence is HWID, firmware and read-only firmware versions, reported board ID, model and SKU, running DT model/compatibility, developer boot state, external USB flag, official-only restriction, FWMP flags and any developer-key hash restriction. Collect the unit's firmware configuration and running tree through an available read-only interface too. A reported Rev 3 is insufficient to choose the audio, panel and input overlays.
 

@@ -2,7 +2,7 @@ name: Prepare and verify the Obiwan research FIT
 
 on:
   push:
-    branches: [build-006, build-007, build-009, build-010]
+    branches: [build-006, build-007, build-009, build-010, build-011]
     tags: [build-006-review, build-007-review, 'build-009-review*', 'build-010-rc1*']
   pull_request:
 
@@ -29,7 +29,7 @@ jobs:
           cat "$RUNNER_TEMP/jr-fit/kernel-security-review.json"
           cat "$RUNNER_TEMP/jr-fit/dt-validation.json"
           set +e
-          python3 -B scripts/qualify_kernel.py "$RUNNER_TEMP/jr-fit/kernel-input/boot/config-6.6.119-skw-150+" > "$RUNNER_TEMP/jr-fit/kernel-qualification.json"
+          python3 -B scripts/qualify_kernel.py "$RUNNER_TEMP/jr-fit/kernel-input/boot/config-6.6.119-skw-150+" --observations hardware/build011-round1/observations.json > "$RUNNER_TEMP/jr-fit/kernel-qualification.json"
           result=$?
           set -e
           test "$result" -eq 2
@@ -44,7 +44,7 @@ jobs:
       - name: Record unresolved hardware release reviews
         run: |
           set +e
-          python3 -B scripts/check_readiness.py hardware/build010-readiness.json \
+          python3 -B scripts/check_readiness.py hardware/build011-readiness.json \
             > "$RUNNER_TEMP/jr-fit/release-readiness.json"
           result=$?
           set -e

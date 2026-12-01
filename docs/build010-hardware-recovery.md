@@ -73,11 +73,8 @@ fi
 for file in /sys/kernel/security/lsm /proc/sys/kernel/dmesg_restrict /proc/sys/kernel/modules_disabled /sys/module/module/parameters/sig_enforce; do
     if [ -r "$file" ]; then printf '%s=' "$file"; cat "$file"; fi
 done
-for property in fwid devsw_boot dev_boot_usb dev_boot_signed_only kernkey_vfy; do
-    printf '%s=' "$property"
-    crossystem "$property"
-    printf '\n'
-done
+printf 'Firmware properties intentionally not queried in this metadata-only collection.\n'
+
 ```
 
 Unavailable or permission-denied evidence remains unknown. Do not use sudo or

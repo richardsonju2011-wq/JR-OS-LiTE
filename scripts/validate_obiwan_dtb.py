@@ -47,6 +47,11 @@ def validate(blob):
                             "/soc/ufshci@112b0000", "/soc/pcie@112f0000"}
     checks["internal_controllers_disabled"] = expected_controllers.issubset(controllers) and all(
         get(blob, p, "status") == "disabled" for p in controllers)
+    observed = json.loads((ROOT / "hardware/build011-round1/observations.json").read_text())
+    checks["reported_ufs_binding_matches"] = (
+        get(blob, "/soc/ufshci@112b0000", "compatible")
+        == observed["internal_storage"]["compatible"]
+        and observed["internal_storage"]["controller_driver"] == "ufshcd-mtk")
     if not all(checks.values()):
         raise ValueError("merged DT checks failed: " + json.dumps(checks))
     return {"sku": selection["sku_hex"], "fw_config": selection["fw_config_hex"],

@@ -14,23 +14,24 @@
     "kernel_security_and_sources": {
       "status": "failed",
       "evidence": null,
-      "reason": "Vendor kernel not accepted for preserved-security deployment; stock baseline and rebuilt qualified kernel required."
+      "reason": "Stock active LSM list received. Candidate disables observed Yama/LoadPin/SafeSetID/ChromiumOS support; SELinux config unknown. Exact stock config and policy enforcement unavailable; deployment rejected."
     },
     "existing_firmware_key_policy": {
       "status": "pending",
       "evidence": null,
-      "reason": "Local dev_boot_usb=0 preserved. Effective USB/signing permission requires live mode/FWMP and applicable firmware policy review; no acceptance inferred."
+      "reason": "Recent reset supersedes historical settings/photos. Reported current normal firmware and devsw_boot=0; USB/signed-only flags inaccessible and FWMP unavailable. Effective acceptance unresolved."
     },
     "internal_storage_isolation": {
       "status": "pending",
-      "evidence": null
+      "evidence": null,
+      "reason": "Reported UFS at 112b0000, ufshcd-mtk, mediatek,mt8183-ufshci matches disabled node in compiled candidate report. Physical and early-stage isolation remain unverified."
     },
     "target_hardware_diagnostics": {
       "status": "pending",
       "evidence": null
     }
   },
-  "release": "Build 011 hardware qualification; waiting for user diagnostic output; no boot binary",
+  "release": "Build 011 hardware qualification; round-1 summary received; boot binary withheld",
   "handoff": "docs/build011-hardware-handoff.md",
-  "pause": "User reports no authorized Chromebook shell. No round-one diagnostics executed; wait for previously collected raw output or an authorized alternative evidence source. Do not change security settings to obtain a shell."
+  "pause": "Round 1 received; exact stock config and current permitted firmware-policy evidence unavailable. Do not rerun probing utilities or attempt privilege escalation."
 }

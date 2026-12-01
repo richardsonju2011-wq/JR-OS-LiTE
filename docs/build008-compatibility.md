@@ -1,5 +1,7 @@
 # Build 008 target compatibility review
 
+> Historical review: the device was reset before Build 011 round 1. Prior firmware flags/photos are not current evidence. See docs/build011-round1-review.md; do not retry retired firmware-query utilities.
+
 Build 008 continues `8a022b3e62843ee159d4614d772b8c40a8e3320c`. The user supplied live diagnostic values; raw outputs and a direct Chromebook session were unavailable. These are recorded in `hardware/build008-target.json`, without treating them as independently observed tests. The Debian ARM64 rootfs and desktop remain unchanged.
 
 ## Device-tree result

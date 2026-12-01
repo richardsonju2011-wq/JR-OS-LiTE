@@ -1,5 +1,7 @@
 # Build 009 validation and remaining requirements
 
+> Historical review: the device was reset before Build 011 round 1. Prior firmware flags/photos are not current evidence. See docs/build011-round1-review.md; do not retry retired firmware-query utilities.
+
 Build 009 continues 0709a771fa64c94e24b77f70a5cc958043b3c38c. No physical disk,
 firmware or security-setting changes are part of these commands. Follow the
 Build 007 hardware runbook and Build 008 target provenance report.

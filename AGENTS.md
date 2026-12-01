@@ -8,7 +8,7 @@ Keep Android off at startup. Preserve security, thermal protection, and power ma
 
 Build 007 preserves the Debian 13 ARM64 rootfs. Prioritize the first verified Debian desktop boot on the target. Record rootfs assembly, virtual boot, signing, and physical boot results independently. Follow the Build 007 hardware runbook before any device trial and keep unresolved release reviews pending.
 
-Build 008 records supplied target SKU 0x20003 and FW_CONFIG 0x42400000. Use hardware/build008-readiness.json and docs/build008-compatibility.md. Current dev_boot_usb=0 supersedes historical enabled reports; preserve it. Do not release or trial the base-only FIT or unqualified vendor kernel.
+Build 008 records supplied target SKU 0x20003 and FW_CONFIG 0x42400000. Use hardware/build008-readiness.json and docs/build008-compatibility.md. The historical dev_boot_usb=0 observation is not current after the reported reset; leave current flags unchanged and unknown where inaccessible. Do not release or trial the base-only FIT or unqualified vendor kernel.
 
 Build 009 integrates the two source-matched overlays before isolation. Use hardware/build009-readiness.json; successful offline DT/FIT checks never override kernel, firmware or physical isolation gates. Preserve the Debian rootfs and keep boot binaries withheld.
 
@@ -18,4 +18,6 @@ Build 010 is v1.0 RC1 preparation only. Use hardware/build010-readiness.json and
 
 Build 010 reports-only prerelease is build-010-rc1; hardware/build010-evidence retains downloaded results. Offline/virtual tests passed for source 79114b28dcfc9b983864a31af71cee9524b33237. Kernel prerequisites and baseline, target ancestry/isolation and firmware remain blocked. No physical binary or Stable release is authorized by RC1.
 
-Build 011 starts at e917086 and pauses for live round-1 output from scripts/collect_hardware_qualification.sh. Use docs/build011-hardware-handoff.md and hardware/build011-readiness.json. Do not infer controller, isolation or effective firmware permission from summaries. dev_boot_usb=0 remains unchanged; review FWMP and applicable overrides before drawing an effective-policy conclusion. Preserve all OS components and keep binaries withheld.
+Build 011 starts at e917086 and pauses for live round-1 output from scripts/collect_hardware_qualification.sh. Use docs/build011-hardware-handoff.md and hardware/build011-readiness.json. Do not infer controller, isolation or effective firmware permission from summaries. After the reported reset, previous boot flags/photos are historical; current inaccessible flags remain unknown. Do not use probing utilities to recover them. Preserve all OS components and keep binaries withheld.
+
+Build 011 round 1 received after a device reset in Guest Mode. Current inaccessible firmware flags are unknown; older flags/photos are historical. Reported internal host is 112b0000.ufshci / ufshcd-mtk / mediatek,mt8183-ufshci. See hardware/build011-round1 and docs/build011-round1-review.md. Collectors must avoid firmware utilities and service queries because the earlier frontend triggered probing. No sudo, probing retry, mode change or physical trial. Candidate security and physical isolation remain unqualified.
