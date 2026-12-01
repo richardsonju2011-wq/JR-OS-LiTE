@@ -51,3 +51,9 @@ Build 009 final verification supersedes pending offline integration/remount note
 - Android requirements panel is metadata only; controller endpoints remain simulated in tests. Actual Android guest boot and accelerated graphics are untested.
 
 Build 010 final CI supersedes pending virtual checks: native GUI, repeat rootfs, final DT/FIT/GPT and generic disk startup passed. Final QEMU report has no service-start failures, but full service health and MT8189 execution are unqualified. All physical/security gates listed above remain unresolved; no Stable designation. Exact diagnostic commands and recovery limitations are in docs/build010-hardware-recovery.md.
+
+## Build 011 pause
+
+- Waiting for complete live round-1 output; no controller identification or physical isolation result available. Do not assume UFS solely from sda.
+- Historical claim that local dev_boot_usb=0 alone conclusively blocks every effective USB path is superseded: FWMP and applicable firmware overrides must be evaluated. Current permission is unknown, not approved. Preserve all flags.
+- Vendor security prerequisite failures remain; stock baseline and active policy are missing, as are reviewed rebuild and enforcement tests. Collection alone cannot qualify that kernel.

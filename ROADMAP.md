@@ -34,3 +34,10 @@ Build 009 offline integration, root-remount fix, signed FIT/GPT compose, stricte
 - Complete security-qualified kernel reconstruction and early isolation review before any separately authorized device trial. Physical success is required for v1.0 Stable.
 
 Build 010 verification and reports publication are complete. Next required inputs: actual stock controller ancestry, current kernel config and active policy. Then review corresponding sources/patches and security-preserving replacement config, rebuild reproducibly, test enforcement, and complete firmware/early-isolation review. Only a separately authorized, policy-compatible physical trial can establish target compatibility; Stable remains blocked.
+
+## Build 011 hardware handoff
+
+1. Wait for user round-1 output from scripts/collect_hardware_qualification.sh.
+2. Identify actual controller ancestry and evaluate mode/FWMP/key restrictions from evidence. Request only the appropriate readable stock config in round 2.
+3. Compare exact baseline; complete source/key/config/rebuild and runtime security reviews. Match final DT and early isolation path to actual buses.
+4. Revalidate only changed inputs as justified. Seek separate USB write/trial permission only after concrete pretrial reviews pass. Never alter firmware/security or internal storage. No Stable or qualified binary until real hardware validation.
