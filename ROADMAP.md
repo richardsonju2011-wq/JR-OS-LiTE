@@ -22,3 +22,7 @@ Build 007 supplies the baseline collector, subsystem inventory, kernel-config re
 - Run merged DT, FIT signature, GPT inspection and generic-kernel QEMU disk checks on free ARM64 CI. Preserve rootfs repeat and desktop validation.
 - Review actual stock controller ancestry via scripts/collect_storage.sh in an existing authorized shell; no target connection is available to this workspace.
 - Stock security baseline, reviewed kernel reconstruction/rebuild and runtime tests are still required. Current dev_boot_usb=0 blocks physical boot under unchanged policy.
+
+- Verify the candidate root-remount fix with journal evidence and successful logind startup. Publish preparation reports only after that stricter GPT test passes.
+
+Build 009 offline integration, root-remount fix, signed FIT/GPT compose, stricter virtual startup, rootfs reproducibility and reports publication are verified. Next required inputs are stock read-only storage ancestry, complete boot/FWMP policy, running DT and kernel security baseline. Then qualify a reviewed kernel and final early isolation path; no physical trial while existing USB policy blocks it.

@@ -38,3 +38,7 @@ Build 007 has no connected Chromebook. Its target inventory and all six release-
 - Vendor kernel is rejected for physical release; see hardware/build009-kernel-qualification.json. Completing deployment qualification requires missing stock baseline plus a reviewed rebuild and runtime evidence.
 - No live target connection or raw storage ancestry was supplied. /dev/sda controller and physical isolation cannot be confirmed from the summary.
 - Current USB boot policy remains disabled; Android guest and GPU acceleration remain untested.
+
+- Build 009 follow-up diagnosed login-manager failures as read-only candidate /var/lib. Candidate staging now adds a root-only fstab remount entry; base rootfs archive remains unchanged. The first report workflow failed on a missing disposable-container Python dependency, corrected in fd054eb. Await stricter rerun before treating the login fix as verified.
+
+Build 009 final verification supersedes pending offline integration/remount notes: all final DT checks passed, login management started and report upload succeeded. No service-start failures were reported in the final generic test; this is not full service-health qualification. Physical controller/isolation, firmware acceptance and security-qualified kernel remain blockers. First two review tags failed before releasing anything; build-009-review-3 is the published reports release.

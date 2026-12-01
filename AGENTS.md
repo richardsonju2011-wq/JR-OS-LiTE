@@ -11,3 +11,5 @@ Build 007 preserves the Debian 13 ARM64 rootfs. Prioritize the first verified De
 Build 008 records supplied target SKU 0x20003 and FW_CONFIG 0x42400000. Use hardware/build008-readiness.json and docs/build008-compatibility.md. Current dev_boot_usb=0 supersedes historical enabled reports; preserve it. Do not release or trial the base-only FIT or unqualified vendor kernel.
 
 Build 009 integrates the two source-matched overlays before isolation. Use hardware/build009-readiness.json; successful offline DT/FIT checks never override kernel, firmware or physical isolation gates. Preserve the Debian rootfs and keep boot binaries withheld.
+
+Build 009 reports release is build-009-review-3; downloaded evidence is in hardware/build009-evidence. A candidate-only root fstab entry fixes login state without altering the preserved rootfs archive. Offline DT/FIT/GPT/QEMU checks passed; security, firmware and physical isolation remain blocked.

@@ -98,3 +98,7 @@ added. [crosvm requirements](https://crosvm.dev/book/running_crosvm/requirements
 Preserve the Debian ARM64 rootfs. Keep physical binaries withheld until kernel,
 firmware, identity, isolation and hardware reviews pass. Record generic virtual
 boot separately from vendor FIT execution and physical Chromebook boot.
+
+## Verified publication
+
+Source `0dd7a98fc4e1f65d9b7736edf42ac8f7e2086eda` passed the final tagged checks. [Reports-only release](https://github.com/richardsonju2011-wq/JR-OS-LiTE/releases/tag/build-009-review-3) contains 11 reports/checksum files and no boot binary. Downloaded evidence and source/run provenance are retained in hardware/build009-evidence. The final QEMU report has an empty service-failure list and an unchanged candidate hash; full service health remains unqualified. The root-only remount fix is verified in the generic VM. Physical MT8189 execution and security qualification remain blocked.
