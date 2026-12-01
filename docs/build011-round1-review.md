@@ -118,3 +118,28 @@ utilities. Existing summary evidence is sufficient for the offline UFS match and
 the security rejection. Further source/config or policy evidence must come from
 an authorized accessible source. Physical/early-stage isolation and signing-policy
 acceptance remain unresolved. Budget $0; no firmware, security or disk changes.
+
+## Public stock-source reference found without target access
+
+The reported hash prefix resolves in the public ChromiumOS kernel repository to
+`0e760c82fdf40d3162b8ddd15cb60a03f8b54c49`; its Makefile identifies 6.6.141.
+`hardware/build011-round1/stock-source-reference.json` records commit/tree and
+Makefile hash. Public base/ARM64/MediaTek config fragments at that revision are
+indexed with SHA-256 in stock-source-fragments.json. They explicitly enable
+Yama, LoadPin, SafeSetID, SELinux, ChromiumOS LSM, Landlock, BPF LSM and restricted
+kernel logs across the base/common fragments, consistent with the reported LSM
+list. The MediaTek flavor file has no explicit entries for the selected review
+flags; that is not evidence that those features are disabled.
+
+[Public source revision](https://chromium.googlesource.com/chromiumos/third_party/kernel/+/0e760c82fdf40d3162b8ddd15cb60a03f8b54c49)
+
+This is a source lead rather than proof of binary correspondence, package/USE
+selection or the exact merged configuration. It requires no target privilege
+escalation. Reconstructing the applicable build inputs and reviewing a replacement
+kernel remains the next offline security task; no fresh boot permission is implied.
+
+The user additionally supplied version 152.0.7977.132. Google's September 24, 2026 announcement maps that browser release to OS 16765.51.0 for most ChromeOS devices. This is a general release lead, not direct target-platform confirmation or exact kernel-package selection. [Official release announcement](https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-chromeos_01638908712.html). The exact target platform/build inputs still need verification without firmware probing.
+
+## Verified regression results
+
+Tested source `3606c0b6ebbd37d1f55a21429ff6a758404739f4` passed x86-64/ARM64 component jobs, including both revised collectors executed with trap utilities. The fresh DT asserted reported_ufs_binding_matches=true, retained 106 keyboard cells and disabled the internal UFS host. FIT/GPT/snapshot generic boot passed with login management started; the source candidate hash was unchanged. Independent rootfs repeats matched byte for byte and the graphical desktop boot passed. These are offline/virtual results, not physical isolation or stock-firmware acceptance. Selected CI JSON and exact provenance are retained in hardware/build011-round1. [Components](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46759468382) / [DT-FIT-GPT](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46759468722) / [Rootfs-desktop](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46759468473). No boot binary was published.
