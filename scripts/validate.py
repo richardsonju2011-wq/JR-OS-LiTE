@@ -39,7 +39,7 @@ class BuildTests(unittest.TestCase):
 
     def test_target_and_policy(self):
         target = self.config["target"]
-        self.assertEqual(self.config["build"], "002")
+        self.assertEqual(self.config["build"], "003")
         self.assertEqual((target["board"], target["variant"], target["requested_revision"]),
                          ("skywalker", "obiwan", 3))
         self.assertEqual((target["soc"], target["arch"], target["upstream_kernel_series"]),

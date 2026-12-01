@@ -1,4 +1,4 @@
-name: Validate Build 002
+name: Validate Build 003
 
 on: [push, pull_request]
 
@@ -21,6 +21,11 @@ jobs:
       - run: python3 -B scripts/test_inspect_image.py
       - run: python3 -B scripts/test_installer.py
       - run: python3 -B scripts/test_android_runtime.py
+      - run: python3 -B scripts/test_chromiumos_integration.py
+      - name: Check integration shell files
+        run: |
+          bash -n chromiumos/jr-os-lite-0.0.3.ebuild
+          sh -n chromiumos/jr-session
       - name: Test native desktop under Xvfb
         run: |
           tk_dir="$RUNNER_TEMP/jr-python-tk"
@@ -35,12 +40,7 @@ jobs:
           test -n "$blt_dir"
           export LD_LIBRARY_PATH="$blt_dir:$tk_dir/usr/lib/$(gcc -print-multiarch)"
           xvfb-run -a env JR_TEST_GUI=1 /usr/bin/python3 -B scripts/test_desktop.py
-      - name: Report KVM access
-        run: |
-          if test -c /dev/kvm && test -r /dev/kvm && test -w /dev/kvm; then
-            echo "Runner exposes a readable and writable KVM device."
-          else
-            echo "Runner does not expose a usable KVM device to this job."
-          fi
+          /usr/bin/python3 -B scripts/test_guest_profile.py
+      - run: python3 -B scripts/guest_profile.py --probe-host
       - run: node --check preview/preview.js
       - run: node scripts/check-preview.cjs

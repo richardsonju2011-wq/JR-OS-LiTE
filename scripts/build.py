@@ -2,6 +2,7 @@
 """Build and inspect a pinned upstream ChromiumOS base image."""
 
 import argparse
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -15,6 +16,7 @@ from uuid import uuid4
 from xml.etree import ElementTree
 
 from inspect_image import inspect_image
+from chromiumos_integration import stage_integration
 
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "skywalker.json"
 MIN_DISK_BYTES = 200_000_000_000
@@ -122,7 +124,7 @@ def verify_checkout(checkout, config):
     return resolved
 
 
-def run_build(checkout, config, jobs, run_id):
+def run_build(checkout, config, jobs, run_id, integrate=False):
     resources = host_resources(checkout)
     check_capacity(resources, jobs)
     resolved_manifest = verify_checkout(checkout, config)
@@ -133,14 +135,17 @@ def run_build(checkout, config, jobs, run_id):
         "config": config,
         "host": resources,
         "package_jobs": jobs,
+        "jr_session_package": integrate,
     }, indent=2) + "\n", encoding="utf-8")
-    for command, filename in zip(build_commands(checkout, config, jobs, run_id),
-                                 ("packages.log", "image.log")):
-        log = evidence / filename
-        print(f"Running {shlex.join(command)}\nLog file {log}", flush=True)
-        with log.open("xb") as output:
-            subprocess.run(command, cwd=checkout, stdout=output,
-                           stderr=subprocess.STDOUT, check=True)
+    integration = stage_integration(checkout, evidence) if integrate else nullcontext()
+    with integration:
+        for command, filename in zip(build_commands(checkout, config, jobs, run_id),
+                                     ("packages.log", "image.log")):
+            log = evidence / filename
+            print(f"Running {shlex.join(command)}\nLog file {log}", flush=True)
+            with log.open("xb") as output:
+                subprocess.run(command, cwd=checkout, stdout=output,
+                               stderr=subprocess.STDOUT, check=True)
 
     board = config["target"]["board"]
     image_root = (evidence / "images" / board).resolve(strict=True)
@@ -151,7 +156,7 @@ def run_build(checkout, config, jobs, run_id):
     report["image"] = image_path.relative_to(evidence).as_posix()
     report_path = evidence / "image.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Inspected upstream base image {image_path}\nImage report {report_path}")
+    print(f"Inspected image {image_path}\nImage report {report_path}")
 
 
 def main():
@@ -162,6 +167,8 @@ def main():
                         help="upstream job limit (default: 1)")
     parser.add_argument("--execute", action="store_true",
                         help="run the build on an x86_64 Linux SDK host")
+    parser.add_argument("--integrate-jr", action="store_true",
+                        help="include the JR session package")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be a positive integer")
@@ -170,12 +177,14 @@ def main():
     run_id = uuid4().hex if args.execute else "RUN_ID"
     print(f"Host build directory: {checkout}", flush=True)
     print(f'Public manifest commit: {config["upstream"]["revision"]}', flush=True)
+    if args.integrate_jr:
+        print("Skywalker BSP will include the JR desktop package", flush=True)
     if not args.execute:
         for command in build_commands(checkout, config, args.jobs, run_id):
             print(shlex.join(command))
         return
     try:
-        run_build(checkout, config, args.jobs, run_id)
+        run_build(checkout, config, args.jobs, run_id, integrate=args.integrate_jr)
     except subprocess.CalledProcessError as exc:
         parser.exit(1, f"Upstream command failed ({exc.returncode}): "
                     f"{shlex.join(exc.cmd)}\n")

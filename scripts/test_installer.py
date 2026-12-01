@@ -65,6 +65,16 @@ class InstallerTests(unittest.TestCase):
             install_image(self.source, self.destination, self.checksum)
         self.assertEqual(self.destination.read_bytes(), b"previous image")
 
+    def test_session_installer_requires_designated_output_folder(self):
+        output = self.directory / "tmpfs-fixture"
+        output.mkdir()
+        with self.assertRaisesRegex(ValueError, "directly in"):
+            install_image(self.source, self.destination, self.checksum, output_root=output)
+        self.assert_no_output()
+        target = output / "copy.bin"
+        install_image(self.source, target, self.checksum, output_root=output)
+        self.assertEqual(target.read_bytes(), self.data)
+
     def test_destination_created_concurrently_is_untouched(self):
         def create_destination(phase, *_counts):
             if phase == "Publishing image":

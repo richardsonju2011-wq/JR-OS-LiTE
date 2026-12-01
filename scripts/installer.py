@@ -18,6 +18,7 @@ from inspect_image import SECTOR_SIZE, inspect_image, open_image_read_only
 
 COPY_CHUNK_SIZE = 1024 * 1024
 IMAGE_EXTENSIONS = {".bin", ".img"}
+VOLATILE_IMAGE_LIMIT = 64 * 1024 * 1024
 
 
 class InstallCancelled(Exception):
@@ -59,13 +60,15 @@ def sync_parent(directory):
 
 
 def install_image(source: Path, destination: Path, expected_sha256: str, *,
-                  progress=None, cancelled=None):
+                  progress=None, cancelled=None, output_root=None):
     """Validate GPT and checksum before atomically publishing a new image file."""
     checksum = expected_sha256.strip().lower()
     if not re.fullmatch("[0-9a-f]{64}", checksum):
         raise ValueError("enter the expected 64-digit SHA-256")
     source = local_absolute_path(source)
     destination = local_absolute_path(destination)
+    if output_root is not None and destination.parent != local_absolute_path(output_root):
+        raise ValueError(f"choose a new file directly in {output_root}")
     if destination.suffix.lower() not in IMAGE_EXTENSIONS:
         raise ValueError("name the new image file with a .img or .bin extension")
 
@@ -85,6 +88,8 @@ def install_image(source: Path, destination: Path, expected_sha256: str, *,
             & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)):
         raise ValueError("choose a regular source image file")
     size = source_info.st_size
+    if output_root is not None and size > VOLATILE_IMAGE_LIMIT:
+        raise ValueError("this session's temporary installer accepts images up to 64 MiB")
     if size <= 2 * SECTOR_SIZE or size % SECTOR_SIZE:
         raise ValueError("source must contain a raw image with complete 512-byte sectors")
     if shutil.disk_usage(destination.parent).free < size:
@@ -136,7 +141,7 @@ def install_image(source: Path, destination: Path, expected_sha256: str, *,
     return report
 
 
-def launch_installer(source="", destination="", sha256=""):
+def launch_installer(source="", destination="", sha256="", *, output_root=None):
     import tkinter as tk
     from tkinter import filedialog, ttk
 
@@ -172,7 +177,7 @@ def launch_installer(source="", destination="", sha256=""):
          lambda: browse(source_value, filedialog.askopenfilename)),
         (4, "New image file", destination_value,
          lambda: browse(destination_value, filedialog.asksaveasfilename,
-                        defaultextension=".img", confirmoverwrite=False)),
+                        initialdir=output_root, defaultextension=".img", confirmoverwrite=False)),
         (6, "Expected SHA-256", checksum_value, None),
     ):
         ttk.Label(form, text=label).grid(row=row, sticky="w")
@@ -268,7 +273,8 @@ def launch_installer(source="", destination="", sha256=""):
                     last_update = now
 
             try:
-                outcome = install_image(*selected, progress=report, cancelled=stop.is_set)
+                outcome = install_image(*selected, progress=report, cancelled=stop.is_set,
+                                        output_root=output_root)
             except (OSError, ValueError, InstallCancelled) as exc:
                 messages.put(("error", str(exc)))
             else:
@@ -295,13 +301,18 @@ def main():
     parser.add_argument("--headless", action="store_true",
                         help="create an image file without opening the graphical installer")
     args = parser.parse_args()
+    output = os.environ.get("JR_INSTALLER_VOLATILE_ROOT")
+    if output == "":
+        parser.exit(1, "No temporary output directory is available in this session.\n")
+    output_root = Path(output) if output else None
     if not args.headless:
-        launch_installer(str(args.source or ""), str(args.destination or ""), args.sha256 or "")
+        launch_installer(str(args.source or ""), str(args.destination or ""), args.sha256 or "",
+                         output_root=output_root)
         return
     if args.source is None or args.destination is None or args.sha256 is None:
         parser.error("--headless requires --source, --destination and --sha256")
     try:
-        report = install_image(args.source, args.destination, args.sha256)
+        report = install_image(args.source, args.destination, args.sha256, output_root=output_root)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{parser.prog}: {exc}\n")
     except KeyboardInterrupt:

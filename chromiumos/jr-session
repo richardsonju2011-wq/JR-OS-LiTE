@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+# Ash owns the login and compositor. Do not start a second compositor or VM.
+[ "$(id -u)" != 0 ] || exit 1
+export XDG_RUNTIME_DIR=/run/chrome
+export HOME=/home/chronos/user
+[ -S "$XDG_RUNTIME_DIR/wayland-0" ] || exit 1
+
+# The image installer can exercise file copying on tmpfs only in this session.
+export JR_INSTALLER_VOLATILE_ROOT=
+if [ "$(stat -f -c %T "$XDG_RUNTIME_DIR")" = tmpfs ]; then
+    output=$XDG_RUNTIME_DIR/jr-installer
+    if (umask 077; mkdir -p "$output") && [ ! -L "$output" ] &&
+        [ -O "$output" ] && [ "$(stat -f -c %T "$output")" = tmpfs ]; then
+        export JR_INSTALLER_VOLATILE_ROOT="$output"
+    fi
+fi
+
+set -- /usr/bin/python3.11 -s -E -B /usr/share/jr-os-lite/desktop.py
+if [ -f /etc/jr-os-lite/android.json ]; then
+    set -- "$@" --android-profile /etc/jr-os-lite/android.json
+fi
+exec /usr/bin/sommelier -X --display=wayland-0 --shm-driver=noop \
+    --no-clipboard-manager --application-id=org.jroslite.Desktop \
+    --xwayland-path=/usr/bin/Xwayland "$@"

@@ -1,13 +1,13 @@
-# JR OS Lite · Build 002
+# JR OS Lite · Build 003
 
-JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 002 continues the Build 001 Git history.
+JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 003 continues from Build 002 and adds a ChromiumOS session integration package.
 
 | Area | Status |
 | --- | --- |
 | Native JR desktop | Standalone Python/Tk application with image installer, Android controls, and a system snapshot |
 | Graphical image installer | Creates a new regular disk image file after checking GPT and an expected SHA-256 |
 | Android | Explicit start, status, and stop for a crosvm monitor on Linux. App shortcuts support an existing loopback guest connection. Real guest boot remains unverified |
-| ChromiumOS | Public Skywalker snapshot pinned, build script and artifact inspector available. Full image compilation and Chromebook boot are pending |
+| ChromiumOS | Pinned Skywalker build wrapper can stage the JR package and a post-login Upstart job. SDK composition and Chromebook boot are pending |
 | Build 001 preview | Separate HTML preview of the Try and Install screens |
 
 ## Run the desktop
@@ -25,7 +25,7 @@ python3 -B scripts/installer.py --headless --source source.bin \
   --destination new-copy.img --sha256 EXPECTED_SHA256
 ```
 
-See [Android guest controls](docs/android.md) and [no-purchase build and packaging options](docs/alternatives.md).
+See [Android guest controls](docs/android.md), [ARM64 guest preparation](docs/guest-build.md), and [no-purchase build options](docs/build-infrastructure.md).
 
 ## Run validation
 
@@ -34,17 +34,19 @@ python3 -B scripts/validate.py
 python3 -B scripts/test_inspect_image.py
 python3 -B scripts/test_installer.py
 python3 -B scripts/test_android_runtime.py
+python3 -B scripts/test_chromiumos_integration.py
 python3 -B scripts/test_desktop.py
+python3 -B scripts/test_guest_profile.py
 node --check preview/preview.js
 node scripts/check-preview.cjs
 ```
 
 Set `JR_TEST_GUI=1` when running the desktop tests with a display. Ubuntu CI supplies Xvfb. To serve the separate Build 001 preview, run `python3 -m http.server --bind 127.0.0.1 --directory preview 8010` and visit `http://127.0.0.1:8010`.
 
-## Plan an upstream base image
+## Plan a Skywalker image with JR integration
 
 ```sh
-python3 -B scripts/build.py --checkout /path/to/chromiumos --jobs 2
+python3 -B scripts/build.py --checkout /path/to/chromiumos --jobs 2 --integrate-jr
 ```
 
-See [host setup, execution and acceptance criteria](docs/build.md) and [hardware findings](docs/hardware.md).
+See [Skywalker integration and hardware gates](docs/skywalker-build.md) and [host setup and acceptance criteria](docs/build.md).

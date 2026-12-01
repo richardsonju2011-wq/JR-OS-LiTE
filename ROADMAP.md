@@ -1,6 +1,6 @@
-# Build 002 roadmap
+# Build 003 roadmap
 
-1. Completed source recovery, original test replay, and publication of the original refs. Implemented the pinned build, image inspector, and standalone JR desktop, image-file installer, and manual crosvm controls.
+1. Completed Build 002 recovery and publication. Build 003 adds the Skywalker package and post-login job, volatile session installer, verified Android profile generation, and host hardware probe.
 2. Obtain access to an authorized x86-64 Linux builder meeting the resource and privilege checks. Sync the pinned public checkout and resolve Skywalker packages. Compile the upstream base image and retain the manifest, log, package inventory and hash. Inspect its kernel/FIT, rootfs verification, signing and redistribution terms.
 3. Match the exact Obiwan Rev 3 SKU and firmware configuration. Establish external boot with the device's existing settings and verify internal storage stays untouched from early boot through shutdown. On-device checks cover display, GPU, Wi-Fi, Bluetooth, audio, keyboard, touchpad, battery, suspend and thermals.
 4. Continue developing the standalone JR components on the ThinkPad and free Linux x64/ARM64 CI. Test the image installer on disposable files and verify storage isolation before any approved external-media workflow. Integrate desktop, Try and Install flows, settings and monitoring into a signed image when a suitable base exists.

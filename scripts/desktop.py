@@ -237,6 +237,9 @@ class Desktop:
         return button
 
     def install(self):
+        if os.environ.get("JR_INSTALLER_VOLATILE_ROOT") == "":
+            self.message.set("This session has no temporary installer output directory.")
+            return
         if self.installer and self.installer.poll() is None:
             self.message.set("The image installer is already open")
             return

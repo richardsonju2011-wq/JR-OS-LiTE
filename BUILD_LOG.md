@@ -21,3 +21,11 @@
 - One five-second idle sample of the native desktop, without a guest, took 0.047 CPU seconds over 5.016 seconds wall time with a 34,226,176-byte working set and 18,350,080 private bytes. C: had 28,249,903,104 bytes free at measurement. This is a ThinkPad process sample. ChromiumOS, Android, and Chromebook power usage were not measured.
 - First dual-architecture CI run passed the backend tests on both runners and exposed a missing Python Tk module at the desktop test step. Used workspace-local extraction of Ubuntu packages for the rerun without installing system dependencies. [Initial CI run](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46529416512)
 - Both standard Ubuntu x64 and ARM64 jobs passed at `2ff93f69cf79daad30ecdc958469faf1a01e0eff`, including the final supervisor's nine tests. Neither job had usable KVM access. Added the native graphical installer copy as an automated Xvfb test. [Component validation](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46529895696)
+
+## Build 003 · 2026-12-01
+
+- Branched from published `54e081d2c710ef4846b1c0a5cefdef65daa9dc71`. Verified the pinned stable Skywalker BSP's dependency anchor and base profile layout. Added temporary overlay staging and recorded its file hashes during tests.
+- Implemented a ChromiumOS post-login job and launcher using the existing JR desktop, image-file installer and Android controller. The installer respects the integrated session's temporary output boundary. Android still requires an explicit action and guest profile.
+- Implemented a checked ARM64 guest profile and a read-only KVM API/DRM probe. The Windows ThinkPad probe returned no Linux KVM or DRM path. The real target and a prepared AOSP guest were unavailable.
+- Python tests passed on the ThinkPad, including native Tk, overlay rollback, installer destination limits, Android profile loading, and wrong-architecture and sparse-disk rejection. Bash syntax and both JavaScript checks passed.
+- Checked the available Codex Cloud environment configurations and public CI options. No authorized full builder was verified. No image was composed, booted, or written to physical media. [Build infrastructure](docs/build-infrastructure.md)
