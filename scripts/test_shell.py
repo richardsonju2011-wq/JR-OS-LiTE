@@ -37,9 +37,25 @@ try:
         if isinstance(window,tk.Toplevel) and window is not shell.dock: window.destroy()
     assert applications(), 'No installed desktop applications discovered'
     shell.launcher(); capture('launcher')
+    launcher=next(w for w in root.winfo_children() if isinstance(w,tk.Toplevel) and w.title()=='Applications')
+    entry=next(w for w in launcher.winfo_children() if isinstance(w,tk.Entry))
+    listing=next(w for w in launcher.winfo_children() if isinstance(w,tk.Listbox))
+    entry.insert(0,'XTerm'); settle(.2)
+    assert listing.size()>0 and all('xterm' in row.lower() for row in listing.get(0,'end'))
+    listing.selection_set(0)
+    next(w for w in launcher.winfo_children() if isinstance(w,tk.Button) and w.cget('text')=='Open selected').invoke()
+    settle(1)
+    assert not launcher.winfo_exists()
     for window in list(root.winfo_children()):
         if isinstance(window,tk.Toplevel) and window is not shell.dock: window.destroy()
     shell.settings(); capture('settings')
+    with patch('shell.colorchooser.askcolor',return_value=((16,25,35),'#101923')): shell.appearance()
+    assert json.loads(shell.config.read_text())['color']=='#101923'
+    wallpaper=tk.PhotoImage(width=2,height=2); wallpaper.put('#61ddca',to=(0,0,2,2))
+    wallpaper.write('/tmp/jr-wallpaper.png',format='png')
+    shell.load_wallpaper('/tmp/jr-wallpaper.png'); shell.save('/tmp/jr-wallpaper.png'); shell.paint()
+    assert json.loads(shell.config.read_text())['wallpaper']=='/tmp/jr-wallpaper.png'
+    shell.wallpaper=None; shell.save(); shell.paint()
     for window in list(root.winfo_children()):
         if isinstance(window,tk.Toplevel) and window is not shell.dock: window.destroy()
     shell.controls('Android'); capture('android-controls')
@@ -50,9 +66,11 @@ try:
     assert ui.installer is not None and ui.installer.poll() is None
     ui.installer.terminate(); ui.installer.wait(timeout=5)
     shell.spawn(['xterm','-title','JR terminal qualification'])
+    shell.spawn(['pcmanfm','/tmp/home'])
     settle(2)
     windows=subprocess.check_output(['wmctrl','-l'],text=True)
     assert 'JR terminal qualification' in windows
+    assert 'home' in windows.lower(), windows
     capture('terminal')
     before=os.times(); start=time.monotonic(); rss=[]
     for unused in range(31):
