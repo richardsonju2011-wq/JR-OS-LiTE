@@ -10,8 +10,17 @@ import time
 
 guest, out = map(Path, sys.argv[1:])
 # Inspect the actual supplied first-stage fstab before constructing private data.
-with gzip.open(guest/'ramdisk.img', 'rb') as stream:
-    ramdisk = stream.read(64*1024**2+1)
+with (guest/'ramdisk.img').open('rb') as stream: magic = stream.read(4)
+if magic[:2] == b'\x1f\x8b':
+    with gzip.open(guest/'ramdisk.img', 'rb') as stream:
+        ramdisk = stream.read(64*1024**2+1)
+elif magic in (b'\x02\x21\x4c\x18', b'\x04\x22\x4d\x18'):
+    with subprocess.Popen(['lz4', '-d', '-c', str(guest/'ramdisk.img')], stdout=subprocess.PIPE) as unpacker:
+        ramdisk = unpacker.stdout.read(64*1024**2+1)
+        if len(ramdisk) > 64*1024**2: unpacker.kill()
+        if unpacker.wait(timeout=10): raise ValueError('Ramdisk decompression failed')
+else:
+    with (guest/'ramdisk.img').open('rb') as stream: ramdisk = stream.read(64*1024**2+1)
 if len(ramdisk) > 64*1024**2: raise ValueError('Oversized ramdisk')
 position = 0
 fstabs = {}
