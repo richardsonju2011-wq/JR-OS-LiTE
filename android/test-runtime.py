@@ -124,9 +124,11 @@ try:
         ui.launch_app()
         wait(lambda:not ui.busy,30)
         assert 'accepted the launch' in ui.message.get(), ui.message.get()
-        activities = adb('shell','dumpsys','activity','activities')
-        assert any('com.android.settings' in line for line in activities.splitlines()
-                   if 'ResumedActivity' in line or 'mResumedActivity' in line), activities[-2000:]
+        def settings_resumed():
+            activities = adb('shell','dumpsys','activity','activities')
+            return any('com.android.settings' in line for line in activities.splitlines()
+                       if 'ResumedActivity' in line or 'mResumedActivity' in line)
+        wait(settings_resumed, 60)
         assert adb('shell','getprop','sys.boot_completed').strip()=='1'
         guest_memory = int(next(line.split()[1] for line in adb('shell','cat','/proc/meminfo').splitlines()
                                 if line.startswith('MemTotal:')))
@@ -139,6 +141,9 @@ try:
         (out/f'android-settings-{cycle}.png').write_bytes(screenshot)
         root.update()
         subprocess.run(['scrot', str(out/f'jr-android-{cycle}.png')], check=True, timeout=15)
+        ui.show('Home'); root.update()
+        subprocess.run(['scrot', str(out/f'jr-desktop-{cycle}.png')], check=True, timeout=15)
+        ui.show('Android'); root.update()
         subprocess.run([str(sdk/'platform-tools/adb'),'-P','5038','-s','127.0.0.1:5555','push',
                         str(out/'kernel-probe'),'/data/local/tmp/jr-kernel-probe'],check=True,timeout=30)
         probe = json.loads(adb('shell','/data/local/tmp/jr-kernel-probe'))
@@ -168,6 +173,12 @@ try:
 except BaseException as error:
     report['verified']=False; report['failure']=repr(error)
     (out/'android-failure.json').write_text(json.dumps(report,indent=2)+'\n')
+    for name, parameters in [('activities',('shell','dumpsys','activity','activities')),
+                             ('logcat',('logcat','-d','-t','500'))]:
+        try: (out/(name+'-failure.txt')).write_text(adb(*parameters))
+        except subprocess.SubprocessError: pass
+    try: (out/'android-failure.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
+    except subprocess.SubprocessError: pass
     raise
 finally:
     if ui.guest is not None and ui.guest.poll() is None:

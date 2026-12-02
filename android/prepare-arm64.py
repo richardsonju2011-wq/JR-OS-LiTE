@@ -15,6 +15,7 @@ import zipfile
 URL = 'https://dl.google.com/android/repository/sys-img/android/arm64-v8a-35_r02.zip'
 SIZE = 769099654
 SHA1 = '2026a06409db630b56711afdbffb457c1dbaed49'
+SHA256 = '1e6ae4fca6449c07278a333311f0ef29c5101d1e3e18ba48fbe9bd2dc5006926'
 SELECTED = {'kernel-ranchu', 'ramdisk.img', 'system.img', 'vendor.img', 'userdata.img',
             'source.properties', 'NOTICE.txt', 'advancedFeatures.ini'}
 
@@ -49,7 +50,7 @@ def prepare(output):
             if size > SIZE:
                 raise ValueError('Download exceeds pinned size')
             target.write(block); sha1.update(block); sha256.update(block)
-    if size != SIZE or sha1.hexdigest() != SHA1:
+    if size != SIZE or sha1.hexdigest() != SHA1 or sha256.hexdigest() != SHA256:
         raise ValueError('Official repository size/checksum mismatch')
     extract(archive, output)
     properties = (output/'source.properties').read_text()
