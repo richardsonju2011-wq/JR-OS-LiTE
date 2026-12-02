@@ -15,7 +15,7 @@ mkdir candidate-root
 tar -xzf preserved-build005.tar.gz -C candidate-root
 # Add the reviewed RC user-space changes to a staging copy, leaving the pinned
 # released rootfs archive intact. Package contents and Android autostart stay unchanged.
-for component in desktop installer inspect_image android_runtime android_emulator android_apps; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata; do
     install -m 0644 "/input/scripts/$component.py" candidate-root/usr/share/jr-os-lite/
 done
 # The kernel initially mounts only its selected external root read-only. Let

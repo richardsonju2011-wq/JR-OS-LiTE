@@ -39,7 +39,7 @@ install -m 0755 /input/debian/jr-debian-session candidate-root/usr/bin/
 install -m 0644 /input/debian/jr-desktop.service candidate-root/usr/lib/systemd/user/
 install -d candidate-root/usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop candidate-root/usr/share/applications/
-for component in desktop installer inspect_image android_runtime android_emulator android_apps; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata; do
     install -m 0644 "/input/scripts/$component.py" candidate-root/usr/share/jr-os-lite/
 done
 printf '%s\n' '/dev/root / ext4 rw,relatime 0 0' > candidate-root/etc/fstab

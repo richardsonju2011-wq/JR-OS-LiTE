@@ -15,7 +15,7 @@ S="${WORKDIR}"
 
 src_install() {
     insinto /usr/share/jr-os-lite
-    doins "${FILESDIR}"/{desktop,installer,inspect_image,android_runtime,android_apps}.py
+    doins "${FILESDIR}"/{desktop,installer,inspect_image,android_runtime,android_emulator,android_apps,build_metadata}.py
     insinto /etc/init
     doins "${FILESDIR}/jr-desktop.conf"
     dobin "${FILESDIR}/jr-session"

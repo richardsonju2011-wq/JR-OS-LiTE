@@ -1,7 +1,7 @@
 name: Boot real AOSP on demand
 on:
   push:
-    branches: [build-017]
+    branches: [build-017, build-018]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,10 @@ jobs:
           persist-credentials: false
       - run: python3 -B scripts/guest_profile.py --probe-host
   android:
+    strategy:
+      fail-fast: false
+      matrix:
+        compact: ['0', '1']
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -53,6 +57,7 @@ jobs:
             -v "$PWD:/input:ro" -v "$JR_ANDROID_OUT:/out" \
             -v "$ANDROID_HOME:$ANDROID_HOME:ro" -v "$ANDROID_AVD_HOME:$ANDROID_AVD_HOME" \
             -e ANDROID_HOME -e ANDROID_AVD_HOME -e JR_ANDROID_OUT=/out \
+            -e JR_ANDROID_COMPACT=${{ matrix.compact }} \
             -e HOME=/out/home -e ANDROID_USER_HOME=/out/android-home \
             -e ANDROID_EMULATOR_HOME=/out/emulator-home \
             jr-android-test /bin/bash /input/android/run-test.sh 2>&1 | tee "$JR_ANDROID_OUT/test.log"
@@ -60,7 +65,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: android-runtime-reports
+          name: android-runtime-reports-${{ matrix.compact }}
           path: |
             ${{ runner.temp }}/jr-android/*.json
             ${{ runner.temp }}/jr-android/*.txt

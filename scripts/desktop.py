@@ -11,11 +11,13 @@ from queue import Empty, SimpleQueue
 import shutil
 import subprocess
 import sys
+import tempfile
 from threading import Thread
 import tkinter as tk
 from tkinter import ttk
 
 from android_apps import check_component, check_serial, launch_activity
+from build_metadata import label as build_label
 
 
 HERE = Path(__file__).resolve().parent
@@ -44,7 +46,7 @@ def read_profile(path):
         raise ValueError("Android profile exceeds 16 KiB")
     profile = json.loads(data)
     allowed = {"kernel", "initrd", "disks", "kernel_params", "memory_mib",
-               "cpus", "wayland_socket", "adb_serial", "apps", "backend", "sdk_root", "avd", "adb_server_port", "headless", "accel"}
+               "cpus", "wayland_socket", "adb_serial", "apps", "backend", "sdk_root", "avd", "adb_server_port", "headless", "accel", "compact_display"}
     if not isinstance(profile, dict) or profile.keys() - allowed:
         raise ValueError("Expected an Android profile with supported settings")
 
@@ -57,7 +59,7 @@ def read_profile(path):
     if backend not in ("crosvm", "sdk-emulator-development"):
         raise ValueError("Unknown Android backend")
     if backend == "sdk-emulator-development":
-        if profile.keys() - {"backend", "sdk_root", "avd", "memory_mib", "cpus", "adb_serial", "adb_server_port", "apps", "headless", "accel"}:
+        if profile.keys() - {"backend", "sdk_root", "avd", "memory_mib", "cpus", "adb_serial", "adb_server_port", "apps", "headless", "accel", "compact_display"}:
             raise ValueError("Emulator profile contains unsupported guest settings")
         from android_emulator import command
         avd = profile.get("avd")
@@ -65,11 +67,13 @@ def read_profile(path):
         if type(headless) is not bool:
             raise ValueError("headless must be a boolean")
         accel = profile.get("accel", "auto")
-        command("emulator", avd or "", profile.get("memory_mib", 2560), profile.get("cpus", 2), headless, accel)
+        compact = profile.get('compact_display', False)
+        command("emulator", avd or "", profile.get("memory_mib", 2560), profile.get("cpus", 2), headless, accel, compact)
         options = (f"--sdk-root={local_path(profile.get('sdk_root'))}",)
         args = [f"--avd={avd}"]
         args.append(f"--accel={accel}")
         if headless: args.append("--headless")
+        if compact: args.append('--compact-display')
     else:
         options = ()
         args = [f"--kernel={local_path(profile.get('kernel'))}"]
@@ -136,6 +140,19 @@ def runtime_status(runtime_dir, profile=None):
     return state
 
 
+def startup_status(runtime_dir, profile=None):
+    status = json.loads(call_runtime(runtime_dir, 'status', profile))
+    state = status.get('state')
+    if state not in ('starting', 'running', 'stopped', 'unmanaged'):
+        raise ValueError('Android runtime returned an unknown state')
+    elapsed = status.get('elapsed_seconds')
+    if state == 'starting' and isinstance(elapsed, (float, int)) and elapsed >= 0:
+        return f'Android starting: waiting for guest boot completion ({elapsed:.0f} s)'
+    if state == 'running' and status.get('guest_ready') is not True:
+        return 'Android VM running; guest readiness is not verified'
+    return f'Android {state}'
+
+
 def call_runtime(runtime_dir, action, profile=None):
     result = subprocess.run(runtime_command(runtime_dir, action, profile=profile), stdin=subprocess.DEVNULL,
                             capture_output=True, text=True, timeout=12, check=False)
@@ -175,6 +192,7 @@ class Desktop:
         self.profile = profile
         self.runtime_dir = runtime_dir
         self.guest = None
+        self.guest_errors = None
         self.installer = None
         self.results = SimpleQueue()
         self.busy = False
@@ -210,7 +228,7 @@ class Desktop:
         self.body = ttk.Frame(root, style="JR.TFrame", padding=(26, 15))
         self.body.pack(fill="both", expand=True)
         home = self.page("Home", "Your desktop. On your terms.")
-        ttk.Label(home, text="v1.0 RC1 preparation  |  Build 010\n"
+        ttk.Label(home, text=build_label() + "\n"
                   "Physical hardware qualification is pending.",
                   style="Muted.JR.TLabel").pack(anchor="w", pady=(0, 12))
         ttk.Label(home, text="First steps: review system information, then explore Android\n"
@@ -224,6 +242,8 @@ class Desktop:
         self.installer_button.pack(anchor="w")
 
         android = self.page("Android", "Android")
+        self.progress = ttk.Progressbar(android, mode='indeterminate', length=250)
+        self.progress.pack(anchor='w', pady=(0, 8))
         controls = ttk.Frame(android, style="JR.TFrame")
         controls.pack(anchor="w", pady=(0, 10))
         self.start_button = self.android_button(controls, "Start", self.start, bool(profile))
@@ -320,13 +340,18 @@ class Desktop:
             self.message.set("Android launch is already active. Check status for details.")
             return
         try:
+            self.guest_errors = tempfile.TemporaryFile(mode='w+b')
             self.guest = subprocess.Popen(
                 runtime_command(self.runtime_dir, "start", *self.profile.start_args, profile=self.profile),
-                stdin=subprocess.DEVNULL)
+                stdin=subprocess.DEVNULL, stderr=self.guest_errors)
         except OSError as error:
+            if self.guest_errors:
+                self.guest_errors.close()
+                self.guest_errors = None
             self.message.set(f"Could not start Android. {error}")
             return
         self.message.set("Android launch requested")
+        self.progress.start(100)
         process = self.guest
         self.root.after(700, lambda: self.monitor_guest(process))
 
@@ -335,13 +360,26 @@ class Desktop:
             return
         code = process.poll()
         if code is None:
-            self.root.after(1000, lambda: self.monitor_guest(process))
+            if not self.busy:
+                def check():
+                    result = startup_status(self.runtime_dir, self.profile)
+                    return result
+                self.request('Checking Android startup', check)
+            self.root.after(3000, lambda: self.monitor_guest(process))
             return
+        self.progress.stop()
         self.guest = None
+        error = ''
+        if self.guest_errors:
+            self.guest_errors.seek(0, 2)
+            self.guest_errors.seek(max(0, self.guest_errors.tell()-1000))
+            error = self.guest_errors.read().decode('utf-8', errors='replace').strip()
+            self.guest_errors.close()
+            self.guest_errors = None
         if code == 0:
             self.message.set("Android runtime exited")
         else:
-            self.message.set(f"Android runtime exited with code {code}. See terminal output.")
+            self.message.set(f"Android failed ({code}): {error or 'No diagnostic output; review the private runtime log.'}")
 
     def request(self, label, action):
         if self.busy or not self.linux:
@@ -368,6 +406,8 @@ class Desktop:
             self.root.after(70, self.finish)
             return
         self.message.set(result)
+        if result.startswith('Android running') or result.startswith('Android VM running'):
+            self.progress.stop()
         self.busy = False
         for button, enabled in self.buttons:
             if enabled:

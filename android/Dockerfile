@@ -11,6 +11,6 @@ RUN rm /etc/apt/sources.list.d/debian.sources && \
       mesa-vulkan-drivers ca-certificates libxi6 libxrandr2 libxcursor1 libxinerama1 \
       libxtst6 libxrender1 libxcomposite1 libxdamage1 libxfixes3 libsm6 libice6 \
       libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
-      libxcb-xinerama0 libxcb-xinput0 libxcb-xkb1 libxkbcommon-x11-0 libasound2t64 && \
+      libxcb-xinerama0 libxcb-xinput0 libxcb-xkb1 libxkbcommon-x11-0 libasound2t64 scrot && \
     rm -r /var/lib/apt/lists/*
 WORKDIR /input

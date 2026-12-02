@@ -22,6 +22,7 @@ profile_data = {'backend':'sdk-emulator-development','sdk_root':str(sdk),
                 'avd':'jr_aosp_35','adb_serial':'127.0.0.1:5555','adb_server_port':5038,
                 'headless':True,'accel':os.environ.get('JR_ANDROID_ACCEL','auto'),
                 'memory_mib':2560,'cpus':2,
+                'compact_display':os.environ.get('JR_ANDROID_COMPACT')=='1',
                 'apps':[{'label':'Android Settings','component':'com.android.settings/.Settings'}]}
 profile_path.write_text(json.dumps(profile_data))
 profile = desktop.read_profile(profile_path)
@@ -89,7 +90,7 @@ def window():
 
 report = {'scope':'Actual AOSP SDK x86_64 guest with real JR Tk controls on Linux CI; not JR ARM64 kernel, crosvm, Chromebook or Mali qualification',
           'physical_boot_qualified':False,'mt8189_runtime_qualified':False,
-          'android_autostart':False,'cycles':[]}
+          'android_autostart':False,'compact_display':profile_data['compact_display'],'cycles':[]}
 try:
     assert android_emulator.control(runtime,'status')['state']=='stopped'
     assert not runtime.exists(), 'Idle query allocated a runtime directory'
@@ -100,7 +101,9 @@ try:
         assert process is not None
         leaders.add(process.pid)
         started = time.monotonic()
+        startup_samples = []
         def booted():
+            startup_samples.append(sample())
             if process.poll() is not None:
                 raise RuntimeError('Android supervisor exited before guest boot')
             try:
@@ -113,6 +116,7 @@ try:
                 return state.get('guest_ready') is True
             except (OSError, TimeoutError): return False
         wait(booted, 900 if cycle==0 else 600)
+        boot_ready_seconds = time.monotonic()-started
         ui.status_button.invoke()
         wait(lambda:not ui.busy,20)
         assert 'running' in ui.message.get(), ui.message.get()
@@ -133,11 +137,15 @@ try:
         screenshot = adb('exec-out','screencap','-p',binary=True)
         assert screenshot.startswith(b'\x89PNG\r\n\x1a\n') and len(screenshot)>1000
         (out/f'android-settings-{cycle}.png').write_bytes(screenshot)
+        root.update()
+        subprocess.run(['scrot', str(out/f'jr-android-{cycle}.png')], check=True, timeout=15)
         subprocess.run([str(sdk/'platform-tools/adb'),'-P','5038','-s','127.0.0.1:5555','push',
                         str(out/'kernel-probe'),'/data/local/tmp/jr-kernel-probe'],check=True,timeout=30)
         probe = json.loads(adb('shell','/data/local/tmp/jr-kernel-probe'))
         assert probe['binder_ioctl'] and probe['sealed_memfd']
         entry = {'boot_seconds':time.monotonic()-started,'native_jr_controls':True,
+                 'boot_ready_seconds':boot_ready_seconds,'startup_samples':startup_samples,
+                 'startup_rss_kib_max':max(s['aggregate_rss_kib'] for s in startup_samples),
                  'boot_completed':True,'settings_resumed':True,'selinux':'Enforcing',
                  'abi':adb('shell','getprop','ro.product.cpu.abi').strip(),
                  'fingerprint':adb('shell','getprop','ro.build.fingerprint').strip(),

@@ -27,6 +27,22 @@ class EmulatorTests(unittest.TestCase):
         self.assertNotIn('-writable-system', cmd)
         self.assertNotIn('-no-sandbox', cmd)
 
+    def test_compact_rendering_keeps_security_arguments(self):
+        normal = runtime.command('emulator', 'jr', 2560, 2, True, 'auto')
+        compact = runtime.command('emulator', 'jr', 2560, 2, True, 'auto', True)
+        self.assertEqual(compact[:len(normal)], normal)
+        self.assertEqual(compact[len(normal):], ['-skin', '480x800', '-dpi-device', '160', '-feature', '-Vulkan'])
+        with self.assertRaises(ValueError):
+            runtime.command('emulator', 'jr', 2560, 2, True, 'auto', 'yes')
+
+    def test_readiness_never_equates_vm_liveness_to_guest_boot(self):
+        with patch('desktop.call_runtime', return_value=json.dumps({'state':'running', 'guest_ready':None})):
+            self.assertIn('not verified', desktop.startup_status(None))
+        with patch('desktop.call_runtime', return_value=json.dumps({'state':'starting', 'elapsed_seconds':12})):
+            self.assertIn('12 s', desktop.startup_status(None))
+        with patch('desktop.call_runtime', return_value=json.dumps({'state':'bogus'})):
+            with self.assertRaises(ValueError): desktop.startup_status(None)
+
     def test_profile_routes_all_actions_to_explicit_backend(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/'profile.json'

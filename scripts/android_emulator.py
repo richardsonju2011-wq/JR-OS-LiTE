@@ -27,7 +27,7 @@ def paths(sdk):
     return emulator, adb
 
 
-def command(emulator, avd, memory, cpus, headless, accel):
+def command(emulator, avd, memory, cpus, headless, accel, compact_display=False):
     if not isinstance(avd, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', avd):
         raise ValueError('Use a simple local AVD name')
     if type(memory) is not int or type(cpus) is not int or memory != 2560 or not 1 <= cpus <= 2:
@@ -39,6 +39,10 @@ def command(emulator, avd, memory, cpus, headless, accel):
             '-gpu', 'swiftshader', '-accel', accel]
     if headless:
         args.append('-no-window')
+    if type(compact_display) is not bool:
+        raise ValueError('compact_display must be a boolean')
+    if compact_display:
+        args.extend(['-skin', '480x800', '-dpi-device', '160', '-feature', '-Vulkan'])
     return args
 
 
@@ -76,9 +80,9 @@ def terminate_group(process):
         process.wait(timeout=5)
 
 
-def serve(directory, sdk, avd, memory=2560, cpus=2, headless=False, accel='auto'):
+def serve(directory, sdk, avd, memory=2560, cpus=2, headless=False, accel='auto', compact_display=False):
     emulator, adb = paths(sdk)
-    args = command(emulator, avd, memory, cpus, headless, accel)
+    args = command(emulator, avd, memory, cpus, headless, accel, compact_display)
     mem = dict((line.split(':')[0], int(line.split()[1])) for line in
                Path('/proc/meminfo').read_text().splitlines() if ':' in line and len(line.split())>1)
     if mem.get('MemAvailable', 0) < (memory + HOST_RESERVE_MIB)*1024:
@@ -119,6 +123,7 @@ def serve(directory, sdk, avd, memory=2560, cpus=2, headless=False, accel='auto'
                 monitor = subprocess.Popen(args, env=env, stdin=subprocess.DEVNULL,
                                            stdout=log, stderr=log, start_new_session=True)
                 ready = False
+                started = time.monotonic()
                 next_probe = 0
                 while not stopping and monitor.poll() is None:
                     if server.poll() is not None:
@@ -143,6 +148,7 @@ def serve(directory, sdk, avd, memory=2560, cpus=2, headless=False, accel='auto'
                         stopping = action == 'stop'
                         response = {'state': 'stop-requested' if stopping else 'running' if ready else 'starting',
                                     'guest_ready': ready, 'emulator_pid': monitor.pid,
+                                    'elapsed_seconds': round(time.monotonic()-started, 2),
                                     'adb_pid': server.pid, 'adb_server_port': 5038,
                                     'backend': 'sdk-emulator-development'}
                         connection.sendall(json.dumps(response).encode())
@@ -170,6 +176,7 @@ def main():
     parser.add_argument('--memory-mib', type=int, default=2560)
     parser.add_argument('--cpus', type=int, default=2)
     parser.add_argument('--headless', action='store_true')
+    parser.add_argument('--compact-display', action='store_true')
     parser.add_argument('--accel', choices=('auto','off'), default='auto')
     args = parser.parse_args()
     if sys.platform != 'linux': parser.exit(1, 'Android runtime requires Linux\n')
@@ -185,7 +192,7 @@ def main():
         if args.action == 'start':
             if not args.sdk_root or not args.avd:
                 raise ValueError('Start requires --sdk-root and --avd')
-            serve(directory, args.sdk_root, args.avd, args.memory_mib, args.cpus, args.headless, args.accel)
+            serve(directory, args.sdk_root, args.avd, args.memory_mib, args.cpus, args.headless, args.accel, args.compact_display)
         else:
             print(json.dumps(control(directory, args.action)))
     except (OSError, ValueError, subprocess.SubprocessError) as error:

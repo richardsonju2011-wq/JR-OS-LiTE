@@ -8,7 +8,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENTS = ("desktop.py", "installer.py", "inspect_image.py", "android_runtime.py",
-              "android_apps.py")
+              "android_apps.py", "android_emulator.py", "build_metadata.py")
 BSP = "chromeos-bsp-skywalker"
 BSP_PIN = f"{BSP}-0.0.1-r69.ebuild"
 BSP_JR = f"{BSP}-0.0.1-r69003.ebuild"

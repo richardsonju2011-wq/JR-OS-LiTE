@@ -1,0 +1,37 @@
+name: Prepare and attempt real ARM64 AOSP
+on:
+  push:
+    branches: [build-018]
+    paths: ['android/**', '.github/workflows/android-arm64.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare official guest and disposable Linux tools
+        run: |
+          mkdir "$RUNNER_TEMP/jr-arm64"
+          python3 -B scripts/guest_profile.py --probe-host > "$RUNNER_TEMP/jr-arm64/host.json"
+          python3 -B android/prepare-arm64.py "$RUNNER_TEMP/jr-arm64/guest"
+          docker build -t jr-arm64-attempt -f android/arm64.Dockerfile .
+      - name: Attempt actual ARM64 kernel with bounded TCG and no physical devices
+        run: |
+          docker run --rm --read-only --network=none --cap-drop=ALL \
+            --security-opt no-new-privileges:true --pids-limit=128 --memory=3g --cpus=2 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=64m \
+            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-arm64:/out" \
+            jr-arm64-attempt \
+            python3 -B /input/android/attempt-arm64.py /out/guest /out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm64-attempt-reports
+          path: |
+            ${{ runner.temp }}/jr-arm64/*.json
+            ${{ runner.temp }}/jr-arm64/*.log
