@@ -1,7 +1,7 @@
 name: Build and test the JR security kernel
 on:
   push:
-    branches: [build-013]
+    branches: [build-014]
   workflow_dispatch:
 permissions:
   contents: write
@@ -39,8 +39,8 @@ jobs:
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/jr-ccache
-          key: jr013-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
-          restore-keys: jr013-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-
+          key: jr014-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
+          restore-keys: jr014-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-
       - name: Build secure systemd mount compatibility library and regression probe
         run: |
           mkdir "$RUNNER_TEMP/jr-kernel"
@@ -61,6 +61,10 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
             "$BASE" /bin/bash /input/kernel/compose.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/compose.log"
+      - name: Extended stability reboot installer and copied-image boot qualification
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
+            "$BASE" /bin/bash /input/kernel/test-extended.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/extended-test.log"
       - name: Keep test reports only; never upload kernels, keys or disk images
         if: always()
         uses: actions/upload-artifact@v4
@@ -78,13 +82,13 @@ jobs:
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/jr-ccache
-          key: jr013-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
-      - name: Publish verified Build 013 reports only
+          key: jr014-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
+      - name: Publish verified Build 014 reports only
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/build-013-review" \
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/build-014-review" \
             --jq ".[] | select(.object.sha == \"$GITHUB_SHA\") | .ref" | sed 's|refs/tags/||' | sort -V | tail -1)
           if [ -z "$tag" ]; then
             echo 'No review tag points at this tested commit; reports remain CI artifacts.'
@@ -92,7 +96,7 @@ jobs:
           fi
           cd "$RUNNER_TEMP/jr-kernel"
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --prerelease --title "Build 013 - secure kernel boot verification" \
+            --verify-tag --prerelease --title "Build 014 - virtual release qualification" \
             --notes-file "$GITHUB_WORKSPACE/kernel/release-notes.md" \
             build-resources.json config-review.json kernel-security-review.json \
             kernel-qualification.json runtime-security.json dt-validation.json \
@@ -100,4 +104,5 @@ jobs:
             reference.config jr.config toolchain.txt kernel-version.txt probe-signer.txt build-packages.txt ccache-stats.txt \
             signature-check.txt fit-inventory.txt signed-cmdline.txt \
             KERNEL-SHA256SUMS FIT-SHA256SUMS IMAGE-SHA256SUMS config-fragments-SHA256SUMS source-patch-SHA256SUMS \
-            systemd-source-SHA256SUMS systemd-patch-SHA256SUMS systemd-library-SHA256SUMS systemd-version.txt
+            systemd-source-SHA256SUMS systemd-patch-SHA256SUMS systemd-library-SHA256SUMS systemd-version.txt \
+            release-qualification.json extended-guest.json extended-host.json extended-fsck.txt

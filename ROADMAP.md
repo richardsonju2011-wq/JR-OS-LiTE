@@ -1,5 +1,7 @@
 # Build 007 roadmap
 
+Build 014 active: execute the new independent reproduction and bounded release-qualification workflow, debug observed failures, retain native installer/memory/reboot evidence and consolidate security/Android prerequisites. Do not equate virtual success with physical readiness or Stable; firmware acceptance, early UFS isolation and production security reviews remain pending.
+
 Build 013 virtual recovery is verified at 6113697, including native desktop, mount/security regressions, fresh DT/UFS/FIT/GPT checks and preserved-rootfs repeat tests. Next qualify firmware acceptance and actual early hardware isolation; complete production key management, root integrity and userspace confinement reviews before any approved physical trial. Retain the stricter mount helper and version-matched library overlay; integrate a reviewed package/update path before deployment. Android remains off and boot binaries withheld.
 
 Historical Build 012 plan (virtual recovery completed by Build 013): resolve the demonstrated systemd proc-fd mount / ChromiumOS NO_SYMLINK_MOUNT incompatibility without removing either security property. Re-run same-kernel QEMU enforcement and desktop tests, then fresh final-DT/UFS/FIT/GPT validation. Compilation of Image/modules/selected DTs is verified at 3d8fe80; runtime success is not. Preserve the rootfs archive, all physical release gates and Android-off startup. Firmware acceptance, reviewed root integrity/policies/key management and physical early isolation still require evidence.

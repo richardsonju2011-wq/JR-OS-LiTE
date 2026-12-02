@@ -38,6 +38,7 @@ printf 'JR_CHROMIUMOS_SYMLINK_MOUNT_REJECTED\n'
 if runuser -u jr-test -- dmesg >/dev/null 2>&1; then fail unprivileged_dmesg_accepted; fi
 dmesg | tail -90
 printf 'JR_KERNEL_SECURITY_READY\n'
+if [ "${1:-}" = --controls-only ]; then exit 0; fi
 # Existing desktop checker proves a mapped native JR window, records memory,
 # and powers off. It does not start Android.
 exec /usr/bin/qemu-desktop-check

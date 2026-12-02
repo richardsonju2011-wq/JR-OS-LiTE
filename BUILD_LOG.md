@@ -1,5 +1,12 @@
 # Build log
 
+## Build 014 qualification in progress
+
+- Baseline 82174bf; replayed local qualification tests (6 passes) and round1 checks (3 passes, Linux-only collector trap skipped on Windows). New report-gating tests pass locally (4 tests; fixtures are not VM evidence).
+- Implemented a fresh-build workflow plus 2048 MiB baseline and 1024 MiB extended VM checks. Plan: five native desktop service restarts; 61 samples across at least ten minutes; real native installer review/rejection/copy of actual GPT; real reboot with changed kernel boot ID; security replay and normal poweroff/fsck; separate boot of GUI-produced copy. No results claimed yet.
+- Source audit identified a relative-source resolution hazard in the private-cwd worker. Missing bind/move paths now fail before cwd changes; only recognized pseudo-filesystem labels may remain unresolved. Added negative missing-source and positive caller-relative inode controls. No kernel protection or target setting changed.
+- Security audit will retain exact-stock uncertainty, deployed-root integrity, ephemeral/developer keys, confinement, X11, userdata/update/recovery/package maintenance and physical qualification gaps. Android evaluation is read-only config/device/tool availability; no runtime start or BinderFS mount. All work uses existing local Python/Git and free public CI; no system installs on the ThinkPad, physical writes or spending.
+
 ## Build 013 implementation and verification
 
 - Baseline c9872fe; replayed local validate.py (10 tests), qualification (6 tests), round1 (3 passes, Linux-only collector trap skipped on Windows). Baseline CI results remain historical until rerun.

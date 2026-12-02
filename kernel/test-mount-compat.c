@@ -66,6 +66,20 @@ int main(void) {
         errno = 0; file = open(link, O_RDONLY | O_CLOEXEC);
         CHECK(file < 0 && errno == EACCES);
         CHECK(umount(link) == 0);
+        /* Relative-source regression: a missing source must not be found
+         * under the worker's target cwd. Existing sources stay caller-relative. */
+        int old_cwd = open(".", O_PATH | O_CLOEXEC);
+        CHECK(old_cwd >= 0 && chdir(path) == 0);
+        CHECK(mkdir("anchor-target", 0700) == 0);
+        CHECK(mkdir("anchor-target/missing-source", 0700) == 0);
+        errno = 0;
+        CHECK(jr_mount_nofollow("missing-source", "anchor-target", NULL, MS_BIND, NULL) < 0 && errno == ENOENT);
+        CHECK(jr_mount_nofollow("victim", "anchor-target", NULL, MS_BIND, NULL) == 0);
+        struct stat anchored, original;
+        CHECK(stat("anchor-target", &anchored) == 0 && stat("victim", &original) == 0);
+        CHECK(anchored.st_ino == original.st_ino && anchored.st_dev == original.st_dev);
+        CHECK(umount("anchor-target") == 0);
+        CHECK(fchdir(old_cwd) == 0); close(old_cwd);
         puts("JR_SECURE_MOUNT_REGRESSION_PASSED");
         return 0;
 }

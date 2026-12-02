@@ -94,6 +94,22 @@ static int jr_mount_pinned(const char *source, int target_fd, const char *type,
                 if (source_fd >= 0) {
                         snprintf(source_path, sizeof(source_path), "/proc/self/fd/%d", source_fd);
                         source = source_path;
+                } else {
+                        /* Never reinterpret a missing relative path beneath
+                         * the target cwd. Only known pseudo-filesystem labels
+                         * may remain unresolved strings; no path fallback. */
+                        static const char *const pseudo[] = {
+                                "proc", "sysfs", "devtmpfs", "tmpfs", "ramfs", "securityfs",
+                                "selinuxfs", "bpf", "debugfs", "tracefs", "configfs", "cgroup",
+                                "cgroup2", "mqueue", "hugetlbfs", "pstore", "efivarfs",
+                                "fusectl", "binfmt_misc",
+                        };
+                        int allowed = 0;
+                        if (!(flags & (MS_BIND | MS_MOVE)) && type &&
+                            (strcmp(source, "none") == 0 || strcmp(source, type) == 0))
+                                for (unsigned int i = 0; i < sizeof(pseudo)/sizeof(pseudo[0]); i++)
+                                        if (strcmp(type, pseudo[i]) == 0) allowed = 1;
+                        if (!allowed) return -1;
                 }
         }
         if (pipe2(error_pipe, O_CLOEXEC) < 0) {
