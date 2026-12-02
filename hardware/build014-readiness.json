@@ -1,0 +1,48 @@
+{
+  "target": "Lenovo Chromebook 100e Gen 5 MTK / Skywalker / Obiwan Rev 3",
+  "review_scope": "External USB image release",
+  "checks": {
+    "exact_sku_and_revision": {
+      "status": "pending",
+      "evidence": null
+    },
+    "fit_configuration_and_overlays": {
+      "status": "pending",
+      "evidence": "hardware/build014-evidence/dt-validation.json",
+      "reason": "Fresh source-compiled overlays, merged DT, UFS binding/isolation, offline FIT signature and GPT startup passed. QEMU bypasses firmware FIT execution; target firmware acceptance and physical use remain unverified."
+    },
+    "kernel_security_and_sources": {
+      "status": "pending",
+      "evidence": "hardware/build014-evidence/release-qualification.json",
+      "reason": "Fresh matching configs/kernel and runtime controls/desktop/reboot passed. Exact stock policy, production trust/root integrity/update/confinement and physical enforcement remain unqualified."
+    },
+    "existing_firmware_key_policy": {
+      "status": "pending",
+      "evidence": null,
+      "reason": "Recent reset supersedes historical settings/photos. Reported current normal firmware and devsw_boot=0; USB/signed-only flags inaccessible and FWMP unavailable. Effective acceptance unresolved."
+    },
+    "internal_storage_isolation": {
+      "status": "pending",
+      "evidence": "hardware/build014-evidence/storage-mapping.json",
+      "reason": "Reported UFS at 112b0000, ufshcd-mtk, mediatek,mt8183-ufshci matches disabled node in compiled candidate report. Physical and early-stage isolation remain unverified."
+    },
+    "target_hardware_diagnostics": {
+      "status": "pending",
+      "evidence": null
+    }
+  },
+  "release": "Build 014 bounded virtual qualification passed; physical image withheld",
+  "handoff": "docs/build011-hardware-handoff.md",
+  "pause": "No target action requested. Current reset-device firmware acceptance and physical/early isolation remain unknown.",
+  "virtual_verification": {
+    "source": "5708258ad34f7488331b502448cbe2eb53de3241",
+    "evidence": "hardware/build014-evidence/verification.json",
+    "baseline_native_desktop": true,
+    "extended_restart_reboot_shutdown": true,
+    "bounded_stability_seconds": 657.0482839169999,
+    "gui_copy_and_copy_boot": true,
+    "deployed_full_installer_qualified": false,
+    "android_started": false,
+    "physical_qualification": false
+  }
+}

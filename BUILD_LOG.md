@@ -1,6 +1,16 @@
 # Build log
 
-## Build 014 qualification in progress
+## Build 014 qualification
+
+Final verification on 2026-12-02 UTC: source 5708258ad34f7488331b502448cbe2eb53de3241 passed run 46849338375 / job 143349680699. Fresh compiler-cache namespace missed; pinned source rebuilt kernel 6.6.141-jr013+ and matching systemd libraries. Both resolved configs byte-match Build 013. New Image SHA-256 d7512f1a028dae06f813e4c2042d3ef156c25d079f1efd27d3734df6f41ae8be differs with fresh signing material; no prior Image/module/private-key artifact reuse.
+
+- Actual 2 GiB VM passed mount/security/native desktop checks, including missing-relative-source rejection and valid caller-relative-bind control. Fresh overlays/UFS/FIT/GPT and same-kernel GPT startup passed. Actual 1 GiB VM passed five service restarts, 61 samples/657.048 seconds, stable desktop PID, real reboot with changed boot IDs, security replay/native window, normal shutdown and read-only e2fsck (five passes, no repairs). No failed units after reboot or panic/Oops/OOM/failed-start messages in saved successful boot logs. Bounded virtual scope only.
+- Desktop RSS min/max/first/last 29,672 KiB; guest MemAvailable minimum 805,676 KiB of MemTotal 926,464 KiB. Not whole-OS RSS or proof of long-term leak/thermal/performance behavior. Four build jobs; 15,176,960 KiB available RAM; 106,750,212 KiB disk free; cold cache 4,321 misses/110 within-build hits.
+- Deployed GUI refused the real candidate at its 64 MiB temporary limit. Standalone file-workspace GUI passed review/extension/existing-file controls and copied the real 1,679,818,752-byte candidate; SHA-256 8a05d5cdd60ae8f18a105112658a9840f2373713f2a9dc7411ce91360bd5cacd matched. Extracted copy booted to multi-user/logind with the same Image and snapshot bytes unchanged. Full deployed/physical installation and user provisioning remain unqualified.
+- Read-only Android: Binder/memfd/KVM compile support, legacy Binder nodes present, BinderFS/pids disabled, runtime/compositor tools absent, no KVM in TCG, no Android process or start. Target KVM/Mali remain unverified. Stock comparison uses supplied summary/public reference only. Production trust/root integrity/policy/userdata/update/recovery/package maintenance and firmware/early physical isolation remain open.
+- Source-matched runs 46849338120 / 46849338264 passed 79 Python tests per architecture, separate browser previews, byte-identical rootfs repeats and generic native desktop. Preserved Build 005 archive unchanged. Artifact 15591992709 SHA-256 254bcd5db589ffce962b4740ffc43c0d35bccf39a6e2f92b211fcc1b0ea2dfc0 retained as reports/configs/serial logs. Prerelease build-014-review has 33 metadata/config/hash assets; no boot binary/private key. No physical settings/storage writes, purchases or billing-limit changes; Android off; budget $0; no Stable.
+
+Implementation history below records earlier pending states, superseded by these verified results.
 
 - Baseline 82174bf; replayed local qualification tests (6 passes) and round1 checks (3 passes, Linux-only collector trap skipped on Windows). New report-gating tests pass locally (4 tests; fixtures are not VM evidence).
 - Implemented a fresh-build workflow plus 2048 MiB baseline and 1024 MiB extended VM checks. Plan: five native desktop service restarts; 61 samples across at least ten minutes; real native installer review/rejection/copy of actual GPT; real reboot with changed kernel boot ID; security replay and normal poweroff/fsck; separate boot of GUI-produced copy. No results claimed yet.

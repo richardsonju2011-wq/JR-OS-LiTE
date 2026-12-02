@@ -1,6 +1,10 @@
 # Build 014 release qualification
 
-Baseline: 82174bf. Results are pending until the new CI run completes.
+Baseline: 82174bf. Virtual qualification passed at
+`5708258ad34f7488331b502448cbe2eb53de3241` in
+[run 46849338375](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46849338375).
+Physical release remains unqualified. This is a fresh CI reproduction, not an
+independent human security certification or vulnerability/penetration assessment.
 The kernel/source/configuration and Debian snapshot inputs remain pinned as in
 Build 013. Kernel component version stays 6.6.141-jr013+ to reproduce that kernel;
 fresh signing keys mean the resulting Image is not expected to be byte-identical.
@@ -21,8 +25,42 @@ The lifecycle audit also replaces systemctl start --wait in the session script:
 that option waits for the app service to terminate, so a service restart can
 trigger session cleanup. Openbox now owns session lifetime; JR service restarts
 do not intentionally log the user out. Candidate copies stage the current session
-script and user unit. Unit fixtures test lifetime/cleanup; real VM restarts must
-still prove the full integration. The original rootfs archive remains unchanged.
+script and user unit. Unit fixtures passed, and five actual VM service restarts
+verified the integration at 5708258. The original rootfs archive remains unchanged.
+
+## Observed results
+
+| Check | Verified outcome |
+| --- | --- |
+| Fresh source build | No compiler-cache restore; pinned kernel rebuilt with fresh keys. Both resolved configs exactly match Build 013. |
+| Baseline VM | Actual compiled Image reached graphical.target/logind/native JR window; mount/signature/LoadPin/symlink/dmesg controls passed. |
+| Extended VM | 1024 MiB configured RAM, five explicit desktop restarts, 61 samples over 657.05 seconds, no unplanned desktop PID change. |
+| Desktop memory | RSS 29,672 KiB throughout; guest MemAvailable minimum 805,676 KiB of MemTotal 926,464 KiB. Not total OS RSS or a leak-free guarantee. |
+| Reboot/shutdown | Different kernel boot IDs, repeated controls/native window after reboot, normal poweroff and clean read-only e2fsck. No failed units after reboot. |
+| Native installer | Review, bad-extension and existing-destination rejection passed. Deployed 64 MiB limit rejected the real candidate without output. |
+| Standalone installer | Real 1,679,818,752-byte candidate copied through GUI; SHA-256/GPT matched; copy reached multi-user/logind in another VM. No user-provisioning or physical-install test. |
+| DT/UFS/FIT/GPT | Fresh keyboard/audio/final DT checks passed for supplied SKU 0x20003 / FW_CONFIG 0x42400000; UFS 112b0000 disabled offline; developer-key signature and GPT startup passed. |
+| Existing regressions | 79 Python tests per architecture, separate browser previews, repeated-rootfs byte match and generic-kernel native desktop passed. |
+
+This idle observation follows five restarts. It does not cover long-duration
+leaks, heavy workloads, suspend/resume, thermals or target power. No panic/Oops/
+OOM/failed-service-start messages were found in the saved successful boot logs;
+full service/hardware qualification is not inferred from that scan. The copied
+image boots using the actual kernel directly and virtual DT. QEMU does not
+execute the FIT through Depthcharge or test the real MT8189 board.
+
+Build resources: four jobs, 15,176,960 KiB available RAM, 106,750,212 KiB free disk;
+cold cache 4,321 misses and 110 within-build hits. Image SHA-256:
+`d7512f1a028dae06f813e4c2042d3ef156c25d079f1efd27d3734df6f41ae8be`.
+The preserved rootfs archive is unchanged. Fresh keys and generated disk
+identities prevent a byte-identical complete image claim.
+
+Evidence: [consolidated JSON](../hardware/build014-evidence/release-qualification.json),
+[raw samples/reboot state](../hardware/build014-evidence/extended-guest.json),
+[provenance](../hardware/build014-evidence/verification.json),
+[reports prerelease](https://github.com/richardsonju2011-wq/JR-OS-LiTE/releases/tag/build-014-review).
+Source-matched component/rootfs runs: 46849338120 and 46849338264. Browser previews,
+native widgets, virtual OS boots and physical hardware remain separate scopes.
 
 ## Test plan and scope
 
@@ -71,6 +109,24 @@ References: [ChromeOS security architecture](https://new.chromium.org/chromium-o
 [verified-boot design](https://new.chromium.org/chromium-os/chromiumos-design-docs/verified-boot/).
 These describe the architecture; they do not establish this unit's current policy.
 
+## Stock comparison and remaining security differences
+
+| Property | Supplied stock observation / architecture | JR observation and qualification limit |
+| --- | --- | --- |
+| LSMs | User summary: capability, landlock, yama, loadpin, safesetid, chromiumos, selinux, bpf; full policy not obtained. | VM exposes those plus lockdown. Names alone do not prove reviewed confinement; compiled AppArmor is not the active major LSM. |
+| Kernel logs | dmesg_restrict=1 reported. | Unprivileged reads rejected in actual VM tests. |
+| Modules | modules_disabled=0 reported; signature enforcement unreadable. | Signed probe loads/unloads, unsigned probe rejected. Stock signature/key equivalence unknown. |
+| Lockdown | Stock value unreadable. | VM reports none [integrity] confidentiality. Do not infer stock was weaker. |
+| CFI/LTO/RANDSTRUCT | Exact stock config unavailable. | Disabled in the public reference/JR resolved config; no exact stock equivalence claim. |
+| Root trust | ChromeOS architecture includes verified boot; complete current unit chain/flags not qualified. Reported root mount was rw. | Writable ext4, developer-key FIT checks and ephemeral module keys do not recreate a reviewed OEM/verified-root/update chain. |
+| User/session protection | Full stock policy/userdata/recovery state not obtained. | X11/Openbox and unreviewed confinement/encryption/update/recovery remain deployment gaps. Test autologin is VM-only. |
+| Firmware | Post-reset normal firmware/devsw_boot=0 reported; USB/signed-only/FWMP inaccessible. | Acceptance unknown; historical flags/photos are not substituted. No probing retry. |
+
+Stock provenance is the supplied round-1 summary, not a new direct hardware
+session. Reconstructed public fragments are not the exact stock config. Compiled
+integrity/encryption options are distinct from deployed protection. No security
+score, full source vulnerability audit or stock-equivalence certification is made.
+
 ## Android prerequisites only
 
 The VM records Binder/memfd/KVM/cgroup/namespace/seccomp config, device presence,
@@ -82,6 +138,12 @@ not prove container isolation or complete Waydroid readiness.
 
 References: [crosvm host requirements](https://www.crosvm.dev/book/running_crosvm/requirements.html),
 [Waydroid kernel prerequisites](https://docs.waydro.id/debugging/getting-essential-information).
+
+Observed: KVM, memfd, Binder IPC, namespaces and seccomp compile support; three
+legacy Binder devices present. BinderFS and cgroup pids disabled. No crosvm,
+Waydroid, LXC, Weston or Sway tools found; session is X11. No KVM device in TCG,
+and no Android process active during stability/reboot checks. Prepared guests,
+compositor/container support and actual target KVM/Mali remain unqualified.
 
 ## Reproduction
 

@@ -1,0 +1,903 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000] Linux version 6.6.141-jr013+ (jr@ci) (Debian clang version 19.1.7 (3+b1), Debian LLD 19.1.7) #1 SMP PREEMPT 2026-12-01 00:00:00 UTC
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] cma: Reserved 16 MiB at 0x00000000bc800000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 31 pages/cpu s86504 r8192 d32280 u126976
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: Hardware dirty bit management
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/vda rw console=ttyAMA0 systemd.journald.forward_to_console=1
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 516096
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x00000000b8600000-0x00000000bc600000] (64MB)
+[    0.000000] Memory: 1937080K/2097152K available (15872K kernel code, 2960K rwdata, 12492K rodata, 1600K init, 621K bss, 143688K reserved, 16384K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 50713 entries in 199 pages
+[    0.000000] ftrace: allocated 199 pages with 5 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: 	Offload RCU callbacks from CPUs: 0-1.
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000061] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.003997] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.010447] Console: colour dummy device 80x25
+[    0.011833] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=1000000)
+[    0.012560] pid_max: default: 32768 minimum: 301
+[    0.014328] LSM: initializing lsm=capability,landlock,lockdown,yama,loadpin,safesetid,chromiumos,selinux,bpf,integrity
+[    0.015120] landlock: Up and running.
+[    0.015153] Kernel is locked down from Kernel configuration; see man kernel_lockdown.7
+[    0.015180] Yama: becoming mindful.
+[    0.015387] LoadPin: ready to pin (currently enforcing)
+[    0.015525] Chromium OS LSM: enabled
+[    0.015541] SELinux:  Initializing.
+[    0.016122] LSM support for eBPF active
+[    0.017680] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.017746] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.046626] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.057806] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.058632] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.058915] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.060624] rcu: Hierarchical SRCU implementation.
+[    0.060665] rcu: 	Max phase no-delay instances is 400.
+[    0.069216] smp: Bringing up secondary CPUs ...
+[    0.076613] Detected PIPT I-cache on CPU1
+[    0.078606] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.082129] smp: Brought up 1 node, 2 CPUs
+[    0.082177] SMP: Total of 2 processors activated.
+[    0.082235] CPU features: detected: Branch Target Identification
+[    0.082261] CPU features: detected: 32-bit EL0 Support
+[    0.082298] CPU features: detected: 32-bit EL1 Support
+[    0.082309] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.082327] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.082362] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.082390] CPU features: detected: Common not Private translations
+[    0.082398] CPU features: detected: CRC32 instructions
+[    0.082404] CPU features: detected: Data independent timing control (DIT)
+[    0.082412] CPU features: detected: E0PD
+[    0.082418] CPU features: detected: Enhanced Counter Virtualization
+[    0.082424] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.082430] CPU features: detected: Enhanced Privileged Access Never
+[    0.082437] CPU features: detected: Enhanced Virtualization Traps
+[    0.082443] CPU features: detected: Fine Grained Traps
+[    0.082449] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.082455] CPU features: detected: LSE atomic instructions
+[    0.082462] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.082742] CPU features: detected: Privileged Access Never
+[    0.082759] CPU features: detected: RAS Extension Support
+[    0.082766] CPU features: detected: Random Number Generator
+[    0.082772] CPU features: detected: Speculation barrier (SB)
+[    0.082781] CPU features: detected: Stage-2 Force Write-Back
+[    0.082787] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.082794] CPU features: detected: TLB range maintenance instructions
+[    0.082805] CPU features: detected: WFx with timeout
+[    0.082844] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.082851] CPU features: detected: Scalable Vector Extension
+[    0.099994] SVE: maximum available vector length 256 bytes per vector
+[    0.101750] SVE: default vector length 64 bytes per vector
+[    0.102060] CPU: All CPU(s) started at EL1
+[    0.102401] alternatives: applying system-wide alternatives
+[    0.156356] devtmpfs: initialized
+[    0.174035] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.174590] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.179610] pinctrl core: initialized pinctrl subsystem
+[    0.192880] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.209544] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.210610] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.211503] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.211835] audit: initializing netlink subsys (disabled)
+[    0.214332] audit: type=2000 audit(0.166:1): state=initialized audit_enabled=0 res=1
+[    0.218779] thermal_sys: Registered thermal governor 'step_wise'
+[    0.218871] thermal_sys: Registered thermal governor 'user_space'
+[    0.218910] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.222193] cpuidle: using governor ladder
+[    0.222413] cpuidle: using governor menu
+[    0.223804] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.224734] ASID allocator initialised with 65536 entries
+[    0.227504] Serial: AMBA PL011 UART driver
+[    0.268196] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.270690] printk: console [ttyAMA0] enabled
+[    0.308125] Modules: 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.308479] Modules: 0 pages in range for non-PLT usage
+[    0.308507] Modules: 515840 pages in range for PLT usage
+[    0.321700] cryptd: max_cpu_qlen set to 1000
+[    0.329920] iommu: Default domain type: Translated
+[    0.330384] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.333005] SCSI subsystem initialized
+[    0.334292] usbcore: registered new interface driver usbfs
+[    0.334917] usbcore: registered new interface driver hub
+[    0.335214] usbcore: registered new device driver usb
+[    0.336117] mc: Linux media interface: v0.10
+[    0.336461] videodev: Linux video capture interface: v2.00
+[    0.338225] scmi_core: SCMI protocol bus registered
+[    0.345873] Advanced Linux Sound Architecture Driver Initialized.
+[    0.357910] vgaarb: loaded
+[    0.361486] clocksource: Switched to clocksource arch_sys_counter
+[    0.367033] VFS: Disk quotas dquot_6.6.0
+[    0.367416] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.452218] NET: Registered PF_INET protocol family
+[    0.457638] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.470240] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.471101] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.471557] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.472862] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.473626] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.476559] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.477201] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.479299] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.480323] PCI: CLS 0 bytes, default 64
+[    0.483290] kvm [1]: HYP mode not available
+[    0.495395] Initialise system trusted keyrings
+[    0.503833] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    0.512588] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.551980] Key type asymmetric registered
+[    0.552315] Asymmetric key parser 'x509' registered
+[    0.553329] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    0.555402] io scheduler mq-deadline registered
+[    0.555600] io scheduler kyber registered
+[    0.556034] io scheduler bfq registered
+[    0.566438] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.568614] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.569660] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.570086] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.571084] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.572230] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.574646] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.575203] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.575437] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.575596] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.575731] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.577241] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
+[    0.581510] pci 0000:00:01.0: [1af4:1050] type 00 class 0x038000
+[    0.582057] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.582288] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.583217] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000
+[    0.583488] pci 0000:00:02.0: BAR 0 [io  0x0000-0x007f]
+[    0.583622] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.583761] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.586687] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    0.587264] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    0.587519] pci 0000:00:01.0: BAR 1 [mem 0x10000000-0x10000fff]: assigned
+[    0.587679] pci 0000:00:02.0: BAR 1 [mem 0x10001000-0x10001fff]: assigned
+[    0.587827] pci 0000:00:02.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    0.622477] pci 0000:00:01.0: attach allowed to drvr virtio-pci [internal device]
+[    0.628052] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    0.631734] pci 0000:00:02.0: attach allowed to drvr virtio-pci [internal device]
+[    0.634564] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[    0.640602] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.666835] usbcore: registered new interface driver udl
+[    0.669707] [drm] pci: virtio-gpu-pci detected at 0000:00:01.0
+[    0.670624] [drm] features: -virgl +edid -resource_blob -host_visible
+[    0.670744] [drm] features: -context_init
+[    0.679856] [drm] number of scanouts: 1
+[    0.680535] [drm] number of cap sets: 0
+[    0.693773] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:01.0 on minor 0
+[    0.728513] loop: module loaded
+[    0.729562] virtio_blk virtio1: 2/0/0 default/read/poll queues
+[    0.735541] virtio_blk virtio1: [vda] 3145728 512-byte logical blocks (1.61 GB/1.50 GiB)
+[    0.749407] lkdtm: No crash points registered, enable through debugfs
+[    0.766011] PPP generic driver version 2.4.2
+[    0.767682] PPP MPPE Compression module registered
+[    0.772680] usbcore: registered new interface driver cdc_acm
+[    0.772862] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    0.774227] usbcore: registered new interface driver uas
+[    0.774683] usbcore: registered new interface driver usb-storage
+[    0.776766] i2c_dev: i2c /dev entries driver
+[    0.783094] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    0.784570] device-mapper: verity-chromeos: dm-verity-chromeos registered
+[    0.787608] sdhci: Secure Digital Host Controller Interface driver
+[    0.787795] sdhci: Copyright(c) Pierre Ossman
+[    0.788620] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.791537] hid: raw HID events driver (C) Jiri Kosina
+[    0.793569] usbcore: registered new interface driver usbhid
+[    0.793750] usbhid: USB HID core driver
+[    0.794275] SPI driver spi_hid_of_ilitek has no spi_device_id for ilitek,ili79900a
+[    0.807608] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    0.824574] GACT probability NOT on
+[    0.827298] xt_time: kernel timezone is -0000
+[    0.910292] Initializing XFRM netlink socket
+[    0.911321] NET: Registered PF_INET6 protocol family
+[    0.921090] Segment Routing with IPv6
+[    0.921474] In-situ OAM (IOAM) with IPv6
+[    0.923032] NET: Registered PF_PACKET protocol family
+[    0.923301] NET: Registered PF_KEY protocol family
+[    0.924555] NET: Registered PF_VSOCK protocol family
+[    0.953259] registered taskstats version 1
+[    0.955525] Loading compiled-in X.509 certificates
+[    0.988133] Loaded X.509 cert 'Build time autogenerated kernel key: 51fb47b9a823d8b6e340bad508553f58b5cd834a'
+[    1.009682] Key type .fscrypt registered
+[    1.010033] Key type fscrypt-provisioning registered
+[    1.012618] Key type encrypted registered
+[    1.026192] clk: Disabling unused clocks
+[    1.027094] ALSA device list:
+[    1.027286]   No soundcards found.
+[    1.031654] uart-pl011 9000000.pl011: no DMA platform data
+[    1.101686] EXT4-fs (vda): mounted filesystem e02f6b4f-c2eb-4ddf-a5db-8eeade2fe1f2 r/w with ordered data mode. Quota mode: none.
+[    1.104065] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    1.107142] devtmpfs: mounted
+[    1.167612] Freeing unused kernel memory: 1600K
+[    1.171737] Run /sbin/init as init process
+SELinux:  Could not open policy file <= /etc/selinux/default/policy/policy.34:  No such file or directory
+[    1.508126] systemd[1]: System time advanced to built-in epoch: Mon 2026-04-13 19:38:05 UTC
+[    1.546676] systemd[1]: Failed to find module 'autofs4'
+[!p]104[?7h[    1.653085] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    1.654249] systemd[1]: Detected virtualization qemu.
+[    1.654691] systemd[1]: Detected architecture arm64.
+
+[0;1;39mWelcome to [0m[1mDebian GNU/Linux 13 (trixie)[0m[0;1;39m![0m
+
+[    1.675833] systemd[1]: Initializing machine ID from D-Bus machine ID.
+[    1.829859] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[    3.676681] systemd[1]: Queued start job for default target graphical.target.
+[    3.721151] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[    3.732602] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[    3.739446] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[    3.745240] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[    3.749913] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[    3.753102] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[    3.756059] systemd[1]: Starting of proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point unsupported.
+[[0;1;38:5:185mUNSUPP[0m] Starting of [0;1;39mproc-sys-fs-binfmt_mis…[0mSystem Automount Point unsupported.
+[    3.758795] systemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
+         Expecting device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0...
+[    3.761034] systemd[1]: Reached target paths.target - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[    3.762761] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[    3.764395] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[    3.766096] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[    3.783526] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[    3.788714] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[    3.793548] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[    3.797608] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[    3.800204] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.801044] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.804039] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[    3.808113] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[    3.813154] systemd[1]: dev-hugepages.mount - Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[    3.815616] systemd[1]: dev-mqueue.mount - POSIX Message Queue File System skipped, unmet condition check ConditionPathExists=/proc/sys/fs/mqueue
+[    3.848570] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+[    3.874869] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+[    3.921502] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+[    3.957472] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+[    3.977634] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/6.6.141-jr013+/modules.devname
+[    4.047470] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+[    4.116257] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[    4.203805] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+[    4.301200] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+[    4.321322] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.531459] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    4.618593] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+[    4.629599] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.690571] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[    4.753620] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[    4.772140] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.836119] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+[    4.913452] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[    5.212540] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[    5.243736] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[    5.310424] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[    5.338803] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[    5.388677] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    5.427104] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[    5.514383] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    5.531445] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[    5.571660] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    5.589666] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[    5.629743] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    5.649656] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[    5.694693] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[    5.729750] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[    5.763194] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[    5.818850] systemd[1]: sys-fs-fuse-connections.mount - FUSE Control File System skipped, unmet condition check ConditionPathExists=/sys/fs/fuse/connections
+[    5.861519] systemd-journald[96]: Collecting audit messages is disabled.
+[    5.865240] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[    5.882100] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    5.891184] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    5.937210] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[    5.997268] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[    6.004436] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.046715] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[    6.153667] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[    6.374181] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[    6.638394] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[    6.760689] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[    6.882148] systemd[1]: Started systemd-journald.service - Journal Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[    6.908896] systemd[1]: Finished systemd-sysusers.service - Create System Users.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[    7.130010] systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[    7.174354] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    7.444668] systemd-journald[96]: Received client request to flush runtime journal.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[    7.412665] systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[    7.652247] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[    7.671657] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[    7.678885] systemd[1]: Reached target local-fs.target - Local File Systems.
+[    7.703430] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+[    7.716252] systemd[1]: systemd-binfmt.service - Set Up Additional Binary Formats skipped, unmet condition check ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+[    7.738397] systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[    7.808999] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[    8.192317] systemd-tmpfiles[161]: [0;1;39m/usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.[0m
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+[    8.622426] systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+[    8.668369] systemd[1]: Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+[    8.678755] systemd[1]: systemd-firstboot.service - First Boot Wizard skipped, unmet condition check ConditionFirstBoot=yes
+[    8.691871] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[    8.717727] systemd-udevd[162]: Using default interface naming scheme 'v257'.
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[    8.731007] systemd[1]: Starting systemd-journal-catalog-update.service - Rebuild Journal Catalog...
+[    8.753935] systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[    9.221972] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[    9.683323] systemd[1]: Finished systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[   10.149532] systemd[1]: Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[   10.200529] systemd[1]: Starting systemd-update-done.service - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[   10.841674] systemd[1]: Finished systemd-update-done.service - Update is Completed.
+[   11.311115] platform gpio-keys: deferred probe pending
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0.
+[   11.678363] systemd[1]: Found device dev-ttyAMA0.device - /dev/ttyAMA0.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[   11.871763] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[   11.907809] systemd[1]: Reached target sysinit.target - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[   11.926900] systemd[1]: Started apt-daily.timer - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[   11.939255] systemd[1]: Started apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[   11.953513] systemd[1]: Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[   11.982334] systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mjr-kernel-test.timer[0m - Schedule VM-only kernel qualification.
+[   12.012970] systemd[1]: Started jr-kernel-test.timer - Schedule VM-only kernel qualification.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[   12.029224] systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[   12.042622] systemd[1]: Reached target timers.target - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[   12.053967] systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[   12.069743] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[   12.093684] systemd[1]: Reached target sockets.target - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[   12.101007] systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-uki
+[   12.121831] systemd[1]: Reached target basic.target - Basic System.
+[   12.143606] systemd[1]: [0;1;39mSystem is tainted: unmerged-bin[0m
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[   12.224429] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+[   12.250585] systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+[   12.577291] systemd[1]: Starting systemd-logind.service - User Login Management...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[   12.596431] systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-uki
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[   12.718941] systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[   14.038517] systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[   14.053851] systemd[1]: Started dbus.service - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[   14.458617] systemd[1]: Started getty@tty1.service - Getty on tty1.
+[   14.595022] systemd[1]: Starting lightdm.service - Light Display Manager...
+         Starting [0;1;39mlightdm.service[0m - Light Display Manager...
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0.
+[   14.719623] systemd[1]: Started serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[   14.760469] systemd[1]: Reached target getty.target - Login Prompts.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+[   16.399701] systemd[1]: Listening on systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[   16.491404] dbus-daemon[197]: [system] Activating via systemd: service name='org.freedesktop.login1' unit='dbus-org.freedesktop.login1.service' requested by ':1.1' (uid=0 pid=217 comm="/usr/sbin/lightdm" label="kernel")
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   16.515837] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   16.672358] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   16.678539] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   16.702270] systemd-logind[198]: New seat seat0.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[   16.815968] systemd[1]: Started systemd-logind.service - User Login Management.
+[   16.824758] systemd[1]: Reached target multi-user.target - Multi-User System.
+[   16.837777] dbus-daemon[197]: [system] Successfully activated service 'org.freedesktop.login1'
+[   16.897293] lightdm[217]: [0;1;38:5:185mError getting user list from org.freedesktop.Accounts: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Accounts was not provided by any .service files[0m
+[[0;32m  OK  [0m] Started [0;1;39mlightdm.service[0m - Light Display Manager.
+[   17.006570] systemd[1]: Started lightdm.service - Light Display Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+[   17.040829] systemd[1]: Reached target graphical.target - Graphical Interface.
+[!p]104[?7h[   17.067892] systemd[1]: Startup finished in 1.334s (kernel) + 15.728s (userspace) = 17.063s.
+[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n[   18.737636] Xorg[250]: memfd_create() called without MFD_EXEC or MFD_NOEXEC_SEAL set
+
+Debian GNU/Linux 13 localhost ttyAMA0
+
+localhost login: [   21.094897] lightdm[270]: pam_succeed_if(lightdm-autologin:auth): requirement "shell notin /sbin/nologin:/usr/sbin/nologin:/bin/false:/usr/bin/false" was met by user "jr-test"
+[   21.172659] lightdm[270]: [0;1;38:5:185mError getting user list from org.freedesktop.Accounts: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Accounts was not provided by any .service files[0m
+[   21.224254] lightdm[270]: [0;1;31mpam_env(lightdm-autologin:session): Unable to open env file: /etc/default/locale[0m
+[   21.236303] lightdm[270]: pam_unix(lightdm-autologin:session): session opened for user jr-test(uid=1000) by jr-test(uid=0)
+[   21.338013] systemd[1]: Starting jr-kernel-test.service - Test kernel security after the graphical target is active...
+JR_KERNEL_RELEASE=6.6.141-jr013+
+[   21.606959] systemd-logind[198]: New session 1 of user jr-test.
+[   21.703651] systemd[1]: Created slice user-1000.slice - User Slice of UID 1000.
+[   21.731991] systemd[1]: Starting user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+JR_GRAPHICAL_TARGET_ACTIVE
+JR_ACTIVE_LSMS=capability,landlock,lockdown,yama,loadpin,safesetid,chromiumos,selinux,bpf[   22.004311] systemd[1]: Finished user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[   22.060957] systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+[   22.295662] (systemd)[293]: pam_unix(systemd-user:session): session opened for user jr-test(uid=1000) by jr-test(uid=0)
+[   22.363317] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-regression-2NzrAo/target" pid=303 cmdline="jr-test-mount-compat"
+[   22.364110] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR_SECURE_MOUNT_REGRESSION_PASSED
+[   22.427773] LoadPin: vda (254:0): writable
+[   22.428678] LoadPin: kernel-module pinned obj="/usr/lib/jr-kernel-tests/signed.ko" pid=307 cmdline="insmod /usr/lib/jr-kernel-tests/signed.ko"
+[   22.384290] systemd[1]: run-jr\x2dmount\x2dregression\x2d2NzrAo-anchor\x2dtarget.mount: Deactivated successfully.
+[   22.447169] jr_probe: loading out-of-tree module taints kernel.
+[   22.463069] JR_SIGNED_MODULE_LOADED
+[   22.411945] systemd-logind[198]: New session 2 of user jr-test.
+[   22.589477] Loading of unsigned module is rejected
+insmod: ERROR: could not insert module /usr/lib/jr-kernel-tests/unsigned.ko: Key was rejected by service
+JR_UNSIGNED_MODULE_REJECTED
+[   22.655079] LoadPin: kernel-module denied obj="/run/jr-signed.ko" pid=313 cmdline="insmod /run/jr-signed.ko"
+insmod: ERROR: could not insert module /run/jr-signed.ko: Operation not permitted
+JR_LOADPIN_OTHER_FILESYSTEM_REJECTED
+[   22.632715] systemd[293]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+JR_ORDINARY_MOUNT_CONTROL_PASSED
+[   22.820462] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-target" pid=322 cmdline="jr-mount-probe /run/jr-mount-link"
+[   22.821274] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR mount(2) probe: Too many levels of symbolic links
+JR_CHROMIUMOS_SYMLINK_MOUNT_REJECTED
+[   22.868990] runuser[323]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   22.886731] runuser[323]: pam_unix(runuser:session): session closed for user jr-test
+[   22.965964] systemd[1]: run-jr\x2dmount\x2dtarget.mount: Deactivated successfully.
+[    1.653085] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    1.654249] systemd[1]: Detected virtualization qemu.
+[    1.654691] systemd[1]: Detected architecture arm64.
+[    1.675833] systemd[1]: Initializing machine ID from D-Bus machine ID.
+[    1.829859] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[    3.676681] systemd[1]: Queued start job for default target graphical.target.
+[    3.721151] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    3.732602] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    3.739446] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    3.745240] systemd[1]: Created slice user.slice - User and Session Slice.
+[    3.749913] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    3.753102] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    3.756059] systemd[1]: Starting of proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point unsupported.
+[    3.758795] systemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
+[    3.761034] systemd[1]: Reached target paths.target - Path Units.
+[    3.762761] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    3.764395] systemd[1]: Reached target slices.target - Slice Units.
+[    3.766096] systemd[1]: Reached target swap.target - Swaps.
+[    3.783526] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    3.788714] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    3.793548] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    3.797608] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    3.800204] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.801044] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.804039] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    3.808113] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    3.813154] systemd[1]: dev-hugepages.mount - Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[    3.815616] systemd[1]: dev-mqueue.mount - POSIX Message Queue File System skipped, unmet condition check ConditionPathExists=/proc/sys/fs/mqueue
+[    3.848570] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[    3.874869] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    3.921502] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    3.957472] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[    3.977634] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/6.6.141-jr013+/modules.devname
+[    4.047470] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    4.116257] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    4.203805] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    4.301200] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    4.321322] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.531459] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    4.618593] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    4.629599] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.690571] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    4.753620] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    4.772140] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.836119] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    4.913452] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    5.212540] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[    5.243736] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    5.310424] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    5.338803] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[    5.388677] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    5.427104] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[    5.514383] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    5.531445] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[    5.571660] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    5.589666] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    5.629743] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    5.649656] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    5.694693] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    5.729750] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    5.763194] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    5.818850] systemd[1]: sys-fs-fuse-connections.mount - FUSE Control File System skipped, unmet condition check ConditionPathExists=/sys/fs/fuse/connections
+[    5.861519] systemd-journald[96]: Collecting audit messages is disabled.
+[    5.865240] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    5.882100] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    5.891184] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    5.937210] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    5.997268] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    6.004436] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.046715] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    6.153667] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+[    6.374181] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    6.638394] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    6.760689] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    6.882148] systemd[1]: Started systemd-journald.service - Journal Service.
+[    7.444668] systemd-journald[96]: Received client request to flush runtime journal.
+[   11.308428] gpio-keys gpio-keys: using DT '/gpio-keys/poweroff' for '(null)' GPIO lookup
+[   11.308622] gpio-keys gpio-keys: No GPIO consumer (null) found
+[   11.311115] platform gpio-keys: deferred probe pending
+[   18.737636] Xorg[250]: memfd_create() called without MFD_EXEC or MFD_NOEXEC_SEAL set
+[   22.363317] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-regression-2NzrAo/target" pid=303 cmdline="jr-test-mount-compat"
+[   22.364110] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+[   22.427773] LoadPin: vda (254:0): writable
+[   22.428678] LoadPin: kernel-module pinned obj="/usr/lib/jr-kernel-tests/signed.ko" pid=307 cmdline="insmod /usr/lib/jr-kernel-tests/signed.ko"
+[   22.447169] jr_probe: loading out-of-tree module taints kernel.
+[   22.463069] JR_SIGNED_MODULE_LOADED
+[   22.589477] Loading of unsigned module is rejected
+[   22.655079] LoadPin: kernel-module denied obj="/run/jr-signed.ko" pid=313 cmdline="insmod /run/jr-signed.ko"
+[   22.820462] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-target" pid=322 cmdline="jr-mount-probe /run/jr-mount-link"
+[   22.821274] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR_KERNEL_SECURITY_READY
+[   23.160955] runuser[328]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   23.207523] systemd[293]: Queued start job for default target default.target.
+[   23.234276] systemd[293]: Created slice app.slice - User Application Slice.
+[   23.236230] systemd[293]: Reached target paths.target - Paths.
+[   23.237780] systemd[293]: Reached target timers.target - Timers.
+[   23.251414] systemd[293]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[   23.350836] runuser[328]: pam_unix(runuser:session): session closed for user jr-test
+[   23.446830] systemd[293]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[   23.453477] systemd[293]: Reached target sockets.target - Sockets.
+[   23.457607] systemd[293]: Reached target basic.target - Basic System.
+[   23.459700] systemd[293]: Reached target default.target - Main User Target.
+[   23.464012] systemd[1]: Started user@1000.service - User Manager for UID 1000.
+[   23.465682] systemd[293]: Startup finished in 884ms.
+[   23.490945] systemd[1]: Started session-1.scope - Session 1 of User jr-test.
+[   23.544382] lightdm[270]: Failed to write utmpx: No such file or directory
+[   23.745935] systemd[293]: Created slice session.slice - User Core Session Slice.
+[   23.755980] systemd[293]: Starting dbus.service - D-Bus User Message Bus...
+[   23.888855] systemd[293]: Started dbus.service - D-Bus User Message Bus.
+[   23.924547] dbus-daemon[343]: [session uid=1000 pid=343 pidfd=5] Successfully activated service 'org.freedesktop.systemd1'
+[   24.896838] systemd[293]: Starting jr-desktop.service - JR OS Lite desktop...
+[   25.045808] systemd[293]: Started jr-desktop.service - JR OS Lite desktop.
+[   25.549552] runuser[366]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   25.764945] runuser[366]: pam_unix(runuser:session): session closed for user jr-test
+[   25.968757] runuser[369]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   26.021897] runuser[369]: pam_unix(runuser:session): session closed for user jr-test
+[   28.182667] runuser[373]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   28.290817] runuser[373]: pam_unix(runuser:session): session closed for user jr-test
+[   28.449441] runuser[375]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   28.514813] runuser[375]: pam_unix(runuser:session): session closed for user jr-test
+[   30.703625] runuser[385]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   30.833465] runuser[385]: pam_unix(runuser:session): session closed for user jr-test
+[   31.022965] runuser[387]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   31.095305] runuser[387]: pam_unix(runuser:session): session closed for user jr-test
+[   33.232381] runuser[391]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   33.355841] runuser[391]: pam_unix(runuser:session): session closed for user jr-test
+[   33.459958] runuser[394]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   33.691520] runuser[394]: pam_unix(runuser:session): session closed for user jr-test
+JR_QEMU MemTotal:        1955064 kB
+JR_QEMU MemAvailable:    1832772 kB
+
+JR_DEBIAN_DESKTOP_READY
+[   33.828866] systemd-logind[198]: [0;1;39mThe system will power off now![0m
+[   33.846991] systemd-logind[198]: [0;1;39mSystem is powering down.[0m
+[[0;32m  OK  [0m] Stopped [0;1;39mjr-kernel-test.service[0m - T…ter the graphical target is active.
+[   34.026385] systemd[1]: jr-kernel-test.service: Deactivated successfully.
+[   34.036809] systemd[1]: Stopped jr-kernel-test.service - Test kernel security after the graphical target is active.
+[   34.055926] systemd[1]: jr-kernel-test.service: Consumed 2.740s CPU time.
+[   34.066614] systemd[1]: Stopping session-1.scope - Session 1 of User jr-test...
+         Stopping [0;1;39msession-1.scope[0m - Session 1 of User jr-test...
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Stopped target [0;1;39mgraphical.target[0m - Graphical Interface.
+[[0;32m  OK  [0m] Stopped target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[   34.111470] lightdm[270]: Failed to write utmpx: No such file or directory
+[[0;32m  OK  [0m] Stopped [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[   34.125607] systemd[1]: Removed slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Stopped [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Stopped [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Stopped [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Stopped [0;1;39mjr-kernel-test.timer[0m - Schedule VM-only kernel qualification.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[   34.168797] lightdm[270]: pam_unix(lightdm-autologin:session): session closed for user jr-test
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-rfkill.socket[0m - Loa…ll Switch Status /dev/rfkill Watch.
+[   34.186806] systemd[1]: Stopped target graphical.target - Graphical Interface.
+         Stopping [0;1;39mgetty@tty1.service[0m - Getty on tty1...
+[   34.212758] systemd[1]: Stopped target multi-user.target - Multi-User System.
+         Stopping [0;1;39mlightdm.service[0m - Light Display Manager...
+         Stopping [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0...
+[   34.227784] systemd[1]: Stopped target getty.target - Login Prompts.
+         Stopping [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[   34.259466] python3[364]: X connection to :0 broken (explicit kill or server shutdown).
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udev-load-credenti…[0m- Load udev Rules from Credentials.
+[   34.269977] systemd[1]: Stopped target timers.target - Timer Units.
+[   34.287720] systemd[1]: apt-daily-upgrade.timer: Deactivated successfully.
+[   34.315582] systemd[1]: Stopped apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[   34.326293] systemd[1]: apt-daily.timer: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[   34.344425] systemd[1]: Stopped apt-daily.timer - Daily apt download activities.
+[   34.373951] systemd[1]: dpkg-db-backup.timer: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0.
+[!p]104[?7h[   34.399005] systemd[1]: Stopped dpkg-db-backup.timer - Daily dpkg database backup timer.
+[6n[32766;32766H[6n[   34.428410] systemd[1]: fstrim.timer: Deactivated successfully.
+[   34.432919] systemd[1]: Stopped fstrim.timer - Discard unused filesystem blocks once a week.
+[   34.439618] systemd[1]: jr-kernel-test.timer: Deactivated successfully.
+[   34.443994] systemd[1]: Stopped jr-kernel-test.timer - Schedule VM-only kernel qualification.
+[   34.451872] systemd[1]: systemd-tmpfiles-clean.timer: Deactivated successfully.
+[   34.459308] systemd[1]: Stopped systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[   34.461421] systemd[1]: systemd-rfkill.socket: Deactivated successfully.
+[   34.471785] systemd[1]: Closed systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[   34.485391] systemd[1]: Stopping getty@tty1.service - Getty on tty1...
+[   34.491681] systemd[1]: Stopping lightdm.service - Light Display Manager...
+[   34.500000] systemd[1]: Stopping serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0...
+[   34.504591] systemd[1]: Stopping systemd-random-seed.service - Load/Save OS Random Seed...
+[   34.519709] systemd[1]: systemd-udev-load-credentials.service: Deactivated successfully.
+[   34.524376] systemd[1]: Stopped systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   34.545901] systemd[293]: [0;1;39mjr-desktop.service: Main process exited, code=exited, status=1/FAILURE[0m
+[   34.559820] systemd[293]: [0;1;38:5:185mjr-desktop.service: Failed with result 'exit-code'.[0m
+[   34.569635] systemd[293]: jr-desktop.service: Consumed 6.488s CPU time.
+[   34.574819] systemd[1]: getty@tty1.service: Deactivated successfully.
+[   34.584936] systemd[1]: Stopped getty@tty1.service - Getty on tty1.
+[   34.590928] systemd[1]: serial-getty@ttyAMA0.service: Deactivated successfully.
+[   34.599465] systemd[1]: Stopped serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0.
+[   34.758978] systemd[1]: systemd-random-seed.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[   34.763831] systemd[1]: Stopped systemd-random-seed.service - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Stopped [0;1;39msession-1.scope[0m - Session 1 of User jr-test.
+[   34.774668] systemd[1]: session-1.scope: Deactivated successfully.
+[   34.780413] systemd[1]: Stopped session-1.scope - Session 1 of User jr-test.
+[   34.783394] systemd[1]: session-1.scope: Consumed 5.852s CPU time.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[   34.827002] systemd[1]: Removed slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[   34.839926] systemd[1]: Removed slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+         Stopping [0;1;39muser@1000.service[0m - User Manager for UID 1000...
+[   34.866764] systemd[1]: Stopping user@1000.service - User Manager for UID 1000...
+[   34.878870] systemd[293]: Activating special unit exit.target...
+[   34.890610] systemd[293]: Stopped target default.target - Main User Target.
+[   34.922200] systemd-logind[198]: Removed session 1.
+[   34.931324] systemd[293]: Stopping dbus.service - D-Bus User Message Bus...
+[   34.944941] systemd[293]: Stopped dbus.service - D-Bus User Message Bus.
+[   34.961545] systemd[293]: Removed slice session.slice - User Core Session Slice.
+[   34.966787] systemd[293]: Stopped target basic.target - Basic System.
+[   34.974436] systemd[293]: Stopped target paths.target - Paths.
+[   34.985529] systemd[293]: Stopped target sockets.target - Sockets.
+[   34.996715] systemd[293]: Stopped target timers.target - Timers.
+[[0;32m  OK  [0m] Stopped [0;1;39mlightdm.service[0m - Light Display Manager.
+[   35.013182] systemd[293]: Closed dbus.socket - D-Bus User Message Bus Socket.
+[   35.029631] (sd-pam)[309]: pam_unix(systemd-user:session): session closed for user jr-test
+[   35.039231] systemd[293]: Removed slice app.slice - User Application Slice.
+[   35.047760] systemd[293]: app.slice: Consumed 6.618s CPU time.
+[   35.052998] systemd[293]: Reached target shutdown.target - Shutdown.
+[   35.064822] systemd[293]: Finished systemd-exit.service - Exit the Session.
+[[0;32m  OK  [0m] Stopped [0;1;39muser@1000.service[0m - User Manager for UID 1000.
+[   35.074886] systemd[293]: Reached target exit.target - Exit the Session.
+[   35.104835] systemd[1]: lightdm.service: Deactivated successfully.
+[   35.116515] systemd[1]: Stopped lightdm.service - Light Display Manager.
+[   35.118854] systemd[1]: lightdm.service: Consumed 4.833s CPU time.
+[   35.120890] systemd-logind[198]: Removed session 2.
+[   35.122874] systemd[1]: user@1000.service: Deactivated successfully.
+[   35.124819] systemd[1]: Stopped user@1000.service - User Manager for UID 1000.
+[   35.127662] systemd[1]: user@1000.service: Consumed 8.097s CPU time.
+         Stopping [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[   35.192301] systemd[1]: Stopping systemd-user-sessions.service - Permit User Sessions...
+         Stopping [0;1;39muser-runtime-dir@1000.ser…[0mRuntime Directory /run/user/1000...
+[   35.222624] systemd[1]: Stopping user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+[   35.372209] systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[   35.379534] systemd[1]: Stopped systemd-user-sessions.service - Permit User Sessions.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[   35.412911] systemd[1]: Stopped target remote-fs.target - Remote File Systems.
+[   35.441226] systemd[1]: run-user-1000.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-user-1000.mount[0m - /run/user/1000.
+[   35.443537] systemd[1]: Unmounted run-user-1000.mount - /run/user/1000.
+[   35.460947] systemd[1]: user-runtime-dir@1000.service: Deactivated successfully.
+[   35.464478] systemd[1]: Stopped user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[[0;32m  OK  [0m] Stopped [0;1;39muser-runtime-dir@1000.serv…[0mr Runtime Directory /run/user/1000.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser-1000.slice[0m - User Slice of UID 1000.
+[   35.490823] systemd[1]: Removed slice user-1000.slice - User Slice of UID 1000.
+[   35.494929] systemd[1]: user-1000.slice: Consumed 14.255s CPU time.
+         Stopping [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[   35.514576] systemd[1]: Stopping dbus.service - D-Bus System Message Bus...
+[   35.517698] systemd[1]: Stopping systemd-logind.service - User Login Management...
+         Stopping [0;1;39msystemd-logind.service[0m - User Login Management...
+[   35.532397] systemd[1]: dbus.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[   35.538554] systemd[1]: Stopped dbus.service - D-Bus System Message Bus.
+[   35.541799] systemd[1]: dbus.service: Consumed 1.080s CPU time.
+[   35.552781] systemd[1]: systemd-logind.service: Deactivated successfully.
+[   35.556853] systemd[1]: Stopped systemd-logind.service - User Login Management.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-logind.service[0m - User Login Management.
+[   35.559636] systemd[1]: systemd-logind.service: Consumed 1.335s CPU time.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[   35.609815] systemd[1]: Stopped target basic.target - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[   35.612646] systemd[1]: Stopped target paths.target - Path Units.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[   35.615051] systemd[1]: systemd-ask-password-console.path: Deactivated successfully.
+[   35.617367] systemd[1]: Stopped systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[   35.618951] systemd[1]: systemd-ask-password-wall.path: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[   35.620776] systemd[1]: Stopped systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[   35.623679] systemd[1]: Stopped target slices.target - Slice Units.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser.slice[0m - User and Session Slice.
+[   35.626459] systemd[1]: Removed slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[   35.629219] systemd[1]: user.slice: Consumed 14.255s CPU time.
+[   35.631523] systemd[1]: Stopped target sockets.target - Socket Units.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[   35.633398] systemd[1]: dbus.socket: Deactivated successfully.
+[   35.634931] systemd[1]: Closed dbus.socket - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[   35.637225] systemd[1]: systemd-hostnamed.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[   35.638929] systemd[1]: Closed systemd-hostnamed.socket - Hostname Service Socket.
+[   35.641253] systemd[1]: Stopped target sysinit.target - System Initialization.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[   35.643278] systemd[1]: systemd-sysctl.service: Deactivated successfully.
+[   35.645639] systemd[1]: Stopped systemd-sysctl.service - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[   35.647599] systemd[1]: systemd-modules-load.service: Deactivated successfully.
+[   35.649538] systemd[1]: Stopped systemd-modules-load.service - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[   35.651652] systemd[1]: systemd-update-done.service: Deactivated successfully.
+[   35.653608] systemd[1]: Stopped systemd-update-done.service - Update is Completed.
+[[0;32m  OK  [0m] Stopped [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[   35.655603] systemd[1]: ldconfig.service: Deactivated successfully.
+[   35.657619] systemd[1]: Stopped ldconfig.service - Rebuild Dynamic Linker Cache.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-journal-catalog-up….service[0m - Rebuild Journal Catalog.
+[   35.659703] systemd[1]: systemd-journal-catalog-update.service: Deactivated successfully.
+[   35.661547] systemd[1]: Stopped systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mreate System Files and Directories.
+[   35.663648] systemd[1]: systemd-tmpfiles-setup.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[   35.665560] systemd[1]: Stopped systemd-tmpfiles-setup.service - Create System Files and Directories.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[   35.667866] systemd[1]: Stopped target local-fs.target - Local File Systems.
+[   35.669910] systemd[1]: Stopped target local-fs-pre.target - Preparation for Local File Systems.
+         Unmounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+[   35.680009] systemd[1]: Unmounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Unmounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+[   35.690924] systemd[1]: Unmounting tmp.mount - Temporary Directory /tmp...
+[   35.693394] systemd[1]: systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+[   35.702399] systemd[1]: Stopped systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[   35.707540] systemd[1]: systemd-sysusers.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[   35.714369] systemd[1]: Stopped systemd-sysusers.service - Create System Users.
+[   35.719551] systemd[1]: systemd-remount-fs.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-remount-fs.service[0m…mount Root and Kernel File Systems.
+[   35.723900] systemd[1]: Stopped systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   35.730772] systemd[1]: systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+[   35.735660] systemd[1]: Stopped systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[   35.853226] systemd[1]: run-lock.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[   35.862424] systemd[1]: Unmounted run-lock.mount - Legacy Locks Directory /run/lock.
+[   35.872684] systemd[1]: tmp.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[   35.878421] systemd[1]: Unmounted tmp.mount - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[   35.896511] systemd[1]: Stopped target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mshutdown.target[0m - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
+[   35.900583] systemd[1]: Reached target shutdown.target - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
+[   35.903000] systemd[1]: Reached target umount.target - Unmount All Filesystems.
+[   35.905358] systemd[1]: Reached target final.target - Late Shutdown Services.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-poweroff.service[0m - System Power Off.
+[   35.907555] systemd[1]: systemd-poweroff.service: Deactivated successfully.
+[[0;32m  OK  [0m] Reached target [0;1;39mpoweroff.target[0m - System Power Off.
+[   35.909841] systemd[1]: Finished systemd-poweroff.service - System Power Off.
+[   35.912816] systemd[1]: Reached target poweroff.target - System Power Off.
+[   35.916440] systemd[1]: [0;1;39mShutting down.[0m
+[   36.171231] systemd-shutdown[1]: Syncing filesystems and block devices.
+[   36.186817] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[   36.247595] systemd-journald[96]: Received SIGTERM from PID 1 (systemd-shutdow).
+[   36.273861] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[   36.321711] systemd-shutdown[1]: Unmounting file systems.
+[   36.334690] (sd-umount)[425]: Unmounting '/run/credentials/systemd-journald.service'.
+[   36.343652] (sd-remount)[426]: Remounting '/' read-only with options ''.
+[   36.377438] EXT4-fs (vda): re-mounted e02f6b4f-c2eb-4ddf-a5db-8eeade2fe1f2 ro.
+[   36.390439] systemd-shutdown[1]: All filesystems unmounted.
+[   36.390776] systemd-shutdown[1]: Deactivating swaps.
+[   36.391624] systemd-shutdown[1]: All swaps deactivated.
+[   36.391855] systemd-shutdown[1]: Detaching loop devices.
+[   36.445036] systemd-shutdown[1]: All loop devices detached.
+[   36.445385] systemd-shutdown[1]: Stopping MD devices.
+[   36.447190] systemd-shutdown[1]: All MD devices stopped.
+[   36.447458] systemd-shutdown[1]: Detaching DM devices.
+[   36.449010] systemd-shutdown[1]: All DM devices detached.
+[   36.449272] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[   36.453850] systemd-shutdown[1]: Syncing filesystems and block devices.
+[   36.459240] systemd-shutdown[1]: Powering off.
+[   36.461054] reboot: Power down

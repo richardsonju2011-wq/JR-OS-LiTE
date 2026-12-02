@@ -1,6 +1,6 @@
 # Build 007 roadmap
 
-Build 014 active: execute the new independent reproduction and bounded release-qualification workflow, debug observed failures, retain native installer/memory/reboot evidence and consolidate security/Android prerequisites. Do not equate virtual success with physical readiness or Stable; firmware acceptance, early UFS isolation and production security reviews remain pending.
+Build 014 virtual qualification is verified at 5708258: fresh kernel/config reproduction, bounded memory/restart/reboot/shutdown checks and native installer file-copy/copy-boot tests. Next qualify an actual supported firmware path and early physical UFS isolation without changing settings; complete root-integrity/signing/policy/update/userdata reviews and full installer/user-provisioning design. Preserve the default 64 MiB safety limit until a reviewed deployment workflow exists. Android stays off; runtime/compositor/BinderFS/pids and actual target KVM/Mali remain prerequisites. Keep physical artifacts withheld.
 
 Build 013 virtual recovery is verified at 6113697, including native desktop, mount/security regressions, fresh DT/UFS/FIT/GPT checks and preserved-rootfs repeat tests. Next qualify firmware acceptance and actual early hardware isolation; complete production key management, root integrity and userspace confinement reviews before any approved physical trial. Retain the stricter mount helper and version-matched library overlay; integrate a reviewed package/update path before deployment. Android remains off and boot binaries withheld.
 
