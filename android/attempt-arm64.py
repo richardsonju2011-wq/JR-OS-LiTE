@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Bounded real ARM64 AOSP kernel attempt under QEMU TCG; records failure honestly."""
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -76,9 +77,9 @@ for name in ('system.img', 'vendor.img', 'userdata.img'):
         raw = guest/(name+'.raw')
         subprocess.run(['simg2img', str(path), str(raw)], check=True, timeout=180)
         path = raw
-    args.extend(['-drive', f'file={path},format=raw,if=virtio,snapshot=on'])
-args.extend(['-drive', f'file={metadata},format=raw,if=virtio,snapshot=on'])
-args.extend(['-drive', f'file={userdata},format=raw,if=virtio,snapshot=on'])
+    args.extend(['-drive', f'file={path},format=raw,if=virtio,readonly=on'])
+args.extend(['-drive', f'file={metadata},format=raw,if=virtio'])
+args.extend(['-drive', f'file={userdata},format=raw,if=virtio'])
 started = time.monotonic()
 with (out/'arm64-qemu.log').open('wb') as log:
     process = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
@@ -98,5 +99,17 @@ report = {'command':args, 'seconds':time.monotonic()-started, 'returncode':code,
           'crosvm_used':False, 'sandbox_qualified':False,
           'scope':'SDK ranchu on generic QEMU virt exploratory attempt; no framework boot assertion',
           'physical_device_access':False, 'android_autostart':False}
+inventory = json.loads((out/'arm64-guest-inventory.json').read_text())
+for name in ('kernel-ranchu', 'ramdisk.img', 'system.img', 'vendor.img'):
+    digest = hashlib.sha256()
+    with (guest/name).open('rb') as stream:
+        while block := stream.read(1024*1024): digest.update(block)
+    if digest.hexdigest() != inventory['files'][name]['sha256']:
+        raise ValueError('Supplied guest asset changed: '+name)
+report['supplied_assets_unchanged'] = True
+report['private_writable_storage'] = ['metadata-gpt.img', 'userdata-gpt.img']
+report['init_first_stage_observed'] = 'init first stage started!' in text
+report['init_second_stage_observed'] = 'init second stage started!' in text
+report['apexd_failed'] = 'apexd-failed' in text
 (out/'arm64-attempt.json').write_text(json.dumps(report, indent=2)+'\n')
 print(json.dumps(report))
