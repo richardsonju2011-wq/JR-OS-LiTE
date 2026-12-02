@@ -24,21 +24,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Prepare disposable paths and extract Tk without a host installation
+      - name: Prepare disposable paths
         run: |
           echo "JR_ANDROID_OUT=$RUNNER_TEMP/jr-android" >> "$GITHUB_ENV"
           echo "ANDROID_AVD_HOME=$RUNNER_TEMP/jr-avds" >> "$GITHUB_ENV"
-          tk_dir="$RUNNER_TEMP/jr-python-tk"
-          mkdir "$tk_dir"
-          (
-            cd "$tk_dir"
-            apt-get download python3-tk tk8.6-blt2.5
-            for archive in ./*.deb; do dpkg-deb -x "$archive" .; done
-          )
-          echo "PYTHONPATH=$tk_dir/usr/lib/python3.12:$tk_dir/usr/lib/python3.12/lib-dynload" >> "$GITHUB_ENV"
-          blt_dir="$(find "$tk_dir/usr/lib" -name libBLT.2.5.so.8.6 -printf '%h\n' -quit)"
-          test -n "$blt_dir"
-          echo "LD_LIBRARY_PATH=$blt_dir:$tk_dir/usr/lib/$(gcc -print-multiarch)" >> "$GITHUB_ENV"
       - name: Provision official AOSP image in disposable runner workspace
         run: |
           mkdir -m 700 "$JR_ANDROID_OUT" "$ANDROID_AVD_HOME"
@@ -47,16 +36,25 @@ jobs:
           python3 -B scripts/guest_profile.py --probe-host | tee "$JR_ANDROID_OUT/host-probe.json"
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'system-images;android-36;default;x86_64' platform-tools emulator
           printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n jr_aosp_36 -k 'system-images;android-36;default;x86_64'
-          "$ANDROID_HOME/emulator/emulator" -version > "$JR_ANDROID_OUT/emulator-version.txt" 2>&1
-          if "$ANDROID_HOME/emulator/emulator" -accel-check > "$JR_ANDROID_OUT/accel-check.txt" 2>&1; then
-            echo 'JR_ANDROID_ACCEL=auto' >> "$GITHUB_ENV"
-          else
-            echo 'JR_ANDROID_ACCEL=off' >> "$GITHUB_ENV"
-          fi
           gcc -static -O2 -Wall -Wextra -Werror android/kernel-probe.c -o "$JR_ANDROID_OUT/kernel-probe"
           python3 -B android/image-inventory.py
+          docker build -t jr-android-test -f android/Dockerfile .
       - name: Real JR graphical controls, Android boots, Settings, Binder/memfd and resource measurements
-        run: xvfb-run -a /usr/bin/python3 -B android/test-runtime.py 2>&1 | tee "$JR_ANDROID_OUT/test.log"
+        run: |
+          devices=()
+          if [ -c /dev/kvm ]; then
+            devices=(--device=/dev/kvm --group-add "$(stat -c '%g' /dev/kvm)")
+          fi
+          docker run --rm --read-only --network=none --cap-drop=ALL \
+            --security-opt no-new-privileges:true --pids-limit=512 --memory=5g --cpus=3 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777 --shm-size=256m \
+            --user "$(id -u):$(id -g)" "${devices[@]}" \
+            -v "$PWD:/input:ro" -v "$JR_ANDROID_OUT:/out" \
+            -v "$ANDROID_HOME:$ANDROID_HOME:ro" -v "$ANDROID_AVD_HOME:$ANDROID_AVD_HOME" \
+            -e ANDROID_HOME -e ANDROID_AVD_HOME -e JR_ANDROID_OUT=/out \
+            -e HOME=/out/home -e ANDROID_USER_HOME=/out/android-home \
+            -e ANDROID_EMULATOR_HOME=/out/emulator-home \
+            jr-android-test /bin/bash /input/android/run-test.sh 2>&1 | tee "$JR_ANDROID_OUT/test.log"
       - name: Retain measured reports and actual guest screenshots only
         if: always()
         uses: actions/upload-artifact@v4
