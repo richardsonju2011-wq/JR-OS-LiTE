@@ -1,5 +1,11 @@
 # On-demand Android
 
+Build 017 adds a tested opt-in **x86-64 development** Android Emulator backend
+with actual AOSP boot/Settings/kernel-probe and stopped resource results.
+See [Build 017](build017-android.md). ARM64/crosvm/MT8189 remains unqualified;
+the commands below describe the preserved prepared-guest path.
+Android remains off at startup.
+
 JR adds no Android autostart or idle daemon. A Linux test host needs an accessible KVM device and a crosvm binary built for the guest's architecture and desired features. Keep the crosvm sandbox and host security settings in effect. The supervisor defaults to one virtual CPU and 1024 MiB of guest RAM, limits the guest to one or two CPUs and 512–2048 MiB, and checks available host RAM before starting. [crosvm requirements](https://crosvm.dev/book/running_crosvm/requirements.html) · [Debian crosvm package and feature list](https://packages.debian.org/sid/crosvm)
 
 ## Run an explicitly prepared guest

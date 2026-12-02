@@ -1,0 +1,37 @@
+{
+  "jr_config_sha256": "cacc7eb9f86d6a7eb0c7b0f1a45d89aa7c598c7804e27308566093b950d1da4f",
+  "host_config": {
+    "CONFIG_ANDROID_BINDER_IPC": "y",
+    "CONFIG_ANDROID_BINDER_DEVICES": "\"binder,hwbinder,vndbinder\"",
+    "CONFIG_ANDROID_BINDERFS": "n",
+    "CONFIG_MEMFD_CREATE": "y",
+    "CONFIG_KVM": "y",
+    "CONFIG_CGROUP_PIDS": "n"
+  },
+  "host_scope": "Preserved JR ARM64 configuration and earlier virtual observations, not a new Android boot on that kernel",
+  "guest_observations": [
+    {
+      "binder_ioctl": true,
+      "binder_protocol": 8,
+      "sealed_memfd": true,
+      "binderfs_mounted": true
+    },
+    {
+      "binder_ioctl": true,
+      "binder_protocol": 8,
+      "sealed_memfd": true,
+      "binderfs_mounted": true
+    }
+  ],
+  "guest_scope": "Actual AOSP x86_64 guest kernel, not JR ARM64 or target hardware",
+  "preserved_baseline_file_sha256": {
+    "kernel/jr-debian.config": "0c554801336e0adaf6c587fb0855f20d29992cbe3518c5694e2938163f22e600",
+    "kernel/systemd-jr-mount.h": "fe716e86daf2592053c186c4e760dc2efa373c1d5737f07167f3184180e8b2a3",
+    "kernel/systemd-mount.patch": "b857c435c2b3d9bf44098c292f5d0a60d7256c571b4eb75d073552496ea269d2",
+    "scripts/installer.py": "bf5697b6af5a76864770d86530b63f9fb16717afd81c77b8f7955fc35cdbed24",
+    "scripts/isolate_dtb.py": "6f5c132216dd4a250484ac0fc263fe51bedc95b95ed4a1391aa89a340e073da0",
+    "scripts/validate_obiwan_dtb.py": "5ba99c6486fb751b892c025840b5e21e33e188132095c8c78c573217c809359c",
+    "debian/jr-desktop.service": "c6cb8d08173b4f0ed48ee8db74e9f13378d089279cc64b005b380d9d4591443d",
+    "debian/jr-debian-session": "96e8cc5b60dc2ae7c4632898b44283ee6de9845800af80233df9a8867e61b577"
+  }
+}
