@@ -1,7 +1,7 @@
 name: Boot real AOSP on demand
 on:
   push:
-    branches: [build-017, build-018]
+    branches: [build-017, build-018, build-019]
     paths:
       - 'android/Dockerfile'
       - 'android/run-test.sh'
@@ -68,6 +68,7 @@ jobs:
             -v "$ANDROID_HOME:$ANDROID_HOME:ro" -v "$ANDROID_AVD_HOME:$ANDROID_AVD_HOME" \
             -e ANDROID_HOME -e ANDROID_AVD_HOME -e JR_ANDROID_OUT=/out \
             -e JR_ANDROID_COMPACT=${{ matrix.compact }} \
+            -e JR_ANDROID_SHELL=${{ github.ref_name == 'build-019' && '1' || '0' }} \
             -e HOME=/out/home -e ANDROID_USER_HOME=/out/android-home \
             -e ANDROID_EMULATOR_HOME=/out/emulator-home \
             jr-android-test /bin/bash /input/android/run-test.sh 2>&1 | tee "$JR_ANDROID_OUT/test.log"

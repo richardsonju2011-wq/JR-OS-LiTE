@@ -27,7 +27,12 @@ profile_data = {'backend':'sdk-emulator-development','sdk_root':str(sdk),
 profile_path.write_text(json.dumps(profile_data))
 profile = desktop.read_profile(profile_path)
 root = tk.Tk()
-ui = desktop.Desktop(root, profile, runtime)
+if os.environ.get('JR_ANDROID_SHELL') == '1':
+    from shell import Shell
+    shell = Shell(root, profile, runtime)
+    ui = shell.controls('Android')
+else:
+    ui = desktop.Desktop(root, profile, runtime)
 ui.show('Android')
 root.update()
 assert root.winfo_ismapped(), 'Native JR controls not mapped'
