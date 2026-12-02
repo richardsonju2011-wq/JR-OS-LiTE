@@ -35,7 +35,7 @@ truncate -s 1536M "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
 timeout 300 python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 1536 \
-    -display none -serial stdio -monitor none -nic none -no-reboot \
+    -vnc 127.0.0.1:0 -serial stdio -monitor none -nic none -no-reboot \
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
