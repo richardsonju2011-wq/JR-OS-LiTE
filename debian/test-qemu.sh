@@ -39,7 +39,7 @@ timeout 300 python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machin
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
-    -append "root=/dev/vda rw console=ttyAMA0 splash" | tee "$work/boot.log"
+    -append "root=/dev/vda rw console=tty0 console=ttyAMA0 splash plymouth.ignore-serial-consoles" | tee "$work/boot.log"
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0
