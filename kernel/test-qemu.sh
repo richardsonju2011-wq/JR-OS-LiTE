@@ -11,6 +11,8 @@ tar -xzf preserved-build005.tar.gz -C qemu-root
 test "$(dpkg-query --admindir="$PWD/qemu-root/var/lib/dpkg" -W -f='${Version}' libsystemd-shared)" = "$(cat systemd-version.txt)"
 cp -a systemd-overlay/usr/. qemu-root/usr/
 cp -a new-modules/lib/modules qemu-root/usr/lib/
+install -m 0755 /input/debian/jr-debian-session qemu-root/usr/bin/
+install -m 0644 /input/debian/jr-desktop.service qemu-root/usr/lib/systemd/user/
 for component in desktop installer inspect_image android_runtime android_apps; do
     install -m 0644 "/input/scripts/$component.py" qemu-root/usr/share/jr-os-lite/
 done

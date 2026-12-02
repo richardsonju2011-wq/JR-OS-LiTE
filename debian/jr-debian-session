@@ -16,4 +16,7 @@ systemctl --user import-environment DISPLAY
 if [ -n "${XAUTHORITY:-}" ]; then
     systemctl --user import-environment XAUTHORITY
 fi
-systemctl --user start --wait jr-desktop.service
+# The window manager owns the login session. An explicit desktop service
+# restart must not end the session and run cleanup against the replacement app.
+systemctl --user start jr-desktop.service
+wait "$wm"

@@ -35,6 +35,8 @@ tar -xzf preserved-build005.tar.gz -C candidate-root
 test "$(dpkg-query --admindir="$PWD/candidate-root/var/lib/dpkg" -W -f='${Version}' libsystemd-shared)" = "$(cat systemd-version.txt)"
 cp -a systemd-overlay/usr/. candidate-root/usr/
 cp -a new-modules/lib/modules candidate-root/usr/lib/
+install -m 0755 /input/debian/jr-debian-session candidate-root/usr/bin/
+install -m 0644 /input/debian/jr-desktop.service candidate-root/usr/lib/systemd/user/
 for component in desktop installer inspect_image android_runtime android_apps; do
     install -m 0644 "/input/scripts/$component.py" candidate-root/usr/share/jr-os-lite/
 done

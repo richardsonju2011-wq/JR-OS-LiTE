@@ -17,6 +17,13 @@ protections and the previous no-symlink/readonly mask behavior remain enabled.
 Thus this is a fresh reproduction plus a narrow audited helper correction,
 not a claim that the entire Build 013 userspace is byte-for-byte unchanged.
 
+The lifecycle audit also replaces systemctl start --wait in the session script:
+that option waits for the app service to terminate, so a service restart can
+trigger session cleanup. Openbox now owns session lifetime; JR service restarts
+do not intentionally log the user out. Candidate copies stage the current session
+script and user unit. Unit fixtures test lifetime/cleanup; real VM restarts must
+still prove the full integration. The original rootfs archive remains unchanged.
+
 ## Test plan and scope
 
 1. Rebuild the matching systemd libraries and pinned ARM64 kernel; replay all
