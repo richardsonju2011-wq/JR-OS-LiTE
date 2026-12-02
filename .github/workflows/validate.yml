@@ -24,7 +24,6 @@ jobs:
       - run: python3 -B scripts/test_inspect_image.py
       - run: python3 -B scripts/test_installer.py
       - run: python3 -B scripts/test_android_runtime.py
-      - run: python3 -B scripts/test_android_emulator.py
       - run: python3 -B scripts/test_chromiumos_integration.py
       - run: python3 -B scripts/test_debian_external.py
       - run: python3 -B scripts/test_hardware_report.py
@@ -54,6 +53,7 @@ jobs:
           blt_dir="$(find "$tk_dir/usr/lib" -name libBLT.2.5.so.8.6 -printf '%h\n' -quit)"
           test -n "$blt_dir"
           export LD_LIBRARY_PATH="$blt_dir:$tk_dir/usr/lib/$(gcc -print-multiarch)"
+          /usr/bin/python3 -B scripts/test_android_emulator.py
           xvfb-run -a env JR_TEST_GUI=1 /usr/bin/python3 -B scripts/test_desktop.py
           /usr/bin/python3 -B scripts/test_guest_profile.py
       - run: python3 -B scripts/guest_profile.py --probe-host
