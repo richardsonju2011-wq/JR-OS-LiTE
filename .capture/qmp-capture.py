@@ -113,7 +113,7 @@ try:
     click(1247,337)
     time.sleep(1)
     click(673,677)
-    time.sleep(5)
+    time.sleep(20)
     shot('06-graphical-installer.png','Actual image-file installer opened by its desktop control; no write initiated')
     assert captures[-1]['sha256'] != captures[-2]['sha256'] != captures[-3]['sha256'], 'UI did not change as intended'
     click(70,850,'right')
