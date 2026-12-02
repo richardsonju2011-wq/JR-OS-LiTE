@@ -45,12 +45,10 @@ subprocess.run(['sgdisk', '--clear', '--new=1:2048:129023', '--typecode=1:8300',
                 '--change-name=1:metadata', str(metadata)], check=True, timeout=20)
 subprocess.run(['mkfs.ext4', '-F', '-b', '4096', '-E', 'offset=1048576',
                 str(metadata), '15872'], check=True, timeout=30)
-userdata = guest/'userdata-gpt.img'
+userdata = guest/'userdata-raw.img'
 with userdata.open('xb') as target: target.truncate(2*1024**3)
-subprocess.run(['sgdisk', '--clear', '--new=1:2048:4192255', '--typecode=1:8300',
-                '--change-name=1:userdata', str(userdata)], check=True, timeout=20)
-subprocess.run(['mkfs.ext4', '-F', '-b', '4096', '-E', 'offset=1048576',
-                str(userdata), '523776'], check=True, timeout=30)
+subprocess.run(['mkfs.ext4', '-F', '-b', '4096', '-O', 'encrypt,casefold',
+                '-E', 'encoding=utf8', str(userdata)], check=True, timeout=30)
 kernel = guest/'kernel-ranchu'
 with kernel.open('rb') as stream:
     header = stream.read(64)
@@ -68,7 +66,7 @@ args = ['qemu-system-aarch64', '-machine', 'virt', '-cpu', 'max', '-accel', 'tcg
         '-initrd', str(guest/'ramdisk.img'), '-append',
         'console=ttyAMA0 earlycon=pl011,0x9000000 androidboot.hardware=ranchu '
         'androidboot.selinux=enforcing androidboot.console=ttyAMA0 '
-        'androidboot.boot_devices=4010000000.pcie']
+        'androidboot.boot_devices=a003e00.virtio_mmio,a003c00.virtio_mmio,a003a00.virtio_mmio,a003800.virtio_mmio']
 for name in ('system.img', 'vendor.img', 'userdata.img'):
     path = guest/name
     if not path.exists(): continue
@@ -77,9 +75,12 @@ for name in ('system.img', 'vendor.img', 'userdata.img'):
         raw = guest/(name+'.raw')
         subprocess.run(['simg2img', str(path), str(raw)], check=True, timeout=180)
         path = raw
-    args.extend(['-drive', f'file={path},format=raw,if=virtio,readonly=on'])
-args.extend(['-drive', f'file={metadata},format=raw,if=virtio'])
-args.extend(['-drive', f'file={userdata},format=raw,if=virtio'])
+    drive, bus = ('system', 31) if name == 'system.img' else ('vendor', 28)
+    args.extend(['-drive', f'file={path},format=raw,if=none,id={drive},readonly=on',
+                 '-device', f'virtio-blk-device,drive={drive},bus=virtio-mmio-bus.{bus}'])
+for drive, path, bus in (('metadata', metadata, 30), ('userdata', userdata, 29)):
+    args.extend(['-drive', f'file={path},format=raw,if=none,id={drive}',
+                 '-device', f'virtio-blk-device,drive={drive},bus=virtio-mmio-bus.{bus}'])
 started = time.monotonic()
 with (out/'arm64-qemu.log').open('wb') as log:
     process = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
@@ -107,7 +108,7 @@ for name in ('kernel-ranchu', 'ramdisk.img', 'system.img', 'vendor.img'):
     if digest.hexdigest() != inventory['files'][name]['sha256']:
         raise ValueError('Supplied guest asset changed: '+name)
 report['supplied_assets_unchanged'] = True
-report['private_writable_storage'] = ['metadata-gpt.img', 'userdata-gpt.img']
+report['private_writable_storage'] = ['metadata-gpt.img', 'userdata-raw.img']
 report['init_first_stage_observed'] = 'init first stage started!' in text
 report['init_second_stage_observed'] = 'init second stage started!' in text
 report['apexd_failed'] = 'apexd-failed' in text
