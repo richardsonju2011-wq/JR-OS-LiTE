@@ -3,7 +3,7 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends qemu-system-arm linux-image-arm64 \
-    initramfs-tools e2fsprogs python3-pil
+    initramfs-tools e2fsprogs python3-pil python3-vncdotool
 cd /out
 sha256sum -c SHA256SUMS
 mkdir screenshot-root

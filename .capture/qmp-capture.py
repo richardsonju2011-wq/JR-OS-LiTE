@@ -2,6 +2,7 @@
 """Capture QEMU scanout losslessly; UI operations are real virtual input."""
 from pathlib import Path
 from PIL import Image, ImageStat
+from vncdotool import api
 import hashlib
 import json
 import os
@@ -19,13 +20,13 @@ def sha(path):
     return digest.hexdigest()
 before = sha(disk)
 command = ['qemu-system-aarch64','-machine','virt','-cpu','max','-accel','tcg',
-           '-smp','2','-m','1536','-display','none','-serial','stdio','-monitor','none',
+           '-smp','2','-m','1536','-vnc','127.0.0.1:0','-serial','stdio','-monitor','none',
            '-nic','none','-no-reboot','-qmp','unix:/out/qmp.sock,server=on,wait=off',
            '-device','virtio-gpu-pci,xres=1920,yres=1080',
            '-device','virtio-keyboard-pci','-device','virtio-tablet-pci',
            '-drive',f'file={disk},format=raw,if=virtio,snapshot=on',
            '-kernel',os.environ['JR_CAPTURE_KERNEL'],'-initrd',os.environ['JR_CAPTURE_INITRD'],
-           '-append','root=/dev/vda rw console=tty0 console=ttyAMA0']
+           '-append','root=/dev/vda rw console=tty0 console=ttyAMA0 fbcon=nodefer']
 log = (out/'boot.log').open('wb')
 process = subprocess.Popen(command,stdout=log,stderr=log)
 started = time.monotonic()
@@ -50,26 +51,23 @@ def qmp(execute, arguments=None):
             if 'error' in result: raise RuntimeError(result['error'])
             return result.get('return')
 qmp('qmp_capabilities')
+display = api.connect('127.0.0.1::5900', timeout=20)
 captures = []
 def shot(name, description):
-    raw = Path('/out/frame.ppm')
-    qmp('screendump',{'filename':str(raw)})
-    with Image.open(raw) as frame:
-        frame.save(out/name,format='PNG')
+    display.captureScreen(str(out/name))
+    with Image.open(out/name) as frame:
         size = frame.size
     captures.append({'file':name,'size':size,'description':description,
                      'elapsed_seconds':time.monotonic()-started,'sha256':sha(out/name)})
     return size
 def key(combo):
-    qmp('human-monitor-command',{'command-line':'sendkey '+combo})
+    display.keyPress(' ' if combo == 'spc' else combo)
     time.sleep(.35)
 def click(x,y,button='left'):
-    events = [{'type':'abs','data':{'axis':'x','value':round(x/1920*32767)}},
-              {'type':'abs','data':{'axis':'y','value':round(y/1080*32767)}}]
-    qmp('input-send-event',{'events':events})
-    qmp('input-send-event',{'events':[{'type':'btn','data':{'down':True,'button':button}}]})
+    display.mouseMove(x,y)
+    display.mouseDown(3 if button == 'right' else 1)
     time.sleep(.15)
-    qmp('input-send-event',{'events':[{'type':'btn','data':{'down':False,'button':button}}]})
+    display.mouseUp(3 if button == 'right' else 1)
     time.sleep(1)
 
 try:
@@ -77,14 +75,14 @@ try:
     boot_saved = False
     for _ in range(100):
         if process.poll() is not None: raise RuntimeError('Guest exited during boot')
-        raw = Path('/out/frame.ppm')
-        qmp('screendump',{'filename':str(raw)})
+        raw = Path('/out/frame.png')
+        display.captureScreen(str(raw))
         with Image.open(raw) as frame:
             brightness = sum(ImageStat.Stat(frame).mean)/3
             visible = frame.getbbox() is not None
         serial = (out/'boot.log').read_text(errors='replace')
-        if visible and not boot_saved and brightness < 80:
-            shot('01-boot-screen.png','First nonblank QEMU boot scanout; no custom splash injected')
+        if visible and not boot_saved and brightness < 80 and frame.size == (1920,1080) and 'fb0:' in serial:
+            shot('01-boot-screen.png','Actual Linux framebuffer boot console, no custom splash injected')
             boot_saved = True
         if 'Reached target graphical.target' in serial or 'Reached target Graphical Interface' in serial:
             break
@@ -95,10 +93,12 @@ try:
     shot('02-jr-desktop.png','Actual native JR desktop in Openbox, unchanged source')
     # Desktop menu: invoke the supplied Openbox root menu outside the JR window.
     click(70,850,'right')
+    display.mouseMove(125,904)
+    time.sleep(2)
     shot('03-application-menu.png','Actual Openbox application/context menu supplied by this session')
-    key('esc')
+    key('esc'); key('esc')
     # Maximize the existing JR window; no application code or screen scaling.
-    click(940,520)
+    click(960,292)
     key('alt-f10')
     time.sleep(2)
     click(1860,53)
@@ -119,6 +119,7 @@ try:
 finally:
     if process.poll() is None:
         process.terminate(); process.wait(timeout=10)
+    display.disconnect()
     wire.close(); client.close(); log.close()
 
 after = sha(disk)
@@ -128,7 +129,7 @@ manifest = {'os_source':'d04a1671bb01f49cf464329c7fbaa5b8a213d628',
             'kernel':os.environ['JR_CAPTURE_KERNEL'], 'qemu_command':command,
             'captures':captures,'backing_disk_unchanged':before==after,
             'rootfs_sha256':sha(Path('/out/jr-os-lite-arm64.tar.gz')),
-            'pixel_processing':'QMP raw PPM to lossless PNG only; no resizing, cropping, overlays or mockups',
+            'pixel_processing':'Persistent VNC/RFB native PNG capture; no resizing, cropping, overlays or mockups',
             'test_fixture':'Same locked jr-test autologin used by existing QEMU tests; disposable image, production archive/source unchanged',
             'android_started':False,'physical_hardware_accessed':False}
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
