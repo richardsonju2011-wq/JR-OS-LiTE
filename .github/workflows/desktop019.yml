@@ -1,0 +1,45 @@
+name: Qualify real JR desktop
+on:
+  push:
+    branches: [build-019]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg BASE=${{ matrix.base }} -f android/desktop019.Dockerfile -t jr-desktop-test .
+      - name: Actual UI interactions at both resolutions
+        run: |
+          for size in 1366x768 1920x1080; do
+            mkdir "$RUNNER_TEMP/$size"
+            docker run --rm --read-only --network=none --cap-drop=ALL --security-opt no-new-privileges \
+              --memory=512m --cpus=2 --pids-limit=128 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=128m,mode=1777 \
+              -e HOME=/tmp/home -v "$PWD:/input:ro" -v "$RUNNER_TEMP/$size:/out" \
+              jr-desktop-test sh -c "mkdir -p /tmp/home; xvfb-run -a -s '-screen 0 ${size}x24' python3 -B /input/scripts/test_shell.py"
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.arch }}
+          path: |
+            ${{ runner.temp }}/1366x768/*.png
+            ${{ runner.temp }}/1366x768/*.json
+            ${{ runner.temp }}/1920x1080/*.png
+            ${{ runner.temp }}/1920x1080/*.json

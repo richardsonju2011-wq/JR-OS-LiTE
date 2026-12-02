@@ -23,7 +23,7 @@ class Build018Tests(unittest.TestCase):
             for name in ('build_metadata', 'desktop', 'android_emulator', 'android_runtime', 'android_apps', 'installer', 'inspect_image'):
                 (target/(name+'.py')).write_bytes((source/(name+'.py')).read_bytes())
             original = build_metadata.label(target)
-            self.assertIn('Build 018', original)
+            self.assertIn('Build '+build_metadata.BUILD, original)
             (target/'desktop.py').write_text('# different source')
             self.assertNotEqual(original, build_metadata.label(target))
 

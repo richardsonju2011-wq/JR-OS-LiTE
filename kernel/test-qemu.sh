@@ -15,7 +15,7 @@ install -m 0755 /input/debian/jr-debian-session qemu-root/usr/bin/
 install -m 0644 /input/debian/jr-desktop.service qemu-root/usr/lib/systemd/user/
 install -d qemu-root/usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop qemu-root/usr/share/applications/
-for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell; do
     install -m 0644 "/input/scripts/$component.py" qemu-root/usr/share/jr-os-lite/
 done
 chroot qemu-root useradd -m jr-test

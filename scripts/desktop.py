@@ -450,6 +450,7 @@ def main():
     parser.add_argument("--android-profile", type=Path, help="optional JSON guest and app profile")
     parser.add_argument("--runtime-dir", type=Path, help="optional crosvm control directory")
     parser.add_argument("--page", choices=("Home", "Android", "System"), default="Home")
+    parser.add_argument('--shell', action='store_true', help='full-screen JR desktop with Openbox')
     args = parser.parse_args()
     try:
         profile_path = args.android_profile or Path.home()/".config/jr-os-lite/android.json"
@@ -457,8 +458,12 @@ def main():
         root = tk.Tk()
     except (OSError, ValueError, tk.TclError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
-    desktop = Desktop(root, profile, args.runtime_dir)
-    desktop.show(args.page)
+    if args.shell:
+        from shell import Shell
+        desktop = Shell(root, profile, args.runtime_dir)
+    else:
+        desktop = Desktop(root, profile, args.runtime_dir)
+        desktop.show(args.page)
     root.mainloop()
 
 

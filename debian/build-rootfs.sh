@@ -27,7 +27,7 @@ fi
 
 install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions \
     /etc/lightdm/lightdm.conf.d
-for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell; do
     install -m 0644 "/input/scripts/$component.py" /usr/share/jr-os-lite/
 done
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
