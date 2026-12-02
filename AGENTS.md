@@ -1,5 +1,7 @@
 # JR OS Lite development
 
+Build 013 starts at c9872fe. Secure mount compatibility is implemented in kernel/systemd-jr-mount.h and applied to matching Debian systemd with kernel/systemd-mount.patch. Preserve kernel NO_SYMLINK_MOUNT and no-symlink descriptor target pinning; no insecure fallback. kernel/build-systemd.sh must precede kernel/build.sh, test-qemu.sh and compose.sh. Candidate-only library overlay must match preserved rootfs package version. Mount regression/security/desktop results remain pending until observed CI execution. Do not release physical binaries.
+
 Recover Build 001 and continue its Git history. Verify the bundle and preserve all advertised refs before changing source. Replay the prior tests before treating their results as current.
 
 Keep PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, and KNOWN_ISSUES.md current. Record exact build revisions, resource measurements, and observed test results. Label browser previews and hardware tests separately.

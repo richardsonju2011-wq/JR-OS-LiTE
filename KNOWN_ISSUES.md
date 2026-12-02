@@ -1,5 +1,7 @@
 # Known issues
 
+Build 013 implementation is pending CI. The rebuilt library must match the preserved rootfs version; no-symlink descriptor acquisition, worker mount operations and file bind/remount paths must pass real kernel regression tests. No runtime success or physical-release qualification is inferred from source review.
+
 Current Build 012 blocker: the new public-source ARM64 kernel compiles, but its ChromiumOS no-symlink mount restriction rejects systemd's proc-fd mounts of sysfs/securityfs. QEMU reaches init and freezes; runtime enforcement and new-kernel desktop remain untested. Preserve the restriction and systemd's race-safe destination handling when implementing a compatibility fix. New FIT/GPT validation was skipped after this failure. See hardware/build012-evidence/verification.json. Historical firmware flags below are superseded by post-reset unknown current permissions; no binary or physical trial is qualified.
 
 | Issue | Evidence and remaining requirement |

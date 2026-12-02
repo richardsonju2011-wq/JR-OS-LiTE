@@ -32,6 +32,8 @@ futility dump_kernel_config jr-obiwan-research.kpart > signed-cmdline.txt
 sha256sum jr-obiwan.itb jr-obiwan-research.kpart isolated-obiwan.dtb overlay-build/*.dtbo > FIT-SHA256SUMS
 mkdir candidate-root
 tar -xzf preserved-build005.tar.gz -C candidate-root
+test "$(dpkg-query --admindir="$PWD/candidate-root/var/lib/dpkg" -W -f='${Version}' libsystemd-shared)" = "$(cat systemd-version.txt)"
+cp -a systemd-overlay/usr/. candidate-root/usr/
 cp -a new-modules/lib/modules candidate-root/usr/lib/
 for component in desktop installer inspect_image android_runtime android_apps; do
     install -m 0644 "/input/scripts/$component.py" candidate-root/usr/share/jr-os-lite/

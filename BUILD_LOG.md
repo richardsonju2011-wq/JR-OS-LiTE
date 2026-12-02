@@ -1,5 +1,11 @@
 # Build log
 
+## Build 013 implementation in progress
+
+- Baseline c9872fe; replayed local validate.py (10 tests), qualification (6 tests), round1 (3 passes, Linux-only collector trap skipped on Windows). Baseline CI results remain historical until rerun.
+- Inspected raw Build 012 serial failure and pinned LSM/systemd source. The failed operations were proc-fd target mounts of sysfs and securityfs; no initramfs was used or missing root driver observed. Added a source-built systemd compatibility library with all-component no-symlink target lookup and descriptor-preserving mount operations. Kernel restriction remains enabled.
+- Added an executable regression covering ordinary mount, final/parent symlink rejection, original proc-fd rejection, pinned-target rename/replacement and file bind/read-only enforcement. Free ARM64 CI will build matching Debian source, then the kernel and test actual runtime. No pass claimed yet. Android off; no host install, target settings or physical disk changes; budget $0.
+
 ## 2026-11-30
 
 - Initial workspace listing was empty. The GitHub remote advertised zero refs and returned HTTP 409 for the short Build 001 commit before recovery.

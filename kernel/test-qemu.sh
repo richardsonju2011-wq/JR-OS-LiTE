@@ -8,6 +8,8 @@ curl -fL --retry 2 https://github.com/richardsonju2011-wq/JR-OS-LiTE/releases/do
 printf '%s  %s\n' 19efaf9f3a5833adbe6965b0806c5701f50eee9bd65d77baf58348ce9dd98bb4 preserved-build005.tar.gz | sha256sum -c -
 mkdir qemu-root
 tar -xzf preserved-build005.tar.gz -C qemu-root
+test "$(dpkg-query --admindir="$PWD/qemu-root/var/lib/dpkg" -W -f='${Version}' libsystemd-shared)" = "$(cat systemd-version.txt)"
+cp -a systemd-overlay/usr/. qemu-root/usr/
 cp -a new-modules/lib/modules qemu-root/usr/lib/
 for component in desktop installer inspect_image android_runtime android_apps; do
     install -m 0644 "/input/scripts/$component.py" qemu-root/usr/share/jr-os-lite/
@@ -23,6 +25,7 @@ EOF
 install -m 0755 /input/debian/qemu-desktop-check qemu-root/usr/bin/
 install -m 0755 /input/kernel/qemu-security-check qemu-root/usr/bin/
 install -m 0755 /out/jr-mount-probe qemu-root/usr/bin/
+install -m 0755 /out/jr-test-mount-compat qemu-root/usr/bin/
 install -m 0644 /input/debian/qemu-desktop-check.service qemu-root/etc/systemd/system/
 sed -i 's|ExecStart=.*|ExecStart=/usr/bin/qemu-security-check|' qemu-root/etc/systemd/system/qemu-desktop-check.service
 systemctl --root="$PWD/qemu-root" enable qemu-desktop-check.service
@@ -44,6 +47,7 @@ cat security-boot.log
 test "$rc" -eq 0
 grep -qx 'JR_KERNEL_SECURITY_READY' <(tr -d '\r' < security-boot.log)
 grep -qx 'JR_ORDINARY_MOUNT_CONTROL_PASSED' <(tr -d '\r' < security-boot.log)
+grep -qx 'JR_SECURE_MOUNT_REGRESSION_PASSED' <(tr -d '\r' < security-boot.log)
 grep -qx 'JR_DEBIAN_DESKTOP_READY' <(tr -d '\r' < security-boot.log)
 ! grep -q 'JR_KERNEL_SECURITY_FAILED\|Kernel panic' security-boot.log
 python3 - <<'PY' > runtime-security.json
@@ -52,6 +56,7 @@ print(json.dumps({'compiled_kernel_qemu_boot':True, 'signed_module_load':True,
  'unsigned_module_rejected':True,'loadpin_other_filesystem_rejected':True,
  'chromiumos_symlink_mount_rejected':True,'unprivileged_dmesg_rejected':True,
  'ordinary_mount_control':True,
+ 'secure_mount_regression':True,
  'native_graphical_desktop':True,'target_hardware_qualified':False,
  'scope':'Same newly compiled ARM64 kernel on QEMU virt, not MT8189 hardware. LSM presence does not qualify SELinux/AppArmor/SafeSetID/BPF policy coverage.'},indent=2))
 PY
