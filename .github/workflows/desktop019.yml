@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: docker build --build-arg BASE=${{ matrix.base }} -f android/desktop019.Dockerfile -t jr-desktop-test .
+      - run: docker build --build-arg BASE=${{ matrix.base }} --build-arg TEST_UID=$(id -u) --build-arg TEST_GID=$(id -g) -f android/desktop019.Dockerfile -t jr-desktop-test .
       - name: Actual UI interactions at both resolutions
         run: |
           for size in 1366x768 1920x1080; do
