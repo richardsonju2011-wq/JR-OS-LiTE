@@ -105,7 +105,7 @@ try:
         def booted():
             startup_samples.append(sample())
             if process.poll() is not None:
-                raise RuntimeError('Android supervisor exited before guest boot')
+                raise RuntimeError(f'Android supervisor exited ({process.returncode}) before guest boot: {ui.message.get()}')
             try:
                 state = android_emulator.control(runtime,'status')
                 if 'emulator_pid' in state:
@@ -172,6 +172,8 @@ try:
     print('JR_ANDROID_BOOT_APP_STOP_VERIFIED',flush=True)
 except BaseException as error:
     report['verified']=False; report['failure']=repr(error)
+    report['ui_message'] = ui.message.get()
+    report['failed_startup_samples'] = locals().get('startup_samples', [])
     (out/'android-failure.json').write_text(json.dumps(report,indent=2)+'\n')
     for name, parameters in [('activities',('shell','dumpsys','activity','activities')),
                              ('logcat',('logcat','-d','-t','500'))]:

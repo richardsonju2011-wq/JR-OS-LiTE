@@ -123,6 +123,7 @@ def serve(directory, sdk, avd, memory=2560, cpus=2, headless=False, accel='auto'
                 monitor = subprocess.Popen(args, env=env, stdin=subprocess.DEVNULL,
                                            stdout=log, stderr=log, start_new_session=True)
                 ready = False
+                stage = 'Waiting for Android boot completion'
                 started = time.monotonic()
                 next_probe = 0
                 while not stopping and monitor.poll() is None:
@@ -134,6 +135,12 @@ def serve(directory, sdk, avd, memory=2560, cpus=2, headless=False, accel='auto'
                             adb_call('connect', '127.0.0.1:5555')
                             result = adb_call('-s', '127.0.0.1:5555', 'shell', 'getprop', 'sys.boot_completed')
                             ready = result.returncode == 0 and result.stdout.strip() == '1'
+                            if ready:
+                                stage = 'Waiting for Android first-user provisioning'
+                                for scope, key in (('global', 'device_provisioned'), ('secure', 'user_setup_complete')):
+                                    value = adb_call('-s', '127.0.0.1:5555', 'shell', 'settings', 'get', scope, key)
+                                    ready = ready and value.returncode == 0 and value.stdout.strip() == '1'
+                                if ready: stage = 'Android ready'
                         except subprocess.TimeoutExpired:
                             ready = False
                     try:
@@ -149,6 +156,7 @@ def serve(directory, sdk, avd, memory=2560, cpus=2, headless=False, accel='auto'
                         response = {'state': 'stop-requested' if stopping else 'running' if ready else 'starting',
                                     'guest_ready': ready, 'emulator_pid': monitor.pid,
                                     'elapsed_seconds': round(time.monotonic()-started, 2),
+                                    'stage': stage,
                                     'adb_pid': server.pid, 'adb_server_port': 5038,
                                     'backend': 'sdk-emulator-development'}
                         connection.sendall(json.dumps(response).encode())

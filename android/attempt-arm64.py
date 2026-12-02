@@ -9,6 +9,32 @@ import sys
 import time
 
 guest, out = map(Path, sys.argv[1:])
+# Inspect the actual supplied first-stage fstab before constructing private data.
+with gzip.open(guest/'ramdisk.img', 'rb') as stream:
+    ramdisk = stream.read(64*1024**2+1)
+if len(ramdisk) > 64*1024**2: raise ValueError('Oversized ramdisk')
+position = 0
+fstabs = {}
+while position+110 <= len(ramdisk):
+    header = ramdisk[position:position+110]
+    if header[:6] not in (b'070701', b'070702'): break
+    size, namesize = int(header[54:62], 16), int(header[94:102], 16)
+    name = ramdisk[position+110:position+110+namesize-1].decode('utf-8', errors='replace')
+    data_at = (position+110+namesize+3)&~3
+    if 'fstab' in name and size < 65536:
+        fstabs[name] = ramdisk[data_at:data_at+size].decode('utf-8', errors='replace')
+    position = (data_at+size+3)&~3
+    if name == 'TRAILER!!!': break
+(out/'arm64-fstabs.json').write_text(json.dumps(fstabs, indent=2)+'\n')
+
+# The SDK archive has no metadata/data disk. Create only regular-file virtual
+# storage; retain first-stage policy and supplied system/vendor bytes unchanged.
+metadata = guest/'metadata-gpt.img'
+with metadata.open('xb') as target: target.truncate(64*1024**2)
+subprocess.run(['sgdisk', '--clear', '--new=1:2048:129023', '--typecode=1:8300',
+                '--change-name=1:metadata', str(metadata)], check=True, timeout=20)
+subprocess.run(['mkfs.ext4', '-F', '-b', '4096', '-E', 'offset=1048576',
+                str(metadata), '15872'], check=True, timeout=30)
 kernel = guest/'kernel-ranchu'
 with kernel.open('rb') as stream:
     header = stream.read(64)
@@ -25,7 +51,8 @@ args = ['qemu-system-aarch64', '-machine', 'virt', '-cpu', 'max', '-accel', 'tcg
         '-monitor', 'none', '-nic', 'none', '-no-reboot', '-kernel', str(kernel),
         '-initrd', str(guest/'ramdisk.img'), '-append',
         'console=ttyAMA0 earlycon=pl011,0x9000000 androidboot.hardware=ranchu '
-        'androidboot.selinux=enforcing androidboot.console=ttyAMA0']
+        'androidboot.selinux=enforcing androidboot.console=ttyAMA0 '
+        'androidboot.boot_devices=4010000000.pcie']
 for name in ('system.img', 'vendor.img', 'userdata.img'):
     path = guest/name
     if not path.exists(): continue
@@ -35,6 +62,7 @@ for name in ('system.img', 'vendor.img', 'userdata.img'):
         subprocess.run(['simg2img', str(path), str(raw)], check=True, timeout=180)
         path = raw
     args.extend(['-drive', f'file={path},format=raw,if=virtio,snapshot=on'])
+args.extend(['-drive', f'file={metadata},format=raw,if=virtio,snapshot=on'])
 started = time.monotonic()
 with (out/'arm64-qemu.log').open('wb') as log:
     process = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,

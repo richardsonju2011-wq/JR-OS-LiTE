@@ -147,7 +147,10 @@ def startup_status(runtime_dir, profile=None):
         raise ValueError('Android runtime returned an unknown state')
     elapsed = status.get('elapsed_seconds')
     if state == 'starting' and isinstance(elapsed, (float, int)) and elapsed >= 0:
-        return f'Android starting: waiting for guest boot completion ({elapsed:.0f} s)'
+        stage = status.get('stage')
+        if stage not in ('Waiting for Android boot completion', 'Waiting for Android first-user provisioning'):
+            stage = 'Waiting for Android boot completion'
+        return f'Android starting: {stage} ({elapsed:.0f} s)'
     if state == 'running' and status.get('guest_ready') is not True:
         return 'Android VM running; guest readiness is not verified'
     return f'Android {state}'
