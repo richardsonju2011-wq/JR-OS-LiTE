@@ -59,8 +59,26 @@ def sync_parent(directory):
         os.close(descriptor)
 
 
+class TransferMeter:
+    """Phase-local measured throughput; no image-sized allocations."""
+
+    def __init__(self, clock=monotonic):
+        self.clock = clock
+        self.phase = None
+
+    def describe(self, phase, done, total):
+        now = self.clock()
+        if phase != self.phase:
+            self.phase, self.started, self.initial = phase, now, done
+        elapsed = now - self.started
+        speed = (done - self.initial) / elapsed if elapsed > 0 else 0
+        remaining = max(0, total - done) / speed if speed > 0 else None
+        eta = f"{remaining:.0f} s remaining" if remaining is not None else "estimating time"
+        return f"{phase}: {100 * done / total:.1f}% | {speed / 1048576:.1f} MiB/s | {eta}"
+
+
 def install_image(source: Path, destination: Path, expected_sha256: str, *,
-                  progress=None, cancelled=None, output_root=None):
+                  progress=None, cancelled=None, output_root=None, volatile=False):
     """Validate GPT and checksum before atomically publishing a new image file."""
     checksum = expected_sha256.strip().lower()
     if not re.fullmatch("[0-9a-f]{64}", checksum):
@@ -88,7 +106,7 @@ def install_image(source: Path, destination: Path, expected_sha256: str, *,
             & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)):
         raise ValueError("choose a regular source image file")
     size = source_info.st_size
-    if output_root is not None and size > VOLATILE_IMAGE_LIMIT:
+    if volatile and size > VOLATILE_IMAGE_LIMIT:
         raise ValueError("this session's temporary installer accepts images up to 64 MiB")
     if size <= 2 * SECTOR_SIZE or size % SECTOR_SIZE:
         raise ValueError("source must contain a raw image with complete 512-byte sectors")
@@ -202,6 +220,7 @@ def launch_installer(source="", destination="", sha256="", *, output_root=None):
     worker = None
     closing = False
     reviewed = None
+    meter = TransferMeter()
 
     def request_cancel():
         stop.set()
@@ -224,7 +243,7 @@ def launch_installer(source="", destination="", sha256="", *, output_root=None):
                 if kind == "progress":
                     if not stop.is_set():
                         phase, done, total = payload
-                        status.set(phase + "…")
+                        status.set(meter.describe(phase, done, total))
                         bar["value"] = 100 * done / total
                     continue
 
@@ -321,7 +340,8 @@ def main():
     parser.add_argument("--headless", action="store_true",
                         help="create an image file without opening the graphical installer")
     args = parser.parse_args()
-    output = os.environ.get("JR_INSTALLER_VOLATILE_ROOT")
+    output = os.environ.get("JR_INSTALLER_OUTPUT_ROOT",
+                            os.environ.get("JR_INSTALLER_VOLATILE_ROOT"))
     if output == "":
         parser.exit(1, "No temporary output directory is available in this session.\n")
     output_root = Path(output) if output else None
@@ -332,7 +352,9 @@ def main():
     if args.source is None or args.destination is None or args.sha256 is None:
         parser.error("--headless requires --source, --destination and --sha256")
     try:
-        report = install_image(args.source, args.destination, args.sha256, output_root=output_root)
+        report = install_image(args.source, args.destination, args.sha256, output_root=output_root,
+                               volatile="JR_INSTALLER_VOLATILE_ROOT" in os.environ
+                               and "JR_INSTALLER_OUTPUT_ROOT" not in os.environ)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{parser.prog}: {exc}\n")
     except KeyboardInterrupt:

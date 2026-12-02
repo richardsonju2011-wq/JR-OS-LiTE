@@ -1,7 +1,7 @@
 name: Build and test the JR security kernel
 on:
   push:
-    branches: [build-014]
+    branches: [build-015]
   workflow_dispatch:
 permissions:
   contents: write
@@ -83,12 +83,12 @@ jobs:
         with:
           path: ${{ runner.temp }}/jr-ccache
           key: jr014-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
-      - name: Publish verified Build 014 reports only
+      - name: Publish verified Build 015 reports only
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/build-014-review" \
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/build-015-review" \
             --jq ".[] | select(.object.sha == \"$GITHUB_SHA\") | .ref" | sed 's|refs/tags/||' | sort -V | tail -1)
           if [ -z "$tag" ]; then
             echo 'No review tag points at this tested commit; reports remain CI artifacts.'
@@ -96,7 +96,7 @@ jobs:
           fi
           cd "$RUNNER_TEMP/jr-kernel"
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --prerelease --title "Build 014 - virtual release qualification" \
+            --verify-tag --prerelease --title "Build 015 - virtual live installer qualification" \
             --notes-file "$GITHUB_WORKSPACE/kernel/release-notes.md" \
             build-resources.json config-review.json kernel-security-review.json \
             kernel-qualification.json runtime-security.json dt-validation.json \

@@ -20,13 +20,13 @@ def qualify(folder):
     runtime=json.loads((folder/'runtime-security.json').read_text())
     dt=json.loads((folder/'dt-validation.json').read_text())
     host=json.loads((folder/'extended-host.json').read_text())
-    assert all(host[k] is True for k in ('clean_shutdown_and_fsck','copied_candidate_booted','copied_candidate_unchanged'))
+    assert all(host[k] is True for k in ('clean_shutdown_and_fsck','copied_candidate_booted','postcopy_sha256_matched','installed_native_desktop_reboot'))
     assert guest['same_kernel_release'] == (folder/'kernel-version.txt').read_text().strip()
     assert guest['boot_id'] != guest['second_boot_id']
     assert len(guest['samples']) >= 61 and len(guest['desktop_restarts'])==5
     assert guest['stability_seconds'] >= 600
-    assert all(guest['installer'][k] is True for k in ('native_gui','review_gate','invalid_extension_rejected','existing_destination_rejected','actual_candidate_copied','deployed_volatile_limit_enforced'))
-    assert guest['installer']['deployed_large_image_copy_qualified'] is False
+    assert all(guest['installer'][k] is True for k in ('native_gui','review_gate','invalid_extension_rejected','existing_destination_rejected','actual_candidate_copied','gui_cancellation_and_retry','speed_and_eta_displayed'))
+    assert guest['installer']['deployed_large_image_copy_qualified'] is True
     assert '[integrity]' in guest['lockdown']
     assert guest['android_prerequisites']['runtime_started'] is False
     assert all(runtime[k] is True for k in ('compiled_kernel_qemu_boot','signed_module_load','unsigned_module_rejected',
@@ -49,7 +49,7 @@ def qualify(folder):
         'mem_total_kib':samples[0]['mem_total_kib'],
         'limitation':'Ten-minute bounded idle window after restarts; no long-term leak, heavy-load, thermal or physical stability claim.'},
       'installer':{**guest['installer'],'copied_candidate_booted_in_second_vm':True,
-        'copied_candidate_unchanged_by_snapshot_boot':True,'physical_installation_qualified':False},
+        'postcopy_sha256_matched':True,'installed_native_desktop_reboot':True,'physical_installation_qualified':False},
       'kernel_controls':runtime,'overlays_and_isolation':dt,
       'android':{'observations':guest['android_prerequisites'],
         'config':{k:candidate.get(k,'unknown') for k in ['CONFIG_KVM','CONFIG_MEMFD_CREATE','CONFIG_ANDROID_BINDER_IPC','CONFIG_ANDROID_BINDERFS','CONFIG_ANDROID_BINDER_DEVICES','CONFIG_CGROUP_PIDS','CONFIG_USER_NS','CONFIG_SECCOMP_FILTER']},
@@ -65,7 +65,7 @@ def qualify(folder):
           'X11/Openbox session isolation differs from ChromeOS browser/compositor architecture.',
           'CFI/LTO/RANDSTRUCT are not claimed stock-equivalent; exact target stock config remains unavailable.',
           'Version-matched custom systemd libraries require an update-safe package path; helper file remount semantics intentionally support a stricter subset.',
-          'The deployed desktop installer has a 64 MiB temporary-image limit; large-candidate copying is tested only in standalone file-workspace mode, not a physical installer.',
+          'The deployed installer is qualified only for new regular-file virtual disks; physical targets and production user provisioning remain withheld.',
           'Physical UFS/early firmware isolation, peripherals, thermals and power remain untested.']},
       'failed_units_after_reboot':guest['failed_units'],
       'physical_binary_release_authorized':False,'stable':False,'budget_usd':0}

@@ -12,11 +12,28 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from installer import InstallCancelled, install_image, local_absolute_path
+from installer import InstallCancelled, TransferMeter, install_image, local_absolute_path
 from test_inspect_image import raw_image
 
 
 class InstallerTests(unittest.TestCase):
+    def test_measured_transfer_speed_eta_and_phase_reset(self):
+        times = iter((10, 12, 14))
+        meter = TransferMeter(clock=lambda: next(times))
+        self.assertIn("estimating", meter.describe("copy", 0, 4 * 1048576))
+        status = meter.describe("copy", 2 * 1048576, 4 * 1048576)
+        self.assertIn("1.0 MiB/s", status)
+        self.assertIn("2 s remaining", status)
+        self.assertIn("estimating", meter.describe("verify", 0, 4 * 1048576))
+
+    def test_io_failure_cleans_staging_and_allows_retry(self):
+        with patch("installer.os.fsync", side_effect=OSError("simulated I/O failure")):
+            with self.assertRaises(OSError):
+                install_image(self.source, self.destination, self.checksum)
+        self.assert_no_output()
+        install_image(self.source, self.destination, self.checksum)
+        self.assertEqual(self.destination.read_bytes(), self.data)
+
     def setUp(self):
         workspace = tempfile.TemporaryDirectory()
         self.addCleanup(workspace.cleanup)

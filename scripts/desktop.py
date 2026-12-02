@@ -187,9 +187,10 @@ class Desktop:
                   "when a compatible guest is available. Android starts only on request.",
                   style="JR.TLabel").pack(anchor="w", pady=(0, 12))
         ttk.Button(home, text="Review this system", command=lambda: self.show("System")).pack(anchor="w")
-        ttk.Label(home, text="Prepare a checksum-verified image copy in a new file.",
+        ttk.Button(home, text="Try JR OS", command=lambda: self.show("System")).pack(anchor="w")
+        ttk.Label(home, text="Install to a new virtual disk image. Physical targets remain withheld.",
                   style="Muted.JR.TLabel").pack(anchor="w", pady=(0, 14))
-        self.installer_button = ttk.Button(home, text="Open image installer", command=self.install)
+        self.installer_button = ttk.Button(home, text="Install JR OS", command=self.install)
         self.installer_button.pack(anchor="w")
 
         android = self.page("Android", "Android")
