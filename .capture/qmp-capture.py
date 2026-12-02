@@ -27,7 +27,7 @@ command = ['qemu-system-aarch64','-machine','virt','-cpu','max','-accel','tcg',
            '-device','virtio-keyboard-pci','-device','virtio-tablet-pci',
            '-drive',f'file={disk},format=raw,if=virtio,snapshot=on',
            '-kernel',os.environ['JR_CAPTURE_KERNEL'],'-initrd',os.environ['JR_CAPTURE_INITRD'],
-           '-append','root=/dev/vda rw console=tty0 console=ttyAMA0 fbcon=nodefer']
+           '-append','root=/dev/vda rw console=tty0 console=ttyAMA0 fbcon=nodefer modules_load=virtio_gpu']
 log = (out/'boot.log').open('wb')
 process = subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
 started = time.monotonic()
@@ -60,7 +60,7 @@ def serial_reader():
     for line in iter(process.stdout.readline, b''):
         log.write(line); log.flush()
         if b'fb0:' in line and not boot_paused.is_set():
-            time.sleep(.15)
+            time.sleep(.5)
             qmp('stop')
             boot_paused.set()
             print('Paused at actual guest framebuffer registration', flush=True)
@@ -104,28 +104,22 @@ try:
     if not boot_saved:
         shot('01-boot-screen.png','First available boot/display scanout; dedicated JR splash not implemented')
     shot('02-jr-desktop.png','Actual native JR desktop in Openbox, unchanged source')
-    # Desktop menu: invoke the supplied Openbox root menu outside the JR window.
+    shot('05-try-install.png','Actual Home page containing Try JR OS / Install JR OS controls; same implemented page as desktop Home')
+    # Keep the shipped default window geometry. Use direct real button clicks;
+    # no maximizing, alternate UI process, patched widgets or page fabrication.
+    click(965,337)
+    time.sleep(2)
+    shot('04-system-page.png','Actual System information page; a full settings app is not implemented')
+    click(1247,337)
+    time.sleep(1)
+    click(673,677)
+    time.sleep(5)
+    shot('06-graphical-installer.png','Actual image-file installer opened by its desktop control; no write initiated')
+    assert captures[-1]['sha256'] != captures[-2]['sha256'] != captures[-3]['sha256'], 'UI did not change as intended'
     click(70,850,'right')
     display.mouseMove(125,904)
     time.sleep(2)
     shot('03-application-menu.png','Actual Openbox application/context menu supplied by this session')
-    key('esc'); key('esc')
-    # Maximize the existing JR window; no application code or screen scaling.
-    click(960,292)
-    key('alt-f10')
-    time.sleep(2)
-    click(1860,53)
-    key('tab'); key('tab'); key('spc')
-    time.sleep(2)
-    shot('04-system-page.png','Actual System information page; a full settings app is not implemented')
-    click(1860,53)
-    time.sleep(1)
-    shot('05-try-install.png','Actual Home page containing Try JR OS / Install JR OS controls')
-    for _ in range(5): key('tab')
-    key('spc')
-    time.sleep(5)
-    shot('06-graphical-installer.png','Actual image-file installer opened by its desktop control; no write initiated')
-    assert captures[-1]['sha256'] != captures[-2]['sha256'] != captures[-3]['sha256'], 'UI did not change as intended'
     qmp('system_powerdown')
     try: process.wait(timeout=40)
     except subprocess.TimeoutExpired:
