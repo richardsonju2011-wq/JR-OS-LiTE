@@ -2,7 +2,7 @@
 
 Build 017 adds a tested opt-in **x86-64 development** Android Emulator backend
 with actual AOSP boot/Settings/kernel-probe and stopped resource results.
-See [Build 017](build017-android.md). ARM64/crosvm/MT8189 remains unqualified;
+See [Build 018](build018-android.md) and [Build 017](build017-android.md). ARM64/crosvm/MT8189 remains unqualified;
 the commands below describe the preserved prepared-guest path.
 Android remains off at startup.
 

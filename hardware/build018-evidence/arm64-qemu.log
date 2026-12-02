@@ -1,0 +1,1100 @@
+[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000][    T0] Linux version 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Tue Jun 18 20:50:32 UTC 2024
+[    0.000000][    T0] KASLR enabled
+[    0.000000][    T0] random: crng init done
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.000000][    T0] stackdepot: disabled
+[    0.000000][    T0] KVM is not available. Ignoring kvm-arm.mode
+[    0.000000][    T0] earlycon: pl11 at MMIO 0x0000000009000000 (options '')
+[    0.000000][    T0] printk: bootconsole [pl11] enabled
+[    0.000000][    T0] efi: UEFI not found.
+[    0.000000][    T0] Zone ranges:
+[    0.000000][    T0]   DMA32    [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000][    T0]   Normal   empty
+[    0.000000][    T0] Movable zone start for each node
+[    0.000000][    T0] NoSplit zone start for each node
+[    0.000000][    T0] NoMerge zone start for each node
+[    0.000000][    T0] Early memory node ranges
+[    0.000000][    T0]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000][    T0] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000][    T0] cma: Reserved 16 MiB at 0x00000000bc800000 on node -1
+[    0.000000][    T0] psci: probing for conduit method from DT.
+[    0.000000][    T0] psci: PSCIv1.1 detected in firmware.
+[    0.000000][    T0] psci: Using standard PSCI v0.2 function IDs
+[    0.000000][    T0] psci: Trusted OS migration not required
+[    0.000000][    T0] psci: SMC Calling Convention v1.0
+[    0.000000][    T0] 'bootconfig' found on command line, but no bootconfig found
+[    0.000000][    T0] percpu: Embedded 31 pages/cpu s88040 r8192 d30744 u126976
+[    0.000000][    T0] Detected PIPT I-cache on CPU0
+[    0.000000][    T0] CPU features: SYS_ID_AA64MMFR1_EL1[11:8]: forced to 0
+[    0.000000][    T0] CPU features: detected: Address authentication (IMP DEF algorithm)
+[    0.000000][    T0] CPU features: detected: HCRX_EL2 register
+[    0.000000][    T0] CPU features: detected: Hardware dirty bit management
+[    0.000000][    T0] CPU features: detected: Spectre-v4
+[    0.000000][    T0] alternatives: applying boot alternatives
+[    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard console=ttyAMA0 earlycon=pl011,0x9000000 androidboot.hardware=ranchu androidboot.selinux=enforcing androidboot.console=ttyAMA0 androidboot.boot_devices=a003600.virtio_mmio,a003800.virtio_mmio,a003a00.virtio_mmio,a003c00.virtio_mmio
+[    0.000000][    T0] cgroup: Disabling pressure control group feature
+[    0.000000][    T0] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000][    T0] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000][    T0] Built 1 zonelists, mobility grouping on.  Total pages: 516096
+[    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000][    T0] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000][    T0] software IO TLB: area num 2.
+[    0.000000][    T0] software IO TLB: mapped [mem 0x00000000bc600000-0x00000000bc800000] (2MB)
+[    0.000000][    T0] Memory: 1998796K/2097152K available (16768K kernel code, 2026K rwdata, 12240K rodata, 4160K init, 565K bss, 81972K reserved, 16384K cma-reserved)
+[    0.000000][    T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000][    T0] trace event string verifier disabled
+[    0.000000][    T0] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000][    T0] rcu: 	RCU event tracing is enabled.
+[    0.000000][    T0] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=2.
+[    0.000000][    T0] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.000000][    T0] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000][    T0] 	Tracing variant of Tasks RCU enabled.
+[    0.000000][    T0] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000][    T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000][    T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000][    T0] Root IRQ handler: gic_handle_irq
+[    0.000000][    T0] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000][    T0] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000][    T0] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000050][    T0] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.002698][    T0] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.014489][    T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=4000000)
+[    0.018251][    T0] pid_max: default: 32768 minimum: 301
+[    0.021162][    T0] LSM: initializing lsm=capability,selinux,bpf,integrity
+[    0.023717][    T0] SELinux:  Initializing.
+[    0.024935][    T0] LSM support for eBPF active
+[    0.027608][    T0] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.028149][    T0] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.061289][    T1] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.070636][    T1] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1.
+[    0.073022][    T1] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1.
+[    0.079161][    T1] rcu: Hierarchical SRCU implementation.
+[    0.079478][    T1] rcu: 	Max phase no-delay instances is 1000.
+[    0.088926][    T1] dyndbg: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+[    0.091331][    T1] EFI services will not be available.
+[    0.094278][    T1] smp: Bringing up secondary CPUs ...
+[    0.101206][    T0] Detected PIPT I-cache on CPU1
+[    0.107002][    T0] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.110862][    T1] smp: Brought up 1 node, 2 CPUs
+[    0.111818][    T1] SMP: Total of 2 processors activated.
+[    0.112166][    T1] CPU features: detected: Branch Target Identification
+[    0.112440][    T1] CPU features: detected: 32-bit EL0 Support
+[    0.112711][    T1] CPU features: detected: 32-bit EL1 Support
+[    0.112935][    T1] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.113203][    T1] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.113569][    T1] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.113925][    T1] CPU features: detected: Common not Private translations
+[    0.114181][    T1] CPU features: detected: CRC32 instructions
+[    0.114399][    T1] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.114835][    T1] CPU features: detected: Data cache clean to Point of Persistence
+[    0.115120][    T1] CPU features: detected: Data independent timing control (DIT)
+[    0.115393][    T1] CPU features: detected: E0PD
+[    0.115682][    T1] CPU features: detected: Enhanced Counter Virtualization
+[    0.115954][    T1] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.116238][    T1] CPU features: detected: Enhanced Privileged Access Never
+[    0.116497][    T1] CPU features: detected: Enhanced Virtualization Traps
+[    0.116776][    T1] CPU features: detected: Fine Grained Traps
+[    0.117068][    T1] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.117363][    T1] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.117618][    T1] CPU features: detected: LSE atomic instructions
+[    0.117871][    T1] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.118200][    T1] CPU features: detected: Privileged Access Never
+[    0.118444][    T1] CPU features: detected: RAS Extension Support
+[    0.118725][    T1] CPU features: detected: Random Number Generator
+[    0.118986][    T1] CPU features: detected: Speculation barrier (SB)
+[    0.119222][    T1] CPU features: detected: Stage-2 Force Write-Back
+[    0.119458][    T1] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.120446][    T1] CPU features: detected: TLB range maintenance instructions
+[    0.120786][    T1] CPU features: detected: WFx with timeout
+[    0.121055][    T1] CPU features: detected: Scalable Matrix Extension
+[    0.121299][    T1] CPU features: detected: FA64
+[    0.121478][    T1] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.121774][    T1] CPU features: detected: Scalable Vector Extension
+[    0.133090][    T1] SVE: maximum available vector length 256 bytes per vector
+[    0.136102][    T1] SVE: default vector length 64 bytes per vector
+[    0.138159][    T1] SME: minimum available vector length 16 bytes per vector
+[    0.138478][    T1] SME: maximum available vector length 256 bytes per vector
+[    0.138774][    T1] SME: default vector length 32 bytes per vector
+[    0.139365][    T1] CPU: All CPU(s) started at EL1
+[    0.139804][    T1] alternatives: applying system-wide alternatives
+[    0.204932][    T1] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.206057][    T1] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.214916][    T1] pinctrl core: initialized pinctrl subsystem
+[    0.229432][    T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.246960][    T1] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.248612][    T1] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.249728][    T1] audit: initializing netlink subsys (disabled)
+[    0.252715][   T30] audit: type=2000 audit(0.220:1): state=initialized audit_enabled=0 res=1
+[    0.257871][    T1] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.258007][    T1] thermal_sys: Registered thermal governor 'step_wise'
+[    0.258450][    T1] thermal_sys: Registered thermal governor 'user_space'
+[    0.258755][    T1] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.259893][    T1] cpuidle: using governor menu
+[    0.262848][    T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.264366][    T1] ASID allocator initialised with 65536 entries
+[    0.266444][    T1] Serial: AMBA PL011 UART driver
+[    0.312046][    T1] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.314207][    T1] printk: console [ttyAMA0] enabled
+[    0.314207][    T1] printk: console [ttyAMA0] enabled
+[    0.314867][    T1] printk: bootconsole [pl11] disabled
+[    0.314867][    T1] printk: bootconsole [pl11] disabled
+[    0.330081][    T1] Modules: 23776 pages in range for non-PLT usage
+[    0.330136][    T1] Modules: 515296 pages in range for PLT usage
+[    0.348870][    T1] iommu: Default domain type: Translated
+[    0.349381][    T1] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.353798][    T1] SCSI subsystem initialized
+[    0.355364][    T1] usbcore: registered new interface driver usbfs
+[    0.355954][    T1] usbcore: registered new interface driver hub
+[    0.356572][    T1] usbcore: registered new device driver usb
+[    0.357826][    T1] mc: Linux media interface: v0.10
+[    0.358426][    T1] videodev: Linux video capture interface: v2.00
+[    0.359574][    T1] EDAC MC: Ver: 3.0.0
+[    0.363411][    T1] scmi_core: SCMI protocol bus registered
+[    0.366393][    T1] Advanced Linux Sound Architecture Driver Initialized.
+[    0.379497][    T1] clocksource: Switched to clocksource arch_sys_counter
+[    0.404976][    T1] VFS: Disk quotas dquot_6.6.0
+[    0.405467][    T1] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.411495][    T1] NET: Registered PF_INET protocol family
+[    0.413295][    T1] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.424077][    T1] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.424724][    T1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.427615][    T1] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.428569][    T1] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.429162][    T1] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.430711][    T1] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.432295][    T1] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.433937][    T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.434666][    T1] NET: Registered PF_XDP protocol family
+[    0.435093][    T1] PCI: CLS 0 bytes, default 64
+[    0.442243][    T1] kvm [1]: HYP mode not available
+[    0.448546][    T1] Initialise system trusted keyrings
+[    0.450865][    T1] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    0.452797][   T13] Trying to unpack rootfs image as initramfs...
+[    0.457226][    T1] fuse: init (API version 7.39)
+[    0.506636][    T1] Key type asymmetric registered
+[    0.507072][    T1] Asymmetric key parser 'x509' registered
+[    0.508081][    T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.509904][    T1] io scheduler mq-deadline registered
+[    0.510194][    T1] io scheduler kyber registered
+[    0.510627][    T1] io scheduler bfq registered
+[    0.521713][   T13] Freeing initrd memory: 2028K
+[    0.534230][    T1] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    0.538590][    T1] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.540258][    T1] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.541186][    T1] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.541632][    T1] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.542369][    T1] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.543754][    T1] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.546015][    T1] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.546595][    T1] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.546913][    T1] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.547170][    T1] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.547754][    T1] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.549372][    T1] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
+[    0.568658][    T1] printk: console [ttynull0] enabled
+[    0.617883][    T1] brd: module loaded
+[    0.656081][    T1] loop: module loaded
+[    0.680103][    T1] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    0.680501][    T1] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    0.688098][    T1] tun: Universal TUN/TAP device driver, 1.6
+[    0.693119][    T1] usbcore: registered new interface driver uas
+[    0.693704][    T1] usbcore: registered new interface driver usb-storage
+[    0.696950][    T1] usbcore: registered new interface driver xpad
+[    0.705088][    T1] rtc-pl031 9010000.pl031: registered as rtc0
+[    0.706313][    T1] rtc-pl031 9010000.pl031: setting system clock to 2026-12-02T19:45:46 UTC (1796240746)
+[    0.708727][    T1] gspca_main: v2.14.0 registered
+[    0.709196][    T1] usbcore: registered new interface driver uvcvideo
+[    0.710328][    T1] device-mapper: uevent: version 1.0.3
+[    0.711756][    T1] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    0.716629][    T1] sdhci: Secure Digital Host Controller Interface driver
+[    0.716963][    T1] sdhci: Copyright(c) Pierre Ossman
+[    0.717160][    T1] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.720033][    T1] hid: raw HID events driver (C) Jiri Kosina
+[    0.725046][    T1] usbcore: registered new interface driver usbhid
+[    0.725337][    T1] usbhid: USB HID core driver
+[    0.726416][    T1] ashmem: initialized
+[    0.734757][    T1] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    0.737981][    T1] gnss: GNSS driver registered with major 506
+[    0.739574][   T41] watchdog: Delayed init of the lockup detector failed: -19
+[    0.739891][   T41] watchdog: Hard watchdog permanently disabled
+[    0.741836][    T1] usbcore: registered new interface driver snd-usb-audio
+[    0.745979][    T1] GACT probability NOT on
+[    0.746379][    T1] Mirror/redirect action on
+[    0.746954][    T1] netem: version 1.3
+[    0.747457][    T1] u32 classifier
+[    0.747665][    T1]     input device check on
+[    0.747826][    T1]     Actions configured
+[    0.866185][    T1] xt_time: kernel timezone is -0000
+[    0.866857][    T1] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    0.870252][    T1] gre: GRE over IPv4 demultiplexor driver
+[    0.870573][    T1] ip_gre: GRE over IPv4 tunneling driver
+[    0.875911][    T1] IPv4 over IPsec tunneling driver
+[    0.879418][    T1] Initializing XFRM netlink socket
+[    0.879883][    T1] IPsec XFRM device driver
+[    0.881154][    T1] NET: Registered PF_INET6 protocol family
+[    0.896697][    T1] Segment Routing with IPv6
+[    0.897117][    T1] In-situ OAM (IOAM) with IPv6
+[    0.898192][    T1] mip6: Mobile IPv6
+[    0.902307][    T1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.906782][    T1] ip6_gre: GRE over IPv6 tunneling driver
+[    0.909731][    T1] NET: Registered PF_PACKET protocol family
+[    0.910108][    T1] NET: Registered PF_KEY protocol family
+[    0.911110][    T1] NET: Registered PF_VSOCK protocol family
+[    0.953214][    T1] registered taskstats version 1
+[    0.955681][    T1] Loading compiled-in X.509 certificates
+[    0.965757][   T57] cryptomgr_probe (57) used greatest stack depth: 15184 bytes left
+[    0.970720][    T1] Loaded X.509 cert 'Build time autogenerated kernel key: 2803fabe01b49c952b65549de4c247cb8c8e024d'
+[    1.024574][    T1] page_owner is disabled
+[    1.025761][    T1] Key type .fscrypt registered
+[    1.025994][    T1] Key type fscrypt-provisioning registered
+[    1.037637][    T1] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    1.052985][    T1] clk: Disabling unused clocks
+[    1.053755][    T1] ALSA device list:
+[    1.053990][    T1]   No soundcards found.
+[    1.054255][    T1] kunit: disabled
+[    1.058854][    T1] uart-pl011 9000000.pl011: no DMA platform data
+[    1.113828][    T1] Freeing unused kernel memory: 4160K
+[    1.115539][    T1] Run /init as init process
+[    1.209792][    T1] init: init first stage started!
+[    1.225718][    T1] init: Loading module /lib/modules/virtio_blk.ko with args ''
+[    1.230710][    T1] virtio_blk: module verification failed: signature and/or required key missing - tainting kernel
+[    1.244636][    T1] init: Loaded kernel module /lib/modules/virtio_blk.ko
+[    1.245865][    T1] init: Loading module /lib/modules/virtio_console.ko with args ''
+[    1.252879][    T1] init: Loaded kernel module /lib/modules/virtio_console.ko
+[    1.254265][    T1] init: Loading module /lib/modules/virtio_dma_buf.ko with args ''
+[    1.257678][    T1] init: Loaded kernel module /lib/modules/virtio_dma_buf.ko
+[    1.258930][    T1] init: Loading module /lib/modules/virtio_mmio.ko with args ''
+[    1.268618][    T1] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    1.272845][    T1] virtio_blk virtio0: [vda] 3168256 512-byte logical blocks (1.62 GB/1.51 GiB)
+[    1.290416][    T1]  vda: vda1 vda2
+[    1.294588][    T1] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    1.296532][    T1] virtio_blk virtio1: [vdb] 208896 512-byte logical blocks (107 MB/102 MiB)
+[    1.306091][    T1]  vdb: vdb1
+[    1.308460][    T1] virtio_blk virtio2: 1/0/0 default/read/poll queues
+[    1.310184][    T1] virtio_blk virtio2: [vdc] 4194304 512-byte logical blocks (2.15 GB/2.00 GiB)
+[    1.315857][    T1] virtio_blk virtio3: 1/0/0 default/read/poll queues
+[    1.317527][    T1] virtio_blk virtio3: [vdd] 131072 512-byte logical blocks (67.1 MB/64.0 MiB)
+[    1.327041][    T1]  vdd: vdd1
+[    1.330433][    T1] init: Loaded kernel module /lib/modules/virtio_mmio.ko
+[    1.331755][    T1] init: Loading module /lib/modules/virtio_pci_modern_dev.ko with args ''
+[    1.524376][    T1] EXT4-fs (vdd1): mounted filesystem 62813105-5818-49c3-9247-7817b58a2f43 r/w with ordered data mode. Quota mode: none.
+[    1.583799][    T1] erofs: (device dm-0): erofs_read_superblock: cannot find valid erofs superblock
+[    1.596962][    T1] EXT4-fs (dm-0): mounted filesystem 5340bd7e-7716-5679-8c1f-b7aa5061da3a ro without journal. Quota mode: none.
+[    1.616323][    T1] erofs: (device dm-4): erofs_read_superblock: cannot find valid erofs superblock
+[    1.626366][    T1] EXT4-fs (dm-4): mounted filesystem 81b0f86f-8039-578a-b9b7-fc4705c20557 ro without journal. Quota mode: none.
+[    1.633491][    T1] erofs: (device dm-3): erofs_read_superblock: cannot find valid erofs superblock
+[    1.642013][    T1] EXT4-fs (dm-3): mounted filesystem f7a49730-f1d2-5a70-8d1d-758c30b51763 ro without journal. Quota mode: none.
+[    1.649383][    T1] erofs: (device dm-1): mounted with root inode @ nid 38.
+[    1.654135][    T1] erofs: (device dm-2): erofs_read_superblock: cannot find valid erofs superblock
+[    1.662426][    T1] EXT4-fs (dm-2): mounted filesystem 33a3f555-929a-5e9c-9be3-ebc749acc57a ro without journal. Quota mode: none.
+[    1.738867][    T1] printk: init: 39 output lines suppressed due to ratelimiting
+[    2.018587][   T61] ext4lazyinit (61) used greatest stack depth: 14160 bytes left
+[    2.170921][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    2.193481][    T1] init: Opening SELinux policy
+[    2.218265][    T1] init: Loading SELinux policy
+[    2.323183][    T1] SELinux:  policy capability network_peer_controls=1
+[    2.324098][    T1] SELinux:  policy capability open_perms=1
+[    2.324312][    T1] SELinux:  policy capability extended_socket_class=1
+[    2.324567][    T1] SELinux:  policy capability always_check_network=0
+[    2.324795][    T1] SELinux:  policy capability cgroup_seclabel=0
+[    2.325004][    T1] SELinux:  policy capability nnp_nosuid_transition=1
+[    2.325227][    T1] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    2.325454][    T1] SELinux:  policy capability ioctl_skip_cloexec=0
+[    2.361393][   T30] audit: type=1403 audit(1796240748.152:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    2.367389][   T30] audit: type=1404 audit(1796240748.156:3): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1
+[    2.392229][    T1] selinux: SELinux: Loaded file context from:
+[    2.392710][    T1] selinux: 		/system/etc/selinux/plat_file_contexts
+[    2.393007][    T1] selinux: 		/system_ext/etc/selinux/system_ext_file_contexts
+[    2.393286][    T1] selinux: 		/vendor/etc/selinux/vendor_file_contexts
+[    2.548539][    T1] init: init second stage started!
+[    2.700723][    T1] selinux: SELinux: Loaded file context from:
+[    2.701121][    T1] selinux: 		/system/etc/selinux/plat_file_contexts
+[    2.701382][    T1] selinux: 		/system_ext/etc/selinux/system_ext_file_contexts
+[    2.701715][    T1] selinux: 		/vendor/etc/selinux/vendor_file_contexts
+[    3.060987][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    3.101247][    T1] init: Overriding previous property 'ro.control_privapp_permissions':'disable' with new value 'enforce'
+[    3.108572][   T30] audit: type=1107 audit(1796240748.900:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=persist.sys.usb.config pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:system_prop:s0 tclass=property_service permissive=0'
+[    3.109077][    T1] init: Do not have permissions to set 'persist.sys.usb.config' to '' in property file '/vendor/build.prop': SELinux permission check failed
+[    3.125133][    T1] init: Overriding previous property 'ro.config.notification_sound':'OnTheHunt.ogg' with new value 'pixiedust.ogg'
+[    3.138666][    T1] init: Setting product property ro.product.brand to 'Android' (from ro.product.product.brand)
+[    4.011954][   T74] ueventd: ueventd started!
+[    4.034055][   T74] selinux: SELinux: Loaded file context from:
+[    4.034694][   T74] selinux: 		/system/etc/selinux/plat_file_contexts
+[    4.035587][   T74] selinux: 		/system_ext/etc/selinux/system_ext_file_contexts
+[    4.035990][   T74] selinux: 		/vendor/etc/selinux/vendor_file_contexts
+[    4.041407][   T74] ueventd: Parsing file /system/etc/ueventd.rc...
+[    4.043177][   T74] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[    4.043854][   T74] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[    4.050319][   T74] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[    4.052531][   T74] ueventd: Parsing file /odm/etc/ueventd.rc...
+[    4.136300][   T75] apexd: Started. subcommand = --bootstrap
+[    4.139988][   T75] cutils-trace: Error opening trace file: No such file or directory (2)
+[    4.143880][   T75] apexd-bootstrap: Scanning /system/apex for pre-installed ApexFiles
+[    4.149173][   T75] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+[    4.165339][   T75] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
+[    4.172225][   T75] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
+[    4.177739][   T75] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tethering.capex
+[    4.184298][   T75] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.appsearch.capex
+[    4.189456][   T75] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.btservices.apex
+[    4.196749][   T75] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+[    4.726134][   T77] ueventd (77) used greatest stack depth: 12888 bytes left
+[    4.984942][  T117] loop0: detected capacity change from 0 to 70824
+[    4.986848][  T116] loop1: detected capacity change from 0 to 14968
+[    4.996969][  T118] loop2: detected capacity change from 0 to 1648
+[    5.083137][  T118] EXT4-fs (loop2): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[    5.085053][  T116] EXT4-fs (loop1): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[    5.087684][  T117] EXT4-fs (loop0): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[    5.153350][  T118] apexd (118) used greatest stack depth: 12832 bytes left
+[    5.156048][  T117] apexd (117) used greatest stack depth: 12752 bytes left
+[    5.317687][   T75] printk: apexd: 51 output lines suppressed due to ratelimiting
+[    5.319594][   T75] apexd (75) used greatest stack depth: 11360 bytes left
+[    5.947058][  T123] dlkm_loader: dlkm loader successfully initialized
+[    6.002265][  T123] dlkm_loader: Loading module /vendor/lib/modules/ambakmi.ko with args ''
+[    6.012450][  T123] dlkm_loader: Loaded kernel module /vendor/lib/modules/ambakmi.ko
+[    6.016995][  T123] dlkm_loader: Loading module /vendor/lib/modules/armmmci.ko with args ''
+[    6.033595][  T123] dlkm_loader: Loaded kernel module /vendor/lib/modules/armmmci.ko
+[    6.036833][  T123] dlkm_loader: Loading module /system/lib/modules/rfkill.ko with args ''
+[    6.045962][  T124] zram: Added device: zram0
+[    6.047150][  T123] dlkm_loader: Loaded kernel module /system/lib/modules/rfkill.ko
+[    6.050020][  T123] dlkm_loader: Loading module /system/lib/modules/bluetooth.ko with args ''
+[    6.138316][  T123] Bluetooth: Core ver 2.22
+[    6.148053][  T123] NET: Registered PF_BLUETOOTH protocol family
+[    6.148606][  T123] Bluetooth: HCI device and connection manager initialized
+[    6.149156][  T123] Bluetooth: HCI socket layer initialized
+[    6.149609][  T123] Bluetooth: L2CAP socket layer initialized
+[    6.150227][  T123] Bluetooth: SCO socket layer initialized
+[    6.174118][  T123] dlkm_loader: Loaded kernel module /system/lib/modules/bluetooth.ko
+[    6.175171][  T123] dlkm_loader: Loading module /vendor/lib/modules/btintel.ko with args ''
+[    6.232021][  T123] usbcore: registered new interface driver btusb
+[    6.346601][  T123] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    6.356657][  T123] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    6.358130][  T123] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    6.360886][   T58] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    6.361701][   T58] cfg80211: failed to load regulatory.db
+[    6.500717][  T123] dummy_hcd dummy_hcd.0: USB Host+Gadget Emulator, driver 02 May 2005
+[    6.501750][  T123] dummy_hcd dummy_hcd.0: Dummy host controller
+[    6.502229][  T123] dummy_hcd dummy_hcd.0: new USB bus registered, assigned bus number 1
+[    6.527774][  T123] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.06
+[    6.528236][  T123] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.528615][  T123] usb usb1: Product: Dummy host controller
+[    6.528929][  T123] usb usb1: Manufacturer: Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k dummy_hcd
+[    6.529321][  T123] usb usb1: SerialNumber: dummy_hcd.0
+[    6.542044][  T123] hub 1-0:1.0: USB hub found
+[    6.551724][  T123] hub 1-0:1.0: 1 port detected
+[    6.612225][  T123] goldfish_address_space: loading out-of-tree module taints kernel.
+[    6.649114][  T126] prng_seeder: Hanging forever because setup failed: hwrng.read_exact in new
+[    6.649114][  T126] 
+[    6.649781][  T126] Caused by:
+[    6.650005][  T126]     No such device (os error 19)
+[    6.668490][  T123] CAN device driver interface
+[    6.676174][  T123] usbcore: registered new interface driver gs_usb
+[    6.811637][  T123] mac80211_hwsim: initializing netlink
+[    6.983686][  T123] usbcore: registered new interface driver mt76x0u
+[    7.001383][  T123] usbcore: registered new interface driver mt76x2u
+[    7.056219][  T123] rtc-test rtc-test.0: registered as rtc1
+[    7.059051][  T123] rtc-test rtc-test.1: registered as rtc2
+[    7.061372][  T123] rtc-test rtc-test.2: registered as rtc3
+[    7.113031][  T123] v4l2loopback driver version 0.12.7 loaded
+[    7.130154][  T123] vhci_hcd vhci_hcd.0: USB/IP Virtual Host Controller
+[    7.130616][  T123] vhci_hcd vhci_hcd.0: new USB bus registered, assigned bus number 2
+[    7.140000][  T123] vhci_hcd: created sysfs vhci_hcd.0
+[    7.145086][  T123] usb usb2: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.06
+[    7.145578][  T123] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    7.145894][  T123] usb usb2: Product: USB/IP Virtual Host Controller
+[    7.146142][  T123] usb usb2: Manufacturer: Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k vhci_hcd
+[    7.146517][  T123] usb usb2: SerialNumber: vhci_hcd.0
+[    7.164278][  T123] hub 2-0:1.0: USB hub found
+[    7.165133][  T123] hub 2-0:1.0: 8 ports detected
+[    7.196647][  T123] vhci_hcd vhci_hcd.0: USB/IP Virtual Host Controller
+[    7.197081][  T123] vhci_hcd vhci_hcd.0: new USB bus registered, assigned bus number 3
+[    7.207595][  T123] usb usb3: We don't know the algorithms for LPM for this host, disabling LPM.
+[    7.226015][  T123] usb usb3: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.06
+[    7.226603][  T123] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    7.226909][  T123] usb usb3: Product: USB/IP Virtual Host Controller
+[    7.227152][  T123] usb usb3: Manufacturer: Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k vhci_hcd
+[    7.231809][  T123] usb usb3: SerialNumber: vhci_hcd.0
+[    7.237277][  T123] hub 3-0:1.0: USB hub found
+[    7.243811][  T123] hub 3-0:1.0: 8 ports detected
+[    7.327198][   T30] audit: type=1400 audit(1796240753.108:5): avc:  denied  { read write } for  pid=1 comm="init" name="ttyAMA0" dev="tmpfs" ino=731 scontext=u:r:init:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=0
+[    7.550123][  T123] printk: dlkm_loader: 100 output lines suppressed due to ratelimiting
+[    7.551556][  T123] dlkm_loader (123) used greatest stack depth: 9904 bytes left
+[    7.557204][    T1] init: Service 'vendor.dlkm_loader' (pid 123) exited with status 0 oneshot service took 1.775000 seconds in background
+[    7.557839][    T1] init: Sending signal 9 to service 'vendor.dlkm_loader' (pid 123) process group...
+[    7.572417][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_123
+[    7.612391][    T1] init: starting service 'qemu-props'...
+[    7.652558][    T1] init: ... started service 'qemu-props' has pid 140
+[    7.653530][    T1] init: Command 'start qemu-props' action=init (/vendor/etc/init/hw/init.ranchu.rc:57) took 52ms and succeeded
+[    7.654244][    T1] init: processing action (ro.product.cpu.abilist64=* && init) from (/system/etc/init/hw/init.boringssl.zygote64.rc:1)
+[    7.662102][    T1] init: starting service 'boringssl_self_test64'...
+[    7.694162][  T134] servicemanager: Starting sm instance on /dev/binder
+[    7.750163][    T1] init: ... started service 'boringssl_self_test64' has pid 141
+[    7.756073][    T1] init: SVC_EXEC service 'boringssl_self_test64' pid 141 (uid 9999 gid 0+0 context default) started; waiting...
+[    7.830354][  T134] SELinux: SELinux: Loaded service context from:
+[    7.831087][  T134] SELinux: 		/system/etc/selinux/plat_service_contexts
+[    7.844027][  T134] SELinux: 		/system_ext/etc/selinux/system_ext_service_contexts
+[    7.844645][  T134] SELinux: 		/vendor/etc/selinux/vendor_service_contexts
+[    8.117222][  T131] logd.auditd: start
+[    8.117872][  T131] logd.klogd: 8082520655
+[    8.167789][  T131] logd: Loaded bug_map file: /system_ext/etc/selinux/bug_map
+[    8.170385][  T131] logd: Loaded bug_map file: /vendor/etc/selinux/selinux_denial_metadata
+[    8.173370][  T131] logd: Loaded bug_map file: /system/etc/selinux/bug_map
+[    8.461929][  T134] cutils-trace: Error opening trace file: Permission denied (13)
+[    9.908193][  T134] servicemanager: getDeviceHalManifest: Reading VINTF information.
+[   10.047897][  T134] servicemanager: Loaded APEX Infos from /bootstrap-apex/apex-info-list.xml
+[   10.049255][  T134] servicemanager: getDeviceHalManifest: Successfully processed VINTF information
+[   10.049904][  T134] servicemanager: getFrameworkHalManifest: Reading VINTF information.
+[   10.428128][    T1] tune2fs: tune2fs 1.46.6 (1-Feb-2023)
+[   10.498462][    T1] EXT4-fs: Ignoring removed nomblk_io_submit option
+[   10.501484][    T1] EXT4-fs (vdc): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
+[   10.628058][    T1] EXT4-fs (vdc): mounted filesystem 55b1438d-131d-4877-8cdf-e4a691ce3fd2 r/w with ordered data mode. Quota mode: journalled.
+[   10.634081][    T1] EXT4-fs (vdc): unmounting filesystem 55b1438d-131d-4877-8cdf-e4a691ce3fd2.
+[   10.776495][    T1] e2fsck: e2fsck 1.46.6 (1-Feb-2023)
+[   10.794873][    T1] e2fsck: /dev/block/vdc has unsupported feature(s): FEATURE_C12
+[   10.795999][    T1] e2fsck: e2fsck: Get a newer version of e2fsck!
+[   10.798276][    T1] e2fsck: 
+[   10.798547][    T1] e2fsck: /dev/block/vdc: ********** WARNING: Filesystem still has errors **********
+[   10.798906][    T1] e2fsck: 
+[   10.802265][    T1] e2fsck: e2fsck terminated by exit(12)
+[   10.802265][    T1] 
+[   10.922617][    T1] tune2fs: tune2fs 1.46.6 (1-Feb-2023)
+[   10.929071][    T1] tune2fs: Setting reserved blocks gid to 1065
+[   11.075155][    T1] EXT4-fs: Ignoring removed nomblk_io_submit option
+[   11.077989][    T1] EXT4-fs (vdc): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
+[   11.172328][    T1] EXT4-fs (vdc): orphan cleanup on readonly fs
+[   11.176542][    T1] EXT4-fs (vdc): mounted filesystem 55b1438d-131d-4877-8cdf-e4a691ce3fd2 ro with ordered data mode. Quota mode: journalled.
+[   11.183031][    T1] EXT4-fs (vdc): unmounting filesystem 55b1438d-131d-4877-8cdf-e4a691ce3fd2.
+[   11.416814][  T147] vold: keystore2 Keystore generateKey returned service specific error: -67
+[   11.417691][  T147] vold: Failed to generate rollback-resistant key.  This is expected if keystore doesn't support rollback resistance.  Falling back to non-rollback-resistant key.
+[   16.509315][  T134] servicemanager: Caller(pid=147,uid=0,sid=u:r:vold:s0) Could not find android.hardware.boot.IBootControl/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   16.517196][  T147] vold: Error getting bootctrl v1.0 module.
+[   16.525238][  T147] EXT4-fs: Ignoring removed nomblk_io_submit option
+[   16.527159][  T147] EXT4-fs (dm-42): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
+[   16.687851][  T147] EXT4-fs (dm-42): mounted filesystem 55b1438d-131d-4877-8cdf-e4a691ce3fd2 r/w with ordered data mode. Quota mode: journalled.
+[   16.691863][  T147] EXT4-fs (dm-42): unmounting filesystem 55b1438d-131d-4877-8cdf-e4a691ce3fd2.
+[   16.815000][  T147] e2fsck: e2fsck 1.46.6 (1-Feb-2023)
+[   16.834772][  T147] e2fsck: /dev/block/mapper/userdata has unsupported feature(s): FEATURE_C12
+[   16.835734][  T147] e2fsck: e2fsck: Get a newer version of e2fsck!
+[   16.837742][  T147] e2fsck: 
+[   16.837990][  T147] e2fsck: /dev/block/mapper/userdata: ********** WARNING: Filesystem still has errors **********
+[   16.838360][  T147] e2fsck: 
+[   16.842240][  T147] e2fsck: e2fsck terminated by exit(12)
+[   16.842240][  T147] 
+[   16.848447][   T72] init: Unable to set property 'ro.boottime.init.fsck.data' from uid:0 gid:0 pid:147: Read-only property was already set
+[   16.853137][  T147] vold: [libfs_mgr] Reserved blocks 32768 is too large; capping to 10485
+[   16.856473][  T147] EXT4-fs: Ignoring removed nomblk_io_submit option
+[   16.858264][  T147] EXT4-fs (dm-42): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
+[   17.017402][  T147] EXT4-fs (dm-42): mounted filesystem 55b1438d-131d-4877-8cdf-e4a691ce3fd2 r/w with ordered data mode. Quota mode: journalled.
+[   17.021777][   T72] init: Unable to set property 'ro.boottime.init.mount.data' from uid:0 gid:0 pid:147: Read-only property was already set
+[   17.063994][    T1] init: Userdata mounted using /vendor/etc/fstab.ranchu result : 6
+[   17.066692][    T1] init: Command 'mount_all /vendor/etc/fstab.ranchu --late' action=late-fs (/vendor/etc/init/hw/init.ranchu.rc:9) took 6919ms and succeeded
+[   17.068279][    T1] init: Service 'qemu-props' (pid 140) exited with status 1 oneshot service took 9.441000 seconds in background
+[   17.068872][    T1] init: Sending signal 9 to service 'qemu-props' (pid 140) process group...
+[   17.070816][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_140
+[   17.097107][    T1] init: processing action (post-fs-data) from (/system/etc/init/hw/init.rc:676)
+[   17.099190][    T1] init: starting service 'exec 5 (/system/bin/vdc checkpoint prepareCheckpoint)'...
+[   17.125271][    T1] init: ... started service 'exec 5 (/system/bin/vdc checkpoint prepareCheckpoint)' has pid 187
+[   17.469668][  T147] vold: keystore2 Keystore generateKey returned service specific error: -67
+[   17.470378][  T147] vold: Failed to generate rollback-resistant key.  This is expected if keystore doesn't support rollback resistance.  Falling back to non-rollback-resistant key.
+[   17.573372][    T1] fscrypt: AES-256-CTS-CBC using implementation "cts-cbc-aes-ce"
+[   17.908444][  T193] fscrypt: AES-256-XTS using implementation "xts-aes-ce"
+[   18.132013][  T147] vold: keystore2 Keystore earlyBootEnded returned service specific error: -68
+[   18.422587][  T144] logd: logd reinit
+[   18.424266][  T144] logd: Cannot read /data/misc/logd/event-log-tags
+[   18.444202][  T144] logd: FrameworkListener: read() failed (Connection reset by peer)
+[   18.524889][  T196] apexd: Started. subcommand = (null)
+[   18.541445][  T196] apexd: Scanning /system/apex for pre-installed ApexFiles
+[   18.545171][  T196] apexd: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+[   18.551797][  T196] apexd: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
+[   18.555011][  T196] apexd: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
+[   18.558941][  T196] apexd: Found pre-installed APEX /system/apex/com.android.tethering.capex
+[   18.562715][  T196] apexd: Found pre-installed APEX /system/apex/com.android.appsearch.capex
+[   18.566257][  T196] apexd: Found pre-installed APEX /system/apex/com.android.btservices.apex
+[   18.570395][  T196] apexd: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+[   18.574835][  T196] apexd: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+[   23.646179][  T196] apexd: Processing compressed APEX /system/apex/com.android.adservices.capex
+[   23.648389][  T196] apexd: Decompressing/system/apex/com.android.adservices.capex to /data/apex/decompressed/com.android.adservices@352090000.decompressed.apex
+[   24.286550][  T196] apexd: Processing compressed APEX /system/apex/com.android.scheduling.capex
+[   24.288757][  T196] apexd: Decompressing/system/apex/com.android.scheduling.capex to /data/apex/decompressed/com.android.scheduling@352090000.decompressed.apex
+[   24.313441][  T196] apexd: Processing compressed APEX /system/apex/com.android.resolv.capex
+[   24.314908][  T196] apexd: Decompressing/system/apex/com.android.resolv.capex to /data/apex/decompressed/com.android.resolv@352090000.decompressed.apex
+[   24.471899][  T196] apexd: Processing compressed APEX /system/apex/com.android.configinfrastructure.capex
+[   24.473483][  T196] apexd: Decompressing/system/apex/com.android.configinfrastructure.capex to /data/apex/decompressed/com.android.configinfrastructure@352090000.decompressed.apex
+[   24.510465][  T196] apexd: Processing compressed APEX /system/apex/com.android.permission.capex
+[   24.513008][  T196] apexd: Decompressing/system/apex/com.android.permission.capex to /data/apex/decompressed/com.android.permission@352090000.decompressed.apex
+[   26.058549][  T200] loop3: detected capacity change from 0 to 1624
+[   26.062632][  T204] loop4: detected capacity change from 0 to 744
+[   26.066078][  T205] loop5: detected capacity change from 0 to 536
+[   26.067880][  T201] loop6: detected capacity change from 0 to 1648
+[   26.082412][  T206] loop7: detected capacity change from 0 to 2600
+[   26.139632][  T210] loop8: detected capacity change from 0 to 13320
+[   26.232375][  T206] EXT4-fs (loop7): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.244850][  T204] EXT4-fs (loop4): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.275797][  T201] EXT4-fs (loop6): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.278648][  T205] EXT4-fs (loop5): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.280351][  T200] EXT4-fs (loop3): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.284155][  T210] EXT4-fs (loop8): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.627904][  T225] loop9: detected capacity change from 0 to 12096
+[   26.629577][  T203] loop10: detected capacity change from 0 to 44192
+[   26.630593][  T208] loop11: detected capacity change from 0 to 14968
+[   26.639888][  T209] loop12: detected capacity change from 0 to 25040
+[   26.641463][  T202] loop13: detected capacity change from 0 to 992
+[   26.685139][  T211] loop14: detected capacity change from 0 to 776
+[   26.686678][  T212] loop15: detected capacity change from 0 to 12120
+[   26.692910][  T213] loop16: detected capacity change from 0 to 536
+[   26.725017][  T214] loop17: detected capacity change from 0 to 27408
+[   26.736627][  T215] loop18: detected capacity change from 0 to 70824
+[   26.752361][  T208] EXT4-fs (loop11): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.752412][  T203] EXT4-fs (loop10): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.753817][  T216] loop19: detected capacity change from 0 to 32656
+[   26.756617][  T225] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   26.767037][  T217] loop20: detected capacity change from 0 to 18008
+[   26.769039][  T202] EXT4-fs (loop13): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.787977][  T218] loop21: detected capacity change from 0 to 56712
+[   26.815920][  T209] EXT4-fs (loop12): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.825262][  T212] EXT4-fs (loop15): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.850035][  T213] EXT4-fs (loop16): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.864617][  T211] EXT4-fs (loop14): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.926400][  T215] EXT4-fs (loop18): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.956454][  T225] EXT4-fs (dm-25): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.958689][  T214] EXT4-fs (loop17): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   26.958760][  T216] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   26.978052][  T217] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   26.994248][  T218] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   26.999005][  T219] loop22: detected capacity change from 0 to 9544
+[   27.004127][  T216] EXT4-fs (dm-40): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   27.008973][  T217] EXT4-fs (dm-38): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   27.015859][  T221] loop23: detected capacity change from 0 to 12600
+[   27.060031][  T218] EXT4-fs (dm-37): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   27.165784][  T219] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   27.178005][  T221] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   27.200696][  T221] EXT4-fs (dm-36): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   27.212703][  T219] EXT4-fs (dm-35): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   27.472655][  T220] loop24: detected capacity change from 0 to 35376
+[   27.558052][  T220] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   27.581960][  T220] EXT4-fs (dm-32): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   27.594302][  T222] loop25: detected capacity change from 0 to 9112
+[   27.705949][  T222] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   27.729604][  T222] EXT4-fs (dm-31): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   28.113581][  T223] loop26: detected capacity change from 0 to 47784
+[   28.141060][  T224] loop27: detected capacity change from 0 to 1280
+[   28.142643][  T207] loop28: detected capacity change from 0 to 6992
+[   28.193957][  T223] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   28.220995][  T223] EXT4-fs (dm-23): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   28.246904][  T224] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   28.265659][  T207] EXT4-fs (loop28): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   28.269984][  T224] EXT4-fs (dm-29): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   28.278486][  T227] loop29: detected capacity change from 0 to 8992
+[   28.357664][  T227] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   28.383092][  T227] EXT4-fs (dm-22): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   28.598192][  T226] loop30: detected capacity change from 0 to 27616
+[   28.673897][  T226] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   28.697685][  T226] EXT4-fs (dm-19): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   28.698786][  T226] apexd: Successfully mounted package /data/apex/decompressed/com.android.ondevicepersonalization@352090000.decompressed.apex on /apex/com.android.ondevicepersonalization@352090000 duration=2541
+[   28.729111][  T228] loop31: detected capacity change from 0 to 9672
+[   28.805971][  T228] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   28.833190][  T228] EXT4-fs (dm-16): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   28.834314][  T228] apexd: Successfully mounted package /data/apex/decompressed/com.android.neuralnetworks@352090000.decompressed.apex on /apex/com.android.neuralnetworks@352090000 duration=2669
+[   29.126938][  T229] loop32: detected capacity change from 0 to 36432
+[   29.197607][  T229] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   29.221798][  T229] EXT4-fs (dm-17): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   29.222917][  T229] apexd: Successfully mounted package /data/apex/decompressed/com.android.cellbroadcast@352090000.decompressed.apex on /apex/com.android.cellbroadcast@352090000 duration=3051
+[   29.589227][  T230] loop33: detected capacity change from 0 to 43856
+[   29.605318][  T231] loop34: detected capacity change from 0 to 536
+[   29.669561][  T230] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   29.673360][  T231] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   29.698321][  T231] EXT4-fs (dm-10): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   29.706611][  T231] apexd: Successfully mounted package /data/apex/decompressed/com.android.scheduling@352090000.decompressed.apex on /apex/com.android.scheduling@352090000 duration=3525
+[   29.716883][  T230] EXT4-fs (dm-15): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   29.718025][  T230] apexd: Successfully mounted package /data/apex/decompressed/com.android.adservices@352090000.decompressed.apex on /apex/com.android.adservices@352090000 duration=3545
+[   29.743915][  T233] loop35: detected capacity change from 0 to 8520
+[   29.769661][  T234] loop36: detected capacity change from 0 to 1208
+[   29.821483][  T233] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   29.845556][  T234] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   29.856252][  T233] EXT4-fs (dm-12): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   29.858055][  T233] apexd: Successfully mounted package /data/apex/decompressed/com.android.resolv@352090000.decompressed.apex on /apex/com.android.resolv@352090000 duration=3681
+[   29.881405][  T234] EXT4-fs (dm-9): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   29.882543][  T234] apexd: Successfully mounted package /data/apex/decompressed/com.android.configinfrastructure@352090000.decompressed.apex on /apex/com.android.configinfrastructure@352090000 duration=3705
+[   30.283734][  T232] loop37: detected capacity change from 0 to 46304
+[   30.365832][  T232] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   30.386220][  T232] EXT4-fs (dm-21): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   30.389015][  T232] apexd: Successfully mounted package /data/apex/decompressed/com.android.permission@352090000.decompressed.apex on /apex/com.android.permission@352090000 duration=4206
+[   30.906788][  T236] loop38: detected capacity change from 0 to 57648
+[   30.939844][  T235] loop39: detected capacity change from 0 to 1752
+[   30.969214][  T236] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   30.988681][  T236] EXT4-fs (dm-11): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   30.989799][  T236] apexd: Successfully mounted package /data/apex/decompressed/com.android.art@352090000.decompressed.apex on /apex/com.android.art@352090000 duration=4808
+[   30.997831][  T235] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   31.010882][  T235] EXT4-fs (dm-7): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   31.012772][  T235] apexd: Successfully mounted package /data/apex/decompressed/com.android.ipsec@352090000.decompressed.apex on /apex/com.android.ipsec@352090000 duration=4825
+[   31.294806][   T72] init: Wait for property 'apexd.status=activated' took 12054ms
+[   31.550459][    T1] init: Parsing file /apex/com.android.adbd/etc/init.rc...
+[   31.554249][    T1] init: Parsing file /apex/com.android.art/etc/init.rc...
+[   31.557631][    T1] init: Parsing file /apex/com.android.hardware.authsecret/etc/android.hardware.authsecret-service.example.rc...
+[   31.560277][    T1] init: Parsing file /apex/com.android.hardware.cas/etc/cas-default.rc...
+[   31.562595][    T1] init: Parsing file /apex/com.android.hardware.neuralnetworks/etc/android.hardware.neuralnetworks-service-sample-all.rc...
+[   31.565242][    T1] init: Parsing file /apex/com.android.hardware.neuralnetworks/etc/android.hardware.neuralnetworks-service-sample-limited.rc...
+[   31.567990][    T1] init: Parsing file /apex/com.android.hardware.neuralnetworks/etc/android.hardware.neuralnetworks-shim-service-sample.rc...
+[   31.570278][    T1] init: Parsing file /apex/com.android.hardware.rebootescrow/etc/rebootescrow-default.rc...
+[   31.572775][    T1] init: Parsing file /apex/com.android.media.swcodec/etc/mediaswcodec.32rc...
+[   32.896882][  T147] vold: keystore2 Keystore generateKey returned service specific error: -67
+[   32.898227][  T147] vold: Failed to generate rollback-resistant key.  This is expected if keystore doesn't support rollback resistance.  Falling back to non-rollback-resistant key.
+[   37.666213][  T306] fs-verity: sha256 using implementation "sha256-ce"
+[   37.718677][   T72] init: Wait for property 'odsign.key.done=1' took 2794ms
+[   37.724871][    T1] init: starting service 'apexd-snapshotde'...
+[   37.776664][    T1] init: ... started service 'apexd-snapshotde' has pid 310
+[   37.777483][    T1] init: SVC_EXEC service 'apexd-snapshotde' pid 310 (uid 0 gid 1000+0 context default) started; waiting...
+[   37.778172][    T1] init: Command 'exec_start apexd-snapshotde' action=post-fs-data (/system/etc/init/hw/init.rc:1073) took 55ms and succeeded
+[   37.781670][    T1] init: Sending signal 9 to service 'odsign' (pid 306) process group...
+[   37.794143][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_306
+[   37.798421][    T1] init: Control message: Processed ctl.stop for 'odsign' from pid: 306 (/system/bin/odsign)
+[   37.806996][    T1] init: Service 'odsign' (pid 306) received signal 9
+[   37.808241][    T1] init: Sending signal 9 to service 'odsign' (pid 306) process group...
+[   37.978151][  T310] apexd: Started. subcommand = --snapshotde
+[   37.990155][  T310] apexd-snapshotde: Marking APEXd as ready
+[   39.266962][  T321] NetBpfLoad: NetBpfLoad v0.46 (/apex/com.android.tethering/bin/netbpfload) api:35/35 kver:606001e (64-on-aarch64) uid:0 rc:01
+[   39.272722][  T321] NetBpfLoad: Tethering APEX version 352090000
+[   39.287138][  T321] NetBpfLoad: Section bpfloader_min_ver value is 2 [0x2]
+[   39.288479][  T321] NetBpfLoad: Section bpfloader_max_ver value is 19 [0x13]
+[   39.290025][  T321] NetBpfLoad: Section size_of_bpf_map_def value is 120 [0x78]
+[   39.290759][  T321] NetBpfLoad: Section size_of_bpf_prog_def value is 92 [0x5c]
+[   39.291137][  T321] NetBpfLoad: BpfLoader version 0x0002e ignoring ELF object /apex/com.android.tethering/etc/bpf/test.o with max ver 0x00013
+[   44.357461][  T321] BpfLoader: Platform BpfLoader loading optional ELF object /system/etc/bpf/bpfMemEvents.o with license GPL
+[   44.634496][  T321] printk: netbpfload: 400 output lines suppressed due to ratelimiting
+[   44.636793][    T1] init: Service 'bpfloader' (pid 321) exited with status 0 waiting took 5.565000 seconds
+[   44.637425][    T1] init: Sending signal 9 to service 'bpfloader' (pid 321) process group...
+[   44.639754][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_321
+[   44.645785][    T1] init: processing action (zygote-start) from (/system/etc/init/hw/init.rc:1092)
+[   44.646543][    T1] init: start_waiting_for_property("odsign.verification.done", "1"): already set
+[   44.649664][    T1] init: starting service 'update_verifier'...
+[   44.700918][    T1] init: ... started service 'update_verifier' has pid 322
+[   44.701732][    T1] init: SVC_EXEC service 'update_verifier' pid 322 (uid 0 gid 2001+1 context default) started; waiting...
+[   44.702334][    T1] init: Command 'exec_start update_verifier' action=zygote-start (/system/etc/init/hw/init.rc:1095) took 55ms and succeeded
+[   44.881150][    T1] init: Service 'update_verifier' (pid 322) exited with status 0 waiting took 0.216000 seconds
+[   47.818736][  T341] healthd: No battery devices found
+[   47.936036][  T134] servicemanager: getDeviceHalManifest: Reloading VINTF information.
+[   47.937367][  T134] servicemanager: getDeviceHalManifest: Reading VINTF information.
+[   48.343712][  T134] servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+[   48.413052][  T134] servicemanager: getDeviceHalManifest: Successfully processed VINTF information
+[   48.413945][  T134] servicemanager: getFrameworkHalManifest: Reloading VINTF information.
+[   48.414621][  T134] servicemanager: getFrameworkHalManifest: Reading VINTF information.
+[   48.594234][  T134] servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+[   48.621873][  T134] servicemanager: getFrameworkHalManifest: Successfully processed VINTF information
+[   48.622774][  T134] servicemanager: Caller(pid=341,uid=1000,sid=u:r:hal_health_default:s0) Found android.hardware.health.IHealth/default in device VINTF manifest.
+[   48.702391][  T134] servicemanager: Caller(pid=345,uid=1000,sid=u:r:hal_usb_default:s0) Found android.hardware.usb.IUsb/default in device VINTF manifest.
+[   48.743210][  T341] healthd: battery none chg=
+[   49.645362][    T1] init: ... started service 'vendor.power.stats-default' has pid 370
+[   49.665276][    T1] init: starting service 'vendor.vibrator-default'...
+[   49.876820][    T1] init: ... started service 'vendor.vibrator-default' has pid 374
+[   49.901639][    T1] init: starting service 'vendor.authsecret_default'...
+[   50.242470][    T1] init: ... started service 'vendor.authsecret_default' has pid 376
+[   50.282734][    T1] init: starting service 'vendor.cas-default'...
+[   50.516275][    T1] init: ... started service 'vendor.cas-default' has pid 378
+[   50.538169][    T1] init: starting service 'neuralnetworks_hal_service_aidl_sample_all'...
+[   50.760916][    T1] init: ... started service 'neuralnetworks_hal_service_aidl_sample_all' has pid 381
+[   50.779842][    T1] init: starting service 'neuralnetworks_hal_service_aidl_sample_limited'...
+[   53.241655][  T134] servicemanager: Caller(pid=334,uid=1000,sid=u:r:hal_camera_default:s0) Found android.hardware.camera.provider.ICameraProvider/internal/1 in device VINTF manifest.
+[   53.417845][  T134] servicemanager: Caller(pid=382,uid=1000,sid=u:r:hal_neuralnetworks_sample:s0) Found android.hardware.neuralnetworks.IDevice/nnapi-sample_quant in device VINTF manifest.
+[   53.425561][  T142] logd: logdr: UID=1000 GID=1000 PID=373 n tail=500 logMask=8 pid=343 start=0ns deadline=0ns
+[   53.500942][  T142] logd: logdr: UID=1000 GID=1000 PID=373 n tail=500 logMask=1 pid=343 start=0ns deadline=0ns
+[   53.820817][  T146] type=1400 audit(1796240799.596:6): avc:  denied  { write } for  comm="init" name="error_report_end" dev="tracefs" ino=6019 scontext=u:r:init:s0 tcontext=u:object_r:debugfs_bootreceiver_tracing:s0 tclass=dir permissive=0
+[   54.041076][  T134] servicemanager: Caller(pid=383,uid=1000,sid=u:r:hal_neuralnetworks_sample:s0) Found android.hardware.neuralnetworks.IDevice/nnapi-sample_sl_shim in device VINTF manifest.
+[   54.058208][  T134] servicemanager: Caller(pid=381,uid=1000,sid=u:r:hal_neuralnetworks_sample:s0) Found android.hardware.neuralnetworks.IDevice/nnapi-sample_all in device VINTF manifest.
+[   54.924581][  T134] servicemanager: Caller(pid=338,uid=1000,sid=u:r:hal_camera_default:s0) Found android.hardware.camera.provider.ICameraProvider/internal/0 in device VINTF manifest.
+[   55.196024][    T1] init: Service 'boringssl_self_test_apex64' (pid 405) exited with status 0 waiting took 1.022000 seconds
+[   55.196751][    T1] init: Sending signal 9 to service 'boringssl_self_test_apex64' (pid 405) process group...
+[   55.198747][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_9999/pid_405
+[   55.224491][    T1] init: processing action (ro.persistent_properties.ready=true) from (/system/etc/init/atrace.rc:407)
+[   55.225347][    T1] init: processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:37)
+[   55.226131][    T1] init: service 'vendor.audio-hal' requested start, but it is already running (flags: 4)
+[   55.226929][    T1] init: Command 'start vendor.audio-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:39) took 0ms and failed: service vendor.audio-hal-aidl not found
+[   55.252661][    T1] init: Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:40) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[   55.253750][    T1] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:41) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[   55.254683][    T1] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:42) took 0ms and failed: service audio_proxy_service not found
+[   57.554683][  T142] logd: logdr: UID=1000 GID=1000 PID=427 n tail=500 logMask=8 pid=406 start=0ns deadline=0ns
+[   57.560950][  T142] logd: logdr: UID=1000 GID=1000 PID=427 n tail=500 logMask=1 pid=406 start=0ns deadline=0ns
+[   58.932916][  T142] logd: logdr: UID=1000 GID=1003 PID=447 n tail=500 logMask=8 pid=394 start=0ns deadline=0ns
+[   58.972748][  T142] logd: logdr: UID=1000 GID=1003 PID=447 n tail=500 logMask=1 pid=394 start=0ns deadline=0ns
+[   59.577126][  T134] servicemanager: Caller(pid=387,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   59.620957][  T134] servicemanager: Caller(pid=387,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   60.039775][  T188] Bluetooth: hci0: Opcode 0x0c03 failed: -110
+[   60.248272][    T1] init: starting service 'exec 18 (/system/bin/vdc volume abort_fuse)'...
+[   60.464227][    T1] init: ... started service 'exec 18 (/system/bin/vdc volume abort_fuse)' has pid 466
+[   60.465341][    T1] init: Command 'exec_background - system system -- /system/bin/vdc volume abort_fuse' action=onrestart (<Service 'zygote' onrestart>:1) took 239ms and succeeded
+[   60.501843][    T1] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 35ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+[   60.536772][    T1] init: Sending signal 9 to service 'audioserver' (pid 387) process group...
+[   60.973842][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1041/pid_387
+[   61.005498][    T1] init: Command 'restart audioserver' action=onrestart (<Service 'zygote' onrestart>:4) took 468ms and succeeded
+[   61.006457][    T1] init: Sending signal 9 to service 'cameraserver' (pid 430) process group...
+[   61.057039][  T134] servicemanager: Caller(pid=461,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   61.110498][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1047/pid_430
+[   61.120201][    T1] init: Command 'restart cameraserver' action=onrestart (<Service 'zygote' onrestart>:5) took 113ms and succeeded
+[   61.749743][  T134] servicemanager: Caller(pid=456,uid=0,sid=u:r:storaged:s0) Found android.hardware.health.IHealth/default in device VINTF manifest.
+[   62.070013][  T134] servicemanager: Caller(pid=465,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   62.108723][  T134] servicemanager: Caller(pid=465,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   62.496124][  T134] servicemanager: Caller(pid=464,uid=1001,sid=u:r:rild:s0) Found android.hardware.radio.data.IRadioData/slot1 in device VINTF manifest.
+[   62.509651][  T134] servicemanager: Caller(pid=464,uid=1001,sid=u:r:rild:s0) Found android.hardware.radio.data.IRadioData/slot1 in device VINTF manifest.
+[   62.520815][  T134] servicemanager: Caller(pid=464,uid=1001,sid=u:r:rild:s0) Found android.hardware.radio.messaging.IRadioMessaging/slot1 in device VINTF manifest.
+[   62.534387][  T134] servicemanager: Caller(pid=464,uid=1001,sid=u:r:rild:s0) Found android.hardware.radio.messaging.IRadioMessaging/slot1 in device VINTF manifest.
+[   65.460676][  T134] servicemanager: Caller(pid=499,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   65.948658][  T134] servicemanager: Caller(pid=485,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[   66.019892][  T142] logd: logdr: UID=1000 GID=1000 PID=500 n tail=500 logMask=8 pid=490 start=0ns deadline=0ns
+[   66.030003][  T142] logd: logdr: UID=1000 GID=1000 PID=500 n tail=500 logMask=1 pid=490 start=0ns deadline=0ns
+[   66.231569][    T1] init: Untracked pid 500 exited with status 0
+[   66.232262][    T1] init: Untracked pid 500 did not have an associated service entry and will not be reaped
+[   66.248035][    T1] init: Service 'vendor.sensors-hal-multihal' (pid 490) received signal 6
+[   66.248663][    T1] init: Sending signal 9 to service 'vendor.sensors-hal-multihal' (pid 490) process group...
+[   66.264794][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_490
+[   66.269972][    T1] init: Untracked pid 502 exited with status 0
+[   66.270402][    T1] init: Untracked pid 502 did not have an associated service entry and will not be reaped
+[   66.897455][    T1] init: starting service 'goldfish-logcat'...
+[   67.018984][  T521] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[   67.021265][    T1] init: ... started service 'goldfish-logcat' has pid 521
+[   67.997233][  T134] servicemanager: Caller(pid=489,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[   68.784385][  T134] servicemanager: Caller(pid=478,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   68.852923][  T134] servicemanager: Caller(pid=478,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   69.848133][  T142] logd: logdr: UID=1000 GID=1003 PID=536 n tail=500 logMask=8 pid=488 start=0ns deadline=0ns
+[   69.884163][  T142] logd: logdr: UID=1000 GID=1003 PID=536 n tail=500 logMask=1 pid=488 start=0ns deadline=0ns
+[   70.190575][  T134] servicemanager: Caller(pid=478,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   70.258036][  T134] servicemanager: Caller(pid=478,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   71.121122][  T142] logd: logdr: UID=1000 GID=1000 PID=541 n tail=500 logMask=8 pid=526 start=0ns deadline=0ns
+[   71.135966][  T142] logd: logdr: UID=1000 GID=1000 PID=541 n tail=500 logMask=1 pid=526 start=0ns deadline=0ns
+[   71.279054][    T1] init: ... started service 'audioserver' has pid 556
+[   71.281653][    T1] init: starting service 'cameraserver'...
+[   71.357643][    T1] init: ... started service 'cameraserver' has pid 557
+[   71.364781][    T1] init: starting service 'media'...
+[   71.517998][    T1] init: ... started service 'media' has pid 558
+[   71.527206][    T1] init: starting service 'netd'...
+[   71.530730][    T1] init: Created socket '/dev/socket/dnsproxyd', mode 660, user 0, group 3003
+[   71.550718][    T1] init: Created socket '/dev/socket/mdns', mode 660, user 0, group 1000
+[   71.573735][    T1] init: Created socket '/dev/socket/fwmarkd', mode 660, user 0, group 3003
+[   71.708984][    T1] init: ... started service 'netd' has pid 559
+[   72.792485][  T134] servicemanager: Caller(pid=561,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   74.484899][  T134] servicemanager: Caller(pid=559,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[   75.340034][  T142] logd: logdr: UID=1000 GID=1000 PID=571 n tail=500 logMask=8 pid=565 start=0ns deadline=0ns
+[   75.369304][  T142] logd: logdr: UID=1000 GID=1000 PID=571 n tail=500 logMask=1 pid=565 start=0ns deadline=0ns
+[   75.674344][  T196] apexd: Native process 'vendor.sensors-hal-multihal' is crashing. Attempting a revert
+[   75.677217][  T196] apexd: Revert failed : Revert requested, when there are no active sessions.
+[   76.336546][    T1] init: Service 'exec 21 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 590) exited with status 0 waiting took 0.575000 seconds
+[   76.337358][    T1] init: Sending signal 9 to service 'exec 21 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 590) process group...
+[   76.348799][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_590
+[   77.266980][    T1] init: starting service 'goldfish-logcat'...
+[   77.348470][  T134] servicemanager: Caller(pid=562,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[   77.410794][    T1] init: ... started service 'goldfish-logcat' has pid 593
+[   77.413542][  T593] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[   77.461427][    T1] init: Service 'goldfish-logcat' (pid 593) exited with status 6
+[   77.462179][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 593) process group...
+[   77.472106][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_593
+[   77.472797][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[   79.211708][  T142] logd: logdr: UID=1000 GID=1003 PID=602 n tail=500 logMask=8 pid=560 start=0ns deadline=0ns
+[   79.228695][  T142] logd: logdr: UID=1000 GID=1003 PID=602 n tail=500 logMask=1 pid=560 start=0ns deadline=0ns
+[   79.733441][  T134] servicemanager: Caller(pid=556,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   79.752462][  T134] servicemanager: Caller(pid=556,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   81.000306][  T142] logd: logdr: UID=1000 GID=1000 PID=610 n tail=500 logMask=8 pid=604 start=0ns deadline=0ns
+[   81.037556][  T142] logd: logdr: UID=1000 GID=1000 PID=610 n tail=500 logMask=1 pid=604 start=0ns deadline=0ns
+[   81.532086][    T1] init: Service 'vendor.sensors-hal-multihal' (pid 604) received signal 6
+[   81.532752][    T1] init: Sending signal 9 to service 'vendor.sensors-hal-multihal' (pid 604) process group...
+[   81.557793][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_604
+[   81.558731][    T1] init: process with updatable components 'vendor.sensors-hal-multihal' exited 4 times before boot completed
+[   81.589337][    T1] init: Untracked pid 614 exited with status 0
+[   81.589861][    T1] init: Untracked pid 614 did not have an associated service entry and will not be reaped
+[   81.590642][    T1] init: Untracked pid 610 exited with status 0
+[   81.591106][    T1] init: Untracked pid 610 did not have an associated service entry and will not be reaped
+[   81.621070][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[   81.644327][    T1] init: starting service 'exec 24 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[   82.061330][  T134] servicemanager: Caller(pid=624,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   83.073667][   T74] selinux: SELinux: Could not get canonical path for /sys/devices/virtual/net/ipsec_test/queues/tx-0 restorecon: No such file or directory.
+[   83.074632][   T74] ueventd: selinux_android_restorecon(/sys/devices/virtual/net/ipsec_test/queues/tx-0) failed: No such file or directory
+[   83.300814][  T134] servicemanager: Caller(pid=620,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[   85.072447][  T142] logd: logdr: UID=1000 GID=1000 PID=650 n tail=500 logMask=8 pid=643 start=0ns deadline=0ns
+[   85.092359][  T142] logd: logdr: UID=1000 GID=1000 PID=650 n tail=500 logMask=1 pid=643 start=0ns deadline=0ns
+[   86.551970][  T134] servicemanager: Caller(pid=625,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[   87.434847][    T1] init: starting service 'goldfish-logcat'...
+[   87.622331][    T1] init: ... started service 'goldfish-logcat' has pid 668
+[   87.636673][  T668] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[   87.689346][    T1] init: Service 'goldfish-logcat' (pid 668) exited with status 6
+[   87.690157][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 668) process group...
+[   87.705288][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_668
+[   87.706161][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[   87.740576][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[   87.760536][    T1] init: starting service 'exec 27 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[   87.879069][  T142] logd: logdr: UID=1000 GID=1003 PID=665 n tail=500 logMask=8 pid=621 start=0ns deadline=0ns
+[   87.887600][  T142] logd: logdr: UID=1000 GID=1003 PID=665 n tail=500 logMask=1 pid=621 start=0ns deadline=0ns
+[   87.909068][    T1] init: ... started service 'exec 27 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 669
+[   88.385267][  T134] servicemanager: Caller(pid=617,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   88.430636][  T134] servicemanager: Caller(pid=617,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   88.578632][  T468] binder: undelivered TRANSACTION_COMPLETE
+[   88.579043][  T468] binder: undelivered transaction 1621, process died.
+[   90.373020][  T134] servicemanager: Caller(pid=681,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   91.302797][  T134] servicemanager: Caller(pid=679,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[   92.124412][  T142] logd: logdr: UID=1000 GID=1000 PID=690 n tail=500 logMask=8 pid=683 start=0ns deadline=0ns
+[   92.137408][  T142] logd: logdr: UID=1000 GID=1000 PID=690 n tail=500 logMask=1 pid=683 start=0ns deadline=0ns
+[   92.481724][    T1] init: ... started service 'exec 29 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 709
+[   92.482707][    T1] init: SVC_EXEC service 'exec 29 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 709 (uid 1000 gid 1000+0 context default) started; waiting...
+[   92.484534][    T1] init: Command 'exec - system system -- /system/bin/flags_health_check UPDATABLE_CRASHING' action=sys.init.updatable_crashing=1 (/system/etc/init/flags_health_check.rc:11) took 73ms and succeeded
+[   92.516841][    T1] init: starting service 'goldfish-logcat'...
+[   92.610757][    T1] init: ... started service 'goldfish-logcat' has pid 710
+[   92.621390][  T710] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[   92.697069][    T1] init: Service 'goldfish-logcat' (pid 710) exited with status 6
+[   92.697754][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 710) process group...
+[   92.705058][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_710
+[   92.705799][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[   94.885972][  T134] servicemanager: Caller(pid=682,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[   94.999637][  T142] logd: logdr: UID=1000 GID=1003 PID=721 n tail=500 logMask=8 pid=680 start=0ns deadline=0ns
+[   95.020099][  T142] logd: logdr: UID=1000 GID=1003 PID=721 n tail=500 logMask=1 pid=680 start=0ns deadline=0ns
+[   97.456390][  T142] logd: logdr: UID=1000 GID=1000 PID=731 n tail=500 logMask=8 pid=724 start=0ns deadline=0ns
+[   97.462697][  T142] logd: logdr: UID=1000 GID=1000 PID=731 n tail=500 logMask=1 pid=724 start=0ns deadline=0ns
+[   97.551030][    T1] init: ... started service 'wificond' has pid 740
+[   97.561579][    T1] init: starting service 'vendor.audio-hal'...
+[   97.728639][    T1] init: ... started service 'vendor.audio-hal' has pid 743
+[   97.729669][    T1] init: Service 'vendor.sensors-hal-multihal' (pid 724) received signal 6
+[   97.730583][    T1] init: Sending signal 9 to service 'vendor.sensors-hal-multihal' (pid 724) process group...
+[   97.741274][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_724
+[   97.742250][    T1] init: process with updatable components 'vendor.sensors-hal-multihal' exited 4 times before boot completed
+[   97.752275][    T1] init: Service 'exec 31 (/system/bin/vdc volume abort_fuse)' (pid 727) exited with status 0 oneshot service took 2.162000 seconds in background
+[   97.753102][    T1] init: Sending signal 9 to service 'exec 31 (/system/bin/vdc volume abort_fuse)' (pid 727) process group...
+[   97.756487][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_727
+[   98.568787][  T134] servicemanager: Caller(pid=740,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   99.912535][  T134] servicemanager: Caller(pid=738,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  102.126683][  T142] logd: logdr: UID=1000 GID=1000 PID=768 n tail=500 logMask=8 pid=758 start=0ns deadline=0ns
+[  102.149603][  T142] logd: logdr: UID=1000 GID=1000 PID=768 n tail=500 logMask=1 pid=758 start=0ns deadline=0ns
+[  102.552712][    T1] init: ... started service 'exec 35 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 775
+[  102.553719][    T1] init: SVC_EXEC service 'exec 35 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 775 (uid 1000 gid 1000+0 context default) started; waiting...
+[  102.554979][    T1] init: Command 'exec - system system -- /system/bin/flags_health_check UPDATABLE_CRASHING' action=sys.init.updatable_crashing=1 (/system/etc/init/flags_health_check.rc:11) took 129ms and succeeded
+[  102.631944][  T134] servicemanager: Caller(pid=743,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  102.787130][    T1] init: starting service 'goldfish-logcat'...
+[  102.908027][    T1] init: ... started service 'goldfish-logcat' has pid 779
+[  102.909698][  T779] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  102.968766][    T1] init: Service 'exec 35 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 775) exited with status 0 waiting took 0.524000 seconds
+[  102.969886][    T1] init: Sending signal 9 to service 'exec 35 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 775) process group...
+[  102.973704][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_775
+[  103.036429][    T1] init: Service 'goldfish-logcat' (pid 779) exited with status 6
+[  103.234771][  T134] servicemanager: Caller(pid=735,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  103.285611][  T134] servicemanager: Caller(pid=735,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  104.136954][  T134] servicemanager: Caller(pid=735,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  104.221073][  T134] servicemanager: Caller(pid=735,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  104.368228][  T142] logd: logdr: UID=1000 GID=1003 PID=787 n tail=500 logMask=8 pid=739 start=0ns deadline=0ns
+[  104.389091][  T142] logd: logdr: UID=1000 GID=1003 PID=787 n tail=500 logMask=1 pid=739 start=0ns deadline=0ns
+[  107.081241][  T134] servicemanager: Caller(pid=806,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  107.821685][  T134] servicemanager: Caller(pid=804,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  107.833357][    T1] init: starting service 'goldfish-logcat'...
+[  107.931919][    T1] init: ... started service 'goldfish-logcat' has pid 830
+[  107.933893][  T830] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  107.972105][    T1] init: Service 'goldfish-logcat' (pid 830) exited with status 6
+[  107.972870][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 830) process group...
+[  107.975011][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_830
+[  107.981334][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  107.993549][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  108.000501][    T1] init: starting service 'exec 39 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  108.121851][    T1] init: ... started service 'exec 39 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 831
+[  108.971653][  T142] logd: logdr: UID=1000 GID=1000 PID=822 n tail=500 logMask=8 pid=808 start=0ns deadline=0ns
+[  108.985565][  T142] logd: logdr: UID=1000 GID=1000 PID=822 n tail=500 logMask=1 pid=808 start=0ns deadline=0ns
+[  111.138451][  T134] servicemanager: Caller(pid=807,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  112.531786][  T142] logd: logdr: UID=1000 GID=1003 PID=846 n tail=500 logMask=8 pid=805 start=0ns deadline=0ns
+[  112.540959][  T142] logd: logdr: UID=1000 GID=1003 PID=846 n tail=500 logMask=1 pid=805 start=0ns deadline=0ns
+[  112.844936][    T1] init: Sending signal 9 to service 'zygote' (pid 800) process group...
+[  112.913559][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_800
+[  112.929808][    T1] init: Command 'restart --only-if-running zygote' action=onrestart (<Service 'surfaceflinger' onrestart>:1) took 84ms and succeeded
+[  112.946342][    T1] init: Service 'zygote' (pid 800) received signal 9
+[  112.946988][    T1] init: Sending signal 9 to service 'zygote' (pid 800) process group...
+[  112.961869][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_0/pid_800/cgroup.kill: No such file or directory
+[  112.962777][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/uid_0/pid_800/cgroup.procs: No such file or directory
+[  113.051965][    T1] init: starting service 'exec 41 (/system/bin/vdc volume abort_fuse)'...
+[  113.169934][    T1] init: ... started service 'exec 41 (/system/bin/vdc volume abort_fuse)' has pid 852
+[  113.188409][    T1] init: Command 'exec_background - system system -- /system/bin/vdc volume abort_fuse' action=onrestart (<Service 'zygote' onrestart>:1) took 133ms and succeeded
+[  115.197356][  T142] logd: logdr: UID=1000 GID=1000 PID=855 n tail=500 logMask=8 pid=848 start=0ns deadline=0ns
+[  115.224327][  T142] logd: logdr: UID=1000 GID=1000 PID=855 n tail=500 logMask=1 pid=848 start=0ns deadline=0ns
+[  115.721464][  T134] servicemanager: Caller(pid=866,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  116.873895][  T134] servicemanager: Caller(pid=864,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  118.684938][  T142] logd: logdr: UID=1000 GID=1000 PID=893 n tail=500 logMask=8 pid=876 start=0ns deadline=0ns
+[  118.704010][  T142] logd: logdr: UID=1000 GID=1000 PID=893 n tail=500 logMask=1 pid=876 start=0ns deadline=0ns
+[  118.717557][    T1] init: starting service 'goldfish-logcat'...
+[  118.871730][  T898] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  118.882149][    T1] init: ... started service 'goldfish-logcat' has pid 898
+[  118.935839][    T1] init: Service 'goldfish-logcat' (pid 898) exited with status 6
+[  118.936584][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 898) process group...
+[  118.938805][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_898
+[  118.954277][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  118.968184][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  118.970891][    T1] init: starting service 'exec 45 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  119.113828][    T1] init: ... started service 'exec 45 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 901
+[  120.345052][  T134] servicemanager: Caller(pid=867,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  121.229141][  T134] servicemanager: Caller(pid=861,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  121.292275][  T134] servicemanager: Caller(pid=861,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  121.628845][  T142] logd: logdr: UID=1000 GID=1003 PID=910 n tail=500 logMask=8 pid=865 start=0ns deadline=0ns
+[  121.640349][  T142] logd: logdr: UID=1000 GID=1003 PID=910 n tail=500 logMask=1 pid=865 start=0ns deadline=0ns
+[  122.045280][  T134] servicemanager: Caller(pid=861,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  122.066716][  T134] servicemanager: Caller(pid=861,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  123.888548][  T142] logd: logdr: UID=1000 GID=1000 PID=927 n tail=500 logMask=8 pid=917 start=0ns deadline=0ns
+[  123.906247][  T142] logd: logdr: UID=1000 GID=1000 PID=927 n tail=500 logMask=1 pid=917 start=0ns deadline=0ns
+[  124.089030][    T1] init: ... started service 'wificond' has pid 939
+[  124.091102][    T1] init: starting service 'vendor.audio-hal'...
+[  124.412599][    T1] init: ... started service 'vendor.audio-hal' has pid 940
+[  124.413439][    T1] init: Service 'vendor.sensors-hal-multihal' (pid 917) received signal 6
+[  124.414169][    T1] init: Sending signal 9 to service 'vendor.sensors-hal-multihal' (pid 917) process group...
+[  124.437907][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_917
+[  124.439028][    T1] init: process with updatable components 'vendor.sensors-hal-multihal' exited 4 times before boot completed
+[  124.462039][    T1] init: Untracked pid 929 exited with status 0
+[  124.462598][    T1] init: Untracked pid 929 did not have an associated service entry and will not be reaped
+[  124.467957][    T1] init: Untracked pid 927 exited with status 0
+[  124.960753][  T134] servicemanager: Caller(pid=939,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  125.929076][  T134] servicemanager: Caller(pid=935,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  128.676638][  T142] logd: logdr: UID=1000 GID=1000 PID=965 n tail=500 logMask=8 pid=962 start=0ns deadline=0ns
+[  128.707673][  T142] logd: logdr: UID=1000 GID=1000 PID=965 n tail=500 logMask=1 pid=962 start=0ns deadline=0ns
+[  129.138143][    T1] init: ... started service 'exec 51 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 976
+[  129.148069][    T1] init: SVC_EXEC service 'exec 51 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 976 (uid 1000 gid 1000+0 context default) started; waiting...
+[  129.149629][    T1] init: Command 'exec - system system -- /system/bin/flags_health_check UPDATABLE_CRASHING' action=sys.init.updatable_crashing=1 (/system/etc/init/flags_health_check.rc:11) took 148ms and succeeded
+[  129.509421][    T1] init: starting service 'goldfish-logcat'...
+[  129.598692][  T981] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  129.604120][    T1] init: ... started service 'goldfish-logcat' has pid 981
+[  129.644216][    T1] init: Service 'goldfish-logcat' (pid 981) exited with status 6
+[  129.644885][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 981) process group...
+[  129.647096][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_981
+[  129.648435][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  129.922771][  T134] servicemanager: Caller(pid=940,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  130.619833][  T142] logd: logdr: UID=1000 GID=1003 PID=980 n tail=500 logMask=8 pid=936 start=0ns deadline=0ns
+[  130.641208][  T142] logd: logdr: UID=1000 GID=1003 PID=980 n tail=500 logMask=1 pid=936 start=0ns deadline=0ns
+[  133.520821][  T134] servicemanager: Caller(pid=995,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  134.556680][    T1] init: starting service 'goldfish-logcat'...
+[  134.692313][ T1009] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  134.692808][    T1] init: ... started service 'goldfish-logcat' has pid 1009
+[  134.744419][    T1] init: Service 'goldfish-logcat' (pid 1009) exited with status 6
+[  134.745355][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 1009) process group...
+[  134.755783][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_1009
+[  134.758699][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  134.791049][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  134.820991][    T1] init: starting service 'exec 55 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  134.957563][    T1] init: ... started service 'exec 55 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 1010
+[  135.285276][  T134] servicemanager: Caller(pid=993,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  135.428550][  T142] logd: logdr: UID=1000 GID=1000 PID=1004 n tail=500 logMask=8 pid=997 start=0ns deadline=0ns
+[  135.456691][  T142] logd: logdr: UID=1000 GID=1000 PID=1004 n tail=500 logMask=1 pid=997 start=0ns deadline=0ns
+[  137.253611][  T134] servicemanager: Caller(pid=996,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  139.436825][  T142] logd: logdr: UID=1000 GID=1003 PID=1036 n tail=500 logMask=8 pid=994 start=0ns deadline=0ns
+[  139.488029][  T142] logd: logdr: UID=1000 GID=1003 PID=1036 n tail=500 logMask=1 pid=994 start=0ns deadline=0ns
+[  139.670160][    T1] init: starting service 'goldfish-logcat'...
+[  139.838488][ T1046] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  139.852218][    T1] init: ... started service 'goldfish-logcat' has pid 1046
+[  139.852968][    T1] init: Service 'surfaceflinger' (pid 994) received signal 6
+[  139.853415][    T1] init: Sending signal 9 to service 'surfaceflinger' (pid 994) process group...
+[  139.864624][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_994
+[  139.865711][    T1] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+[  139.892599][    T1] init: Sending signal 9 to service 'zygote' (pid 989) process group...
+[  139.968961][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_989
+[  139.976533][    T1] init: Command 'restart --only-if-running zygote' action=onrestart (<Service 'surfaceflinger' onrestart>:1) took 83ms and succeeded
+[  140.782546][  T142] logd: logdr: UID=1000 GID=1000 PID=1041 n tail=500 logMask=8 pid=1029 start=0ns deadline=0ns
+[  140.801353][  T142] logd: logdr: UID=1000 GID=1000 PID=1041 n tail=500 logMask=1 pid=1029 start=0ns deadline=0ns
+[  142.391810][  T134] servicemanager: Caller(pid=1057,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  143.798740][  T134] servicemanager: Caller(pid=1055,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  144.710030][  T142] logd: logdr: UID=1000 GID=1000 PID=1082 n tail=500 logMask=8 pid=1065 start=0ns deadline=0ns
+[  144.728916][  T142] logd: logdr: UID=1000 GID=1000 PID=1082 n tail=500 logMask=1 pid=1065 start=0ns deadline=0ns
+[  144.773653][    T1] init: starting service 'goldfish-logcat'...
+[  144.886535][ T1089] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  144.894263][    T1] init: ... started service 'goldfish-logcat' has pid 1089
+[  144.930066][    T1] init: Service 'goldfish-logcat' (pid 1089) exited with status 6
+[  144.930722][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 1089) process group...
+[  144.937450][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_1089
+[  144.938112][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  144.954209][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  144.961748][    T1] init: starting service 'exec 61 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  145.045012][    T1] init: ... started service 'exec 61 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 1090
+[  145.604432][  T134] servicemanager: Caller(pid=1058,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  148.064230][  T142] logd: logdr: UID=1000 GID=1003 PID=1099 n tail=500 logMask=8 pid=1056 start=0ns deadline=0ns
+[  148.108986][  T142] logd: logdr: UID=1000 GID=1003 PID=1099 n tail=500 logMask=1 pid=1056 start=0ns deadline=0ns
+[  148.910772][  T134] servicemanager: Caller(pid=1052,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  148.926944][  T134] servicemanager: Caller(pid=1052,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  149.780792][    T1] init: starting service 'cameraserver'...
+[  149.872484][    T1] init: ... started service 'cameraserver' has pid 1116
+[  149.874853][    T1] init: starting service 'media'...
+[  149.954766][    T1] init: ... started service 'media' has pid 1117
+[  149.957934][    T1] init: starting service 'netd'...
+[  149.967035][    T1] init: Created socket '/dev/socket/dnsproxyd', mode 660, user 0, group 3003
+[  149.970587][    T1] init: Created socket '/dev/socket/mdns', mode 660, user 0, group 1000
+[  149.975046][    T1] init: Created socket '/dev/socket/fwmarkd', mode 660, user 0, group 3003
+[  150.011119][    T1] init: ... started service 'netd' has pid 1118
+[  150.017132][    T1] init: starting service 'surfaceflinger'...
+[  150.944563][  T142] logd: logdr: UID=1000 GID=1000 PID=1110 n tail=500 logMask=8 pid=1102 start=0ns deadline=0ns
+[  150.974809][  T142] logd: logdr: UID=1000 GID=1000 PID=1110 n tail=500 logMask=1 pid=1102 start=0ns deadline=0ns
+[  151.199656][  T134] servicemanager: Caller(pid=1120,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  152.694830][  T134] servicemanager: Caller(pid=1118,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  154.529296][  T134] servicemanager: Caller(pid=1121,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  155.228121][  T142] logd: logdr: UID=1000 GID=1000 PID=1150 n tail=500 logMask=8 pid=1145 start=0ns deadline=0ns
+[  155.248132][  T142] logd: logdr: UID=1000 GID=1000 PID=1150 n tail=500 logMask=1 pid=1145 start=0ns deadline=0ns
+[  155.254088][    T1] init: starting service 'goldfish-logcat'...
+[  155.418474][ T1158] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  155.420784][    T1] init: ... started service 'goldfish-logcat' has pid 1158
+[  155.444322][    T1] init: Service 'goldfish-logcat' (pid 1158) exited with status 6
+[  155.445057][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 1158) process group...
+[  155.463927][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_1158
+[  155.464869][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  155.472479][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  155.475597][    T1] init: starting service 'exec 67 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  155.512319][    T1] init: ... started service 'exec 67 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 1161
+[  156.892647][  T142] logd: logdr: UID=1000 GID=1003 PID=1164 n tail=500 logMask=8 pid=1119 start=0ns deadline=0ns
+[  156.916107][  T142] logd: logdr: UID=1000 GID=1003 PID=1164 n tail=500 logMask=1 pid=1119 start=0ns deadline=0ns
+[  159.676985][  T134] servicemanager: Caller(pid=1178,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  160.305689][    T1] init: starting service 'goldfish-logcat'...
+[  160.466469][ T1190] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  160.473642][    T1] init: ... started service 'goldfish-logcat' has pid 1190
+[  160.512432][    T1] init: Service 'goldfish-logcat' (pid 1190) exited with status 6
+[  160.513244][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 1190) process group...
+[  160.524433][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_1190
+[  160.525191][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  160.538203][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  160.545541][    T1] init: starting service 'exec 71 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  160.630222][    T1] init: ... started service 'exec 71 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 1191
+[  161.421012][  T134] servicemanager: Caller(pid=1176,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  161.632375][  T142] logd: logdr: UID=1000 GID=1000 PID=1187 n tail=500 logMask=8 pid=1180 start=0ns deadline=0ns
+[  161.659155][  T142] logd: logdr: UID=1000 GID=1000 PID=1187 n tail=500 logMask=1 pid=1180 start=0ns deadline=0ns
+[  163.969994][  T134] servicemanager: Caller(pid=1179,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  165.481918][    T1] init: starting service 'goldfish-logcat'...
+[  165.697442][  T142] logd: logdr: UID=1000 GID=1003 PID=1219 n tail=500 logMask=8 pid=1177 start=0ns deadline=0ns
+[  165.714184][ T1223] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  165.716357][    T1] init: ... started service 'goldfish-logcat' has pid 1223
+[  165.773357][  T142] logd: logdr: UID=1000 GID=1003 PID=1219 n tail=500 logMask=1 pid=1177 start=0ns deadline=0ns
+[  165.804301][    T1] init: Service 'goldfish-logcat' (pid 1223) exited with status 6
+[  165.805080][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 1223) process group...
+[  165.820475][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_1223
+[  165.821497][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  165.845040][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  165.860139][    T1] init: starting service 'exec 73 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  165.996769][    T1] init: ... started service 'exec 73 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 1227
+[  166.265343][  T134] servicemanager: Caller(pid=1173,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  166.286850][  T134] servicemanager: Caller(pid=1173,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  167.303053][  T142] logd: logdr: UID=1000 GID=1000 PID=1230 n tail=500 logMask=8 pid=1214 start=0ns deadline=0ns
+[  167.328830][  T142] logd: logdr: UID=1000 GID=1000 PID=1230 n tail=500 logMask=1 pid=1214 start=0ns deadline=0ns
+[  169.087067][  T134] servicemanager: Caller(pid=1243,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  170.465032][   T74] selinux: SELinux:  Could not stat /sys/devices/virtual/net/ipsec_test: No such file or directory.
+[  170.564783][  T134] servicemanager: Caller(pid=1241,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[  170.601690][    T1] init: starting service 'goldfish-logcat'...
+[  170.721787][ T1268] init: /system/bin/logcat: cannot expand arguments': property 'ro.boot.logcat' doesn't exist while expanding '${ro.boot.logcat}'
+[  170.732974][    T1] init: ... started service 'goldfish-logcat' has pid 1268
+[  170.776430][    T1] init: Service 'goldfish-logcat' (pid 1268) exited with status 6
+[  170.777084][    T1] init: Sending signal 9 to service 'goldfish-logcat' (pid 1268) process group...
+[  170.788815][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1036/pid_1268
+[  170.789525][    T1] init: process with updatable components 'goldfish-logcat' exited 4 times before boot completed
+[  170.797918][    T1] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  170.817674][    T1] init: starting service 'exec 77 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  170.973739][    T1] init: ... started service 'exec 77 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 1271
+[  171.758049][  T142] logd: logdr: UID=1000 GID=1000 PID=1253 n tail=500 logMask=8 pid=1247 start=0ns deadline=0ns
+[  171.774189][  T142] logd: logdr: UID=1000 GID=1000 PID=1253 n tail=500 logMask=1 pid=1247 start=0ns deadline=0ns
+[  173.713367][  T134] servicemanager: Caller(pid=1244,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  174.526667][  T142] logd: logdr: UID=1000 GID=1003 PID=1284 n tail=500 logMask=8 pid=1242 start=0ns deadline=0ns
+[  174.532986][  T142] logd: logdr: UID=1000 GID=1003 PID=1284 n tail=500 logMask=1 pid=1242 start=0ns deadline=0ns
+[  175.060888][  T134] servicemanager: Caller(pid=1238,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  175.102991][  T134] servicemanager: Caller(pid=1238,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  175.604412][    T1] init: Service 'cameraserver' (pid 1239) received signal 9
+[  175.605020][    T1] init: Sending signal 9 to service 'cameraserver' (pid 1239) process group...
+[  175.606025][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1047/pid_1239/cgroup.kill: No such file or directory
+[  175.606843][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/uid_1047/pid_1239/cgroup.procs: No such file or directory
+[  175.624442][    T1] init: Service 'media' (pid 1240) received signal 9
+[  175.624961][    T1] init: Sending signal 9 to service 'media' (pid 1240) process group...
+[  175.626270][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1013/pid_1240/cgroup.kill: No such file or directory
+[  175.627152][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/uid_1013/pid_1240/cgroup.procs: No such file or directory
+[  175.634716][    T1] init: Service 'netd' (pid 1241) received signal 9
+[  175.637738][    T1] init: Sending signal 9 to service 'netd' (pid 1241) process group...
+[  176.208627][  T142] logd: logdr: UID=1000 GID=1000 PID=1295 n tail=500 logMask=8 pid=1287 start=0ns deadline=0ns
+[  176.223881][  T142] logd: logdr: UID=1000 GID=1000 PID=1295 n tail=500 logMask=1 pid=1287 start=0ns deadline=0ns
+[  177.668685][  T134] servicemanager: Caller(pid=1308,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  179.020329][  T134] servicemanager: Caller(pid=1306,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+qemu-system-aarch64: terminating on signal 15 from pid 1 (python3)

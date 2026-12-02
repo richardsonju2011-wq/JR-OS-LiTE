@@ -1,0 +1,63 @@
+{
+  "target": "Lenovo Chromebook 100e Gen 5 MTK / Skywalker / Obiwan Rev 3",
+  "review_scope": "Build 018 ARM64 Android experiments and measured x86-64 development optimization; physical gates unchanged",
+  "checks": {
+    "exact_sku_and_revision": {
+      "status": "pending",
+      "evidence": null
+    },
+    "fit_configuration_and_overlays": {
+      "status": "pending",
+      "evidence": "hardware/build015-evidence/dt-validation.json",
+      "reason": "Fresh source-compiled overlays, merged DT, UFS binding/isolation, offline FIT signature and GPT startup passed. QEMU bypasses firmware FIT execution; target firmware acceptance and physical use remain unverified."
+    },
+    "kernel_security_and_sources": {
+      "status": "pending",
+      "evidence": "hardware/build015-evidence/release-qualification.json",
+      "reason": "Fresh matching configs/kernel and runtime controls/desktop/reboot passed. Exact stock policy, production trust/root integrity/update/confinement and physical enforcement remain unqualified."
+    },
+    "existing_firmware_key_policy": {
+      "status": "pending",
+      "evidence": null,
+      "reason": "Recent reset supersedes historical settings/photos. Reported current normal firmware and devsw_boot=0; USB/signed-only flags inaccessible and FWMP unavailable. Effective acceptance unresolved."
+    },
+    "internal_storage_isolation": {
+      "status": "pending",
+      "evidence": "hardware/build015-evidence/storage-mapping.json",
+      "reason": "Reported UFS at 112b0000, ufshcd-mtk, mediatek,mt8183-ufshci matches disabled node in compiled candidate report. Physical and early-stage isolation remain unverified."
+    },
+    "target_hardware_diagnostics": {
+      "status": "pending",
+      "evidence": null
+    }
+  },
+  "release": "Build 018 verified reports and screenshots only; no physical or ARM64 Android qualification",
+  "handoff": "docs/build016-hardware-qualification.md",
+  "pause": "Physical evidence and production-security closure required; no probing or target action requested.",
+  "reused_virtual_verification": {
+    "source": "1ee58f19c3485a12e6ff1c5cb7ae618e32ac06b5",
+    "evidence": "hardware/build015-evidence/verification.json",
+    "deployed_virtual_installer_qualified": true,
+    "installed_native_desktop_restart_reboot_shutdown_fsck": true,
+    "physical_installation_qualified": false,
+    "android_started": false,
+    "physical_qualification": false
+  },
+  "audit": "hardware/build018-evidence/verification.json",
+  "audit_verification": "hardware/build018-evidence/preserved-controls.json",
+  "tested_source": "fa7e04be283966356a8a862796c2bd8c855ebc3d",
+  "android": {
+    "default": "off",
+    "development_x86_64_verified": true,
+    "arm64_guest_prepared": true,
+    "arm64_second_stage_init_observed": true,
+    "arm64_framework_app_boot_verified": false,
+    "arm64_crosvm_verified": false,
+    "crosvm_binary_cli_verified": true,
+    "crosvm_sandbox_runtime_qualified": false,
+    "physical_mt8189_verified": false,
+    "gpu_mali_verified": false,
+    "memory_1_to_2_gib_goal_met": false
+  },
+  "arm64_experiment_source": "44850978e7440e74ee7a1d014908dbef76d335d5"
+}
