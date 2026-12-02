@@ -59,14 +59,16 @@ def _request(connection, request, deadline):
         raise ValueError("Unexpected reply from the local ADB server")
 
 
-def launch_activity(serial, component):
+def launch_activity(serial, component, *, server_port=5037):
     check_serial(serial)
     check_component(component)
+    if type(server_port) is not int or not 1024 <= server_port <= 65535:
+        raise ValueError("ADB server port must be 1024-65535")
     deadline = time.monotonic() + _TIMEOUT
     try:
-        connection = socket.create_connection(_SERVER, timeout=2)
+        connection = socket.create_connection((_SERVER[0], server_port), timeout=2)
     except OSError as error:
-        raise ValueError("No ADB server available on 127.0.0.1:5037") from error
+        raise ValueError(f"No ADB server available on 127.0.0.1:{server_port}") from error
     with connection:
         _request(connection, f"host:transport:{serial}", deadline)
         cmd = ("am start -W -a android.intent.action.MAIN "

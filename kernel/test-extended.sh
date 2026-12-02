@@ -10,7 +10,9 @@ cp -a systemd-overlay/usr/. extended-root/usr/
 cp -a new-modules/lib/modules extended-root/usr/lib/
 install -m 0755 /input/debian/jr-debian-session extended-root/usr/bin/
 install -m 0644 /input/debian/jr-desktop.service extended-root/usr/lib/systemd/user/
-for component in desktop installer inspect_image android_runtime android_apps; do
+install -d extended-root/usr/share/applications
+install -m 0644 /input/debian/jr-android.desktop extended-root/usr/share/applications/
+for component in desktop installer inspect_image android_runtime android_emulator android_apps; do
     install -m 0644 "/input/scripts/$component.py" extended-root/usr/share/jr-os-lite/
 done
 chroot extended-root useradd -m jr-test

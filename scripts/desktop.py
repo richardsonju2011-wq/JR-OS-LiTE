@@ -32,6 +32,9 @@ class AndroidProfile:
     start_args: tuple
     serial: str | None
     apps: tuple
+    runtime_script: str = "android_runtime.py"
+    runtime_options: tuple = ()
+    adb_server_port: int = 5037
 
 
 def read_profile(path):
@@ -41,7 +44,7 @@ def read_profile(path):
         raise ValueError("Android profile exceeds 16 KiB")
     profile = json.loads(data)
     allowed = {"kernel", "initrd", "disks", "kernel_params", "memory_mib",
-               "cpus", "wayland_socket", "adb_serial", "apps"}
+               "cpus", "wayland_socket", "adb_serial", "apps", "backend", "sdk_root", "avd", "adb_server_port", "headless", "accel"}
     if not isinstance(profile, dict) or profile.keys() - allowed:
         raise ValueError("Expected an Android profile with supported settings")
 
@@ -50,9 +53,28 @@ def read_profile(path):
             raise ValueError("Android guest paths must be nonempty strings")
         return str(path.parent / value)
 
-    args = [f"--kernel={local_path(profile.get('kernel'))}"]
+    backend = profile.get("backend", "crosvm")
+    if backend not in ("crosvm", "sdk-emulator-development"):
+        raise ValueError("Unknown Android backend")
+    if backend == "sdk-emulator-development":
+        if profile.keys() - {"backend", "sdk_root", "avd", "memory_mib", "cpus", "adb_serial", "adb_server_port", "apps", "headless", "accel"}:
+            raise ValueError("Emulator profile contains unsupported guest settings")
+        from android_emulator import command
+        avd = profile.get("avd")
+        headless = profile.get("headless", False)
+        if type(headless) is not bool:
+            raise ValueError("headless must be a boolean")
+        accel = profile.get("accel", "auto")
+        command("emulator", avd or "", profile.get("memory_mib", 2048), profile.get("cpus", 2), headless, accel)
+        options = (f"--sdk-root={local_path(profile.get('sdk_root'))}",)
+        args = [f"--avd={avd}"]
+        args.append(f"--accel={accel}")
+        if headless: args.append("--headless")
+    else:
+        options = ()
+        args = [f"--kernel={local_path(profile.get('kernel'))}"]
     disks = profile.get("disks", [])
-    if not isinstance(disks, list) or not 1 <= len(disks) <= 8:
+    if backend == "crosvm" and (not isinstance(disks, list) or not 1 <= len(disks) <= 8):
         raise ValueError("Android profile must list one to eight guest disks")
     args.extend(f"--disk={local_path(disk)}" for disk in disks)
     for field in ("initrd", "wayland_socket"):
@@ -85,20 +107,28 @@ def read_profile(path):
             raise ValueError("Each Android app needs a short label and a component")
         check_component(app["component"])
         apps.append((app["label"].strip(), app["component"]))
-    return AndroidProfile(tuple(args), serial, tuple(apps))
+    port = profile.get("adb_server_port", 5038 if backend == "sdk-emulator-development" else 5037)
+    if type(port) is not int or not 1024 <= port <= 65535:
+        raise ValueError("Invalid ADB server port")
+    if backend == "sdk-emulator-development" and (port != 5038 or serial != "127.0.0.1:5555"):
+        raise ValueError("Emulator requires private ADB port 5038 and loopback guest port 5555")
+    return AndroidProfile(tuple(args), serial, tuple(apps),
+                          "android_emulator.py" if backend == "sdk-emulator-development" else "android_runtime.py",
+                          options, port)
 
 
 def script_command(filename, *args):
     return [sys.executable, "-B", str(HERE / filename), *args]
 
 
-def runtime_command(runtime_dir, action, *args):
+def runtime_command(runtime_dir, action, *args, profile=None):
     options = ["--runtime-dir", str(runtime_dir)] if runtime_dir is not None else []
-    return script_command("android_runtime.py", *options, action, *args)
+    return script_command(profile.runtime_script if profile else "android_runtime.py",
+                          *(profile.runtime_options if profile else ()), *options, action, *args)
 
 
-def runtime_status(runtime_dir):
-    result = call_runtime(runtime_dir, "status")
+def runtime_status(runtime_dir, profile=None):
+    result = call_runtime(runtime_dir, "status", profile)
     status = json.loads(result)
     state = status.get("state") if isinstance(status, dict) else None
     if state not in ("stopped", "starting", "running", "unmanaged"):
@@ -106,8 +136,8 @@ def runtime_status(runtime_dir):
     return state
 
 
-def call_runtime(runtime_dir, action):
-    result = subprocess.run(runtime_command(runtime_dir, action), stdin=subprocess.DEVNULL,
+def call_runtime(runtime_dir, action, profile=None):
+    result = subprocess.run(runtime_command(runtime_dir, action, profile=profile), stdin=subprocess.DEVNULL,
                             capture_output=True, text=True, timeout=12, check=False)
     if result.returncode:
         raise ValueError((result.stderr or result.stdout).strip()[-300:]
@@ -116,9 +146,9 @@ def call_runtime(runtime_dir, action):
 
 
 def open_guest_app(runtime_dir, profile, component):
-    if runtime_status(runtime_dir) != "running":
+    if runtime_status(runtime_dir, profile) != "running":
         raise ValueError("Start the Android guest first")
-    launch_activity(profile.serial, component)
+    launch_activity(profile.serial, component, server_port=profile.adb_server_port)
 
 
 def system_snapshot():
@@ -207,6 +237,8 @@ class Desktop:
             hint = "Supply an Android guest profile to enable Start."
         elif not profile.serial:
             hint = "Open apps from the guest display."
+        elif profile.runtime_script == "android_emulator.py":
+            hint = "Development emulator backend; MT8189 operation is not qualified."
         else:
             hint = "App shortcuts use the configured local guest connection."
         ttk.Label(android, text=hint, style="Muted.JR.TLabel").pack(anchor="w", pady=(0, 8))
@@ -289,7 +321,7 @@ class Desktop:
             return
         try:
             self.guest = subprocess.Popen(
-                runtime_command(self.runtime_dir, "start", *self.profile.start_args),
+                runtime_command(self.runtime_dir, "start", *self.profile.start_args, profile=self.profile),
                 stdin=subprocess.DEVNULL)
         except OSError as error:
             self.message.set(f"Could not start Android. {error}")
@@ -342,11 +374,11 @@ class Desktop:
                 button.state(["!disabled"])
 
     def status(self):
-        self.request("Checking Android status", lambda: f"Android VM {runtime_status(self.runtime_dir)}")
+        self.request("Checking Android status", lambda: f"Android VM {runtime_status(self.runtime_dir, self.profile)}")
 
     def stop(self):
         def action():
-            call_runtime(self.runtime_dir, "stop")
+            call_runtime(self.runtime_dir, "stop", self.profile)
             return "Android stop requested"
 
         self.request("Requesting Android stop", action)
@@ -371,13 +403,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--android-profile", type=Path, help="optional JSON guest and app profile")
     parser.add_argument("--runtime-dir", type=Path, help="optional crosvm control directory")
+    parser.add_argument("--page", choices=("Home", "Android", "System"), default="Home")
     args = parser.parse_args()
     try:
-        profile = read_profile(args.android_profile.resolve()) if args.android_profile else None
+        profile_path = args.android_profile or Path.home()/".config/jr-os-lite/android.json"
+        profile = read_profile(profile_path.resolve()) if args.android_profile or profile_path.is_file() else None
         root = tk.Tk()
     except (OSError, ValueError, tk.TclError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
-    Desktop(root, profile, args.runtime_dir)
+    desktop = Desktop(root, profile, args.runtime_dir)
+    desktop.show(args.page)
     root.mainloop()
 
 

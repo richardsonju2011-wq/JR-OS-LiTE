@@ -1,0 +1,58 @@
+name: Boot real AOSP on demand
+on:
+  push:
+    branches: [build-017]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  host-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/guest_profile.py --probe-host
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      JR_ANDROID_OUT: ${{ runner.temp }}/jr-android
+      ANDROID_AVD_HOME: ${{ runner.temp }}/jr-avds
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Provision official AOSP image in disposable runner workspace
+        run: |
+          mkdir -m 700 "$JR_ANDROID_OUT" "$ANDROID_AVD_HOME"
+          df -h .
+          free -m
+          python3 -B scripts/guest_profile.py --probe-host | tee "$JR_ANDROID_OUT/host-probe.json"
+          sdkmanager --install 'system-images;android-36;default;x86_64' platform-tools emulator
+          printf 'no\n' | avdmanager create avd -n jr_aosp_36 -k 'system-images;android-36;default;x86_64'
+          "$ANDROID_HOME/emulator/emulator" -version > "$JR_ANDROID_OUT/emulator-version.txt" 2>&1
+          if "$ANDROID_HOME/emulator/emulator" -accel-check > "$JR_ANDROID_OUT/accel-check.txt" 2>&1; then
+            echo 'JR_ANDROID_ACCEL=auto' >> "$GITHUB_ENV"
+          else
+            echo 'JR_ANDROID_ACCEL=off' >> "$GITHUB_ENV"
+          fi
+          gcc -static -O2 -Wall -Wextra -Werror android/kernel-probe.c -o "$JR_ANDROID_OUT/kernel-probe"
+          python3 -B android/image-inventory.py
+      - name: Real JR graphical controls, Android boots, Settings, Binder/memfd and resource measurements
+        run: xvfb-run -a python3 -B android/test-runtime.py 2>&1 | tee "$JR_ANDROID_OUT/test.log"
+      - name: Retain measured reports and actual guest screenshots only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-runtime-reports
+          path: |
+            ${{ runner.temp }}/jr-android/*.json
+            ${{ runner.temp }}/jr-android/*.txt
+            ${{ runner.temp }}/jr-android/*.log
+            ${{ runner.temp }}/jr-android/*.png
+            ${{ runner.temp }}/jr-android/runtime/emulator.log

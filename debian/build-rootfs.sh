@@ -27,7 +27,7 @@ fi
 
 install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions \
     /etc/lightdm/lightdm.conf.d
-for component in desktop installer inspect_image android_runtime android_apps; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps; do
     install -m 0644 "/input/scripts/$component.py" /usr/share/jr-os-lite/
 done
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
@@ -35,6 +35,8 @@ install -m 0644 /input/debian/jr-desktop.service /usr/lib/systemd/user/
 install -m 0644 /input/debian/jr-os-lite.desktop /usr/share/xsessions/
 install -m 0644 /input/debian/lightdm-jr.conf /etc/lightdm/lightdm.conf.d/50-jr.conf
 systemctl --root=/ enable lightdm.service
+install -d /usr/share/applications
+install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
 passwd -l root
 : > /etc/machine-id
 ln -sfn /etc/machine-id /var/lib/dbus/machine-id
