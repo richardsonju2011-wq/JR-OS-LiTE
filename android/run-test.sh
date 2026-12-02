@@ -2,7 +2,10 @@
 set -euo pipefail
 mkdir -p "$HOME" "$ANDROID_USER_HOME" "$ANDROID_EMULATOR_HOME"
 python3 -B scripts/guest_profile.py --probe-host > "$JR_ANDROID_OUT/container-probe.json"
-ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64" > "$JR_ANDROID_OUT/emulator-libraries.txt"
+libdirs=$(find "$ANDROID_HOME/emulator/lib64" -name '*.so*' -printf '%h\n' | sort -u | paste -sd:)
+# The SDK launcher supplies its bundled library paths before execing QEMU.
+LD_LIBRARY_PATH="$libdirs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+    ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64" > "$JR_ANDROID_OUT/emulator-libraries.txt"
 if grep -q 'not found' "$JR_ANDROID_OUT/emulator-libraries.txt"; then
     cat "$JR_ANDROID_OUT/emulator-libraries.txt"
     exit 1

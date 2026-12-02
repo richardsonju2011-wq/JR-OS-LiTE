@@ -51,7 +51,16 @@ def sample():
             fields = path.read_text().rsplit(')',1)[1].split()
             rows[int(path.parent.name)] = fields
         except (OSError, ValueError): pass
-    owned = {pid for pid,f in rows.items() if pid in leaders or int(f[2]) in groups}
+    # This dedicated test container shares no SDK with another running user.
+    # Include detached SDK helpers too, so orphaned crash/ADB processes cannot
+    # make the stopped-state measurements appear artificially empty.
+    sdk_helpers = set()
+    for pid in rows:
+        try:
+            if Path(f'/proc/{pid}/exe').readlink().is_relative_to(sdk):
+                sdk_helpers.add(pid)
+        except OSError: pass
+    owned = {pid for pid,f in rows.items() if pid in leaders or int(f[2]) in groups} | sdk_helpers
     while True:
         extra = {pid for pid,f in rows.items() if int(f[1]) in owned}
         if extra.issubset(owned): break
