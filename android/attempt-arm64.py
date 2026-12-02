@@ -66,7 +66,7 @@ args = ['qemu-system-aarch64', '-machine', 'virt', '-cpu', 'max', '-accel', 'tcg
         '-initrd', str(guest/'ramdisk.img'), '-append',
         'console=ttyAMA0 earlycon=pl011,0x9000000 androidboot.hardware=ranchu '
         'androidboot.selinux=enforcing androidboot.console=ttyAMA0 '
-        'androidboot.boot_devices=a003e00.virtio_mmio,a003c00.virtio_mmio,a003a00.virtio_mmio,a003800.virtio_mmio']
+        'androidboot.boot_devices=a003600.virtio_mmio,a003800.virtio_mmio,a003a00.virtio_mmio,a003c00.virtio_mmio']
 for name in ('system.img', 'vendor.img', 'userdata.img'):
     path = guest/name
     if not path.exists(): continue
@@ -75,7 +75,9 @@ for name in ('system.img', 'vendor.img', 'userdata.img'):
         raw = guest/(name+'.raw')
         subprocess.run(['simg2img', str(path), str(raw)], check=True, timeout=180)
         path = raw
-    drive, bus = ('system', 31) if name == 'system.img' else ('vendor', 28)
+    # Observed generic-QEMU DT probe order is ascending transport address:
+    # system=vda (27), vendor=vdb (28), raw userdata=vdc (29), metadata=vdd (30).
+    drive, bus = ('system', 27) if name == 'system.img' else ('vendor', 28)
     args.extend(['-drive', f'file={path},format=raw,if=none,id={drive},readonly=on',
                  '-device', f'virtio-blk-device,drive={drive},bus=virtio-mmio-bus.{bus}'])
 for drive, path, bus in (('metadata', metadata, 30), ('userdata', userdata, 29)):
