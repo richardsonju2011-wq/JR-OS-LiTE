@@ -37,6 +37,9 @@ install -m 0644 /input/debian/lightdm-jr.conf /etc/lightdm/lightdm.conf.d/50-jr.
 systemctl --root=/ enable lightdm.service
 install -d /usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
+install -d /usr/share/plymouth/themes/jr
+install -m 0644 /input/debian/plymouth/* /usr/share/plymouth/themes/jr/
+plymouth-set-default-theme jr
 passwd -l root
 : > /etc/machine-id
 ln -sfn /etc/machine-id /var/lib/dbus/machine-id
