@@ -2,7 +2,7 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y --no-install-recommends qemu-system-arm e2fsprogs curl ca-certificates kmod python3
+apt-get install -y --no-install-recommends qemu-system-arm e2fsprogs curl ca-certificates kmod python3 systemd
 cd /out
 curl -fL --retry 2 https://github.com/richardsonju2011-wq/JR-OS-LiTE/releases/download/build-005-debian/jr-os-lite-arm64.tar.gz -o preserved-build005.tar.gz
 printf '%s  %s\n' 19efaf9f3a5833adbe6965b0806c5701f50eee9bd65d77baf58348ce9dd98bb4 preserved-build005.tar.gz | sha256sum -c -
