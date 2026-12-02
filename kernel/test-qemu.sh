@@ -26,9 +26,24 @@ install -m 0755 /input/debian/qemu-desktop-check qemu-root/usr/bin/
 install -m 0755 /input/kernel/qemu-security-check qemu-root/usr/bin/
 install -m 0755 /out/jr-mount-probe qemu-root/usr/bin/
 install -m 0755 /out/jr-test-mount-compat qemu-root/usr/bin/
-install -m 0644 /input/debian/qemu-desktop-check.service qemu-root/etc/systemd/system/
-sed -i 's|ExecStart=.*|ExecStart=/usr/bin/qemu-security-check|' qemu-root/etc/systemd/system/qemu-desktop-check.service
-systemctl --root="$PWD/qemu-root" enable qemu-desktop-check.service
+cat > qemu-root/etc/systemd/system/jr-kernel-test.service <<'EOF'
+[Unit]
+Description=Test kernel security after the graphical target is active
+After=graphical.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/qemu-security-check
+EOF
+cat > qemu-root/etc/systemd/system/jr-kernel-test.timer <<'EOF'
+[Unit]
+Description=Schedule VM-only kernel qualification
+[Timer]
+OnBootSec=20
+Unit=jr-kernel-test.service
+[Install]
+WantedBy=timers.target
+EOF
+systemctl --root="$PWD/qemu-root" enable jr-kernel-test.timer
 mkdir -p qemu-root/usr/lib/jr-kernel-tests
 cp jr-probe-signed.ko qemu-root/usr/lib/jr-kernel-tests/signed.ko
 cp jr-probe-unsigned.ko qemu-root/usr/lib/jr-kernel-tests/unsigned.ko
@@ -48,6 +63,7 @@ test "$rc" -eq 0
 grep -qx 'JR_KERNEL_SECURITY_READY' <(tr -d '\r' < security-boot.log)
 grep -qx 'JR_ORDINARY_MOUNT_CONTROL_PASSED' <(tr -d '\r' < security-boot.log)
 grep -qx 'JR_SECURE_MOUNT_REGRESSION_PASSED' <(tr -d '\r' < security-boot.log)
+grep -qx 'JR_GRAPHICAL_TARGET_ACTIVE' <(tr -d '\r' < security-boot.log)
 grep -qx 'JR_DEBIAN_DESKTOP_READY' <(tr -d '\r' < security-boot.log)
 ! grep -q 'JR_KERNEL_SECURITY_FAILED\|Kernel panic' security-boot.log
 python3 - <<'PY' > runtime-security.json
@@ -57,6 +73,7 @@ print(json.dumps({'compiled_kernel_qemu_boot':True, 'signed_module_load':True,
  'chromiumos_symlink_mount_rejected':True,'unprivileged_dmesg_rejected':True,
  'ordinary_mount_control':True,
  'secure_mount_regression':True,
+ 'graphical_target_active':True,
  'native_graphical_desktop':True,'target_hardware_qualified':False,
  'scope':'Same newly compiled ARM64 kernel on QEMU virt, not MT8189 hardware. LSM presence does not qualify SELinux/AppArmor/SafeSetID/BPF policy coverage.'},indent=2))
 PY

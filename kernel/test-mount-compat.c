@@ -48,7 +48,9 @@ int main(void) {
         CHECK(jr_mount_nofollow(name, link, NULL, MS_BIND, NULL) == 0);
         file = open(link, O_RDONLY | O_CLOEXEC); CHECK(file >= 0);
         char data[2]; CHECK(read(file, data, 2) == 2 && memcmp(data, "JR", 2) == 0); close(file);
-        CHECK(jr_mount_nofollow(NULL, link, NULL, MS_BIND | MS_REMOUNT | MS_RDONLY, NULL) == 0);
+        errno = 0;
+        CHECK(jr_mount_nofollow(NULL, link, NULL, MS_BIND | MS_REMOUNT | MS_RDONLY, NULL) < 0 && errno == EACCES);
+        CHECK(jr_mount_nofollow(NULL, link, NULL, MS_BIND | MS_REMOUNT | MS_RDONLY | MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL) == 0);
         errno = 0; file = open(link, O_WRONLY | O_CLOEXEC);
         CHECK(file < 0 && errno == EROFS);
         CHECK(umount(link) == 0);

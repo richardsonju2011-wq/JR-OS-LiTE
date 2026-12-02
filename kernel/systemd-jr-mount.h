@@ -31,6 +31,11 @@ static int jr_mount_pinned(const char *source, int target_fd, const char *type,
                  * with the fd-based kernel mount API instead. */
                 if ((flags & (MS_BIND | MS_REMOUNT)) == (MS_BIND | MS_REMOUNT)) {
                         struct mount_attr attr = {0};
+                        /* mount_setattr does not call the legacy ChromiumOS
+                         * sb_mount hook. Never use it to relax unsafe-mount
+                         * flags, even for callers in a nested user namespace. */
+                        const unsigned long safe = MS_NOSUID | MS_NODEV | MS_NOEXEC;
+                        if ((flags & safe) != safe) { errno = EACCES; return -1; }
                         const unsigned long supported = MS_BIND | MS_REMOUNT | MS_RDONLY |
                                 MS_NOSUID | MS_NODEV | MS_NOEXEC | MS_NOATIME |
                                 MS_NODIRATIME | MS_RELATIME | MS_STRICTATIME | MS_NOSYMFOLLOW;

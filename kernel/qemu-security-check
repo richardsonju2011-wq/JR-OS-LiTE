@@ -3,6 +3,8 @@ set -eu
 exec > /dev/ttyAMA0 2>&1
 fail() { printf 'JR_KERNEL_SECURITY_FAILED: %s\n' "$*"; systemctl poweroff; exit 1; }
 printf 'JR_KERNEL_RELEASE='; uname -r
+systemctl is-active --quiet graphical.target || fail graphical_target
+printf 'JR_GRAPHICAL_TARGET_ACTIVE\n'
 printf 'JR_ACTIVE_LSMS='; cat /sys/kernel/security/lsm
 for lsm in landlock yama loadpin safesetid chromiumos selinux bpf; do
     tr ',' '\n' < /sys/kernel/security/lsm | grep -qx "$lsm" || fail "missing LSM $lsm"

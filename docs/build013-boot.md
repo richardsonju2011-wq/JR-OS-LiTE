@@ -17,7 +17,10 @@ Directory mounts run in a synchronous fork worker: fchdir uses the pinned target
 and mount(2) receives `.`. Fork keeps the parent's cwd unchanged; no target path
 is reopened. Relative path sources are pinned before changing cwd. Non-directory
 bind/move targets use open_tree/move_mount, and file bind remounts use
-mount_setattr. Unsupported file-remount flags fail explicitly. Kernel policy,
+mount_setattr. File bind remounts require nodev/nosuid/noexec: this newer API does
+not call the legacy ChromiumOS unsafe-mount hook, so the helper fails closed
+instead of providing a route to relax those flags. This intentionally supports
+a stricter subset of file bind remount operations. Unsupported file-remount flags fail explicitly. Kernel policy,
 module signatures, LSM selection and lockdown remain enabled.
 
 The matching 257.13-1~deb13u1 source and build dependencies come from signed Debian
