@@ -59,7 +59,7 @@ class Shell:
         except tk.TclError: pass
         for text, action in [('JR',self.launcher),('Files',lambda:self.spawn(['pcmanfm'])),
                              ('Terminal',lambda:self.spawn(['xterm'])),('Android',lambda:self.controls('Android')),
-                             ('Try / Install',lambda:self.controls('Home')),('Settings',self.settings)]:
+                             ('Try / Install',self.welcome),('Settings',self.settings)]:
             self.button(self.dock,text,action).pack(side='left',padx=4,pady=8)
         self.window_box = tk.Frame(self.dock,bg=PANEL); self.window_box.pack(side='left',fill='x',expand=True)
         self.indicators = tk.StringVar()
@@ -137,6 +137,28 @@ class Shell:
         import desktop
         window=tk.Toplevel(self.root)
         ui=desktop.Desktop(window,self.profile,self.runtime_dir); ui.show(page)
+        return ui
+
+    def welcome(self):
+        window=self.panel('Welcome to JR OS Lite')
+        tk.Label(window,text='Try your desktop. Keep your options open.',bg=BG,fg=FG,
+                 font=('DejaVu Sans',16)).pack(anchor='w',padx=22,pady=18)
+        tk.Label(window,text='Explore JR without installing. Android starts only when requested.\n\n'
+                 'Installation currently creates a verified virtual disk image.\n'
+                 'Physical disks and Chromebook internal storage remain unavailable.',
+                 bg=BG,fg=FG,justify='left').pack(anchor='w',padx=22,pady=16)
+        self.button(window,'Try JR OS — continue to desktop',window.destroy).pack(anchor='w',padx=22,pady=12)
+        self.button(window,'Install JR OS — create virtual image',self.install).pack(anchor='w',padx=22,pady=12)
+        return window
+
+    def install(self):
+        ui=self.controls('Home')
+        ui.root.withdraw()
+        ui.install()
+        def closed():
+            if ui.installer is None: ui.root.destroy()
+            else: self.root.after(1000,closed)
+        self.root.after(1000,closed)
         return ui
 
     def launcher(self):

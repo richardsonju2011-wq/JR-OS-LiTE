@@ -61,8 +61,8 @@ try:
     shell.controls('Android'); capture('android-controls')
     for window in list(root.winfo_children()):
         if isinstance(window,tk.Toplevel) and window is not shell.dock: window.destroy()
-    ui=shell.controls('Home'); capture('try-install')
-    ui.install(); settle(2); capture('installer')
+    shell.welcome(); capture('try-install')
+    ui=shell.install(); settle(2); capture('installer')
     assert ui.installer is not None and ui.installer.poll() is None
     ui.installer.terminate(); ui.installer.wait(timeout=5)
     shell.spawn(['xterm','-title','JR terminal qualification'])
