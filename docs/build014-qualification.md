@@ -32,6 +32,10 @@ not a claim that the entire Build 013 userspace is byte-for-byte unchanged.
    an invalid extension and an existing destination, copy the real GPT candidate
    into a new regular file and verify its SHA-256/layout. Only the Tk window
    handle is injected for automation; image IO and installer logic are not mocked.
+   Separately require the deployed desktop's 64 MiB temporary-image limit to
+   reject the real large candidate without creating output. Full candidate copy
+   uses the standalone file-workspace GUI; this does not prove the deployed
+   temporary-only launcher is ready to install an OS image.
 5. Request a real guest reboot. Require a changed kernel boot ID, repeat security
    controls, verify the native desktop again, collect runtime prerequisite data
    and request normal poweroff. Check the filesystem offline without repairing it.

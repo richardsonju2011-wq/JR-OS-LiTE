@@ -25,7 +25,8 @@ def qualify(folder):
     assert guest['boot_id'] != guest['second_boot_id']
     assert len(guest['samples']) >= 61 and len(guest['desktop_restarts'])==5
     assert guest['stability_seconds'] >= 600
-    assert all(guest['installer'][k] is True for k in ('native_gui','review_gate','invalid_extension_rejected','existing_destination_rejected','actual_candidate_copied'))
+    assert all(guest['installer'][k] is True for k in ('native_gui','review_gate','invalid_extension_rejected','existing_destination_rejected','actual_candidate_copied','deployed_volatile_limit_enforced'))
+    assert guest['installer']['deployed_large_image_copy_qualified'] is False
     assert '[integrity]' in guest['lockdown']
     assert guest['android_prerequisites']['runtime_started'] is False
     assert all(runtime[k] is True for k in ('compiled_kernel_qemu_boot','signed_module_load','unsigned_module_rejected',
@@ -64,6 +65,7 @@ def qualify(folder):
           'X11/Openbox session isolation differs from ChromeOS browser/compositor architecture.',
           'CFI/LTO/RANDSTRUCT are not claimed stock-equivalent; exact target stock config remains unavailable.',
           'Version-matched custom systemd libraries require an update-safe package path; helper file remount semantics intentionally support a stricter subset.',
+          'The deployed desktop installer has a 64 MiB temporary-image limit; large-candidate copying is tested only in standalone file-workspace mode, not a physical installer.',
           'Physical UFS/early firmware isolation, peripherals, thermals and power remain untested.']},
       'failed_units_after_reboot':guest['failed_units'],
       'physical_binary_release_authorized':False,'stable':False,'budget_usd':0}

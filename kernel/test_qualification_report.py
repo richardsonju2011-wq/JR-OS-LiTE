@@ -18,7 +18,7 @@ class QualificationReportTests(unittest.TestCase):
           'samples':[{'desktop_rss_kib':12000,'mem_available_kib':800000,'mem_total_kib':1000000} for _ in range(61)],
           'desktop_restarts':[{} for _ in range(5)],'stability_seconds':600,
           'lockdown':'none [integrity] confidentiality','android_prerequisites':{'runtime_started':False},
-          'failed_units':'','installer':dict.fromkeys(('native_gui','review_gate','invalid_extension_rejected','existing_destination_rejected','actual_candidate_copied'),True)}
+          'failed_units':'','installer':{**dict.fromkeys(('native_gui','review_gate','invalid_extension_rejected','existing_destination_rejected','actual_candidate_copied','deployed_volatile_limit_enforced'),True),'deployed_large_image_copy_qualified':False}}
         (folder/'extended-guest.json').write_text(json.dumps(guest))
         (folder/'extended-host.json').write_text(json.dumps(dict.fromkeys(('clean_shutdown_and_fsck','copied_candidate_booted','copied_candidate_unchanged'),True)))
         return guest

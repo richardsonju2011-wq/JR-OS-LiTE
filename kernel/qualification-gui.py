@@ -20,7 +20,7 @@ def widgets(parent):
         yield child
         yield from widgets(child)
 
-def exercise(destination, expected_status):
+def exercise(destination, expected_status, *, output_root=None):
     root = tk.Tk()
     seen, errors, mapped = [], [], []
     def poll():
@@ -50,13 +50,17 @@ def exercise(destination, expected_status):
         # Inject only the real window handle for UI automation. No filesystem,
         # checksum, GPT validation or installer worker behavior is mocked.
         with patch('tkinter.Tk', return_value=root):
-            installer.launch_installer(str(source), str(destination), expected)
+            installer.launch_installer(str(source), str(destination), expected, output_root=output_root)
         root.after_cancel(timer)
         assert not errors and seen and any(mapped), (errors, seen, mapped)
         return seen[-1]
     finally:
         root.destroy()
 
+deployed_root=Path(__import__('os').environ['XDG_RUNTIME_DIR'])/'jr-installer'
+assert deployed_root.is_dir()
+exercise(deployed_root/'too-large.img', '64 MiB', output_root=deployed_root)
+assert not (deployed_root/'too-large.img').exists()
 exercise(home/'invalid.txt', 'extension')
 assert not (home/'invalid.txt').exists()
 exercise(output, 'GPT and SHA-256 matched.')
@@ -68,7 +72,8 @@ assert not list(home.glob('.jr-install-*'))
 (home/'installer-result.json').write_text(json.dumps({
     'native_gui':True,'review_gate':True,'invalid_extension_rejected':True,
     'existing_destination_rejected':True,'actual_candidate_copied':True,
+    'deployed_volatile_limit_enforced':True,'deployed_large_image_copy_qualified':False,
     'sha256':expected,'size_bytes':output.stat().st_size,
-    'scope':'Native GUI in candidate-kernel VM; regular file copy, not physical disk installation.'
+    'scope':'Deployed 64 MiB temporary limit checked; full candidate uses standalone file-workspace GUI. Regular-file copy, not physical disk installation or full deployed-installer readiness.'
 },indent=2)+'\n')
 print('JR_LIVE_INSTALLER_GUI_PASSED', flush=True)
