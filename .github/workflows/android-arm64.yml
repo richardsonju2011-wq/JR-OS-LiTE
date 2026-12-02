@@ -25,6 +25,7 @@ jobs:
           docker run --rm --read-only --network=none --cap-drop=ALL \
             --security-opt no-new-privileges:true --pids-limit=128 --memory=3g --cpus=2 \
             --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=64m \
+            --tmpfs /var/tmp:rw,nosuid,nodev,size=256m,mode=1777 \
             -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-arm64:/out" \
             jr-arm64-attempt \
             python3 -B /input/android/attempt-arm64.py /out/guest /out

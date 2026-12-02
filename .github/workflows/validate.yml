@@ -31,7 +31,6 @@ jobs:
       - run: python3 -B scripts/test_qualification.py
       - run: python3 -B scripts/test_round1.py
       - run: python3 -B scripts/test_debian_session.py
-      - run: python3 -B scripts/test_build018.py
       - run: python3 -B kernel/test_qualification_report.py
       - name: Exercise the Linux inventory collector
         run: python3 -B scripts/hardware_report.py > "$RUNNER_TEMP/runner-hardware.json"
@@ -55,6 +54,7 @@ jobs:
           test -n "$blt_dir"
           export LD_LIBRARY_PATH="$blt_dir:$tk_dir/usr/lib/$(gcc -print-multiarch)"
           /usr/bin/python3 -B scripts/test_android_emulator.py
+          /usr/bin/python3 -B scripts/test_build018.py
           xvfb-run -a env JR_TEST_GUI=1 /usr/bin/python3 -B scripts/test_desktop.py
           /usr/bin/python3 -B scripts/test_guest_profile.py
       - run: python3 -B scripts/guest_profile.py --probe-host

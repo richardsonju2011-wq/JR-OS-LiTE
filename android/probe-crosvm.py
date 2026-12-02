@@ -14,7 +14,7 @@ out = Path('/out')
 report = {'scope':'ARM64 crosvm binary/CLI probe in disposable qualification container',
           'guest_boot_qualified':False, 'sandbox_runtime_qualified':False,
           'sandbox_disabled':False, 'kvm_present':Path('/dev/kvm').exists()}
-for name, args in {'version':['crosvm','--version'], 'run-help':['crosvm','run','--help'],
+for name, args in {'help':['crosvm','--help'], 'run-help':['crosvm','run','--help'],
                    'packages':['dpkg-query','-W']}.items():
     result = subprocess.run(args, text=True, capture_output=True, timeout=15)
     (out/f'crosvm-{name}.txt').write_text(result.stdout+result.stderr)
