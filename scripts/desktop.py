@@ -196,6 +196,7 @@ class Desktop:
         self.runtime_dir = runtime_dir
         self.guest = None
         self.guest_errors = None
+        self.guest_ready_reported = False
         self.installer = None
         self.results = SimpleQueue()
         self.busy = False
@@ -354,6 +355,7 @@ class Desktop:
             self.message.set(f"Could not start Android. {error}")
             return
         self.message.set("Android launch requested")
+        self.guest_ready_reported = False
         self.progress.start(100)
         process = self.guest
         self.root.after(700, lambda: self.monitor_guest(process))
@@ -363,7 +365,7 @@ class Desktop:
             return
         code = process.poll()
         if code is None:
-            if not self.busy:
+            if not self.busy and not self.guest_ready_reported:
                 def check():
                     result = startup_status(self.runtime_dir, self.profile)
                     return result
@@ -411,6 +413,7 @@ class Desktop:
         self.message.set(result)
         if result.startswith('Android running') or result.startswith('Android VM running'):
             self.progress.stop()
+            self.guest_ready_reported = True
         self.busy = False
         for button, enabled in self.buttons:
             if enabled:

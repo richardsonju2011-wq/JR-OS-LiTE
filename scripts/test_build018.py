@@ -55,5 +55,17 @@ class Build018Tests(unittest.TestCase):
         ui.progress.stop.assert_called_once()
         self.assertIn('Insufficient available RAM', ui.message.set.call_args.args[0])
 
+    def test_background_status_does_not_swallow_app_launch_after_ready(self):
+        ui = desktop.Desktop.__new__(desktop.Desktop)
+        process = Mock(); process.poll.return_value = None
+        ui.guest = process
+        ui.guest_ready_reported = True
+        ui.busy = False
+        ui.root = Mock()
+        ui.request = Mock()
+        ui.monitor_guest(process)
+        ui.request.assert_not_called()
+        ui.root.after.assert_called_once()
+
 
 if __name__ == '__main__': unittest.main(verbosity=2)

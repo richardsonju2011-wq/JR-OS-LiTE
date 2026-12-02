@@ -44,6 +44,12 @@ subprocess.run(['sgdisk', '--clear', '--new=1:2048:129023', '--typecode=1:8300',
                 '--change-name=1:metadata', str(metadata)], check=True, timeout=20)
 subprocess.run(['mkfs.ext4', '-F', '-b', '4096', '-E', 'offset=1048576',
                 str(metadata), '15872'], check=True, timeout=30)
+userdata = guest/'userdata-gpt.img'
+with userdata.open('xb') as target: target.truncate(2*1024**3)
+subprocess.run(['sgdisk', '--clear', '--new=1:2048:4192255', '--typecode=1:8300',
+                '--change-name=1:userdata', str(userdata)], check=True, timeout=20)
+subprocess.run(['mkfs.ext4', '-F', '-b', '4096', '-E', 'offset=1048576',
+                str(userdata), '523776'], check=True, timeout=30)
 kernel = guest/'kernel-ranchu'
 with kernel.open('rb') as stream:
     header = stream.read(64)
@@ -72,6 +78,7 @@ for name in ('system.img', 'vendor.img', 'userdata.img'):
         path = raw
     args.extend(['-drive', f'file={path},format=raw,if=virtio,snapshot=on'])
 args.extend(['-drive', f'file={metadata},format=raw,if=virtio,snapshot=on'])
+args.extend(['-drive', f'file={userdata},format=raw,if=virtio,snapshot=on'])
 started = time.monotonic()
 with (out/'arm64-qemu.log').open('wb') as log:
     process = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
