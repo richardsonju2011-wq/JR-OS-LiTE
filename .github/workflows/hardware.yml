@@ -1,0 +1,26 @@
+name: Audit physical qualification evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test new evidence gates and metadata collector on synthetic files
+        run: |
+          python3 -B scripts/test_target_audit.py
+          python3 -B scripts/test_live_hardware.py
+      - name: Audit unchanged baseline and pinned source without repeating boots
+        run: python3 -B scripts/qualify_target.py > "$RUNNER_TEMP/build016-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build016-audit
+          path: ${{ runner.temp }}/build016-audit.json

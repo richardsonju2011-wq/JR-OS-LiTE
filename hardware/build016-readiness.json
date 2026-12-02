@@ -1,0 +1,47 @@
+{
+  "target": "Lenovo Chromebook 100e Gen 5 MTK / Skywalker / Obiwan Rev 3",
+  "review_scope": "Build 016 physical qualification audit; no trial authorization",
+  "checks": {
+    "exact_sku_and_revision": {
+      "status": "pending",
+      "evidence": null
+    },
+    "fit_configuration_and_overlays": {
+      "status": "pending",
+      "evidence": "hardware/build015-evidence/dt-validation.json",
+      "reason": "Fresh source-compiled overlays, merged DT, UFS binding/isolation, offline FIT signature and GPT startup passed. QEMU bypasses firmware FIT execution; target firmware acceptance and physical use remain unverified."
+    },
+    "kernel_security_and_sources": {
+      "status": "pending",
+      "evidence": "hardware/build015-evidence/release-qualification.json",
+      "reason": "Fresh matching configs/kernel and runtime controls/desktop/reboot passed. Exact stock policy, production trust/root integrity/update/confinement and physical enforcement remain unqualified."
+    },
+    "existing_firmware_key_policy": {
+      "status": "pending",
+      "evidence": null,
+      "reason": "Recent reset supersedes historical settings/photos. Reported current normal firmware and devsw_boot=0; USB/signed-only flags inaccessible and FWMP unavailable. Effective acceptance unresolved."
+    },
+    "internal_storage_isolation": {
+      "status": "pending",
+      "evidence": "hardware/build015-evidence/storage-mapping.json",
+      "reason": "Reported UFS at 112b0000, ufshcd-mtk, mediatek,mt8183-ufshci matches disabled node in compiled candidate report. Physical and early-stage isolation remain unverified."
+    },
+    "target_hardware_diagnostics": {
+      "status": "pending",
+      "evidence": null
+    }
+  },
+  "release": "Build 016 audit only; physical boot binary withheld",
+  "handoff": "docs/build016-hardware-qualification.md",
+  "pause": "Physical evidence and production-security closure required; no probing or target action requested.",
+  "reused_virtual_verification": {
+    "source": "1ee58f19c3485a12e6ff1c5cb7ae618e32ac06b5",
+    "evidence": "hardware/build015-evidence/verification.json",
+    "deployed_virtual_installer_qualified": true,
+    "installed_native_desktop_restart_reboot_shutdown_fsck": true,
+    "physical_installation_qualified": false,
+    "android_started": false,
+    "physical_qualification": false
+  },
+  "audit": "hardware/build016-evidence/audit.json"
+}
