@@ -1,0 +1,525 @@
+{
+  "scope": "Virtual release qualification; exact stock configuration and physical qualification remain unknown.",
+  "independent_source_build_and_native_desktop": true,
+  "stability": {
+    "duration_seconds": 650.162088315,
+    "sample_count": 61,
+    "desktop_restart_count": 5,
+    "guest_reboot_verified": true,
+    "clean_shutdown_and_fsck": true,
+    "rss_kib_min": 29700,
+    "rss_kib_max": 29700,
+    "rss_kib_first": 29700,
+    "rss_kib_last": 29700,
+    "mem_available_kib_min": 804816,
+    "mem_total_kib": 926464,
+    "limitation": "Ten-minute bounded idle window after restarts; no long-term leak, heavy-load, thermal or physical stability claim."
+  },
+  "installer": {
+    "native_gui": true,
+    "review_gate": true,
+    "invalid_extension_rejected": true,
+    "existing_destination_rejected": true,
+    "actual_candidate_copied": true,
+    "deployed_large_image_copy_qualified": true,
+    "gui_cancellation_and_retry": true,
+    "speed_and_eta_displayed": true,
+    "installer_process_rss_kib_max": 44984,
+    "sha256": "206249ad0ee58b555957e789550c42a5cef854b5f66e2c38e069705a8a31b982",
+    "size_bytes": 2485125120,
+    "scope": "Deployed persistent regular-file virtual-disk installation above 2 GiB. Physical installation remains withheld.",
+    "copied_candidate_booted_in_second_vm": true,
+    "postcopy_sha256_matched": true,
+    "installed_native_desktop_reboot": true,
+    "physical_installation_qualified": false
+  },
+  "kernel_controls": {
+    "compiled_kernel_qemu_boot": true,
+    "signed_module_load": true,
+    "unsigned_module_rejected": true,
+    "loadpin_other_filesystem_rejected": true,
+    "chromiumos_symlink_mount_rejected": true,
+    "unprivileged_dmesg_rejected": true,
+    "ordinary_mount_control": true,
+    "secure_mount_regression": true,
+    "graphical_target_active": true,
+    "native_graphical_desktop": true,
+    "target_hardware_qualified": false,
+    "scope": "Same newly compiled ARM64 kernel on QEMU virt, not MT8189 hardware. LSM presence does not qualify SELinux/AppArmor/SafeSetID/BPF policy coverage."
+  },
+  "overlays_and_isolation": {
+    "sku": "0x20003",
+    "fw_config": "0x42400000",
+    "selected_overlays": [
+      "mt8189-skywalker-obiwan-kb.dtbo",
+      "mt8189-skywalker-obiwan-rt5682s-rt1019p.dtbo"
+    ],
+    "checks": {
+      "family": true,
+      "keyboard_keymap": true,
+      "audio_model": true,
+      "sound_driver": true,
+      "sound_enabled": true,
+      "amplifier_enabled": true,
+      "codec_enabled": true,
+      "audio_links": true,
+      "audio_link_targets": true,
+      "internal_controllers_disabled": true,
+      "reported_ufs_binding_matches": true
+    },
+    "keyboard_cells": 106,
+    "disabled_controllers": [
+      "/soc/mmc@11230000",
+      "/soc/mmc@11240000",
+      "/soc/ufshci@112b0000",
+      "/soc/pcie@112f0000"
+    ],
+    "scope": "Offline structure checks only; no schema-wide or physical hardware qualification."
+  },
+  "android": {
+    "observations": {
+      "processes": [],
+      "devices": {
+        "binder": true,
+        "hwbinder": true,
+        "vndbinder": true,
+        "kvm": false
+      },
+      "tools": {
+        "crosvm": null,
+        "waydroid": null,
+        "lxc-start": null,
+        "weston": null,
+        "sway": null
+      },
+      "session": "X11",
+      "runtime_started": false,
+      "physical_kvm_qualified": false,
+      "scope": "Read-only availability observations; QEMU TCG does not establish target KVM or Mali support."
+    },
+    "config": {
+      "CONFIG_KVM": "y",
+      "CONFIG_MEMFD_CREATE": "y",
+      "CONFIG_ANDROID_BINDER_IPC": "y",
+      "CONFIG_ANDROID_BINDERFS": "n",
+      "CONFIG_ANDROID_BINDER_DEVICES": "\"binder,hwbinder,vndbinder\"",
+      "CONFIG_CGROUP_PIDS": "n",
+      "CONFIG_USER_NS": "y",
+      "CONFIG_SECCOMP_FILTER": "y"
+    },
+    "readiness": "Not ready for a qualified guest: tools/guest artifacts/Wayland and target KVM/Mali remain unverified; Android was never started."
+  },
+  "security_audit": {
+    "reference": "Kconfig-resolved public MediaTek fragments, NOT exact stock config",
+    "flags": {
+      "CONFIG_ARCH_HAS_FORTIFY_SOURCE": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_ARCH_HAS_STRICT_KERNEL_RWX": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_ARCH_HAS_STRICT_MODULE_RWX": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_ARCH_SUPPORTS_CFI_CLANG": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_ARCH_SUPPORTS_LTO_CLANG": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_ARCH_SUPPORTS_LTO_CLANG_THIN": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_AS_HAS_CFI_NEGATE_RA_STATE": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_CC_HAS_RANDSTRUCT": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_CC_HAVE_STACKPROTECTOR_SYSREG": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_CFI_CLANG": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_DEFAULT_SECURITY_APPARMOR": {
+        "reference": "unknown",
+        "candidate": "n"
+      },
+      "CONFIG_DEFAULT_SECURITY_CHROMIUMOS": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_DEFAULT_SECURITY_DAC": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_DEFAULT_SECURITY_SELINUX": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_DM_VERITY": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_DM_VERITY_CHROMEOS": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_DM_VERITY_FEC": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_EROFS_FS_SECURITY": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_EXT4_FS_SECURITY": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_FORTIFY_SOURCE": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_FS_ENCRYPTION": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_FS_ENCRYPTION_ALGS": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_FS_ENCRYPTION_INLINE_CRYPT": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_FS_VERITY": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_FS_VERITY_BUILTIN_SIGNATURES": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_HARDENED_USERCOPY": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_HAS_LTO_CLANG": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_HAVE_ARCH_SECCOMP": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_HAVE_ARCH_SECCOMP_FILTER": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_HAVE_STACKPROTECTOR": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_IP6_NF_SECURITY": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_IP_NF_SECURITY": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_LTO_CLANG_FULL": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_LTO_CLANG_THIN": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_LTO_NONE": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_MODULE_SIG": {
+        "reference": "n",
+        "candidate": "y"
+      },
+      "CONFIG_MODULE_SIG_ALL": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_MODULE_SIG_FORCE": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_MODULE_SIG_FORMAT": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_MODULE_SIG_HASH": {
+        "reference": "unknown",
+        "candidate": "\"sha256\""
+      },
+      "CONFIG_MODULE_SIG_KEY": {
+        "reference": "unknown",
+        "candidate": "\"certs/signing_key.pem\""
+      },
+      "CONFIG_MODULE_SIG_KEY_TYPE_ECDSA": {
+        "reference": "unknown",
+        "candidate": "n"
+      },
+      "CONFIG_MODULE_SIG_KEY_TYPE_RSA": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_MODULE_SIG_SHA1": {
+        "reference": "unknown",
+        "candidate": "n"
+      },
+      "CONFIG_MODULE_SIG_SHA224": {
+        "reference": "unknown",
+        "candidate": "n"
+      },
+      "CONFIG_MODULE_SIG_SHA256": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_MODULE_SIG_SHA384": {
+        "reference": "unknown",
+        "candidate": "n"
+      },
+      "CONFIG_MODULE_SIG_SHA512": {
+        "reference": "unknown",
+        "candidate": "n"
+      },
+      "CONFIG_MTD_CFI": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_MTD_CFI_I1": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_MTD_CFI_I2": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_RANDOMIZE_BASE": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_RANDSTRUCT_FULL": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_RANDSTRUCT_NONE": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECCOMP": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECCOMP_CACHE_DEBUG": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_SECCOMP_FILTER": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITYFS": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_APPARMOR": {
+        "reference": "n",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_APPARMOR_DEBUG": {
+        "reference": "unknown",
+        "candidate": "n"
+      },
+      "CONFIG_SECURITY_APPARMOR_EXPORT_BINARY": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_APPARMOR_HASH": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_APPARMOR_HASH_DEFAULT": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_APPARMOR_INTROSPECT_POLICY": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_APPARMOR_PARANOID_LOAD": {
+        "reference": "unknown",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_CHROMIUMOS": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_CHROMIUMOS_NO_UNPRIVILEGED_UNSAFE_MOUNTS": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_DMESG_RESTRICT": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_LANDLOCK": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_LOADPIN": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_LOADPIN_ENFORCE": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_LOADPIN_VERITY": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_SECURITY_LOCKDOWN_LSM": {
+        "reference": "n",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_LOCKDOWN_LSM_EARLY": {
+        "reference": "unknown",
+        "candidate": "n"
+      },
+      "CONFIG_SECURITY_NETWORK": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_NETWORK_XFRM": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_SECURITY_PATH": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_SAFESETID": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_SELINUX": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_SELINUX_AVC_STATS": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_SELINUX_BOOTPARAM": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_SELINUX_DEBUG": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_SECURITY_SELINUX_DEVELOP": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_SELINUX_PERMISSIVE_DONTAUDIT": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SECURITY_SELINUX_SID2STR_CACHE_SIZE": {
+        "reference": "256",
+        "candidate": "256"
+      },
+      "CONFIG_SECURITY_SELINUX_SIDTAB_HASH_BITS": {
+        "reference": "9",
+        "candidate": "9"
+      },
+      "CONFIG_SECURITY_SMACK": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_SECURITY_TOMOYO": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_SECURITY_YAMA": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_SND_SOC_FSL_MICFIL": {
+        "reference": "n",
+        "candidate": "n"
+      },
+      "CONFIG_STACKPROTECTOR": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_STACKPROTECTOR_PER_TASK": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_STACKPROTECTOR_STRONG": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_STRICT_KERNEL_RWX": {
+        "reference": "y",
+        "candidate": "y"
+      },
+      "CONFIG_STRICT_MODULE_RWX": {
+        "reference": "y",
+        "candidate": "y"
+      }
+    },
+    "remaining_differences": [
+      "Firmware acceptance and rollback/key policy after reset are unknown; developer-key FIT checks do not prove OEM trust.",
+      "Writable ext4 root lacks deployed verified-root integrity despite compiled dm-verity/fs-verity support.",
+      "Ephemeral module keys are development material, not a reviewed production signing/update trust chain.",
+      "Compiled/active LSM support does not establish stock SELinux/SafeSetID/Landlock/BPF confinement equivalence; AppArmor is not the active major LSM.",
+      "No reviewed encrypted-userdata, authenticated A/B update/recovery or lock-screen deployment is demonstrated.",
+      "X11/Openbox session isolation differs from ChromeOS browser/compositor architecture.",
+      "CFI/LTO/RANDSTRUCT are not claimed stock-equivalent; exact target stock config remains unavailable.",
+      "Version-matched custom systemd libraries require an update-safe package path; helper file remount semantics intentionally support a stricter subset.",
+      "The deployed installer is qualified only for new regular-file virtual disks; physical targets and production user provisioning remain withheld.",
+      "Physical UFS/early firmware isolation, peripherals, thermals and power remain untested."
+    ]
+  },
+  "failed_units_after_reboot": "",
+  "physical_binary_release_authorized": false,
+  "stable": false,
+  "budget_usd": 0
+}
