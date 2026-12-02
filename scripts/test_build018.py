@@ -20,7 +20,7 @@ class Build018Tests(unittest.TestCase):
         source = Path(build_metadata.__file__).parent
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
-            for name in ('build_metadata', 'desktop', 'android_emulator', 'android_runtime', 'android_apps', 'installer', 'inspect_image'):
+            for name in ('build_metadata', 'shell', 'desktop', 'android_emulator', 'android_runtime', 'android_apps', 'installer', 'inspect_image'):
                 (target/(name+'.py')).write_bytes((source/(name+'.py')).read_bytes())
             original = build_metadata.label(target)
             self.assertIn('Build '+build_metadata.BUILD, original)

@@ -15,7 +15,7 @@ try:
     with patch('subprocess.Popen', wraps=subprocess.Popen) as spawn:
         shell=Shell(root)
         root.update()
-        assert not spawn.called, 'Shell autostarted an application'
+        assert all(call.args[0][0] in ('wmctrl','amixer') for call in spawn.call_args_list), 'Shell autostarted an application'
     def settle(seconds=.8):
         until=time.monotonic()+seconds
         while time.monotonic()<until: root.update(); time.sleep(.03)

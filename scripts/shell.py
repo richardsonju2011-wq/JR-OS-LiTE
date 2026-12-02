@@ -40,6 +40,7 @@ class Shell:
             data = json.loads(self.config.read_text())
             if isinstance(data, dict):
                 self.color = data.get('color', BG)
+                root.winfo_rgb(self.color)
                 if data.get('wallpaper'): self.load_wallpaper(data['wallpaper'])
         except (OSError, ValueError, tk.TclError): self.color = BG
         root.title('JR OS Lite Desktop')
