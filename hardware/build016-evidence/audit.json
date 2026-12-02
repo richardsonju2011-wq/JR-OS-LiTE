@@ -1,0 +1,129 @@
+{
+  "baseline": "df9caaaae432fc0fd264b5f1c6e26ee5d2b9768a",
+  "evidence_reused_not_rerun": true,
+  "unchanged_pinned_inputs": 61,
+  "kernel_source": "0e760c82fdf40d3162b8ddd15cb60a03f8b54c49",
+  "target": {
+    "sku": 131075,
+    "fw_config": "0x42400000",
+    "compatible": [
+      "google,obiwan",
+      "mediatek,mt8189"
+    ],
+    "provenance": "User summaries, not direct live DT/SKU attestation"
+  },
+  "offline_dt_ufs": {
+    "matched_controller_disabled": true,
+    "controller": {
+      "path": "/soc/ufshci@112b0000",
+      "compatible": "mediatek,mt8183-ufshci",
+      "status": "disabled"
+    },
+    "physical_and_early_isolation_qualified": false
+  },
+  "compatibility": {
+    "display": {
+      "config": {
+        "DRM_MEDIATEK": "y",
+        "DRM_MEDIATEK_DP": "y",
+        "DRM_PANEL_EDP": "y",
+        "PHY_MTK_DP": "y"
+      },
+      "source": "eDP panel and DP endpoint topology present; actual panel/EDID/scanout/backlight untested"
+    },
+    "keyboard": {
+      "config": {
+        "KEYBOARD_CROS_EC": "y",
+        "CROS_EC_SPI": "y"
+      },
+      "overlay": "mt8189-skywalker-obiwan-kb.dtbo"
+    },
+    "usb": {
+      "config": {
+        "USB_XHCI_MTK": "y",
+        "USB_STORAGE": "y",
+        "SCSI": "y",
+        "BLK_DEV_SD": "y",
+        "PHY_MTK_TPHY": "y"
+      },
+      "scope": "Built-in boot transport flags; port power, EC role negotiation and real storage untested"
+    },
+    "audio": {
+      "config": {
+        "SND_SOC_MT8189": "m",
+        "SND_SOC_MT8189_NAU8825": "m",
+        "SND_SOC_RT5682S": "y",
+        "SND_SOC_RT1015P": "y"
+      },
+      "machine_rt5682s_binding": true,
+      "rt1019p_codec_binding": true,
+      "remaining": "Physical routing, mixer/UCM state, microphone/headphone and low-volume speaker tests"
+    },
+    "gpu": {
+      "config": {
+        "MALI": "y",
+        "DRM_PANFROST": "n"
+      },
+      "dt": "mediatek,mt8189-mali / arm,mali-valhall-jm",
+      "remaining": "Vendor kernel Mali ABI does not qualify Debian Mesa acceleration; no matched userspace demonstrated"
+    },
+    "power": {
+      "config": {
+        "MTK_LVTS_THERMAL": "y",
+        "CPU_FREQ_THERMAL": "y",
+        "BATTERY_SBS": "y",
+        "CHARGER_CROS_USBPD": "y",
+        "CPU_FREQ_DEFAULT_GOV_PERFORMANCE": "y"
+      },
+      "remaining": "Real sensors/trips, charging, idle governor behavior, suspend/resume and thermal response untested; never change trips to test"
+    },
+    "firmware_payloads": {
+      "scp_source_name": "mediatek/mt8189/scp.img",
+      "remaining": "SCP/DSP/other firmware inventory, redistributability and runtime loading not qualified"
+    },
+    "network": {
+      "remaining": "Candidate disables PCIe; PCIe Wi-Fi cannot be claimed functional. Bluetooth transport/firmware untested"
+    }
+  },
+  "production_security_blockers": [
+    "Firmware acceptance and rollback/key policy after reset are unknown; developer-key FIT checks do not prove OEM trust.",
+    "Writable ext4 root lacks deployed verified-root integrity despite compiled dm-verity/fs-verity support.",
+    "Ephemeral module keys are development material, not a reviewed production signing/update trust chain.",
+    "Compiled/active LSM support does not establish stock SELinux/SafeSetID/Landlock/BPF confinement equivalence; AppArmor is not the active major LSM.",
+    "No reviewed encrypted-userdata, authenticated A/B update/recovery or lock-screen deployment is demonstrated.",
+    "X11/Openbox session isolation differs from ChromeOS browser/compositor architecture.",
+    "CFI/LTO/RANDSTRUCT are not claimed stock-equivalent; exact target stock config remains unavailable.",
+    "Version-matched custom systemd libraries require an update-safe package path; helper file remount semantics intentionally support a stricter subset.",
+    "The deployed installer is qualified only for new regular-file virtual disks; physical targets and production user provisioning remain withheld.",
+    "Physical UFS/early firmware isolation, peripherals, thermals and power remain untested."
+  ],
+  "firmware": {
+    "current_usb_permission": null,
+    "current_signed_only": null,
+    "current_fwmp": null,
+    "candidate_signature_scope": "Offline public developer-key verification, not OEM acceptance or installed firmware proof",
+    "action": "No probing, settings changes, alternate-payload installation or physical trial"
+  },
+  "virtual_installation": {
+    "native_gui": true,
+    "review_gate": true,
+    "invalid_extension_rejected": true,
+    "existing_destination_rejected": true,
+    "actual_candidate_copied": true,
+    "deployed_large_image_copy_qualified": true,
+    "gui_cancellation_and_retry": true,
+    "speed_and_eta_displayed": true,
+    "installer_process_rss_kib_max": 44984,
+    "sha256": "206249ad0ee58b555957e789550c42a5cef854b5f66e2c38e069705a8a31b982",
+    "size_bytes": 2485125120,
+    "scope": "Deployed persistent regular-file virtual-disk installation above 2 GiB. Physical installation remains withheld.",
+    "copied_candidate_booted_in_second_vm": true,
+    "postcopy_sha256_matched": true,
+    "installed_native_desktop_reboot": true,
+    "physical_installation_qualified": false
+  },
+  "android_started": false,
+  "physical_boot_binary_release_authorized": false,
+  "stable": false,
+  "budget_usd": 0
+}

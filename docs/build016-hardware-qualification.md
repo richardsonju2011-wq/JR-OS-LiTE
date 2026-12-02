@@ -134,3 +134,18 @@ internal UFS host and block descendants; actual display/input/USB/audio/GPU,
 battery/thermal/charging and shutdown/resume behavior. None is inferred from VM
 success. Software production-security gaps also remain and are not solved by
 collecting hardware metadata.
+
+## Verified Build 016 result
+
+Source `3cfd0f5dbc5ace1912a0be9e0b37990333fb79f9` passed all five new
+targeted tests on Linux (two evidence-gate tests and three synthetic collector
+tests). [CI run 46908870807](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46908870807),
+job 143558498959. Downloaded artifact 15619960394 SHA-256:
+`1f33dcda2aaa169df3bd161ca9d3df2346b538baa9799a6dd70e5617d643f505`.
+Its audit exactly matches the local audit, with 61 baseline input hashes
+unchanged. See `hardware/build016-evidence/verification.json` and `audit.json`.
+No new OS boot or hardware result is claimed. The workflow initially could not
+be manually dispatched before branch registration (HTTP 404); a branch-specific
+audit push workflow ran successfully. Build 016 excludes the unchanged generic
+component/rootfs workflows to avoid unnecessary repeats; other branches retain
+their prior validation triggers. Physical release remains blocked.
