@@ -81,7 +81,10 @@ def make_profile(directory, manifest):
 
 def probe_host():
     result = {"system": platform.system(), "arch": platform.machine(),
-              "kvm_api_version": None, "drm_render_drivers": {}}
+              "kvm_api_version": None, "drm_render_drivers": {},
+              "kvm_device_exists": Path('/dev/kvm').exists(),
+              "kvm_rw_access": os.access('/dev/kvm', os.R_OK | os.W_OK),
+              "kvm_error": None}
     if result["system"] != "Linux":
         return result
     import fcntl
@@ -90,8 +93,8 @@ def probe_host():
         with Path("/dev/kvm").open("rb") as device:
             if stat.S_ISCHR(os.fstat(device.fileno()).st_mode):
                 result["kvm_api_version"] = fcntl.ioctl(device, 0xAE00)
-    except OSError:
-        pass
+    except OSError as error:
+        result['kvm_error'] = type(error).__name__
     for node in Path("/sys/class/drm").glob("renderD*"):
         link = node / "device/driver"
         if link.is_symlink():
