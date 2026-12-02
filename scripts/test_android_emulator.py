@@ -31,7 +31,7 @@ class EmulatorTests(unittest.TestCase):
         normal = runtime.command('emulator', 'jr', 2560, 2, True, 'auto')
         compact = runtime.command('emulator', 'jr', 2560, 2, True, 'auto', True)
         self.assertEqual(compact[:len(normal)], normal)
-        self.assertEqual(compact[len(normal):], ['-skin', '480x800', '-dpi-device', '160', '-feature', '-Vulkan'])
+        self.assertEqual(compact[len(normal):], ['-skin', '320x480', '-dpi-device', '160', '-feature', '-Vulkan'])
         with self.assertRaises(ValueError):
             runtime.command('emulator', 'jr', 2560, 2, True, 'auto', 'yes')
 

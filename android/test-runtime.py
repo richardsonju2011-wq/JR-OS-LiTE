@@ -67,6 +67,8 @@ def sample():
         if extra.issubset(owned): break
         owned |= extra
     rss = 0
+    pss = 0
+    pss_available = True
     live = []
     for pid in sorted(owned):
         f = rows[pid]
@@ -75,7 +77,12 @@ def sample():
         if f[0] != 'Z':
             live.append(pid)
             rss += int(f[21])*os.sysconf('SC_PAGE_SIZE')//1024
+            try:
+                pss += next(int(line.split()[1]) for line in Path(f'/proc/{pid}/smaps_rollup').read_text().splitlines()
+                            if line.startswith('Pss:'))
+            except (OSError, StopIteration): pss_available = False
     return {'time':time.monotonic(),'pids':live,'aggregate_rss_kib':rss,
+            'aggregate_pss_kib':pss if pss_available else None,
             'cpu_seconds_total':sum(totals.values())/os.sysconf('SC_CLK_TCK')}
 
 def window():
@@ -108,6 +115,8 @@ try:
                 raise RuntimeError(f'Android supervisor exited ({process.returncode}) before guest boot: {ui.message.get()}')
             try:
                 state = android_emulator.control(runtime,'status')
+                if cycle == 0 and state.get('state') == 'starting' and state.get('elapsed_seconds', 0) > 3 and not (out/'jr-starting.png').exists():
+                    subprocess.run(['scrot', str(out/'jr-starting.png')], check=True, timeout=15)
                 if 'emulator_pid' in state:
                     groups.update((state['emulator_pid'],state['adb_pid']))
                     leaders.update((state['emulator_pid'],state['adb_pid']))
@@ -151,6 +160,8 @@ try:
         entry = {'boot_seconds':time.monotonic()-started,'native_jr_controls':True,
                  'boot_ready_seconds':boot_ready_seconds,'startup_samples':startup_samples,
                  'startup_rss_kib_max':max(s['aggregate_rss_kib'] for s in startup_samples),
+                 'startup_cpu_percent_one_core_basis':100*(startup_samples[-1]['cpu_seconds_total']-startup_samples[0]['cpu_seconds_total'])/
+                     (startup_samples[-1]['time']-startup_samples[0]['time']),
                  'boot_completed':True,'settings_resumed':True,'selinux':'Enforcing',
                  'abi':adb('shell','getprop','ro.product.cpu.abi').strip(),
                  'fingerprint':adb('shell','getprop','ro.build.fingerprint').strip(),

@@ -42,7 +42,7 @@ def command(emulator, avd, memory, cpus, headless, accel, compact_display=False)
     if type(compact_display) is not bool:
         raise ValueError('compact_display must be a boolean')
     if compact_display:
-        args.extend(['-skin', '480x800', '-dpi-device', '160', '-feature', '-Vulkan'])
+        args.extend(['-skin', '320x480', '-dpi-device', '160', '-feature', '-Vulkan'])
     return args
 
 
