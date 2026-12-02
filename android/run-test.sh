@@ -2,6 +2,11 @@
 set -euo pipefail
 mkdir -p "$HOME" "$ANDROID_USER_HOME" "$ANDROID_EMULATOR_HOME"
 python3 -B scripts/guest_profile.py --probe-host > "$JR_ANDROID_OUT/container-probe.json"
+ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64" > "$JR_ANDROID_OUT/emulator-libraries.txt"
+if grep -q 'not found' "$JR_ANDROID_OUT/emulator-libraries.txt"; then
+    cat "$JR_ANDROID_OUT/emulator-libraries.txt"
+    exit 1
+fi
 "$ANDROID_HOME/emulator/emulator" -version > "$JR_ANDROID_OUT/emulator-version.txt" 2>&1
 if "$ANDROID_HOME/emulator/emulator" -accel-check > "$JR_ANDROID_OUT/accel-check.txt" 2>&1; then
     export JR_ANDROID_ACCEL=auto
