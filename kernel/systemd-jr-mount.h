@@ -35,7 +35,18 @@ static int jr_mount_pinned(const char *source, int target_fd, const char *type,
                          * sb_mount hook. Never use it to relax unsafe-mount
                          * flags, even for callers in a nested user namespace. */
                         const unsigned long safe = MS_NOSUID | MS_NODEV | MS_NOEXEC;
-                        if ((flags & safe) != safe) { errno = EACCES; return -1; }
+                        if ((flags & safe) != safe) {
+                                /* systemd masks kernel-log nodes using mode-000
+                                 * inaccessible inodes. Adding all safe flags to
+                                 * that read-only mask strengthens the sandbox;
+                                 * never grant an unsafe remount as an exception. */
+                                int mask = (st.st_mode & 07777) == 0 && (flags & MS_RDONLY) &&
+                                        ((S_ISREG(st.st_mode) && st.st_size == 0) ||
+                                         ((S_ISCHR(st.st_mode) || S_ISBLK(st.st_mode)) && st.st_rdev == 0) ||
+                                         S_ISFIFO(st.st_mode) || S_ISSOCK(st.st_mode));
+                                if (!mask) { errno = EACCES; return -1; }
+                                flags |= safe;
+                        }
                         const unsigned long supported = MS_BIND | MS_REMOUNT | MS_RDONLY |
                                 MS_NOSUID | MS_NODEV | MS_NOEXEC | MS_NOATIME |
                                 MS_NODIRATIME | MS_RELATIME | MS_STRICTATIME | MS_NOSYMFOLLOW;

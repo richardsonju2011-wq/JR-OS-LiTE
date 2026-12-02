@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: LGPL-2.1-or-later */
 #define _GNU_SOURCE
 #include <stdlib.h>
+#include <sys/statvfs.h>
 #include "systemd-jr-mount.h"
 #define CHECK(expr) do { if (!(expr)) { perror(#expr); return 1; } } while (0)
 int main(void) {
@@ -53,6 +54,17 @@ int main(void) {
         CHECK(jr_mount_nofollow(NULL, link, NULL, MS_BIND | MS_REMOUNT | MS_RDONLY | MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL) == 0);
         errno = 0; file = open(link, O_WRONLY | O_CLOEXEC);
         CHECK(file < 0 && errno == EROFS);
+        CHECK(umount(link) == 0);
+        CHECK(unlink(name) == 0);
+        CHECK(mknod(name, S_IFCHR | 0000, 0) == 0);
+        CHECK(jr_mount_nofollow(name, link, NULL, MS_BIND, NULL) == 0);
+        CHECK(jr_mount_nofollow(NULL, link, NULL, MS_BIND | MS_REMOUNT | MS_RDONLY | MS_NOSUID | MS_NOEXEC, NULL) == 0);
+        struct statvfs mask_flags;
+        CHECK(statvfs(link, &mask_flags) == 0);
+        CHECK((mask_flags.f_flag & (ST_RDONLY | ST_NOSUID | ST_NODEV | ST_NOEXEC)) ==
+              (ST_RDONLY | ST_NOSUID | ST_NODEV | ST_NOEXEC));
+        errno = 0; file = open(link, O_RDONLY | O_CLOEXEC);
+        CHECK(file < 0 && errno == EACCES);
         CHECK(umount(link) == 0);
         puts("JR_SECURE_MOUNT_REGRESSION_PASSED");
         return 0;

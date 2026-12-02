@@ -23,6 +23,15 @@ instead of providing a route to relax those flags. This intentionally supports
 a stricter subset of file bind remount operations. Unsupported file-remount flags fail explicitly. Kernel policy,
 module signatures, LSM selection and lockdown remain enabled.
 
+First completed run 46802497712 (fd39d92) reached graphical.target and passed all
+mount regressions and kernel enforcement probes, but logind's /dev/kmsg sandbox
+failed with EACCES, preventing the native desktop. The revised helper recognizes
+read-only, mode-000 inaccessible masks and adds all safe mount flags rather than
+rejecting them. Device masks must be 0:0; regular masks must be empty. This never
+grants an unsafe remount. A new regression checks a character-device mask remains
+unreadable and has readonly/nodev/nosuid/noexec. Other unsafe requests still fail.
+Successful desktop startup remains pending the rerun.
+
 The matching 257.13-1~deb13u1 source and build dependencies come from signed Debian
 snapshot metadata at 20261130T000000Z. Debian's package build configuration is
 used, with tests/docs disabled for the build only. Candidate staging checks the
