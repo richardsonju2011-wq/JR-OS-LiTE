@@ -1,6 +1,6 @@
 # JR OS Lite development
 
-Build 013 starts at c9872fe. Secure mount compatibility is implemented in kernel/systemd-jr-mount.h and applied to matching Debian systemd with kernel/systemd-mount.patch. Preserve kernel NO_SYMLINK_MOUNT and no-symlink descriptor target pinning; no insecure fallback. kernel/build-systemd.sh must precede kernel/build.sh, test-qemu.sh and compose.sh. Candidate-only library overlay must match preserved rootfs package version. Mount regression/security/desktop results remain pending until observed CI execution. Do not release physical binaries.
+Build 013 verified source 6113697 boots kernel 6.6.141-jr013+ through graphical.target/logind/native JR desktop under ARM64 QEMU. Mount/security controls, fresh DT/overlays/UFS/FIT checks and same-kernel GPT startup passed; hardware/build013-evidence/verification.json and reports prerelease build-013-review retain evidence. kernel/systemd-jr-mount.h preserves no-symlink target pinning; inaccessible read-only masks gain safe flags, other unsafe file remounts fail. Keep NO_SYMLINK_MOUNT enabled; no insecure fallback. build-systemd.sh precedes build.sh/test-qemu.sh/compose.sh; candidate library versions must match the preserved rootfs. No initramfs workaround, target trial or physical binary release. Firmware/early physical isolation and production security remain pending; Android off.
 
 Recover Build 001 and continue its Git history. Verify the bundle and preserve all advertised refs before changing source. Replay the prior tests before treating their results as current.
 

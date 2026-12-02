@@ -1,0 +1,45 @@
+{
+  "target": "Lenovo Chromebook 100e Gen 5 MTK / Skywalker / Obiwan Rev 3",
+  "review_scope": "External USB image release",
+  "checks": {
+    "exact_sku_and_revision": {
+      "status": "pending",
+      "evidence": null
+    },
+    "fit_configuration_and_overlays": {
+      "status": "pending",
+      "evidence": "hardware/build013-evidence/dt-validation.json",
+      "reason": "Fresh source-compiled overlays, merged DT, UFS binding/isolation, offline FIT signature and GPT startup passed. QEMU bypasses firmware FIT execution; target firmware acceptance and physical use remain unverified."
+    },
+    "kernel_security_and_sources": {
+      "status": "pending",
+      "evidence": "hardware/build013-evidence/verification.json",
+      "reason": "6113697: compiled kernel and matching systemd libraries passed QEMU security/mount controls and native desktop. Exact stock policy, production keys, verified-root integrity, complete confinement and target enforcement remain unqualified."
+    },
+    "existing_firmware_key_policy": {
+      "status": "pending",
+      "evidence": null,
+      "reason": "Recent reset supersedes historical settings/photos. Reported current normal firmware and devsw_boot=0; USB/signed-only flags inaccessible and FWMP unavailable. Effective acceptance unresolved."
+    },
+    "internal_storage_isolation": {
+      "status": "pending",
+      "evidence": "hardware/build013-evidence/storage-mapping.json",
+      "reason": "Reported UFS at 112b0000, ufshcd-mtk, mediatek,mt8183-ufshci matches disabled node in compiled candidate report. Physical and early-stage isolation remain unverified."
+    },
+    "target_hardware_diagnostics": {
+      "status": "pending",
+      "evidence": null
+    }
+  },
+  "release": "Build 013 virtual recovery verified; physical binary withheld",
+  "handoff": "docs/build011-hardware-handoff.md",
+  "pause": "No target action requested. Current reset-device firmware acceptance and physical/early isolation remain unknown.",
+  "virtual_verification": {
+    "source": "61136974e4e3c7dec0035cd652623acb787cc28a",
+    "evidence": "hardware/build013-evidence/verification.json",
+    "native_desktop": true,
+    "kernel_controls": true,
+    "fit_gpt_offline": true,
+    "physical_qualification": false
+  }
+}

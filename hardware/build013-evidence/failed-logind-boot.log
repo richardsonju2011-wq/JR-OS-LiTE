@@ -1,0 +1,1530 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000] Linux version 6.6.141-jr013+ (jr@ci) (Debian clang version 19.1.7 (3+b1), Debian LLD 19.1.7) #1 SMP PREEMPT 2026-12-01 00:00:00 UTC
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] cma: Reserved 16 MiB at 0x00000000bc800000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 31 pages/cpu s86504 r8192 d32280 u126976
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: Hardware dirty bit management
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/vda rw console=ttyAMA0 systemd.journald.forward_to_console=1
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 516096
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x00000000b8600000-0x00000000bc600000] (64MB)
+[    0.000000] Memory: 1937076K/2097152K available (15872K kernel code, 2960K rwdata, 12492K rodata, 1600K init, 621K bss, 143692K reserved, 16384K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 50713 entries in 199 pages
+[    0.000000] ftrace: allocated 199 pages with 5 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: 	Offload RCU callbacks from CPUs: 0-1.
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000046] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.003974] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.010287] Console: colour dummy device 80x25
+[    0.011629] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=1000000)
+[    0.012325] pid_max: default: 32768 minimum: 301
+[    0.014041] LSM: initializing lsm=capability,landlock,lockdown,yama,loadpin,safesetid,chromiumos,selinux,bpf,integrity
+[    0.014749] landlock: Up and running.
+[    0.014782] Kernel is locked down from Kernel configuration; see man kernel_lockdown.7
+[    0.014809] Yama: becoming mindful.
+[    0.014979] LoadPin: ready to pin (currently enforcing)
+[    0.015106] Chromium OS LSM: enabled
+[    0.015122] SELinux:  Initializing.
+[    0.015703] LSM support for eBPF active
+[    0.017198] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.017259] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.045301] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.054590] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.057040] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.057299] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.058946] rcu: Hierarchical SRCU implementation.
+[    0.058987] rcu: 	Max phase no-delay instances is 400.
+[    0.067612] smp: Bringing up secondary CPUs ...
+[    0.075050] Detected PIPT I-cache on CPU1
+[    0.077001] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.080529] smp: Brought up 1 node, 2 CPUs
+[    0.080574] SMP: Total of 2 processors activated.
+[    0.080630] CPU features: detected: Branch Target Identification
+[    0.080655] CPU features: detected: 32-bit EL0 Support
+[    0.080670] CPU features: detected: 32-bit EL1 Support
+[    0.080677] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.080693] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.080708] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.080733] CPU features: detected: Common not Private translations
+[    0.080740] CPU features: detected: CRC32 instructions
+[    0.080746] CPU features: detected: Data independent timing control (DIT)
+[    0.080754] CPU features: detected: E0PD
+[    0.080759] CPU features: detected: Enhanced Counter Virtualization
+[    0.080766] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.080772] CPU features: detected: Enhanced Privileged Access Never
+[    0.080778] CPU features: detected: Enhanced Virtualization Traps
+[    0.080784] CPU features: detected: Fine Grained Traps
+[    0.080790] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.080796] CPU features: detected: LSE atomic instructions
+[    0.080804] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.080853] CPU features: detected: Privileged Access Never
+[    0.080862] CPU features: detected: RAS Extension Support
+[    0.080868] CPU features: detected: Random Number Generator
+[    0.080882] CPU features: detected: Speculation barrier (SB)
+[    0.081070] CPU features: detected: Stage-2 Force Write-Back
+[    0.081083] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.081090] CPU features: detected: TLB range maintenance instructions
+[    0.081096] CPU features: detected: WFx with timeout
+[    0.081135] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.081143] CPU features: detected: Scalable Vector Extension
+[    0.095279] SVE: maximum available vector length 256 bytes per vector
+[    0.097828] SVE: default vector length 64 bytes per vector
+[    0.098148] CPU: All CPU(s) started at EL1
+[    0.098371] alternatives: applying system-wide alternatives
+[    0.151625] devtmpfs: initialized
+[    0.168360] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.168945] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.173787] pinctrl core: initialized pinctrl subsystem
+[    0.186186] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.201859] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.202826] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.203636] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.203951] audit: initializing netlink subsys (disabled)
+[    0.206271] audit: type=2000 audit(0.163:1): state=initialized audit_enabled=0 res=1
+[    0.210415] thermal_sys: Registered thermal governor 'step_wise'
+[    0.210530] thermal_sys: Registered thermal governor 'user_space'
+[    0.210569] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.212762] cpuidle: using governor ladder
+[    0.213218] cpuidle: using governor menu
+[    0.214470] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.215336] ASID allocator initialised with 65536 entries
+[    0.217677] Serial: AMBA PL011 UART driver
+[    0.256924] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.258320] printk: console [ttyAMA0] enabled
+[    0.312516] Modules: 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.312814] Modules: 0 pages in range for non-PLT usage
+[    0.312838] Modules: 515840 pages in range for PLT usage
+[    0.334911] cryptd: max_cpu_qlen set to 1000
+[    0.350571] iommu: Default domain type: Translated
+[    0.350818] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.357796] SCSI subsystem initialized
+[    0.359675] usbcore: registered new interface driver usbfs
+[    0.360475] usbcore: registered new interface driver hub
+[    0.360918] usbcore: registered new device driver usb
+[    0.361808] mc: Linux media interface: v0.10
+[    0.362220] videodev: Linux video capture interface: v2.00
+[    0.366711] scmi_core: SCMI protocol bus registered
+[    0.371411] Advanced Linux Sound Architecture Driver Initialized.
+[    0.384820] vgaarb: loaded
+[    0.389505] clocksource: Switched to clocksource arch_sys_counter
+[    0.396771] VFS: Disk quotas dquot_6.6.0
+[    0.397386] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.451020] NET: Registered PF_INET protocol family
+[    0.453739] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.463460] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.463988] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.464736] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.466185] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.466815] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.468536] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.469015] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.470941] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.471868] PCI: CLS 0 bytes, default 64
+[    0.475204] kvm [1]: HYP mode not available
+[    0.482232] Initialise system trusted keyrings
+[    0.485363] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    0.489547] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.527005] Key type asymmetric registered
+[    0.527583] Asymmetric key parser 'x509' registered
+[    0.528291] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    0.530369] io scheduler mq-deadline registered
+[    0.530604] io scheduler kyber registered
+[    0.530943] io scheduler bfq registered
+[    0.537861] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.539528] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.540501] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.540762] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.541699] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.542925] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.545007] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.545599] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.545825] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.545969] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.546276] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.547716] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
+[    0.551957] pci 0000:00:01.0: [1af4:1050] type 00 class 0x038000
+[    0.552513] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.552750] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.553749] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000
+[    0.554006] pci 0000:00:02.0: BAR 0 [io  0x0000-0x007f]
+[    0.554332] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.554526] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.557529] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    0.557977] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    0.558394] pci 0000:00:01.0: BAR 1 [mem 0x10000000-0x10000fff]: assigned
+[    0.558611] pci 0000:00:02.0: BAR 1 [mem 0x10001000-0x10001fff]: assigned
+[    0.558780] pci 0000:00:02.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    0.592023] pci 0000:00:01.0: attach allowed to drvr virtio-pci [internal device]
+[    0.597600] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    0.601363] pci 0000:00:02.0: attach allowed to drvr virtio-pci [internal device]
+[    0.604340] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[    0.611628] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.634583] usbcore: registered new interface driver udl
+[    0.637193] [drm] pci: virtio-gpu-pci detected at 0000:00:01.0
+[    0.637930] [drm] features: -virgl +edid -resource_blob -host_visible
+[    0.638180] [drm] features: -context_init
+[    0.647581] [drm] number of scanouts: 1
+[    0.647750] [drm] number of cap sets: 0
+[    0.661701] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:01.0 on minor 0
+[    0.696700] loop: module loaded
+[    0.697677] virtio_blk virtio1: 2/0/0 default/read/poll queues
+[    0.703611] virtio_blk virtio1: [vda] 3145728 512-byte logical blocks (1.61 GB/1.50 GiB)
+[    0.717191] lkdtm: No crash points registered, enable through debugfs
+[    0.733646] PPP generic driver version 2.4.2
+[    0.735538] PPP MPPE Compression module registered
+[    0.740831] usbcore: registered new interface driver cdc_acm
+[    0.741021] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    0.742453] usbcore: registered new interface driver uas
+[    0.742828] usbcore: registered new interface driver usb-storage
+[    0.744741] i2c_dev: i2c /dev entries driver
+[    0.750513] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    0.752322] device-mapper: verity-chromeos: dm-verity-chromeos registered
+[    0.755536] sdhci: Secure Digital Host Controller Interface driver
+[    0.755722] sdhci: Copyright(c) Pierre Ossman
+[    0.756369] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.759270] hid: raw HID events driver (C) Jiri Kosina
+[    0.761371] usbcore: registered new interface driver usbhid
+[    0.761584] usbhid: USB HID core driver
+[    0.761980] SPI driver spi_hid_of_ilitek has no spi_device_id for ilitek,ili79900a
+[    0.774514] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    0.791536] GACT probability NOT on
+[    0.794250] xt_time: kernel timezone is -0000
+[    0.877314] Initializing XFRM netlink socket
+[    0.878352] NET: Registered PF_INET6 protocol family
+[    0.888804] Segment Routing with IPv6
+[    0.889278] In-situ OAM (IOAM) with IPv6
+[    0.890714] NET: Registered PF_PACKET protocol family
+[    0.890985] NET: Registered PF_KEY protocol family
+[    0.892399] NET: Registered PF_VSOCK protocol family
+[    0.920635] registered taskstats version 1
+[    0.922859] Loading compiled-in X.509 certificates
+[    0.955491] Loaded X.509 cert 'Build time autogenerated kernel key: f545ad426dbbdc93891429a5279488e75f540750'
+[    0.977280] Key type .fscrypt registered
+[    0.977508] Key type fscrypt-provisioning registered
+[    0.980331] Key type encrypted registered
+[    0.992896] clk: Disabling unused clocks
+[    0.993823] ALSA device list:
+[    0.994016]   No soundcards found.
+[    0.998582] uart-pl011 9000000.pl011: no DMA platform data
+[    1.070214] EXT4-fs (vda): mounted filesystem d0c7f517-b502-4538-a3ec-acd6b99edb21 r/w with ordered data mode. Quota mode: none.
+[    1.072580] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    1.075318] devtmpfs: mounted
+[    1.136684] Freeing unused kernel memory: 1600K
+[    1.142270] Run /sbin/init as init process
+SELinux:  Could not open policy file <= /etc/selinux/default/policy/policy.34:  No such file or directory
+[    1.483408] systemd[1]: System time advanced to built-in epoch: Mon 2026-04-13 19:38:05 UTC
+[    1.525848] systemd[1]: Failed to find module 'autofs4'
+[!p]104[?7h[    1.641248] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    1.642887] systemd[1]: Detected virtualization qemu.
+[    1.643626] systemd[1]: Detected architecture arm64.
+
+[0;1;39mWelcome to [0m[1mDebian GNU/Linux 13 (trixie)[0m[0;1;39m![0m
+
+[    1.665410] systemd[1]: Initializing machine ID from D-Bus machine ID.
+[    1.815665] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[    3.628403] systemd[1]: Queued start job for default target graphical.target.
+[    3.670950] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[    3.682525] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[    3.688893] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[    3.694884] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[    3.699985] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[    3.703273] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[    3.705941] systemd[1]: Starting of proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point unsupported.
+[[0;1;38:5:185mUNSUPP[0m] Starting of [0;1;39mproc-sys-fs-binfmt_mis…[0mSystem Automount Point unsupported.
+[    3.708706] systemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
+         Expecting device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0...
+[    3.710563] systemd[1]: Reached target paths.target - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[    3.712342] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[    3.713711] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[    3.715299] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[    3.731946] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[    3.736825] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[    3.741612] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[    3.745509] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[    3.747876] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.748673] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.751466] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[    3.754837] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[    3.759000] systemd[1]: dev-hugepages.mount - Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[    3.761321] systemd[1]: dev-mqueue.mount - POSIX Message Queue File System skipped, unmet condition check ConditionPathExists=/proc/sys/fs/mqueue
+[    3.791213] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+[    3.809825] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+[    3.848972] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+[    3.887665] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+[    3.903870] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/6.6.141-jr013+/modules.devname
+[    3.974240] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+[    4.030941] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[    4.109640] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+[    4.204680] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+[    4.215765] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.422831] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    4.498611] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+[    4.513395] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.572328] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[    4.633891] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[    4.643908] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.698883] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+[    4.756591] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[    5.001813] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[    5.024791] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[    5.056576] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[    5.085246] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[    5.221683] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    5.241968] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[    5.311776] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    5.320849] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[    5.351255] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    5.360763] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[    5.387533] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    5.402943] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[    5.449990] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[    5.481799] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[    5.535849] systemd[1]: sys-fs-fuse-connections.mount - FUSE Control File System skipped, unmet condition check ConditionPathExists=/sys/fs/fuse/connections
+[    5.575970] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[    5.597625] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    5.602364] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    5.651847] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[    5.712026] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[    5.718917] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.754327] systemd-journald[98]: Collecting audit messages is disabled.
+[    5.763653] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[    5.825967] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[    5.920985] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[    6.054888] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[    6.413314] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[    6.570006] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[    6.681008] systemd[1]: Finished systemd-sysusers.service - Create System Users.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[    6.706710] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[    7.005254] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[    7.016923] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[    7.019680] systemd[1]: Reached target local-fs.target - Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[    7.052517] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+[    7.067321] systemd[1]: systemd-binfmt.service - Set Up Additional Binary Formats skipped, unmet condition check ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc
+[    7.098303] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[    7.121643] systemd[1]: Started systemd-journald.service - Journal Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[    7.487808] systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+[    7.801827] systemd-journald[98]: Received client request to flush runtime journal.
+[    7.791440] systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+[    7.848324] systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[    8.099320] systemd-udevd[143]: Using default interface naming scheme 'v257'.
+[    8.122296] systemd-tmpfiles[170]: [0;1;39m/usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.[0m
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[    8.531439] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+[    8.571720] systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+[    8.613987] systemd[1]: Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+[    8.625976] systemd[1]: systemd-firstboot.service - First Boot Wizard skipped, unmet condition check ConditionFirstBoot=yes
+[    8.637520] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[    8.668954] systemd[1]: Starting systemd-journal-catalog-update.service - Rebuild Journal Catalog...
+[    8.681000] systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[    9.533852] systemd[1]: Finished systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[   10.733676] systemd[1]: Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0.
+[   11.024644] systemd[1]: Found device dev-ttyAMA0.device - /dev/ttyAMA0.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[   11.167641] systemd[1]: Starting systemd-update-done.service - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[   11.215850] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[   11.300777] platform gpio-keys: deferred probe pending
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[   12.088767] systemd[1]: Finished systemd-update-done.service - Update is Completed.
+[   12.134010] systemd[1]: Reached target sysinit.target - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[   12.184894] systemd[1]: Started apt-daily.timer - Daily apt download activities.
+[   12.205446] systemd[1]: Started apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[   12.243985] systemd[1]: Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[   12.275324] systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mjr-kernel-test.timer[0m - Schedule VM-only kernel qualification.
+[   12.293901] systemd[1]: Started jr-kernel-test.timer - Schedule VM-only kernel qualification.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[   12.302946] systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[   12.330810] systemd[1]: Reached target timers.target - Timer Units.
+[   12.339547] systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[   12.357776] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[   12.365899] systemd[1]: Reached target sockets.target - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[   12.385459] systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-uki
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[   12.401556] systemd[1]: Reached target basic.target - Basic System.
+[   12.428529] systemd[1]: [0;1;39mSystem is tainted: unmerged-bin[0m
+[   12.497550] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[   12.515232] systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[   12.796447] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   12.816956] systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-uki
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[   12.900982] systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[   13.998439] systemd[1]: Started dbus.service - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[   14.192267] systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[   14.370825] systemd[1]: Started getty@tty1.service - Getty on tty1.
+         Starting [0;1;39mlightdm.service[0m - Light Display Manager...
+[   14.484504] systemd[1]: Starting lightdm.service - Light Display Manager...
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0.
+[   14.597350] systemd[1]: Started serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[   14.644458] systemd[1]: Reached target getty.target - Login Prompts.
+[   15.285561] (d-logind)[200]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   15.307244] (d-logind)[200]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   15.406601] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   15.413284] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   15.421290] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   15.459933] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+[   15.465817] systemd[1]: Listening on systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   15.487387] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   15.642964] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   15.653259] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   15.714362] dbus-daemon[199]: [system] Activating via systemd: service name='org.freedesktop.login1' unit='dbus-org.freedesktop.login1.service' requested by ':1.1' (uid=0 pid=218 comm="/usr/sbin/lightdm" label="kernel")
+[   15.721378] systemd[1]: Starting systemd-logind.service - User Login Management...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   15.764342] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   15.923794] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   15.929925] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   16.174837] (d-logind)[242]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   16.179580] (d-logind)[242]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   16.183796] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   16.186733] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   16.189973] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   16.220542] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 2.
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   16.244575] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   16.362183] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   16.365207] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[   16.426324] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   16.815987] (d-logind)[275]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   16.819895] (d-logind)[275]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   16.822943] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   16.827392] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   16.829579] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   16.859293] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 3.
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   16.883986] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   17.007985] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   17.011972] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[   17.068722] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   17.459471] (d-logind)[306]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   17.462734] (d-logind)[306]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   17.469002] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   17.472008] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   17.474601] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   17.511558] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 4.
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   17.530262] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   17.653824] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   17.657253] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[   17.708394] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   18.088696] (d-logind)[337]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   18.093962] (d-logind)[337]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   18.096991] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   18.099361] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+[   18.103607] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+See 'systemctl status systemd-logind.service' for details.
+[   18.137368] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 5.
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   18.163000] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   18.293443] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   18.296839] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   18.305722] systemd[1]: [0;1;38:5:185msystemd-logind.service: Start request repeated too quickly.[0m
+[   18.309539] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   18.312495] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[   18.315775] systemd[1]: Reached target multi-user.target - Multi-User System.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 localhost ttyAMA0
+
+localhost login: [   40.723218] dbus-daemon[199]: [0;1;39m[system] Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[   40.732159] lightdm[218]: [0;1;38:5:185mFailed to get list of logind seats: Timeout was reached[0m
+[   40.744650] lightdm[218]: [0;1;38:5:185mError getting user list from org.freedesktop.Accounts: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Accounts was not provided by any .service files[0m
+[   40.853635] systemd[1]: Started lightdm.service - Light Display Manager.
+[   40.856320] systemd[1]: Reached target graphical.target - Graphical Interface.
+[   40.872916] systemd[1]: Starting jr-kernel-test.service - Test kernel security after the graphical target is active...
+JR_KERNEL_RELEASE=6.6.141-jr013+
+JR_GRAPHICAL_TARGET_ACTIVE
+JR_ACTIVE_LSMS=capability,landlock,lockdown,yama,loadpin,safesetid,chromiumos,selinux,bpf[   41.615677] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-regression-pNVY4U/target" pid=405 cmdline="jr-test-mount-compat"
+[   41.616466] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR_SECURE_MOUNT_REGRESSION_PASSED
+[   41.680843] LoadPin: vda (254:0): writable
+[   41.681704] LoadPin: kernel-module pinned obj="/usr/lib/jr-kernel-tests/signed.ko" pid=408 cmdline="insmod /usr/lib/jr-kernel-tests/signed.ko"
+[   41.692851] jr_probe: loading out-of-tree module taints kernel.
+[   41.700663] JR_SIGNED_MODULE_LOADED
+[   41.786730] Loading of unsigned module is rejected
+insmod: ERROR: could not insert module /usr/lib/jr-kernel-tests/unsigned.ko: Key was rejected by service
+JR_UNSIGNED_MODULE_REJECTED
+[   41.853289] LoadPin: kernel-module denied obj="/run/jr-signed.ko" pid=412 cmdline="insmod /run/jr-signed.ko"
+insmod: ERROR: could not insert module /run/jr-signed.ko: Operation not permitted
+JR_LOADPIN_OTHER_FILESYSTEM_REJECTED
+JR_ORDINARY_MOUNT_CONTROL_PASSED
+[   41.956999] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-target" pid=417 cmdline="jr-mount-probe /run/jr-mount-link"
+[   41.957649] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR mount(2) probe: Too many levels of symbolic links
+JR_CHROMIUMOS_SYMLINK_MOUNT_REJECTED
+[   41.908868] systemd[1]: run-jr\x2dmount\x2dtarget.mount: Deactivated successfully.
+[   42.008332] runuser[418]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   42.050872] runuser[418]: pam_unix(runuser:session): session closed for user jr-test
+[    3.682525] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    3.688893] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    3.694884] systemd[1]: Created slice user.slice - User and Session Slice.
+[    3.699985] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    3.703273] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    3.705941] systemd[1]: Starting of proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point unsupported.
+[    3.708706] systemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
+[    3.710563] systemd[1]: Reached target paths.target - Path Units.
+[    3.712342] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    3.713711] systemd[1]: Reached target slices.target - Slice Units.
+[    3.715299] systemd[1]: Reached target swap.target - Swaps.
+[    3.731946] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    3.736825] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    3.741612] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    3.745509] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    3.747876] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.748673] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.751466] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    3.754837] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    3.759000] systemd[1]: dev-hugepages.mount - Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[    3.761321] systemd[1]: dev-mqueue.mount - POSIX Message Queue File System skipped, unmet condition check ConditionPathExists=/proc/sys/fs/mqueue
+[    3.791213] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[    3.809825] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    3.848972] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    3.887665] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[    3.903870] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/6.6.141-jr013+/modules.devname
+[    3.974240] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    4.030941] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    4.109640] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    4.204680] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    4.215765] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.422831] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    4.498611] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    4.513395] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.572328] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    4.633891] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    4.643908] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.698883] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    4.756591] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    5.001813] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[    5.024791] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    5.056576] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    5.085246] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[    5.221683] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    5.241968] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[    5.311776] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    5.320849] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[    5.351255] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    5.360763] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    5.387533] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    5.402943] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    5.449990] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    5.481799] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    5.535849] systemd[1]: sys-fs-fuse-connections.mount - FUSE Control File System skipped, unmet condition check ConditionPathExists=/sys/fs/fuse/connections
+[    5.575970] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    5.597625] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    5.602364] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    5.651847] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    5.712026] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    5.718917] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.754327] systemd-journald[98]: Collecting audit messages is disabled.
+[    5.763653] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    5.825967] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    5.920985] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+[    6.054888] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    6.413314] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    6.570006] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    6.681008] systemd[1]: Finished systemd-sysusers.service - Create System Users.
+[    6.706710] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    7.005254] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    7.016923] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[    7.019680] systemd[1]: Reached target local-fs.target - Local File Systems.
+[    7.052517] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[    7.067321] systemd[1]: systemd-binfmt.service - Set Up Additional Binary Formats skipped, unmet condition check ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc
+[    7.098303] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    7.121643] systemd[1]: Started systemd-journald.service - Journal Service.
+[    7.801827] systemd-journald[98]: Received client request to flush runtime journal.
+[   11.298693] gpio-keys gpio-keys: using DT '/gpio-keys/poweroff' for '(null)' GPIO lookup
+[   11.298852] gpio-keys gpio-keys: No GPIO consumer (null) found
+[   11.300777] platform gpio-keys: deferred probe pending
+[   41.615677] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-regression-pNVY4U/target" pid=405 cmdline="jr-test-mount-compat"
+[   41.616466] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+[   41.680843] LoadPin: vda (254:0): writable
+[   41.681704] LoadPin: kernel-module pinned obj="/usr/lib/jr-kernel-tests/signed.ko" pid=408 cmdline="insmod /usr/lib/jr-kernel-tests/signed.ko"
+[   41.692851] jr_probe: loading out-of-tree module taints kernel.
+[   41.700663] JR_SIGNED_MODULE_LOADED
+[   41.786730] Loading of unsigned module is rejected
+[   41.853289] LoadPin: kernel-module denied obj="/run/jr-signed.ko" pid=412 cmdline="insmod /run/jr-signed.ko"
+[   41.956999] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-target" pid=417 cmdline="jr-mount-probe /run/jr-mount-link"
+[   41.957649] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR_KERNEL_SECURITY_READY
+[   42.292468] runuser[423]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   42.391866] runuser[423]: pam_unix(runuser:session): session closed for user jr-test
+[   42.769253] Xorg[379]: memfd_create() called without MFD_EXEC or MFD_NOEXEC_SEAL set
+[   44.527640] runuser[433]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   44.625897] runuser[433]: pam_unix(runuser:session): session closed for user jr-test
+[   45.178630] lightdm[438]: pam_succeed_if(lightdm-autologin:auth): requirement "shell notin /sbin/nologin:/usr/sbin/nologin:/bin/false:/usr/bin/false" was met by user "jr-test"
+[   45.257682] lightdm[438]: [0;1;38:5:185mError getting user list from org.freedesktop.Accounts: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Accounts was not provided by any .service files[0m
+[   45.304975] lightdm[438]: [0;1;31mpam_env(lightdm-autologin:session): Unable to open env file: /etc/default/locale[0m
+[   45.312470] lightdm[438]: pam_unix(lightdm-autologin:session): session opened for user jr-test(uid=1000) by jr-test(uid=0)
+[   45.369998] dbus-daemon[199]: [system] Activating via systemd: service name='org.freedesktop.login1' unit='dbus-org.freedesktop.login1.service' requested by ':1.4' (uid=0 pid=438 comm="lightdm --session-child 15 18" label="kernel")
+[   45.390490] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   45.511768] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   45.517465] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   45.563911] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   45.941214] (d-logind)[446]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   45.943540] (d-logind)[446]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   45.945953] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   45.949263] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   45.953813] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   45.989002] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[   46.004918] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   46.120389] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   46.123362] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   46.174977] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   46.551872] (d-logind)[477]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   46.554278] (d-logind)[477]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   46.559599] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   46.561505] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   46.564584] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   46.602790] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 2.
+[   46.621331] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   46.743935] runuser[507]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+[   46.755503] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   46.765776] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+Failed to connect to user scope bus via local transport: No such file or directory
+[   46.834760] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   46.845748] runuser[507]: pam_unix(runuser:session): session closed for user jr-test
+[   47.247359] (d-logind)[510]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   47.249769] (d-logind)[510]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   47.252967] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   47.256639] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   47.260367] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   47.295334] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 3.
+[   47.311940] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   47.432961] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   47.437545] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   47.484341] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   47.862837] (d-logind)[542]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   47.865206] (d-logind)[542]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   47.869876] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   47.871620] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   47.873362] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   47.902767] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 4.
+[   47.918949] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   48.062968] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   48.066381] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   48.112473] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   48.482560] (d-logind)[573]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   48.484885] (d-logind)[573]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   48.492825] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   48.496284] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   48.500634] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   48.526353] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 5.
+[   48.543917] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   48.659912] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   48.665287] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   48.669300] systemd[1]: [0;1;38:5:185msystemd-logind.service: Start request repeated too quickly.[0m
+[   48.670927] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   48.672514] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   48.950171] runuser[604]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   49.031798] runuser[604]: pam_unix(runuser:session): session closed for user jr-test
+[   51.130590] runuser[607]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   51.213847] runuser[607]: pam_unix(runuser:session): session closed for user jr-test
+[   53.312295] runuser[610]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   53.399668] runuser[610]: pam_unix(runuser:session): session closed for user jr-test
+[   55.500572] runuser[613]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   55.587864] runuser[613]: pam_unix(runuser:session): session closed for user jr-test
+[   57.691729] runuser[616]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   57.783760] runuser[616]: pam_unix(runuser:session): session closed for user jr-test
+[   59.886340] runuser[619]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   59.974674] runuser[619]: pam_unix(runuser:session): session closed for user jr-test
+[   62.077785] runuser[622]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   62.164994] runuser[622]: pam_unix(runuser:session): session closed for user jr-test
+[   64.279517] runuser[625]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   64.363740] runuser[625]: pam_unix(runuser:session): session closed for user jr-test
+[   66.466176] runuser[628]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   66.547965] runuser[628]: pam_unix(runuser:session): session closed for user jr-test
+[   68.651853] runuser[631]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   68.743307] runuser[631]: pam_unix(runuser:session): session closed for user jr-test
+[   70.393987] dbus-daemon[199]: [0;1;39m[system] Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[   70.403513] lightdm[438]: [0;1;31mpam_systemd(lightdm-autologin:session): Failed to create session: Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[   70.412923] lightdm[438]: [0;1;38:5:185mFailed to open CK session: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ConsoleKit was not provided by any .service files[0m
+[   70.437549] lightdm[438]: Failed to write utmpx: No such file or directory
+[   70.856824] runuser[650]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   70.958806] runuser[650]: pam_unix(runuser:session): session closed for user jr-test
+[   71.432492] lightdm[438]: Failed to write utmpx: No such file or directory
+[   71.445869] lightdm[438]: pam_unix(lightdm-autologin:session): session closed for user jr-test
+[   73.079492] runuser[675]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   73.178838] runuser[675]: pam_unix(runuser:session): session closed for user jr-test
+[   73.478665] lightdm[680]: [0;1;38:5:185mError getting user list from org.freedesktop.Accounts: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Accounts was not provided by any .service files[0m
+[   73.504977] lightdm[680]: [0;1;31mpam_env(lightdm-greeter:session): Unable to open env file: /etc/default/locale[0m
+[   73.507644] lightdm[680]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=100) by (uid=0)
+[   73.533744] dbus-daemon[199]: [system] Activating via systemd: service name='org.freedesktop.login1' unit='dbus-org.freedesktop.login1.service' requested by ':1.7' (uid=0 pid=680 comm="lightdm --session-child 19 22" label="kernel")
+[   73.554596] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   73.671544] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   73.676203] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   73.724456] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   74.104326] (d-logind)[686]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   74.106959] (d-logind)[686]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   74.109714] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   74.111790] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   74.116765] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   74.152510] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[   74.169966] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   74.294971] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   74.299244] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   74.346947] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   74.746710] (d-logind)[717]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   74.749405] (d-logind)[717]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   74.754871] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   74.756951] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   74.760967] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   74.797003] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 2.
+[   74.813997] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   74.957649] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   74.960894] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   75.012484] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   75.330854] runuser[760]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   75.444325] (d-logind)[748]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   75.450956] (d-logind)[748]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   75.457956] runuser[760]: pam_unix(runuser:session): session closed for user jr-test
+[   75.463463] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   75.467866] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   75.476909] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   75.495784] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 3.
+[   75.515964] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   75.636386] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   75.639722] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   75.686982] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   76.053738] (d-logind)[782]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   76.056197] (d-logind)[782]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   76.061627] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   76.063739] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   76.065688] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   76.097749] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 4.
+[   76.117987] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   76.230711] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   76.234611] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   76.287917] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   76.671934] (d-logind)[813]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   76.674333] (d-logind)[813]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   76.677611] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   76.681335] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   76.684916] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   76.724980] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 5.
+[   76.744538] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   76.866982] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   76.870993] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   76.875950] systemd[1]: [0;1;38:5:185msystemd-logind.service: Start request repeated too quickly.[0m
+[   76.877804] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   76.879565] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   77.558176] runuser[844]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   77.641566] runuser[844]: pam_unix(runuser:session): session closed for user jr-test
+[   79.741277] runuser[847]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   79.828942] runuser[847]: pam_unix(runuser:session): session closed for user jr-test
+[   81.933182] runuser[850]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   82.022788] runuser[850]: pam_unix(runuser:session): session closed for user jr-test
+[   84.125684] runuser[853]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   84.211871] runuser[853]: pam_unix(runuser:session): session closed for user jr-test
+[   86.317780] runuser[856]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   86.401984] runuser[856]: pam_unix(runuser:session): session closed for user jr-test
+[   88.503009] runuser[859]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   88.589864] runuser[859]: pam_unix(runuser:session): session closed for user jr-test
+[   90.692685] runuser[862]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   90.780484] runuser[862]: pam_unix(runuser:session): session closed for user jr-test
+[   92.882289] runuser[865]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   92.966290] runuser[865]: pam_unix(runuser:session): session closed for user jr-test
+[   95.068503] runuser[868]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   95.162952] runuser[868]: pam_unix(runuser:session): session closed for user jr-test
+[   97.267849] runuser[871]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   97.350885] runuser[871]: pam_unix(runuser:session): session closed for user jr-test
+[   98.560978] dbus-daemon[199]: [0;1;39m[system] Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[   98.566271] lightdm[680]: [0;1;31mpam_systemd(lightdm-greeter:session): Failed to create session: Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[   98.567824] lightdm[680]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=100) by (uid=0)
+[   98.578222] dbus-daemon[199]: [system] Activating via systemd: service name='org.freedesktop.login1' unit='dbus-org.freedesktop.login1.service' requested by ':1.8' (uid=0 pid=680 comm="lightdm --session-child 19 22" label="kernel")
+[   98.603714] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   98.708713] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   98.711562] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   98.760897] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   99.129409] (d-logind)[876]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   99.131742] (d-logind)[876]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   99.134002] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   99.135620] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   99.137782] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   99.171608] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[   99.186837] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   99.302364] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   99.305582] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   99.362981] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   99.467874] runuser[908]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[   99.585007] runuser[908]: pam_unix(runuser:session): session closed for user jr-test
+[   99.776993] (d-logind)[907]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[   99.779927] (d-logind)[907]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[   99.789210] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[   99.791008] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[   99.795828] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[   99.822555] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 2.
+[   99.839896] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   99.952545] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   99.957494] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  100.007280] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  100.381813] (d-logind)[941]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  100.384368] (d-logind)[941]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  100.392221] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  100.395585] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  100.400740] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  100.429987] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 3.
+[  100.447879] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  100.567955] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  100.571807] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  100.619891] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  100.997372] (d-logind)[972]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  101.000278] (d-logind)[972]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  101.005741] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  101.007714] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  101.009890] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  101.042784] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 4.
+[  101.058909] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  101.180657] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  101.184974] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  101.232002] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  101.611926] (d-logind)[1003]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  101.614894] (d-logind)[1003]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  101.622751] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  101.627458] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  101.632809] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  101.682233] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 5.
+[  101.704962] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  101.743859] runuser[1030]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  101.860004] runuser[1030]: pam_unix(runuser:session): session closed for user jr-test
+[  101.864691] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  101.872539] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  101.877302] systemd[1]: [0;1;38:5:185msystemd-logind.service: Start request repeated too quickly.[0m
+[  101.882346] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  101.885229] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  103.979009] runuser[1037]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  104.067764] runuser[1037]: pam_unix(runuser:session): session closed for user jr-test
+[  106.172271] runuser[1040]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  106.260387] runuser[1040]: pam_unix(runuser:session): session closed for user jr-test
+[  108.359345] runuser[1043]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  108.438925] runuser[1043]: pam_unix(runuser:session): session closed for user jr-test
+[  110.539340] runuser[1046]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  110.625642] runuser[1046]: pam_unix(runuser:session): session closed for user jr-test
+[  112.727580] runuser[1049]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  112.813196] runuser[1049]: pam_unix(runuser:session): session closed for user jr-test
+[  114.920966] runuser[1052]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  115.011995] runuser[1052]: pam_unix(runuser:session): session closed for user jr-test
+[  117.113201] runuser[1055]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  117.198956] runuser[1055]: pam_unix(runuser:session): session closed for user jr-test
+[  119.296929] runuser[1058]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  119.377249] runuser[1058]: pam_unix(runuser:session): session closed for user jr-test
+[  121.474465] runuser[1061]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  121.558350] runuser[1061]: pam_unix(runuser:session): session closed for user jr-test
+[  123.595941] dbus-daemon[199]: [0;1;39m[system] Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[  123.607799] lightdm[680]: [0;1;31mpam_systemd(lightdm-greeter:session): Failed to create session: Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[  123.611924] lightdm[680]: [0;1;38:5:185mFailed to open CK session: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ConsoleKit was not provided by any .service files[0m
+[  123.693598] runuser[1064]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  123.796854] runuser[1064]: pam_unix(runuser:session): session closed for user jr-test
+[  125.905972] runuser[1074]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  126.010837] runuser[1074]: pam_unix(runuser:session): session closed for user jr-test
+[  128.133296] runuser[1078]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  128.231908] runuser[1078]: pam_unix(runuser:session): session closed for user jr-test
+[  130.338181] runuser[1084]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  130.423404] runuser[1084]: pam_unix(runuser:session): session closed for user jr-test
+[  132.524683] runuser[1087]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  132.608199] runuser[1087]: pam_unix(runuser:session): session closed for user jr-test
+[  134.708631] runuser[1090]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  134.788929] runuser[1090]: pam_unix(runuser:session): session closed for user jr-test
+[  136.887497] runuser[1093]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  136.973794] runuser[1093]: pam_unix(runuser:session): session closed for user jr-test
+[  139.075280] runuser[1096]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  139.156628] runuser[1096]: pam_unix(runuser:session): session closed for user jr-test
+[  141.253680] runuser[1099]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  141.335252] runuser[1099]: pam_unix(runuser:session): session closed for user jr-test
+[  143.434781] runuser[1102]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  143.518836] runuser[1102]: pam_unix(runuser:session): session closed for user jr-test
+[  145.622678] runuser[1105]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  145.709883] runuser[1105]: pam_unix(runuser:session): session closed for user jr-test
+[  147.808703] runuser[1108]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  147.890955] runuser[1108]: pam_unix(runuser:session): session closed for user jr-test
+[  149.992701] runuser[1111]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  150.080752] runuser[1111]: pam_unix(runuser:session): session closed for user jr-test
+[  152.184892] runuser[1114]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  152.273639] runuser[1114]: pam_unix(runuser:session): session closed for user jr-test
+[  154.377007] runuser[1117]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  154.464429] runuser[1117]: pam_unix(runuser:session): session closed for user jr-test
+[  156.569692] runuser[1120]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  156.655880] runuser[1120]: pam_unix(runuser:session): session closed for user jr-test
+[  158.761195] runuser[1123]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  158.848253] runuser[1123]: pam_unix(runuser:session): session closed for user jr-test
+[  160.950800] runuser[1126]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  161.033569] runuser[1126]: pam_unix(runuser:session): session closed for user jr-test
+[  163.133824] runuser[1129]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  163.219616] runuser[1129]: pam_unix(runuser:session): session closed for user jr-test
+[  165.319560] runuser[1132]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  165.410238] runuser[1132]: pam_unix(runuser:session): session closed for user jr-test
+[  167.510576] runuser[1135]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  167.590907] runuser[1135]: pam_unix(runuser:session): session closed for user jr-test
+[  169.702743] runuser[1138]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  169.795695] runuser[1138]: pam_unix(runuser:session): session closed for user jr-test
+[  171.898828] runuser[1141]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  171.984975] runuser[1141]: pam_unix(runuser:session): session closed for user jr-test
+[  174.089542] runuser[1144]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  174.177823] runuser[1144]: pam_unix(runuser:session): session closed for user jr-test
+[  176.279555] runuser[1147]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  176.365809] runuser[1147]: pam_unix(runuser:session): session closed for user jr-test
+[  178.465780] runuser[1150]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  178.545872] runuser[1150]: pam_unix(runuser:session): session closed for user jr-test
+[  180.647766] runuser[1153]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  180.732646] runuser[1153]: pam_unix(runuser:session): session closed for user jr-test
+[  182.832199] runuser[1156]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  182.914818] runuser[1156]: pam_unix(runuser:session): session closed for user jr-test
+[  185.020583] runuser[1159]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  185.109906] runuser[1159]: pam_unix(runuser:session): session closed for user jr-test
+[  187.215454] runuser[1162]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  187.300300] runuser[1162]: pam_unix(runuser:session): session closed for user jr-test
+[  189.405823] runuser[1165]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  189.492305] runuser[1165]: pam_unix(runuser:session): session closed for user jr-test
+[  191.598423] runuser[1168]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  191.686915] runuser[1168]: pam_unix(runuser:session): session closed for user jr-test
+[  193.792519] runuser[1171]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  193.884010] runuser[1171]: pam_unix(runuser:session): session closed for user jr-test
+[  195.990597] runuser[1174]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  196.077760] runuser[1174]: pam_unix(runuser:session): session closed for user jr-test
+[  198.185504] runuser[1177]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  198.272959] runuser[1177]: pam_unix(runuser:session): session closed for user jr-test
+[  200.383330] runuser[1180]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  200.474971] runuser[1180]: pam_unix(runuser:session): session closed for user jr-test
+[  202.582326] runuser[1183]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  202.669658] runuser[1183]: pam_unix(runuser:session): session closed for user jr-test
+[  204.778466] runuser[1186]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  204.866442] runuser[1186]: pam_unix(runuser:session): session closed for user jr-test
+[  206.969886] runuser[1189]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  207.054989] runuser[1189]: pam_unix(runuser:session): session closed for user jr-test
+[  209.160237] runuser[1192]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  209.248796] runuser[1192]: pam_unix(runuser:session): session closed for user jr-test
+[  211.351900] runuser[1195]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  211.439469] runuser[1195]: pam_unix(runuser:session): session closed for user jr-test
+[  213.540938] runuser[1198]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  213.627604] runuser[1198]: pam_unix(runuser:session): session closed for user jr-test
+[  215.728213] runuser[1201]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  215.813945] runuser[1201]: pam_unix(runuser:session): session closed for user jr-test
+[  217.913468] runuser[1204]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  217.997867] runuser[1204]: pam_unix(runuser:session): session closed for user jr-test
+[  220.101483] runuser[1207]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  220.189838] runuser[1207]: pam_unix(runuser:session): session closed for user jr-test
+[  222.289709] runuser[1210]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  222.375285] runuser[1210]: pam_unix(runuser:session): session closed for user jr-test
+[  224.478531] runuser[1213]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  224.567220] runuser[1213]: pam_unix(runuser:session): session closed for user jr-test
+[  226.668438] runuser[1216]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  226.753776] runuser[1216]: pam_unix(runuser:session): session closed for user jr-test
+[  228.855399] runuser[1219]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  228.942754] runuser[1219]: pam_unix(runuser:session): session closed for user jr-test
+[  231.047229] runuser[1222]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  231.136945] runuser[1222]: pam_unix(runuser:session): session closed for user jr-test
+[  233.241504] runuser[1225]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  233.329194] runuser[1225]: pam_unix(runuser:session): session closed for user jr-test
+[  235.434500] runuser[1228]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  235.524219] runuser[1228]: pam_unix(runuser:session): session closed for user jr-test
+[  237.626959] runuser[1231]: pam_unix(runuser:session): session opened for user jr-test(uid=1000) by (uid=0)
+Failed to connect to user scope bus via local transport: No such file or directory
+[  237.711981] runuser[1231]: pam_unix(runuser:session): session closed for user jr-test
+Apr 13 19:38:18 localhost systemd[1]: Starting lightdm.service - Light Display Manager...
+Apr 13 19:38:44 localhost lightdm[218]: Failed to get list of logind seats: Timeout was reached
+Apr 13 19:38:44 localhost lightdm[218]: Error getting user list from org.freedesktop.Accounts: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Accounts was not provided by any .service files
+Apr 13 19:38:44 localhost systemd[1]: Started lightdm.service - Light Display Manager.
+Apr 13 19:38:48 localhost lightdm[438]: pam_succeed_if(lightdm-autologin:auth): requirement "shell notin /sbin/nologin:/usr/sbin/nologin:/bin/false:/usr/bin/false" was met by user "jr-test"
+Apr 13 19:38:48 localhost lightdm[438]: Error getting user list from org.freedesktop.Accounts: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Accounts was not provided by any .service files
+Apr 13 19:38:48 localhost lightdm[438]: pam_env(lightdm-autologin:session): Unable to open env file: /etc/default/locale
+Apr 13 19:38:48 localhost lightdm[438]: pam_unix(lightdm-autologin:session): session opened for user jr-test(uid=1000) by jr-test(uid=0)
+Apr 13 19:39:13 localhost lightdm[438]: pam_systemd(lightdm-autologin:session): Failed to create session: Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)
+Apr 13 19:39:13 localhost lightdm[438]: Failed to open CK session: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ConsoleKit was not provided by any .service files
+Apr 13 19:39:14 localhost lightdm[438]: Failed to write utmpx: No such file or directory
+Apr 13 19:39:15 localhost lightdm[438]: Failed to write utmpx: No such file or directory
+Apr 13 19:39:15 localhost lightdm[438]: pam_unix(lightdm-autologin:session): session closed for user jr-test
+Apr 13 19:39:17 localhost lightdm[680]: Error getting user list from org.freedesktop.Accounts: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Accounts was not provided by any .service files
+Apr 13 19:39:17 localhost lightdm[680]: pam_env(lightdm-greeter:session): Unable to open env file: /etc/default/locale
+Apr 13 19:39:17 localhost lightdm[680]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=100) by (uid=0)
+Apr 13 19:39:42 localhost lightdm[680]: pam_systemd(lightdm-greeter:session): Failed to create session: Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)
+Apr 13 19:39:42 localhost lightdm[680]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=100) by (uid=0)
+Apr 13 19:40:07 localhost lightdm[680]: pam_systemd(lightdm-greeter:session): Failed to create session: Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)
+Apr 13 19:40:07 localhost lightdm[680]: Failed to open CK session: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ConsoleKit was not provided by any .service files
+[  239.909301] dbus-daemon[199]: [system] Activating via systemd: service name='org.freedesktop.login1' unit='dbus-org.freedesktop.login1.service' requested by ':1.9' (uid=0 pid=1235 comm="systemctl poweroff" label="kernel")
+[  239.932240] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  240.043302] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  240.046844] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  240.101980] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  240.494685] (d-logind)[1238]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  240.496976] (d-logind)[1238]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  240.499579] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  240.501834] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  240.506664] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  240.540900] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[  240.557968] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  240.679978] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  240.684001] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  240.731944] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  241.111944] (d-logind)[1269]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  241.116997] (d-logind)[1269]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  241.122374] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  241.124284] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  241.126352] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  241.157219] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 2.
+[  241.176971] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  241.299879] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  241.305369] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  241.353310] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  241.729897] (d-logind)[1300]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  241.732484] (d-logind)[1300]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  241.734990] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  241.738582] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  241.742443] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  241.778346] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 3.
+[  241.794961] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  241.918697] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  241.923491] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  241.975391] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  242.361761] (d-logind)[1331]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  242.366604] (d-logind)[1331]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  242.372430] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  242.374245] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  242.376309] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  242.409253] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 4.
+[  242.428978] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  242.545939] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  242.550849] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  242.597986] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  242.972679] (d-logind)[1362]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  242.975301] (d-logind)[1362]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  242.977671] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  242.979849] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  242.982578] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  243.016366] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 5.
+[  243.032977] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  243.151458] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  243.155640] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  243.160206] systemd[1]: [0;1;38:5:185msystemd-logind.service: Start request repeated too quickly.[0m
+[  243.161830] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  243.163701] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  264.925737] dbus-daemon[199]: [0;1;39m[system] Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[  264.929615] dbus-daemon[199]: [system] Activating via systemd: service name='org.freedesktop.login1' unit='dbus-org.freedesktop.login1.service' requested by ':1.9' (uid=0 pid=1235 comm="systemctl poweroff" label="kernel")
+[  264.953951] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  265.061308] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  265.063965] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  265.115997] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  265.507283] (d-logind)[1395]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  265.509696] (d-logind)[1395]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  265.512736] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  265.516877] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  265.522210] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  265.555906] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[  265.571940] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  265.705717] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  265.708983] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  265.761717] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  266.154985] (d-logind)[1426]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  266.157762] (d-logind)[1426]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  266.164291] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  266.166630] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  266.169874] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  266.202946] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 2.
+[  266.223953] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  266.341557] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  266.344706] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  266.394920] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  266.774502] (d-logind)[1457]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  266.777864] (d-logind)[1457]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  266.784716] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  266.788646] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  266.795728] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  266.821685] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 3.
+[  266.840988] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  266.959403] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  266.962705] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  267.011309] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  267.395622] (d-logind)[1488]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  267.397933] (d-logind)[1488]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  267.403436] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  267.405395] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  267.408520] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  267.444303] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 4.
+[  267.461964] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  267.582549] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  267.586740] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  267.633927] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  268.017837] (d-logind)[1519]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  268.020234] (d-logind)[1519]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  268.023443] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  268.026814] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  268.031673] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  268.068404] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 5.
+[  268.084995] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  268.209959] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  268.214265] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  268.219605] systemd[1]: [0;1;38:5:185msystemd-logind.service: Start request repeated too quickly.[0m
+[  268.221743] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  268.223548] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+Failed to set wall message, ignoring: Connection timed out
+[  289.932972] dbus-daemon[199]: [0;1;39m[system] Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[  289.937185] dbus-daemon[199]: [system] Activating via systemd: service name='org.freedesktop.login1' unit='dbus-org.freedesktop.login1.service' requested by ':1.9' (uid=0 pid=1235 comm="systemctl poweroff" label="kernel")
+[  289.961742] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  290.069005] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  290.072755] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  290.125251] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  290.517806] (d-logind)[1552]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  290.520482] (d-logind)[1552]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  290.523643] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  290.527497] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  290.532736] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  290.567911] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[  290.584954] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  290.713016] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  290.716953] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  290.766470] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  291.158737] (d-logind)[1583]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  291.161233] (d-logind)[1583]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  291.166772] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  291.168768] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  291.172658] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  291.210398] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 2.
+[  291.226936] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  291.370903] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  291.374850] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  291.422406] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  291.811875] (d-logind)[1614]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  291.814299] (d-logind)[1614]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  291.816738] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  291.820539] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  291.824756] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  291.862557] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 3.
+[  291.883937] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  292.006531] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  292.009852] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  292.058447] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  292.452388] (d-logind)[1645]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  292.454782] (d-logind)[1645]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  292.460734] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  292.462842] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  292.465711] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  292.506380] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 4.
+[  292.524258] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  292.646971] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  292.651726] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  292.700400] systemd[1]: Starting systemd-logind.service - User Login Management...
+[  293.097775] (d-logind)[1676]: [0;1;31msystemd-logind.service: Failed to set up mount namespacing: /dev/kmsg: Permission denied[0m
+[  293.100229] (d-logind)[1676]: [0;1;31msystemd-logind.service: Failed at step NAMESPACE spawning /usr/lib/systemd/systemd-logind: Permission denied[0m
+[  293.102636] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[  293.106463] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  293.110837] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[  293.149308] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 5.
+[  293.166214] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[  293.291004] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[  293.295357] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[  293.301623] systemd[1]: [0;1;38:5:185msystemd-logind.service: Start request repeated too quickly.[0m
+[  293.303642] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[  293.305392] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+Call to PowerOff failed: Connection timed out
+[  314.961636] dbus-daemon[199]: [0;1;39m[system] Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)[0m
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[  315.097786] systemd[1]: Removed slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[  315.100780] systemd[1]: system-modprobe.slice: Consumed 4.500s CPU time.
+[  315.102663] systemd[1]: Stopped target timers.target - Timer Units.
+[  315.105311] systemd[1]: apt-daily-upgrade.timer: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[  315.108366] systemd[1]: Stopped apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[  315.113202] systemd[1]: apt-daily.timer: Deactivated successfully.
+[  315.114944] systemd[1]: Stopped apt-daily.timer - Daily apt download activities.
+[[0;32m  OK  [0m] Stopped [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[  315.120479] systemd[1]: dpkg-db-backup.timer: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[  315.123535] systemd[1]: Stopped dpkg-db-backup.timer - Daily dpkg database backup timer.
+[  315.126792] systemd[1]: fstrim.timer: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[  315.128874] systemd[1]: Stopped fstrim.timer - Discard unused filesystem blocks once a week.
+[  315.132987] systemd[1]: systemd-tmpfiles-clean.timer: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[  315.136619] systemd[1]: Stopped systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[  315.141837] systemd[1]: systemd-rfkill.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-rfkill.socket[0m - Loa…ll Switch Status /dev/rfkill Watch.
+[  315.146533] systemd[1]: Closed systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+         Stopping [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[  315.175273] systemd[1]: Stopping systemd-random-seed.service - Load/Save OS Random Seed...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-udev-load-credenti…[0m- Load udev Rules from Credentials.
+[  315.179955] systemd[1]: systemd-udev-load-credentials.service: Deactivated successfully.
+[  315.186730] systemd[1]: Stopped systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Stopped [0;1;39mjr-kernel-test.service[0m - T…ter the graphical target is active.
+[  315.191663] systemd[1]: [0;1;38:5:185mjr-kernel-test.service: Main process exited, code=killed, status=15/TERM[0m
+[  315.196516] systemd[1]: [0;1;38:5:185mjr-kernel-test.service: Failed with result 'signal'.[0m
+[  315.204554] systemd[1]: Stopped jr-kernel-test.service - Test kernel security after the graphical target is active.
+[[0;32m  OK  [0m] Stopped [0;1;39mjr-kernel-test.timer[0m - Schedule VM-only kernel qualification.
+[[0;32m  OK  [0m] Stopped target [0;1;39mgraphical.target[0m - Graphical Interface.
+[  315.209691] systemd[1]: jr-kernel-test.service: Consumed 16.258s CPU time.
+[[0;32m  OK  [0m] Stopped target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mgetty.target[0m - Login Prompts.
+[  315.215854] systemd[1]: jr-kernel-test.timer: Deactivated successfully.
+[  315.220725] systemd[1]: Stopped jr-kernel-test.timer - Schedule VM-only kernel qualification.
+[  315.225312] systemd[1]: Stopped target graphical.target - Graphical Interface.
+[  315.229669] systemd[1]: Stopped target multi-user.target - Multi-User System.
+[  315.238315] systemd[1]: Stopped target getty.target - Login Prompts.
+         Stopping [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[  315.257432] lightdm[218]: Failed to get D-Bus connection
+[  315.263746] systemd[1]: Stopping dbus.service - D-Bus System Message Bus...
+         Stopping [0;1;39mgetty@tty1.service[0m - Getty on tty1...
+[  315.281222] lightdm[1083]: [0;1;39mpam_nologin(lightdm:auth): cannot determine user name[0m
+         Stopping [0;1;39mlightdm.service[0m - Light Display Manager...
+[  315.289795] systemd[1]: Stopping getty@tty1.service - Getty on tty1...
+[  315.301974] systemd[1]: Stopping lightdm.service - Light Display Manager...
+         Stopping [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0...
+[  315.309818] systemd[1]: Stopping serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0...
+[[0;32m  OK  [0m] Stopped [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[  315.330715] systemd[1]: dbus.service: Deactivated successfully.
+[  315.339777] systemd[1]: Stopped dbus.service - D-Bus System Message Bus.
+[  315.374265] lightdm[680]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+[[0;32m  OK  [0m] Stopped [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[  315.390883] lightdm[680]: pam_unix(lightdm-greeter:session): session closed for user lightdm
+[  315.401731] systemd[1]: getty@tty1.service: Deactivated successfully.
+[  315.408376] systemd[1]: Stopped getty@tty1.service - Getty on tty1.
+[  315.433736] systemd[1]: [0;1;39mlightdm.service: Main process exited, code=exited, status=1/FAILURE[0m
+[  315.445488] systemd[1]: serial-getty@ttyAMA0.service: Deactivated successfully.
+[  315.453613] systemd[1]: Stopped serial-getty@ttyAMA0.service - Serial Getty on ttyAMA0.
+[[0;32m  OK  [0m] Stopped [0;1;39mserial-getty@ttyAMA0.service[0m - Serial Getty on ttyAMA0.
+[!p]104[?7h[6n[32766;32766H[6n[  315.815907] systemd[1]: systemd-random-seed.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[  315.820229] systemd[1]: Stopped systemd-random-seed.service - Load/Save OS Random Seed.
+[  315.827443] systemd[1]: [0;1;38:5:185mlightdm.service: Failed with result 'exit-code'.[0m
+[[0;32m  OK  [0m] Stopped [0;1;39mlightdm.service[0m - Light Display Manager.
+[  315.831801] systemd[1]: Stopped lightdm.service - Light Display Manager.
+[  315.835263] systemd[1]: lightdm.service: Consumed 12.760s CPU time.
+[  315.837328] systemd[1]: lightdm.service: Triggering OnFailure= dependencies.
+[  315.839928] systemd[1]: [0;1;38:5:185mlightdm.service: Failed to enqueue OnFailure=plymouth-quit.service job, ignoring: Unit plymouth-quit.service not found.[0m
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[  315.863227] systemd[1]: Removed slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[  315.869249] systemd[1]: Removed slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+         Stopping [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[  315.884926] systemd[1]: Stopping systemd-user-sessions.service - Permit User Sessions...
+[  316.026607] systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+[  316.031579] systemd[1]: Stopped systemd-user-sessions.service - Permit User Sessions.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[  316.039802] systemd[1]: Stopped target basic.target - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[  316.042268] systemd[1]: Stopped target paths.target - Path Units.
+[  316.044528] systemd[1]: systemd-ask-password-console.path: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[  316.048431] systemd[1]: Stopped systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[  316.050869] systemd[1]: systemd-ask-password-wall.path: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[  316.053558] systemd[1]: Stopped systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[  316.055514] systemd[1]: Stopped target remote-fs.target - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[  316.057270] systemd[1]: Stopped target slices.target - Slice Units.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser.slice[0m - User and Session Slice.
+[  316.061692] systemd[1]: Removed slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[  316.065630] systemd[1]: Stopped target sockets.target - Socket Units.
+[[0;32m  OK  [0m] Closed [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[  316.068947] systemd[1]: dbus.socket: Deactivated successfully.
+[  316.071775] systemd[1]: Closed dbus.socket - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[  316.074510] systemd[1]: systemd-hostnamed.socket: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[  316.076675] systemd[1]: Closed systemd-hostnamed.socket - Hostname Service Socket.
+[  316.078558] systemd[1]: Stopped target sysinit.target - System Initialization.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[  316.080003] systemd[1]: systemd-sysctl.service: Deactivated successfully.
+[  316.081981] systemd[1]: Stopped systemd-sysctl.service - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[  316.084000] systemd[1]: systemd-modules-load.service: Deactivated successfully.
+[  316.086004] systemd[1]: Stopped systemd-modules-load.service - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[  316.087883] systemd[1]: systemd-update-done.service: Deactivated successfully.
+[  316.089790] systemd[1]: Stopped systemd-update-done.service - Update is Completed.
+[[0;32m  OK  [0m] Stopped [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[  316.091629] systemd[1]: ldconfig.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-journal-catalog-up….service[0m - Rebuild Journal Catalog.
+[  316.096537] systemd[1]: Stopped ldconfig.service - Rebuild Dynamic Linker Cache.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mreate System Files and Directories.
+[  316.098618] systemd[1]: systemd-journal-catalog-update.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[  316.100533] systemd[1]: Stopped systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[  316.102555] systemd[1]: systemd-tmpfiles-setup.service: Deactivated successfully.
+[  316.104473] systemd[1]: Stopped systemd-tmpfiles-setup.service - Create System Files and Directories.
+[  316.106730] systemd[1]: Stopped target local-fs.target - Local File Systems.
+[  316.109776] systemd[1]: Stopped target local-fs-pre.target - Preparation for Local File Systems.
+         Unmounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+[  316.117352] systemd[1]: Unmounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Unmounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+[  316.136459] systemd[1]: Unmounting tmp.mount - Temporary Directory /tmp...
+[  316.148773] systemd[1]: systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+[  316.155584] systemd[1]: Stopped systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[  316.166795] systemd[1]: systemd-sysusers.service: Deactivated successfully.
+[  316.174368] systemd[1]: Stopped systemd-sysusers.service - Create System Users.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-remount-fs.service[0m…mount Root and Kernel File Systems.
+[  316.184873] systemd[1]: systemd-remount-fs.service: Deactivated successfully.
+[  316.191926] systemd[1]: Stopped systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+[  316.199929] systemd[1]: systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[  316.211709] systemd[1]: Stopped systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[  316.259476] systemd[1]: run-lock.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[  316.265828] systemd[1]: Unmounted run-lock.mount - Legacy Locks Directory /run/lock.
+[  316.326002] systemd[1]: tmp.mount: Deactivated successfully.
+[[0;32m  OK  [0m] Unmounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[  316.331581] systemd[1]: Unmounted tmp.mount - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[  316.341763] systemd[1]: Stopped target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mshutdown.target[0m - System Shutdown.
+[  316.344629] systemd[1]: Reached target shutdown.target - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
+[  316.346521] systemd[1]: Reached target umount.target - Unmount All Filesystems.
+[[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
+[  316.348286] systemd[1]: Reached target final.target - Late Shutdown Services.
+[  316.351248] systemd[1]: systemd-poweroff.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-poweroff.service[0m - System Power Off.
+[  316.353011] systemd[1]: Finished systemd-poweroff.service - System Power Off.
+[[0;32m  OK  [0m] Reached target [0;1;39mpoweroff.target[0m - System Power Off.
+[  316.355378] systemd[1]: Reached target poweroff.target - System Power Off.
+[  316.357652] systemd[1]: [0;1;39mShutting down.[0m
+[  316.634338] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  316.646678] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  316.706424] systemd-journald[98]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  316.728574] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  316.777314] systemd-shutdown[1]: Unmounting file systems.
+[  316.788450] (sd-umount)[1720]: Unmounting '/run/credentials/systemd-journald.service'.
+[  316.797460] (sd-remount)[1721]: Remounting '/' read-only with options ''.
+[  316.826361] EXT4-fs (vda): re-mounted d0c7f517-b502-4538-a3ec-acd6b99edb21 ro.
+[  316.840234] systemd-shutdown[1]: All filesystems unmounted.
+[  316.840592] systemd-shutdown[1]: Deactivating swaps.
+[  316.841402] systemd-shutdown[1]: All swaps deactivated.
+[  316.841666] systemd-shutdown[1]: Detaching loop devices.
+[  316.893798] systemd-shutdown[1]: All loop devices detached.
+[  316.894240] systemd-shutdown[1]: Stopping MD devices.
+[  316.895915] systemd-shutdown[1]: All MD devices stopped.
+[  316.896308] systemd-shutdown[1]: Detaching DM devices.
+[  316.897867] systemd-shutdown[1]: All DM devices detached.
+[  316.898238] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  316.902947] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  316.907970] systemd-shutdown[1]: Powering off.
+[  316.909853] reboot: Power down
