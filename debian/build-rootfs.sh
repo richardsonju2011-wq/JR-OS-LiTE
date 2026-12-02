@@ -40,6 +40,9 @@ install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
 install -d /usr/share/plymouth/themes/jr
 install -m 0644 /input/debian/plymouth/* /usr/share/plymouth/themes/jr/
 plymouth-set-default-theme jr
+install -d /usr/share/themes/JR/openbox-3
+install -m 0644 /input/debian/openbox-theme/themerc /usr/share/themes/JR/openbox-3/
+python3 -B /input/debian/configure-openbox.py
 passwd -l root
 : > /etc/machine-id
 ln -sfn /etc/machine-id /var/lib/dbus/machine-id
