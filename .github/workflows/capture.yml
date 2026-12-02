@@ -1,0 +1,34 @@
+name: Capture actual JR QEMU interface
+on:
+  push:
+    branches: [capture-build017]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  capture:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 18
+    env:
+      BASE: docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce unchanged Build 017 rootfs
+        run: |
+          mkdir "$RUNNER_TEMP/jr-capture"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-capture:/out" \
+            -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" /bin/bash /input/debian/build-rootfs.sh
+      - name: Boot actual ARM64 guest and capture native framebuffer
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-capture:/out" \
+            "$BASE" /bin/bash /input/.capture/capture.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jr-build017-qemu-screenshots
+          path: ${{ runner.temp }}/jr-capture/screenshots
+          if-no-files-found: warn
