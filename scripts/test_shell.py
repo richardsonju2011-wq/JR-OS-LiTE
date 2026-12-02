@@ -72,20 +72,24 @@ try:
     assert 'JR terminal qualification' in windows
     assert 'home' in windows.lower(), windows
     capture('terminal')
-    before=os.times(); start=time.monotonic(); rss=[]
+    before=os.times(); start=time.monotonic(); rss=[]; wm_rss=[]
     for unused in range(31):
         settle(.2)
         status=Path('/proc/self/status').read_text()
         rss.append(int(next(l.split()[1] for l in status.splitlines() if l.startswith('VmRSS:'))))
+        wm_status=Path(f'/proc/{wm.pid}/status').read_text()
+        wm_rss.append(int(next(l.split()[1] for l in wm_status.splitlines() if l.startswith('VmRSS:'))))
     after=os.times(); elapsed=time.monotonic()-start
     report={'native_x11':True,'screen':[root.winfo_screenwidth(),root.winfo_screenheight()],
             'desktop_rss_kib_max':max(rss),'desktop_below_100_mib':max(rss)<102400,
+            'shell_plus_openbox_rss_kib_max':max(a+b for a,b in zip(rss,wm_rss)),
             'cpu_one_core_percent':100*((after.user+after.system)-(before.user+before.system))/elapsed,
             'sample_seconds':elapsed,'scope':'JR Python/Tk shell plus opened JR panels; excludes Openbox and launched terminal',
             'android_started':False,'physical_hardware_tested':False,'window_manager':'Openbox',
             'external_notifications_integrated':True}
     (out/'desktop-verification.json').write_text(json.dumps(report,indent=2)+'\n')
     assert report['desktop_below_100_mib'],report
+    assert report['shell_plus_openbox_rss_kib_max']<102400,report
 finally:
     for process in getattr(locals().get('shell'), 'children', []):
         if process.poll() is None: process.terminate(); process.wait(timeout=5)

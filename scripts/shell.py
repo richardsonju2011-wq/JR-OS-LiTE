@@ -58,7 +58,7 @@ class Shell:
         try: self.dock.attributes('-type', 'dock')
         except tk.TclError: pass
         for text, action in [('JR',self.launcher),('Files',lambda:self.spawn(['pcmanfm'])),
-                             ('Terminal',lambda:self.spawn(['xterm'])),('Android',lambda:self.controls('Android')),
+                             ('Terminal',lambda:self.spawn(['xterm','-bg',BG,'-fg',FG,'-fa','DejaVu Sans Mono'])),('Android',lambda:self.controls('Android')),
                              ('Try / Install',self.welcome),('Settings',self.settings)]:
             self.button(self.dock,text,action).pack(side='left',padx=4,pady=8)
         self.window_box = tk.Frame(self.dock,bg=PANEL); self.window_box.pack(side='left',fill='x',expand=True)
@@ -221,18 +221,18 @@ class Shell:
 
     def tick(self):
         self.children[:]=[p for p in self.children if p.poll() is None]
-        battery='Battery unavailable'
+        battery='Bat: n/a'
         for path in Path('/sys/class/power_supply').glob('*/capacity'):
-            try: battery='Battery '+path.read_text().strip()+'%'; break
+            try: battery='Bat: '+path.read_text().strip()+'%'; break
             except OSError: pass
-        network='Network unavailable'
+        network='Net: n/a'
         for path in Path('/sys/class/net').glob('*/operstate'):
             try:
                 if path.parent.name!='lo' and path.read_text().strip()=='up':
                     network=('Wi-Fi link: ' if (path.parent/'wireless').exists() else 'Link up: ')+path.parent.name
                     break
             except OSError: pass
-        volume='Audio unavailable'
+        volume='Vol: n/a'
         if shutil.which('amixer'):
             try:
                 result=subprocess.run(['amixer','get','Master'],capture_output=True,text=True,timeout=.3)
