@@ -1,5 +1,7 @@
 # Build 007 roadmap
 
+Current Build 012 next step: resolve the demonstrated systemd proc-fd mount / ChromiumOS NO_SYMLINK_MOUNT incompatibility without removing either security property. Re-run same-kernel QEMU enforcement and desktop tests, then fresh final-DT/UFS/FIT/GPT validation. Compilation of Image/modules/selected DTs is verified at 3d8fe80; runtime success is not. Preserve the rootfs archive, all physical release gates and Android-off startup. Firmware acceptance, reviewed root integrity/policies/key management and physical early isolation still require evidence.
+
 1. Preserve Build 004 on its published branch. Build 005 reproduces the JR components in Debian 13 ARM64 and reached the native desktop under offline QEMU.
 2. Identify the physical unit's exact Obiwan SKU and firmware configuration. Review a corresponding MT8189 kernel, modules and FIT. Confirm signing compatibility and prevent any internal-storage writes before an external trial. [Debian build and external-boot path](docs/debian-build.md)
 

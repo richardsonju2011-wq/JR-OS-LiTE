@@ -9,12 +9,12 @@
     "fit_configuration_and_overlays": {
       "status": "pending",
       "evidence": null,
-      "reason": "Offline final-DT/FIT/GPT checks passed at 79114b28dcfc9b983864a31af71cee9524b33237; actual firmware selection and physical execution remain unverified."
+      "reason": "Selected keyboard/audio DTs compile and source hashes are preserved; fresh merged-DT/FIT/GPT stage skipped after failed runtime gate. Historical offline results do not qualify the new kernel."
     },
     "kernel_security_and_sources": {
       "status": "pending",
-      "evidence": null,
-      "reason": "Public MediaTek reference plus JR config resolves missing compiled protections; source rebuild/runtime checks in progress. Exact stock policy, release keys, root integrity and hardware enforcement remain unqualified."
+      "evidence": "hardware/build012-evidence/verification.json",
+      "reason": "Source 3d8fe80 compiles pinned public kernel/config/modules/DTs. QEMU reaches init then freezes because ChromiumOS no-symlink mount policy rejects systemd proc-fd API mounts. Runtime probes and new-kernel desktop not reached; exact stock policy, root integrity, signing and physical enforcement remain unqualified."
     },
     "existing_firmware_key_policy": {
       "status": "pending",
@@ -31,7 +31,7 @@
       "evidence": null
     }
   },
-  "release": "Build 012 source-built kernel under verification; physical binary withheld",
+  "release": "Build 012 compiled kernel; Debian startup blocked; physical binary withheld",
   "handoff": "docs/build011-hardware-handoff.md",
   "pause": "No target action requested. Current reset-device firmware acceptance and physical/early isolation remain unknown."
 }

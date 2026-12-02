@@ -1,6 +1,6 @@
 # Project memory
 
-Current status: Build 011 round 1 received after reset in Guest Mode. UFS identity is reported and matched offline; physical isolation/security/firmware acceptance remain unqualified. Inaccessible current flags are unknown; older flags/photos are historical. Do not run firmware-probing utilities. See docs/build011-round1-review.md.
+Current status: Build 012 compiled Image/modules/selected DT files at 3d8fe80; same-kernel QEMU reached /sbin/init but failed early Debian startup. ChromiumOS LSM rejects systemd's proc-fd mount target as a symlink, blocking sysfs/securityfs. Enforcement probes and new-kernel desktop were not reached; new FIT/GPT stage was skipped. This is an unresolved security-preserving userspace/kernel integration blocker, not an infrastructure shortage. See hardware/build012-evidence/verification.json and docs/build012-kernel.md. Independent rootfs repeat/generic desktop and component tests passed. Physical binaries withheld; Android off.
 
 Build 001 is recovered from the original bundle. GitHub has `main` at `f1f0fd67119f8fc1934e7ee58b465636c49d5a62` and `build-001` at `e458a15c61ba9bfa45b432ecdb64f3638e101f9f`. Build 002 continues on `build-002`, descended from `e458a15`. The exact Build 001 validation workflow passed on Ubuntu. The historical handoff reports ChromeOS kernel 6.6.141, MediaTek DRM and Mali drivers, three Binder device nodes, working memfd, no detected BinderFS, and enabled USB boot permission. These observations were supplied by the user and were not rerun in Build 002.
 

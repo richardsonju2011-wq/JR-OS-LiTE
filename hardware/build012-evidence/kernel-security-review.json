@@ -1,0 +1,89 @@
+{
+  "format": "jr-kernel-review-v1",
+  "config_sha256": "f83a2881575a64f6a9112f495a528f68ecc6047afb6386491ae3e4ea61420c0c",
+  "settings": {
+    "CONFIG_SECURITY": {
+      "purpose": "LSM framework",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_APPARMOR": {
+      "purpose": "Debian application confinement support",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_YAMA": {
+      "purpose": "ptrace restrictions",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_LOADPIN": {
+      "purpose": "module and firmware source restrictions",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_CHROMIUMOS": {
+      "purpose": "ChromeOS-specific kernel policies",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_LANDLOCK": {
+      "purpose": "Landlock sandboxing capability",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_SAFESETID": {
+      "purpose": "setuid/setgid transition restrictions",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_SELINUX": {
+      "purpose": "SELinux capability",
+      "value": "y"
+    },
+    "CONFIG_BPF_LSM": {
+      "purpose": "BPF LSM capability",
+      "value": "y"
+    },
+    "CONFIG_SECURITY_DMESG_RESTRICT": {
+      "purpose": "kernel log restrictions",
+      "value": "y"
+    },
+    "CONFIG_STRICT_KERNEL_RWX": {
+      "purpose": "kernel memory permissions",
+      "value": "y"
+    },
+    "CONFIG_STRICT_MODULE_RWX": {
+      "purpose": "module memory permissions",
+      "value": "y"
+    },
+    "CONFIG_RANDOMIZE_BASE": {
+      "purpose": "kernel address randomization",
+      "value": "y"
+    },
+    "CONFIG_HARDENED_USERCOPY": {
+      "purpose": "bounds checks for userspace copies",
+      "value": "y"
+    },
+    "CONFIG_FORTIFY_SOURCE": {
+      "purpose": "compiler-assisted memory bounds checking",
+      "value": "y"
+    },
+    "CONFIG_STACKPROTECTOR_STRONG": {
+      "purpose": "stack corruption detection",
+      "value": "y"
+    },
+    "CONFIG_MODULE_SIG": {
+      "purpose": "module signature verification capability",
+      "value": "y"
+    },
+    "CONFIG_MODULE_SIG_FORCE": {
+      "purpose": "enforced module signatures",
+      "value": "y"
+    },
+    "CONFIG_BLK_DEV_INITRD": {
+      "purpose": "initial ramdisk support",
+      "value": "y"
+    },
+    "CONFIG_DEVTMPFS": {
+      "purpose": "Linux device filesystem",
+      "value": "y"
+    }
+  },
+  "default_lsm": "\"landlock,lockdown,yama,loadpin,safesetid,integrity,chromiumos,selinux,apparmor,bpf\"",
+  "security_review": "pending human review against the current device baseline",
+  "notes": "A compiled feature alone does not prove runtime enforcement. These review points do not each constitute a universal boot requirement."
+}

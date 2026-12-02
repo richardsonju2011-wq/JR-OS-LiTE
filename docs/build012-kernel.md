@@ -50,7 +50,10 @@ modules_install strips and signs modules with that key; the public certificate
 is built into that same kernel. Private keys are never cached or uploaded. Only compiler result cache data may
 be reused, limited to 4 GiB; saving requires measured existing usage at most 4 GiB
 so the combined size stays under the included 10 GB without changing quotas or spending. Build
-trees, modules, boot images and signing keys are excluded.
+trees, modules, boot images and signing keys are excluded. Caches are ref-scoped:
+initial review-tag builds did not share them. Future retries run on stable
+build-012; only a review tag matching the tested commit is eligible for report
+publication. No cache speedup is inferred from a successful cache action alone.
 This tests enforcement with a self-consistent module set; it is not the stock
 trust root, production key custody, or firmware acceptance. Fresh generated keys
 mean fresh CI kernels need not be byte-identical. Source revision, resolved
@@ -70,6 +73,56 @@ not establish stock-equivalent confinement. These differences stay unresolved;
 no protection is silently disabled to obtain a desktop.
 
 ## Runtime tests
+
+### Observed checkpoint: source 3d8fe80
+
+Run [46793315437](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/46793315437)
+compiled `6.6.141-jr012+` Image/modules/base DTB and both selected DTBOs.
+The resolved config passes the required-setting, reviewed-reference and observed
+stock-LSM compiled-support checks. This restores compiled capabilities absent
+from the previous vendor candidate; it does not establish their runtime policy.
+The configuration and evidence are in [build012-evidence](../hardware/build012-evidence/verification.json).
+
+The compiled kernel booted QEMU, mounted ext4 and ran `/sbin/init`. Startup then
+failed before the security test service or graphical session:
+
+```text
+Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/sys"
+systemd[1]: Failed to mount sysfs ... Too many levels of symbolic links
+Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/sys/kernel/security"
+Failed to mount early API filesystems.
+systemd[1]: Freezing execution.
+```
+
+The [pinned kernel LSM](https://chromium.googlesource.com/chromiumos/third_party/kernel/+/0e760c82fdf40d3162b8ddd15cb60a03f8b54c49/security/chromiumos/lsm.c)
+rejects a mount path with nonzero symlink count. Systemd's
+[v257.13 mount_fd](https://github.com/systemd/systemd/blob/v257.13/src/basic/mountpoint-util.c#L634)
+opens the destination with `O_PATH|O_NOFOLLOW` and mounts through its proc-fd
+path. That pins the destination against races but introduces a magic symlink
+which this kernel restriction rejects. The inspected source file SHA-256 is
+`0d72d5fb29403f264b6d4ebd6ae890a2bc87857a8d5aa25f30073d1d898ea0de`.
+Current upstream retains the proc-fd method; merely upgrading systemd is not an
+established fix. The serial failure and source mechanism support this diagnosis;
+no exact stock systemd/config equivalence is claimed.
+
+This is a real integration blocker. Disabling the LSM option loses a reviewed
+reference protection; replacing pinned-FD mounts with ordinary path mounts can
+introduce races. Neither is accepted. A compatibility implementation must preserve
+both properties and pass ordinary-directory, ordinary-symlink, proc-fd, file-bind
+and concurrent rename/mount tests before deploying a patched init stack. Do not
+work around this by pre-mounting a few API filesystems and claiming full systemd
+compatibility: later namespace/bind mounts use the same mechanism.
+
+The workflow correctly failed after its timeout. Runtime enforcement probes and
+new-kernel desktop were **not reached**. Fresh FIT/GPT validation and successful
+report release were skipped. Earlier FIT/GPT results remain historical and do not
+cover this kernel. Selected failed-run reports are committed as evidence only.
+
+Independent run 46793315249 verified byte-identical rootfs repeats and native JR
+desktop startup with the generic Debian kernel. Component run 46793315317 passed
+73 Python tests on each of ARM64 and x86-64, including native GUI and disposable
+installer copying; browser checks remain a separate preview test. These passes
+do not qualify this new kernel. No physical boot was attempted or binary released.
 
 kernel/test-qemu.sh boots this newly compiled Image on virtual ARM64 hardware.
 It uses a temporary copy of the pinned Debian rootfs with matching signed modules

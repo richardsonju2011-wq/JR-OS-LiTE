@@ -1,5 +1,7 @@
 # Known issues
 
+Current Build 012 blocker: the new public-source ARM64 kernel compiles, but its ChromiumOS no-symlink mount restriction rejects systemd's proc-fd mounts of sysfs/securityfs. QEMU reaches init and freezes; runtime enforcement and new-kernel desktop remain untested. Preserve the restriction and systemd's race-safe destination handling when implementing a compatibility fix. New FIT/GPT validation was skipped after this failure. See hardware/build012-evidence/verification.json. Historical firmware flags below are superseded by post-reset unknown current permissions; no binary or physical trial is qualified.
+
 | Issue | Evidence and remaining requirement |
 | --- | --- |
 | ChromiumOS build host | The ThinkPad measured about 7.76 GiB RAM and 27.42 GiB free initially, with zero WSL distributions. Standard hosted CI can run components. A full build needs access to an authorized x86-64 Linux builder with SDK chroot and mount privileges, 32 GB RAM and 200 GB free at build time. |
