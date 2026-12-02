@@ -21,7 +21,7 @@ profile_path = out/'profile.json'
 profile_data = {'backend':'sdk-emulator-development','sdk_root':str(sdk),
                 'avd':'jr_aosp_35','adb_serial':'127.0.0.1:5555','adb_server_port':5038,
                 'headless':True,'accel':os.environ.get('JR_ANDROID_ACCEL','auto'),
-                'memory_mib':2048,'cpus':2,
+                'memory_mib':2560,'cpus':2,
                 'apps':[{'label':'Android Settings','component':'com.android.settings/.Settings'}]}
 profile_path.write_text(json.dumps(profile_data))
 profile = desktop.read_profile(profile_path)

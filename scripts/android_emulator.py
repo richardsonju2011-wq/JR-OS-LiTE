@@ -30,8 +30,8 @@ def paths(sdk):
 def command(emulator, avd, memory, cpus, headless, accel):
     if not isinstance(avd, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', avd):
         raise ValueError('Use a simple local AVD name')
-    if type(memory) is not int or type(cpus) is not int or not 1024 <= memory <= 2048 or not 1 <= cpus <= 2:
-        raise ValueError('Use 1024-2048 MiB and one or two CPUs')
+    if type(memory) is not int or type(cpus) is not int or memory != 2560 or not 1 <= cpus <= 2:
+        raise ValueError('This development image requires 2560 MiB and one or two CPUs')
     if accel not in ('auto', 'off'):
         raise ValueError('Only auto or software acceleration is supported')
     args = [str(emulator), '-avd', avd, '-memory', str(memory), '-cores', str(cpus),
@@ -76,7 +76,7 @@ def terminate_group(process):
         process.wait(timeout=5)
 
 
-def serve(directory, sdk, avd, memory=2048, cpus=2, headless=False, accel='auto'):
+def serve(directory, sdk, avd, memory=2560, cpus=2, headless=False, accel='auto'):
     emulator, adb = paths(sdk)
     args = command(emulator, avd, memory, cpus, headless, accel)
     mem = dict((line.split(':')[0], int(line.split()[1])) for line in
@@ -167,7 +167,7 @@ def main():
     parser.add_argument('--sdk-root', type=Path)
     parser.add_argument('action', choices=('start','stop','status'))
     parser.add_argument('--avd')
-    parser.add_argument('--memory-mib', type=int, default=2048)
+    parser.add_argument('--memory-mib', type=int, default=2560)
     parser.add_argument('--cpus', type=int, default=2)
     parser.add_argument('--headless', action='store_true')
     parser.add_argument('--accel', choices=('auto','off'), default='auto')

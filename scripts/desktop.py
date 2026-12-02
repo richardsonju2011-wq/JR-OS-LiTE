@@ -65,7 +65,7 @@ def read_profile(path):
         if type(headless) is not bool:
             raise ValueError("headless must be a boolean")
         accel = profile.get("accel", "auto")
-        command("emulator", avd or "", profile.get("memory_mib", 2048), profile.get("cpus", 2), headless, accel)
+        command("emulator", avd or "", profile.get("memory_mib", 2560), profile.get("cpus", 2), headless, accel)
         options = (f"--sdk-root={local_path(profile.get('sdk_root'))}",)
         args = [f"--avd={avd}"]
         args.append(f"--accel={accel}")

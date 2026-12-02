@@ -21,7 +21,7 @@ class EmulatorTests(unittest.TestCase):
         for avd, memory, cpus in (('bad;command', 2048, 2), ('jr', 9000, 2), ('jr', True, 1), ('jr', 2048, 8)):
             with self.subTest(avd=avd, memory=memory, cpus=cpus), self.assertRaises(ValueError):
                 runtime.command('emulator', avd, memory, cpus, True, 'auto')
-        cmd = runtime.command('emulator', 'jr', 2048, 2, True, 'off')
+        cmd = runtime.command('emulator', 'jr', 2560, 2, True, 'off')
         self.assertIn('-no-snapshot', cmd)
         self.assertNotIn('-selinux', cmd)
         self.assertNotIn('-writable-system', cmd)
