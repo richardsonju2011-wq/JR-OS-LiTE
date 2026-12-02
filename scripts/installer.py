@@ -165,12 +165,19 @@ def launch_installer(source="", destination="", sha256="", *, output_root=None):
 
     window = tk.Tk()
     window.title("JR OS Lite Installer")
+    window.configure(background='#101923')
+    style = ttk.Style(window)
+    style.theme_use('clam')
+    style.configure('.', background='#101923', foreground='#e6f2f4')
+    style.configure('TButton', padding=(12, 8), background='#1c2b38', foreground='#61ddca')
+    style.configure('TEntry', fieldbackground='#1c2b38', foreground='#e6f2f4', insertcolor='#61ddca')
+    style.configure('Horizontal.TProgressbar', background='#61ddca', troughcolor='#1c2b38')
     window.resizable(True, False)
     form = ttk.Frame(window, padding=24)
     form.pack(fill="both", expand=True)
     form.columnconfigure(0, weight=1)
 
-    ttk.Label(form, text="Create a disk image copy",
+    ttk.Label(form, text="Install JR OS  /  Virtual disk",
               font=("TkDefaultFont", 17, "bold")).grid(columnspan=2, sticky="w")
     ttk.Label(
         form,

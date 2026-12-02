@@ -32,7 +32,7 @@ jobs:
               --memory=512m --cpus=2 --pids-limit=128 --user "$(id -u):$(id -g)" \
               --tmpfs /tmp:rw,nosuid,nodev,size=128m,mode=1777 \
               -e HOME=/tmp/home -v "$PWD:/input:ro" -v "$RUNNER_TEMP/$size:/out" \
-              jr-desktop-test sh -c "mkdir -p /tmp/home; xvfb-run -a -s '-screen 0 ${size}x24' python3 -B /input/scripts/test_shell.py"
+              jr-desktop-test sh -c "mkdir -p /tmp/home; dbus-run-session -- xvfb-run -a -s '-screen 0 ${size}x24' python3 -B /input/scripts/test_shell.py"
           done
       - if: always()
         uses: actions/upload-artifact@v4

@@ -23,6 +23,18 @@ try:
         settle()
         subprocess.run(['scrot',str(out/(name+'.png'))],check=True)
     capture('desktop')
+    assert shell.notification_server is not None, shell.notes
+    sender=subprocess.Popen(['python3','-c',
+        "import dbus; s=dbus.SessionBus().get_object('org.freedesktop.Notifications','/org/freedesktop/Notifications'); "
+        "dbus.Interface(s,'org.freedesktop.Notifications').Notify('Qualification',0,'','Actual D-Bus message','Notification delivery passed',[],{},-1)"])
+    for unused in range(30):
+        settle(.1)
+        if sender.poll() is not None: break
+    assert sender.wait(timeout=3)==0
+    assert any('Notification delivery passed' in note for note in shell.notes)
+    shell.notifications(); capture('notifications')
+    for window in list(root.winfo_children()):
+        if isinstance(window,tk.Toplevel) and window is not shell.dock: window.destroy()
     assert applications(), 'No installed desktop applications discovered'
     shell.launcher(); capture('launcher')
     for window in list(root.winfo_children()):
@@ -53,7 +65,7 @@ try:
             'cpu_one_core_percent':100*((after.user+after.system)-(before.user+before.system))/elapsed,
             'sample_seconds':elapsed,'scope':'JR Python/Tk shell plus opened JR panels; excludes Openbox and launched terminal',
             'android_started':False,'physical_hardware_tested':False,'window_manager':'Openbox',
-            'external_notifications_integrated':False}
+            'external_notifications_integrated':True}
     (out/'desktop-verification.json').write_text(json.dumps(report,indent=2)+'\n')
     assert report['desktop_below_100_mib'],report
 finally:
