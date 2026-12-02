@@ -9,6 +9,7 @@ import os
 import socket
 import subprocess
 import time
+import threading
 
 out = Path('/out/screenshots')
 out.mkdir()
@@ -28,7 +29,7 @@ command = ['qemu-system-aarch64','-machine','virt','-cpu','max','-accel','tcg',
            '-kernel',os.environ['JR_CAPTURE_KERNEL'],'-initrd',os.environ['JR_CAPTURE_INITRD'],
            '-append','root=/dev/vda rw console=tty0 console=ttyAMA0 fbcon=nodefer']
 log = (out/'boot.log').open('wb')
-process = subprocess.Popen(command,stdout=log,stderr=log)
+process = subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
 started = time.monotonic()
 client = socket.socket(socket.AF_UNIX)
 client.settimeout(20)
@@ -41,24 +42,40 @@ for _ in range(100):
 wire = client.makefile('rwb', buffering=0)
 json.loads(wire.readline())
 sequence = 0
+qmp_lock = threading.Lock()
 def qmp(execute, arguments=None):
     global sequence
-    sequence += 1
-    wire.write((json.dumps(dict(execute=execute,arguments=arguments or {},id=sequence))+'\n').encode())
-    while True:
-        result = json.loads(wire.readline())
-        if result.get('id') == sequence:
-            if 'error' in result: raise RuntimeError(result['error'])
-            return result.get('return')
+    with qmp_lock:
+        sequence += 1
+        wire.write((json.dumps(dict(execute=execute,arguments=arguments or {},id=sequence))+'\n').encode())
+        while True:
+            result = json.loads(wire.readline())
+            if result.get('id') == sequence:
+                if 'error' in result: raise RuntimeError(result['error'])
+                return result.get('return')
 qmp('qmp_capabilities')
 display = api.connect('127.0.0.1::5900', timeout=20)
+boot_paused = threading.Event()
+def serial_reader():
+    for line in iter(process.stdout.readline, b''):
+        log.write(line); log.flush()
+        if b'fb0:' in line and not boot_paused.is_set():
+            time.sleep(.15)
+            qmp('stop')
+            boot_paused.set()
+            print('Paused at actual guest framebuffer registration', flush=True)
+reader = threading.Thread(target=serial_reader, daemon=True)
+reader.start()
 captures = []
 def shot(name, description):
-    display.captureScreen(str(out/name))
-    with Image.open(out/name) as frame:
+    raw = Path('/out/frame.ppm')
+    qmp('screendump',{'filename':str(raw)})
+    with Image.open(raw) as frame:
+        frame.save(out/name,format='PNG')
         size = frame.size
     captures.append({'file':name,'size':size,'description':description,
                      'elapsed_seconds':time.monotonic()-started,'sha256':sha(out/name)})
+    print('Captured', name, size, flush=True)
     return size
 def key(combo):
     display.keyPress(' ' if combo == 'spc' else combo)
@@ -73,20 +90,16 @@ def click(x,y,button='left'):
 try:
     # Keep chronological boot observations rather than fabricate a splash.
     boot_saved = False
-    for _ in range(100):
+    deadline = time.monotonic()+70
+    while time.monotonic()<deadline:
         if process.poll() is not None: raise RuntimeError('Guest exited during boot')
-        raw = Path('/out/frame.png')
-        display.captureScreen(str(raw))
-        with Image.open(raw) as frame:
-            brightness = sum(ImageStat.Stat(frame).mean)/3
-            visible = frame.getbbox() is not None
-        serial = (out/'boot.log').read_text(errors='replace')
-        if visible and not boot_saved and brightness < 80 and frame.size == (1920,1080) and 'fb0:' in serial:
-            shot('01-boot-screen.png','Actual Linux framebuffer boot console, no custom splash injected')
+        if boot_paused.is_set():
+            time.sleep(.5)
+            shot('01-boot-screen.png','Actual paused Linux boot framebuffer, no custom splash injected')
             boot_saved = True
-        if 'Reached target graphical.target' in serial or 'Reached target Graphical Interface' in serial:
+            qmp('cont')
             break
-        time.sleep(.5)
+        time.sleep(.2)
     time.sleep(30)
     if not boot_saved:
         shot('01-boot-screen.png','First available boot/display scanout; dedicated JR splash not implemented')
@@ -112,6 +125,7 @@ try:
     key('spc')
     time.sleep(5)
     shot('06-graphical-installer.png','Actual image-file installer opened by its desktop control; no write initiated')
+    assert captures[-1]['sha256'] != captures[-2]['sha256'] != captures[-3]['sha256'], 'UI did not change as intended'
     qmp('system_powerdown')
     try: process.wait(timeout=40)
     except subprocess.TimeoutExpired:
@@ -120,6 +134,8 @@ finally:
     if process.poll() is None:
         process.terminate(); process.wait(timeout=10)
     display.disconnect()
+    api.shutdown()
+    reader.join(timeout=3)
     wire.close(); client.close(); log.close()
 
 after = sha(disk)
@@ -129,7 +145,7 @@ manifest = {'os_source':'d04a1671bb01f49cf464329c7fbaa5b8a213d628',
             'kernel':os.environ['JR_CAPTURE_KERNEL'], 'qemu_command':command,
             'captures':captures,'backing_disk_unchanged':before==after,
             'rootfs_sha256':sha(Path('/out/jr-os-lite-arm64.tar.gz')),
-            'pixel_processing':'Persistent VNC/RFB native PNG capture; no resizing, cropping, overlays or mockups',
+            'pixel_processing':'Persistent VNC display/input plus QMP raw scanout to lossless PNG; no resizing, cropping, overlays or mockups',
             'test_fixture':'Same locked jr-test autologin used by existing QEMU tests; disposable image, production archive/source unchanged',
             'android_started':False,'physical_hardware_accessed':False}
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

@@ -25,4 +25,4 @@ EOF
 truncate -s 1536M screenshot-root.ext4
 mkfs.ext4 -q -F -d screenshot-root screenshot-root.ext4
 export JR_CAPTURE_KERNEL="$kernel" JR_CAPTURE_INITRD="/boot/initrd.img-$version"
-python3 -B /input/.capture/qmp-capture.py
+timeout 360 python3 -u -B /input/.capture/qmp-capture.py
