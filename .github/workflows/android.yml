@@ -34,8 +34,8 @@ jobs:
           df -h .
           free -m
           python3 -B scripts/guest_profile.py --probe-host | tee "$JR_ANDROID_OUT/host-probe.json"
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'system-images;android-36;default;x86_64' platform-tools emulator
-          printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n jr_aosp_36 -k 'system-images;android-36;default;x86_64'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'system-images;android-35;default;x86_64' platform-tools emulator
+          printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n jr_aosp_35 -k 'system-images;android-35;default;x86_64'
           gcc -static -O2 -Wall -Wextra -Werror android/kernel-probe.c -o "$JR_ANDROID_OUT/kernel-probe"
           python3 -B android/image-inventory.py
           docker build -t jr-android-test -f android/Dockerfile .
@@ -46,6 +46,7 @@ jobs:
             devices=(--device=/dev/kvm --group-add "$(stat -c '%g' /dev/kvm)")
           fi
           docker run --rm --read-only --network=none --cap-drop=ALL \
+            --sysctl net.ipv6.conf.all.disable_ipv6=0 --sysctl net.ipv6.conf.lo.disable_ipv6=0 \
             --security-opt no-new-privileges:true --pids-limit=512 --memory=5g --cpus=3 \
             --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777 --shm-size=256m \
             --user "$(id -u):$(id -g)" "${devices[@]}" \

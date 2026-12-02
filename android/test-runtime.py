@@ -19,7 +19,7 @@ sdk = Path(os.environ['ANDROID_HOME'])
 runtime = out/'runtime'
 profile_path = out/'profile.json'
 profile_data = {'backend':'sdk-emulator-development','sdk_root':str(sdk),
-                'avd':'jr_aosp_36','adb_serial':'127.0.0.1:5555','adb_server_port':5038,
+                'avd':'jr_aosp_35','adb_serial':'127.0.0.1:5555','adb_server_port':5038,
                 'headless':True,'accel':os.environ.get('JR_ANDROID_ACCEL','auto'),
                 'memory_mib':2048,'cpus':2,
                 'apps':[{'label':'Android Settings','component':'com.android.settings/.Settings'}]}
@@ -124,6 +124,9 @@ try:
         assert any('com.android.settings' in line for line in activities.splitlines()
                    if 'ResumedActivity' in line or 'mResumedActivity' in line), activities[-2000:]
         assert adb('shell','getprop','sys.boot_completed').strip()=='1'
+        guest_memory = int(next(line.split()[1] for line in adb('shell','cat','/proc/meminfo').splitlines()
+                                if line.startswith('MemTotal:')))
+        assert guest_memory <= profile_data['memory_mib']*1024, 'Emulator exceeded requested guest RAM'
         assert adb('shell','getenforce').strip()=='Enforcing'
         assert not adb('shell','pm','list','packages','com.google.android.gms').strip()
         assert adb('shell','pm','path','com.android.settings').strip().startswith('package:')
@@ -138,7 +141,7 @@ try:
                  'boot_completed':True,'settings_resumed':True,'selinux':'Enforcing',
                  'abi':adb('shell','getprop','ro.product.cpu.abi').strip(),
                  'fingerprint':adb('shell','getprop','ro.build.fingerprint').strip(),
-                 'guest_kernel':adb('shell','uname','-a').strip(),'kernel_probe':probe,
+                 'guest_kernel':adb('shell','uname','-a').strip(),'guest_mem_total_kib':guest_memory,'kernel_probe':probe,
                  'running':window()}
         ui.stop_button.invoke()
         wait(lambda:not ui.busy,20)

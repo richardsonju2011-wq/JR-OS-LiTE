@@ -35,7 +35,7 @@ def command(emulator, avd, memory, cpus, headless, accel):
     if accel not in ('auto', 'off'):
         raise ValueError('Only auto or software acceleration is supported')
     args = [str(emulator), '-avd', avd, '-memory', str(memory), '-cores', str(cpus),
-            '-ports', '5554,5555', '-no-snapshot', '-no-audio', '-no-boot-anim',
+            '-ports', '5554,5555', '-no-snapshot', '-no-audio', '-no-boot-anim', '-no-metrics',
             '-gpu', 'swiftshader', '-accel', accel]
     if headless:
         args.append('-no-window')
@@ -110,7 +110,7 @@ def serve(directory, sdk, avd, memory=2048, cpus=2, headless=False, accel='auto'
             with socket.socket(socket.AF_UNIX) as listener, (directory/'emulator.log').open('wb') as log:
                 listener.bind(str(endpoint)); os.chmod(endpoint, 0o600)
                 listener.listen(4); listener.settimeout(0.2)
-                server = subprocess.Popen([str(adb), '-L', 'tcp:127.0.0.1:5038', 'nodaemon', 'server'],
+                server = subprocess.Popen([str(adb), '-L', 'tcp:5038', 'nodaemon', 'server'],
                                           env=env, stdin=subprocess.DEVNULL, stdout=log,
                                           stderr=log, start_new_session=True)
                 time.sleep(0.5)
