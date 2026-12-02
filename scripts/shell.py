@@ -101,6 +101,7 @@ class Shell:
         import desktop
         window=tk.Toplevel(self.root)
         ui=desktop.Desktop(window,self.profile,self.runtime_dir); ui.show(page)
+        return ui
 
     def launcher(self):
         window=self.panel('Applications')

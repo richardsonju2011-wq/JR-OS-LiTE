@@ -174,7 +174,14 @@ def open_guest_app(runtime_dir, profile, component):
 def system_snapshot():
     free_gib = shutil.disk_usage(Path.cwd()).free / 1024**3
     times = os.times()
+    memory = ''
+    try:
+        fields = dict(line.split(':',1) for line in Path('/proc/meminfo').read_text().splitlines())
+        memory = f"RAM available / total   {int(fields['MemAvailable'].split()[0])//1024} / {int(fields['MemTotal'].split()[0])//1024} MiB\n"
+        memory += 'Load averages   '+Path('/proc/loadavg').read_text().split(' /')[0].strip()+'\n'
+    except (OSError,KeyError,ValueError): pass
     return (f"{platform.system()}  {platform.machine()}\n"
+            + memory +
             f"Logical processors   {os.cpu_count() or 'Unknown'}\n"
             f"Free workspace space   {free_gib:.1f} GiB\n"
             f"JR process CPU time   {times.user + times.system:.2f} s")
