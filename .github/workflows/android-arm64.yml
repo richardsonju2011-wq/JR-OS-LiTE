@@ -28,6 +28,14 @@ jobs:
             -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-arm64:/out" \
             jr-arm64-attempt \
             python3 -B /input/android/attempt-arm64.py /out/guest /out
+      - name: Exercise real ARM64 crosvm binary without disabling sandbox
+        run: |
+          docker build -t jr-crosvm-probe -f android/crosvm.Dockerfile .
+          docker run --rm --read-only --network=none --cap-drop=ALL \
+            --security-opt no-new-privileges:true --pids-limit=128 --memory=1g --cpus=2 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=64m \
+            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-arm64:/out" \
+            jr-crosvm-probe python3 -B /input/android/probe-crosvm.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -35,3 +43,4 @@ jobs:
           path: |
             ${{ runner.temp }}/jr-arm64/*.json
             ${{ runner.temp }}/jr-arm64/*.log
+            ${{ runner.temp }}/jr-arm64/*.txt

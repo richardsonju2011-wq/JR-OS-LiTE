@@ -37,7 +37,8 @@ for name in ('system.img', 'vendor.img', 'userdata.img'):
     args.extend(['-drive', f'file={path},format=raw,if=virtio,snapshot=on'])
 started = time.monotonic()
 with (out/'arm64-qemu.log').open('wb') as log:
-    process = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT)
+    process = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
+                               env=dict(os.environ, TMPDIR='/tmp'))
     timed_out = False
     try: code = process.wait(timeout=180)
     except subprocess.TimeoutExpired:
