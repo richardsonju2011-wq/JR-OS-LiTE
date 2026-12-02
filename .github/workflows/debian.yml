@@ -53,6 +53,13 @@ jobs:
           fi
       - name: Boot Debian and verify its graphical session under QEMU TCG
         run: |
+          mkdir "$RUNNER_TEMP/jr-boot-evidence"
           docker run --rm --platform linux/arm64 \
             -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-debian:/out:ro" \
+            -v "$RUNNER_TEMP/jr-boot-evidence:/evidence" \
             "$BASE" /bin/bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-arm64-boot-frames
+          path: ${{ runner.temp }}/jr-boot-evidence/*.png

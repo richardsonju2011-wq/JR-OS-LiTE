@@ -6,7 +6,11 @@ cd /out
 sha256sum -c SHA256SUMS
 apt-get update
 apt-get install -y --no-install-recommends qemu-system-arm linux-image-arm64 \
-    initramfs-tools e2fsprogs
+    initramfs-tools e2fsprogs plymouth plymouth-themes python3-pil
+install -d /usr/share/plymouth/themes/jr
+install -m 0644 /input/debian/plymouth/* /usr/share/plymouth/themes/jr/
+printf '\nvirtio_gpu\n' >> /etc/initramfs-tools/modules
+plymouth-set-default-theme -R jr
 work=$(mktemp -d)
 root=$work/root
 mkdir "$root"
@@ -30,12 +34,12 @@ systemctl --root="$root" enable qemu-desktop-check.service
 truncate -s 1536M "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
-timeout 300 qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 1536 \
+timeout 300 python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 1536 \
     -display none -serial stdio -monitor none -nic none -no-reboot \
-    -device virtio-gpu-pci \
+    -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
-    -append "root=/dev/vda rw console=ttyAMA0" | tee "$work/boot.log"
+    -append "root=/dev/vda rw console=ttyAMA0 splash" | tee "$work/boot.log"
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0
