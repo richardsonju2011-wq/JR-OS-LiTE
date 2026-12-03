@@ -3,8 +3,13 @@ import json
 import sys
 import gi
 gi.require_version('Atspi', '2.0')
-from gi.repository import Atspi
+from gi.repository import Atspi, Gio, GLib
 
+# Fail descriptively if the real upstream accessibility service is absent,
+# rather than letting libatspi abort the probe process repeatedly.
+bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',
+              None,GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
 Atspi.init()
 queue = [Atspi.get_desktop(0)]
 for unused in range(3000):
