@@ -10,10 +10,64 @@ import subprocess
 import time
 import tkinter as tk
 import re
+import struct
+import zlib
 from tkinter import colorchooser, filedialog, ttk
 from build_metadata import label
 
 BG, PANEL, FG, ACCENT = '#101923', '#1c2b38', '#e6f2f4', '#61ddca'
+WALLPAPER_FILE_LIMIT = 16 * 1024**2
+WALLPAPER_PIXEL_LIMIT = 16 * 1024**2
+
+
+def validate_wallpaper(path):
+    """Bound compressed and decoded PNG size before Tk allocates image memory."""
+    if not isinstance(path, (str, Path)):
+        raise TypeError('Wallpaper must be a file path')
+    with Path(path).open('rb') as stream:
+        info = os.fstat(stream.fileno())
+        if info.st_size > WALLPAPER_FILE_LIMIT:
+            raise ValueError('Wallpaper exceeds 16 MiB')
+        payload = stream.read(WALLPAPER_FILE_LIMIT+1)
+    if len(payload) > WALLPAPER_FILE_LIMIT:
+        raise ValueError('Wallpaper exceeds 16 MiB')
+    header = payload[:33]
+    if (len(header) != 33 or header[:8] != b'\x89PNG\r\n\x1a\n'
+            or header[8:16] != b'\x00\x00\x00\rIHDR'):
+        raise ValueError('Wallpaper must have a complete PNG IHDR header')
+    if zlib.crc32(header[12:29]) & 0xffffffff != struct.unpack('>I', header[29:33])[0]:
+        raise ValueError('Invalid PNG IHDR checksum')
+    width, height, depth, color, compression, filtering, interlace = struct.unpack('>IIBBBBB', header[16:29])
+    depths = {0:(1,2,4,8,16),2:(8,16),3:(1,2,4,8),4:(8,16),6:(8,16)}
+    if (not width or not height or width*height > WALLPAPER_PIXEL_LIMIT
+            or width > 0x7fffffff or height > 0x7fffffff):
+        raise ValueError('Wallpaper dimensions exceed the 16 megapixel budget or are zero')
+    if depth not in depths.get(color, ()) or compression or filtering or interlace not in (0,1):
+        raise ValueError('Invalid PNG IHDR format')
+    return payload
+
+
+def load_appearance(shell):
+    try:
+        data = json.loads(shell.config.read_text())
+    except (TypeError, ValueError, OSError):
+        return
+    if not isinstance(data, dict):
+        return
+    color = data.get('color')
+    if isinstance(color, str):
+        try:
+            shell.root.winfo_rgb(color)
+        except (TypeError, ValueError, OSError, tk.TclError):
+            pass
+        else:
+            shell.color = color
+    wallpaper = data.get('wallpaper')
+    if isinstance(wallpaper, str) and wallpaper:
+        try:
+            shell.load_wallpaper(wallpaper)
+        except (TypeError, ValueError, OSError, tk.TclError):
+            pass
 
 
 def window_entries():
@@ -60,13 +114,7 @@ class Shell:
         self.config = Path.home()/'.config/jr-os-lite/appearance.json'
         self.wallpaper = None
         self.color = BG
-        try:
-            data = json.loads(self.config.read_text())
-            if isinstance(data, dict):
-                self.color = data.get('color', BG)
-                root.winfo_rgb(self.color)
-                if data.get('wallpaper'): self.load_wallpaper(data['wallpaper'])
-        except (OSError, ValueError, tk.TclError): self.color = BG
+        load_appearance(self)
         root.title('JR OS Lite Desktop')
         root.geometry(f'{root.winfo_screenwidth()}x{root.winfo_screenheight()}+0+0')
         try: root.attributes('-type', 'desktop')
@@ -204,8 +252,11 @@ class Shell:
 
     def load_wallpaper(self,path):
         # Tk decodes PNG without a GPU or a resident wallpaper daemon.
-        if Path(path).stat().st_size > 16*1024**2: raise ValueError('Wallpaper exceeds 16 MiB')
-        self.wallpaper=tk.PhotoImage(file=path)
+        # Decode exactly the bounded, validated bytes; a path replacement cannot
+        # substitute an oversized header between validation and Tk decoding.
+        payload=validate_wallpaper(path)
+        replacement=tk.PhotoImage(data=payload,format='png')
+        self.wallpaper=replacement
 
     def appearance(self):
         color=colorchooser.askcolor(self.color,parent=self.root)[1]
@@ -216,7 +267,7 @@ class Shell:
         path=filedialog.askopenfilename(parent=self.root,filetypes=[('PNG wallpaper','*.png')])
         if not path:return
         try: self.load_wallpaper(path); self.save(path); self.paint()
-        except (OSError,ValueError,tk.TclError) as error: self.notify(str(error)); self.notifications()
+        except (TypeError,OSError,ValueError,tk.TclError) as error: self.notify(str(error)); self.notifications()
 
     def save(self,path=None):
         self.config.parent.mkdir(parents=True,exist_ok=True)

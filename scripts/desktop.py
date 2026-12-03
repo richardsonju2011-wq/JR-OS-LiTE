@@ -326,7 +326,7 @@ class Desktop:
             self.message.set(f"Could not open desktop settings. {error}")
 
     def install(self):
-        if os.environ.get("JR_INSTALLER_VOLATILE_ROOT") == "":
+        if os.environ.get("JR_INSTALLER_OUTPUT_ROOT", os.environ.get("JR_INSTALLER_VOLATILE_ROOT")) == "":
             self.message.set("This session has no temporary installer output directory.")
             return
         if self.installer and self.installer.poll() is None:

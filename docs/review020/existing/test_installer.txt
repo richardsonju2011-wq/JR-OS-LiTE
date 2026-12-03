@@ -1,0 +1,166 @@
+test_bad_checksum_leaves_no_file (__main__.InstallerTests.test_bad_checksum_leaves_no_file) ... ERROR
+test_bad_gpt_leaves_no_file_even_with_matching_checksum (__main__.InstallerTests.test_bad_gpt_leaves_no_file_even_with_matching_checksum) ... ERROR
+test_cancel_during_copying_and_verification (__main__.InstallerTests.test_cancel_during_copying_and_verification) ... 
+  test_cancel_during_copying_and_verification (__main__.InstallerTests.test_cancel_during_copying_and_verification) (phase='Copying image') ... ERROR
+  test_cancel_during_copying_and_verification (__main__.InstallerTests.test_cancel_during_copying_and_verification) (phase='Checking GPT and SHA-256') ... ERROR
+test_destination_created_concurrently_is_untouched (__main__.InstallerTests.test_destination_created_concurrently_is_untouched) ... ERROR
+test_existing_destination_is_untouched (__main__.InstallerTests.test_existing_destination_is_untouched) ... ok
+test_folder_is_not_accepted_as_source (__main__.InstallerTests.test_folder_is_not_accepted_as_source) ... ok
+test_headless_installer_creates_exact_image_and_reports_digest (__main__.InstallerTests.test_headless_installer_creates_exact_image_and_reports_digest) ... FAIL
+test_io_failure_cleans_staging_and_allows_retry (__main__.InstallerTests.test_io_failure_cleans_staging_and_allows_retry) ... ERROR
+test_link_is_not_accepted_as_source_or_destination_parent (__main__.InstallerTests.test_link_is_not_accepted_as_source_or_destination_parent) ... skipped "creating symbolic links is unavailable: [WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\jumar\\\\Documents\\\\Codex\\\\2026-11-30\\\\jr-os-lite-autonomous-development-assignment\\\\.jr-tools\\\\review020-tmp\\\\tmp57wmr8kq\\\\source image.bin' -> 'C:\\\\Users\\\\jumar\\\\Documents\\\\Codex\\\\2026-11-30\\\\jr-os-lite-autonomous-development-assignment\\\\.jr-tools\\\\review020-tmp\\\\tmp57wmr8kq\\\\source link.bin'"
+test_measured_transfer_speed_eta_and_phase_reset (__main__.InstallerTests.test_measured_transfer_speed_eta_and_phase_reset) ... ok
+test_not_enough_free_space_stops_before_copy (__main__.InstallerTests.test_not_enough_free_space_stops_before_copy) ... ok
+test_session_installer_requires_designated_output_folder (__main__.InstallerTests.test_session_installer_requires_designated_output_folder) ... ERROR
+test_source_mutation_after_preflight_is_rejected (__main__.InstallerTests.test_source_mutation_after_preflight_is_rejected) ... ERROR
+test_windows_device_names_are_rejected_without_opening (__main__.InstallerTests.test_windows_device_names_are_rejected_without_opening) ... ok
+
+======================================================================
+ERROR: test_bad_checksum_leaves_no_file (__main__.InstallerTests.test_bad_checksum_leaves_no_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 122, in install_image
+    os.link(probe, linked)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp_ilqv651\\.jr-install-ggj4s477\\link-probe' -> 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp_ilqv651\\.jr-install-ggj4s477\\link-probe-linked'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 69, in test_bad_checksum_leaves_no_file
+    install_image(self.source, self.destination, "0" * 64)
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 124, in install_image
+    raise OSError("The destination cannot publish images with hard links. "
+OSError: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+======================================================================
+ERROR: test_bad_gpt_leaves_no_file_even_with_matching_checksum (__main__.InstallerTests.test_bad_gpt_leaves_no_file_even_with_matching_checksum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 122, in install_image
+    os.link(probe, linked)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmpclntllgn\\.jr-install-ekidnb6l\\link-probe' -> 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmpclntllgn\\.jr-install-ekidnb6l\\link-probe-linked'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 76, in test_bad_gpt_leaves_no_file_even_with_matching_checksum
+    install_image(self.source, self.destination, hashlib.sha256(self.data).hexdigest())
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 124, in install_image
+    raise OSError("The destination cannot publish images with hard links. "
+OSError: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+======================================================================
+ERROR: test_cancel_during_copying_and_verification (__main__.InstallerTests.test_cancel_during_copying_and_verification) (phase='Copying image')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 122, in install_image
+    os.link(probe, linked)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp9kwxchns\\.jr-install-nptsa_ur\\link-probe' -> 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp9kwxchns\\.jr-install-nptsa_ur\\link-probe-linked'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 117, in test_cancel_during_copying_and_verification
+    install_image(self.source, self.destination, self.checksum,
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 124, in install_image
+    raise OSError("The destination cannot publish images with hard links. "
+OSError: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+======================================================================
+ERROR: test_cancel_during_copying_and_verification (__main__.InstallerTests.test_cancel_during_copying_and_verification) (phase='Checking GPT and SHA-256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 122, in install_image
+    os.link(probe, linked)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp9kwxchns\\.jr-install-dn7hfuvo\\link-probe' -> 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp9kwxchns\\.jr-install-dn7hfuvo\\link-probe-linked'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 117, in test_cancel_during_copying_and_verification
+    install_image(self.source, self.destination, self.checksum,
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 124, in install_image
+    raise OSError("The destination cannot publish images with hard links. "
+OSError: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+======================================================================
+ERROR: test_destination_created_concurrently_is_untouched (__main__.InstallerTests.test_destination_created_concurrently_is_untouched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 122, in install_image
+    os.link(probe, linked)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp9xv3wjme\\.jr-install-ox37gic9\\link-probe' -> 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp9xv3wjme\\.jr-install-ox37gic9\\link-probe-linked'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 101, in test_destination_created_concurrently_is_untouched
+    install_image(self.source, self.destination, self.checksum,
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 124, in install_image
+    raise OSError("The destination cannot publish images with hard links. "
+OSError: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+======================================================================
+ERROR: test_io_failure_cleans_staging_and_allows_retry (__main__.InstallerTests.test_io_failure_cleans_staging_and_allows_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 122, in install_image
+    os.link(probe, linked)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmponmvck_5\\.jr-install-qe1aeons\\link-probe' -> 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmponmvck_5\\.jr-install-qe1aeons\\link-probe-linked'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 34, in test_io_failure_cleans_staging_and_allows_retry
+    install_image(self.source, self.destination, self.checksum)
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 124, in install_image
+    raise OSError("The destination cannot publish images with hard links. "
+OSError: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+======================================================================
+ERROR: test_session_installer_requires_designated_output_folder (__main__.InstallerTests.test_session_installer_requires_designated_output_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 122, in install_image
+    os.link(probe, linked)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmpob1tnrv9\\tmpfs-fixture\\.jr-install-8roih8kp\\link-probe' -> 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmpob1tnrv9\\tmpfs-fixture\\.jr-install-8roih8kp\\link-probe-linked'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 92, in test_session_installer_requires_designated_output_folder
+    install_image(self.source, target, self.checksum, output_root=output)
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 124, in install_image
+    raise OSError("The destination cannot publish images with hard links. "
+OSError: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+======================================================================
+ERROR: test_source_mutation_after_preflight_is_rejected (__main__.InstallerTests.test_source_mutation_after_preflight_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 122, in install_image
+    os.link(probe, linked)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp6xt9kh0k\\.jr-install-9zvo6l9m\\link-probe' -> 'C:\\Users\\jumar\\Documents\\Codex\\2026-11-30\\jr-os-lite-autonomous-development-assignment\\.jr-tools\\review020-tmp\\tmp6xt9kh0k\\.jr-install-9zvo6l9m\\link-probe-linked'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 143, in test_source_mutation_after_preflight_is_rejected
+    install_image(self.source, self.destination, self.checksum, progress=extend_source)
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\installer.py", line 124, in install_image
+    raise OSError("The destination cannot publish images with hard links. "
+OSError: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+======================================================================
+FAIL: test_headless_installer_creates_exact_image_and_reports_digest (__main__.InstallerTests.test_headless_installer_creates_exact_image_and_reports_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jumar\Documents\Codex\2026-11-30\jr-os-lite-autonomous-development-assignment\scripts\test_installer.py", line 58, in test_headless_installer_creates_exact_image_and_reports_digest
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : installer.py: The destination cannot publish images with hard links. Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; FAT and exFAT are unsupported.
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.764s
+
+FAILED (failures=1, errors=8, skipped=1)

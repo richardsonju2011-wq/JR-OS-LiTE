@@ -115,6 +115,18 @@ def install_image(source: Path, destination: Path, expected_sha256: str, *,
 
     update("Copying image", 0, size)
     with tempfile.TemporaryDirectory(prefix=".jr-install-", dir=destination.parent) as staging:
+        probe = Path(staging) / "link-probe"
+        linked = Path(staging) / "link-probe-linked"
+        try:
+            probe.write_bytes(b"JR publication preflight\n")
+            os.link(probe, linked)
+        except OSError as exc:
+            raise OSError("The destination cannot publish images with hard links. "
+                          "Check folder permissions or choose a filesystem with hard-link support, such as ext4 or NTFS; "
+                          "FAT and exFAT are unsupported.") from exc
+        finally:
+            linked.unlink(missing_ok=True)
+            probe.unlink(missing_ok=True)
         staged = Path(staging) / "image"
         with open(source, "rb", opener=open_image_read_only) as input_stream:
             opened = os.fstat(input_stream.fileno())
@@ -159,7 +171,7 @@ def install_image(source: Path, destination: Path, expected_sha256: str, *,
     return report
 
 
-def launch_installer(source="", destination="", sha256="", *, output_root=None):
+def launch_installer(source="", destination="", sha256="", *, output_root=None, volatile=False):
     import tkinter as tk
     from tkinter import filedialog, ttk
 
@@ -304,7 +316,7 @@ def launch_installer(source="", destination="", sha256="", *, output_root=None):
 
             try:
                 outcome = install_image(*selected, progress=report, cancelled=stop.is_set,
-                                        output_root=output_root)
+                                        output_root=output_root, volatile=volatile)
             except (OSError, ValueError, InstallCancelled) as exc:
                 messages.put(("error", str(exc)))
             else:
@@ -352,16 +364,17 @@ def main():
     if output == "":
         parser.exit(1, "No temporary output directory is available in this session.\n")
     output_root = Path(output) if output else None
+    volatile = ("JR_INSTALLER_VOLATILE_ROOT" in os.environ
+                and "JR_INSTALLER_OUTPUT_ROOT" not in os.environ)
     if not args.headless:
         launch_installer(str(args.source or ""), str(args.destination or ""), args.sha256 or "",
-                         output_root=output_root)
+                         output_root=output_root, volatile=volatile)
         return
     if args.source is None or args.destination is None or args.sha256 is None:
         parser.error("--headless requires --source, --destination and --sha256")
     try:
         report = install_image(args.source, args.destination, args.sha256, output_root=output_root,
-                               volatile="JR_INSTALLER_VOLATILE_ROOT" in os.environ
-                               and "JR_INSTALLER_OUTPUT_ROOT" not in os.environ)
+                               volatile=volatile)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{parser.prog}: {exc}\n")
     except KeyboardInterrupt:
