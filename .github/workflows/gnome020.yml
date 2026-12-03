@@ -11,6 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        mode: [lite, gnome]
         include:
           - runner: ubuntu-24.04-arm
             arch: arm64
@@ -29,9 +30,9 @@ jobs:
       - run: |
           mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" bash /input/debian/build-rootfs.sh
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=gnome "$BASE" bash /input/debian/test-qemu.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=${{ matrix.mode }} "$BASE" bash /input/debian/test-qemu.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: actual-gnome-${{ matrix.arch }}-frames
+          name: actual-${{ matrix.mode }}-${{ matrix.arch }}-frames
           path: ${{ runner.temp }}/frames/*.png

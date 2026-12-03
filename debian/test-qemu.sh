@@ -40,6 +40,7 @@ if [ "${JR_TEST_MODE:-lite}" = gnome ]; then
     sed -i 's/autologin-session=jr-lite/autologin-session=jr-gnome/' "$root/etc/lightdm/lightdm.conf.d/90-jr-ci.conf"
 fi
 install -m 0755 /input/debian/qemu-desktop-check "$root/usr/bin/"
+install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
 truncate -s 6G "$work/root.ext4"

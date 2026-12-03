@@ -24,7 +24,7 @@ try:
             if 'error' in result: raise RuntimeError(result)
             if 'return' in result:return
     command('qmp_capabilities')
-    for index in range(100):
+    for index in range(200):
         if process.poll() is not None:break
         frame=output/f'boot-{index:03}.ppm'
         try:

@@ -11,6 +11,7 @@ while [ "$i" -lt 90 ]; do
         if pgrep -u "$uid" -x gnome-shell >/dev/null && ! pgrep -u "$uid" -x openbox >/dev/null; then
             sleep 20
             if pgrep -u "$uid" -x gnome-shell >/dev/null; then
+                python3 -B /usr/bin/measure-session.py > "$serial"
                 printf '\nJR_GNOME_SESSION_READY\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
                 systemctl poweroff
                 exit
@@ -28,6 +29,7 @@ while [ "$i" -lt 90 ]; do
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
                 /proc/meminfo > "$serial"
             printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
+            python3 -B /usr/bin/measure-session.py > "$serial"
             systemctl poweroff
             exit
         fi
