@@ -2,6 +2,7 @@
 import argparse
 import configparser
 import os
+import json
 from pathlib import Path
 import subprocess
 import tkinter as tk
@@ -10,8 +11,14 @@ SESSIONS = {'lite':'jr-lite', 'gnome':'jr-gnome'}
 
 
 def selected(home=None):
+    home=home or Path.home()
+    try:
+        mode=json.loads((home/'.config/jr-os-lite/desktop-mode.json').read_text())['mode']
+        if mode in SESSIONS:return mode
+    except (OSError,ValueError,KeyError,TypeError):pass
     parser=configparser.ConfigParser()
-    parser.read((home or Path.home())/'.dmrc')
+    try:parser.read(home/'.dmrc')
+    except configparser.Error:return None
     value=parser.get('Desktop','Session',fallback='')
     return next((mode for mode,session in SESSIONS.items() if session==value),None)
 
@@ -30,6 +37,14 @@ def remember(mode,home=None):
     try:
         with os.fdopen(descriptor,'w') as stream: parser.write(stream)
         os.replace(name,path)
+    finally:
+        if os.path.exists(name): os.unlink(name)
+    settings=home/'.config/jr-os-lite'
+    settings.mkdir(parents=True,exist_ok=True)
+    descriptor,name=tempfile.mkstemp(prefix='.desktop-mode-',dir=settings)
+    try:
+        with os.fdopen(descriptor,'w') as stream: json.dump({'mode':mode},stream)
+        os.replace(name,settings/'desktop-mode.json')
     finally:
         if os.path.exists(name): os.unlink(name)
 

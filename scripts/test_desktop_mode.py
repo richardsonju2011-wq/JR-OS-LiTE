@@ -20,4 +20,6 @@ class ModeTests(unittest.TestCase):
             remember('lite',home)
             config=configparser.ConfigParser();config.read(home/'.dmrc')
             self.assertEqual(config['Desktop']['Language'],'en_US.UTF-8')
+            (home/'.dmrc').write_text('[Desktop]\nSession=jr-os-lite\n')
+            self.assertEqual(selected(home),'lite','Display-manager rewrite lost preference')
 if __name__=='__main__':unittest.main(verbosity=2)
