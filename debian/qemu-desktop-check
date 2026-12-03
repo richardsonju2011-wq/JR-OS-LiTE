@@ -38,5 +38,9 @@ while [ "$i" -lt 90 ]; do
     sleep 2
 done
 journalctl -b -u lightdm -u "user@$uid" --no-pager > "$serial"
+if [ -f /home/jr-test/.xsession-errors ]; then
+    printf '\nJR_XSESSION_ERRORS\n' > "$serial"
+    tail -c 64000 /home/jr-test/.xsession-errors > "$serial"
+fi
 systemctl poweroff
 exit 1
