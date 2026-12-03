@@ -203,6 +203,7 @@ class Shell:
     def settings(self):
         window=self.panel('Settings & quick controls')
         for title,action in [('Appearance: desktop color',self.appearance),('Choose PNG wallpaper',self.choose_wallpaper),
+                             ('Desktop mode for next login',lambda:self.spawn(['/usr/bin/python3','-s','-E','-B',str(Path(__file__).parent/'desktop_mode.py')])),
                              ('Display layout (ARandR)',lambda:self.spawn(['arandr'])),
                              ('Audio controls (PulseAudio required)',lambda:self.spawn(['pavucontrol'])),
                              ('Network connections (NetworkManager required)',lambda:self.spawn(['nm-connection-editor'])),

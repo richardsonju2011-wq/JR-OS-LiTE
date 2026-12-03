@@ -27,16 +27,20 @@ fi
 
 install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions \
     /etc/lightdm/lightdm.conf.d
-for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell desktop_mode; do
     install -m 0644 "/input/scripts/$component.py" /usr/share/jr-os-lite/
 done
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
+install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-lite-session
+install -m 0755 /input/debian/jr-mode-session /input/debian/jr-gnome-session /usr/bin/
+install -m 0644 /input/debian/jr-lite.desktop /usr/share/xsessions/
 install -m 0644 /input/debian/jr-desktop.service /usr/lib/systemd/user/
 install -m 0644 /input/debian/jr-os-lite.desktop /usr/share/xsessions/
 install -m 0644 /input/debian/lightdm-jr.conf /etc/lightdm/lightdm.conf.d/50-jr.conf
 systemctl --root=/ enable lightdm.service
 install -d /usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
+install -m 0644 /input/debian/jr-settings.desktop /usr/share/applications/
 install -d /usr/share/plymouth/themes/jr
 install -m 0644 /input/debian/plymouth/* /usr/share/plymouth/themes/jr/
 plymouth-set-default-theme jr

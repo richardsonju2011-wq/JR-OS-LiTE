@@ -1,0 +1,36 @@
+name: Build 020 real compositor switching
+on:
+  push:
+    branches: [build-020]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          - runner: ubuntu-24.04-arm
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg BASE=${{ matrix.base }} -f android/desktop020.Dockerfile -t jr-dual .
+      - run: |
+          mkdir "$RUNNER_TEMP/dual"
+          chmod 777 "$RUNNER_TEMP/dual"
+          docker run --rm --network=none --cap-drop=ALL --security-opt no-new-privileges --memory=3g --cpus=2 \
+            --user tester --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777 \
+            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/dual:/out" -e HOME=/home/tester \
+            jr-dual sh -c 'python3 -B /input/scripts/test_desktop_mode.py && dbus-run-session -- xvfb-run -a -s "-screen 0 1366x768x24" python3 -B /input/scripts/test_dual_compositors.py'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dual-${{ matrix.runner }}
+          path: ${{ runner.temp }}/dual/*

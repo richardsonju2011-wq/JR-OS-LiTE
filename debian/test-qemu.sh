@@ -31,7 +31,7 @@ EOF
 install -m 0755 /input/debian/qemu-desktop-check "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
-truncate -s 1536M "$work/root.ext4"
+truncate -s 6G "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
 timeout 300 python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 1536 \

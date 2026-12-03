@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+# The Lite shell and its notification owner must not remain in GNOME.
+systemctl --user stop jr-desktop.service
+export XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_DESKTOP=gnome
+export GNOME_SHELL_SESSION_MODE=user
+# Apply defaults once, leaving subsequent user customization intact.
+if [ ! -e "$HOME/.config/jr-os-lite/gnome-configured" ]; then
+    gsettings set org.gnome.desktop.interface gtk-theme Yaru-dark
+    gsettings set org.gnome.desktop.interface icon-theme Yaru
+    gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+    gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
+    gsettings set org.gnome.shell enabled-extensions "['user-theme@gnome-shell-extensions.gcampax.github.com', 'dash-to-dock@micxgx.gmail.com']"
+    gsettings set org.gnome.shell.extensions.user-theme name Yaru-dark
+    gsettings set org.gnome.shell.extensions.dash-to-dock dock-position LEFT
+    gsettings set org.gnome.shell.extensions.dash-to-dock extend-height true
+    mkdir -p "$HOME/.config/jr-os-lite"
+    touch "$HOME/.config/jr-os-lite/gnome-configured"
+fi
+exec gnome-session --session=gnome
