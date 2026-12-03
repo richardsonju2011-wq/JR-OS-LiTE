@@ -66,3 +66,39 @@ unqualified; Debian GNOME 48 and Ubuntu GNOME 46 differ.
 
 Relevant source: scripts/desktop_mode.py, debian/jr-gnome-session,
 debian/jr-mode-session and the shared rootfs package list. Free public CI only.
+
+## Engineering follow-up, 3 December
+
+The native Lite suite passed at d3f575f, run 47095737180, on both architectures
+at 1366x768 and 1920x1080. It exercises actual notification delivery, app search,
+wallpaper, JR settings, Android controls without starting a guest, installer
+window, terminal/file manager and task-list enumeration of a real window with
+WM_CLIENT_MACHINE removed. Raw images and reports are in
+hardware/build020-evidence/lite; provenance is in lite-verification.json.
+Shell plus Openbox RSS was 63904–66304 KiB; Python shell CPU was 0.60–0.76% over
+about 6.6 seconds. These short container samples exclude the X server, external
+apps and system memory. The installed installer engine remains byte-identical
+to Build 019, Git blob 3ec778737aa5645ce9d58ab7e32f63d4fef3084e.
+
+The e52ef59 GDM tests passed GNOME readiness on both architectures and Lite on
+ARM64. The x86 Lite capture showed its interface but the run timed out with
+repeated wmctrl list-query crashes; it did not qualify. The new task list uses
+xprop and retains existing window activation controls. Rootless Xorg appears
+under the GDM test-user UID (about 105 MiB in one observed sample); all-user RSS
+therefore includes an X server that the earlier LightDM samples excluded.
+
+Actual complete login cycles remain pending at c7f9d39/run 47095895863. First
+blind input preceded greeter readiness; a later accessibility probe failed to
+connect to its assumed bus. The revised probe reads the actual compositor's
+display, authorization and private session bus. No mock bus, authentication
+bypass or relaxed security policy is used. Superseded failed probes were
+cancelled after collecting diagnostic evidence. A GUI boot alone cannot qualify
+logout/login reliability or authenticated locking.
+
+The ccc8cd5 ARM64 repeat rootfs build was byte-identical (47093417456):
+59d6349ee15d6fa7c2d6f5a7640e665a2e4622196b98c028016da3828eea0460.
+Later source/package changes require their own repeat results. New accounts
+must reach JR's selector without relying on obsolete GDM DefaultSession keys;
+upstream package session entries are preserved using dpkg-divert. GDM's remote
+login is disabled in the image. Normal production login is authenticated;
+the random password/autologin fixture is never included in the rootfs archive.
