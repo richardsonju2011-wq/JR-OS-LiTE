@@ -24,6 +24,7 @@ class ModeTests(unittest.TestCase):
             remember('lite',home)
             config=configparser.ConfigParser();config.read(home/'.dmrc')
             self.assertEqual(config['Desktop']['Language'],'en_US.UTF-8')
+            self.assertEqual(config['Desktop']['Session'],'jr-os-lite','Next login must pass through the JR selector')
             (home/'.dmrc').write_text('[Desktop]\nSession=jr-os-lite\n')
             self.assertEqual(selected(home),'lite','Display-manager rewrite lost preference')
 @unittest.skipUnless(os.environ.get('JR_TEST_GUI')=='1','native GUI qualification is opt-in')

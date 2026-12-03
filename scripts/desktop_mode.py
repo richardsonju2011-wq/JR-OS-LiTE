@@ -32,7 +32,9 @@ def remember(mode,home=None):
     parser=configparser.ConfigParser()
     parser.read(path)
     if not parser.has_section('Desktop'): parser.add_section('Desktop')
-    parser.set('Desktop','Session',SESSIONS[mode])
+    # The display manager always starts JR's chooser. The mode itself belongs
+    # in our independent preference file, not a disposable CI session ID.
+    parser.set('Desktop','Session','jr-os-lite')
     import tempfile
     descriptor,name=tempfile.mkstemp(prefix='.jr-mode-',dir=home)
     try:
@@ -97,7 +99,7 @@ def main():
         if mode:
             # Choosing never kills a session or discards applications. Logout is
             # an explicit standard desktop action after saving work.
-            print('Saved next login session:',SESSIONS[mode])
+            print('Saved next desktop mode:',mode)
             from tkinter import messagebox
             prompt=tk.Tk(); prompt.withdraw()
             if messagebox.askyesno('Switch desktop','Saved. Save your work before proceeding. Log out now?',parent=prompt):
