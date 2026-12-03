@@ -9,11 +9,16 @@ if [ ! -e "$HOME/.config/jr-os-lite/gnome-configured" ]; then
     gsettings set org.gnome.desktop.interface gtk-theme Yaru-dark
     gsettings set org.gnome.desktop.interface icon-theme Yaru
     gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+    gsettings set org.gnome.desktop.background picture-uri file:///usr/share/backgrounds/jr/jr-wallpaper.svg
+    gsettings set org.gnome.desktop.background picture-uri-dark file:///usr/share/backgrounds/jr/jr-wallpaper.svg
     gsettings set org.gnome.desktop.wm.preferences button-layout ':minimize,maximize,close'
     gsettings set org.gnome.shell enabled-extensions "['user-theme@gnome-shell-extensions.gcampax.github.com', 'dash-to-dock@micxgx.gmail.com']"
     gsettings set org.gnome.shell.extensions.user-theme name Yaru-dark
     gsettings set org.gnome.shell.extensions.dash-to-dock dock-position LEFT
     gsettings set org.gnome.shell.extensions.dash-to-dock extend-height true
+    gsettings set org.gnome.shell.extensions.dash-to-dock dock-fixed true
+    gsettings set org.gnome.shell.extensions.dash-to-dock disable-overview-on-startup true
+    gsettings set org.gnome.shell.extensions.dash-to-dock dash-max-icon-size 48
     mkdir -p "$HOME/.config/jr-os-lite"
     touch "$HOME/.config/jr-os-lite/gnome-configured"
 fi

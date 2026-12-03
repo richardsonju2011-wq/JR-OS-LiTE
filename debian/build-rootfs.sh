@@ -35,16 +35,28 @@ install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-lite-session
 install -m 0755 /input/debian/jr-mode-session /input/debian/jr-gnome-session /usr/bin/
 install -m 0644 /input/debian/jr-desktop.service /usr/lib/systemd/user/
+# Preserve package-managed upstream entries outside the display manager's search
+# paths. JR's selector must also be the fallback for a genuinely new account;
+# modern GDM does not implement the obsolete daemon/DefaultSession setting.
+for directory in xsessions wayland-sessions; do
+    install -d "/usr/share/jr-os-lite/upstream-sessions/$directory"
+    for entry in /usr/share/"$directory"/*.desktop; do
+        [ -f "$entry" ] || continue
+        dpkg-divert --local --rename --divert "/usr/share/jr-os-lite/upstream-sessions/$directory/$(basename "$entry")" --add "$entry"
+    done
+done
 install -m 0644 /input/debian/jr-os-lite.desktop /usr/share/xsessions/
 # GDM is required for GNOME's authenticated lock screen. Production never
 # enables autologin; the QEMU harness configures that only in its disposable copy.
 printf '/usr/sbin/gdm3\n' > /etc/X11/default-display-manager
 ln -sfn /usr/lib/systemd/system/gdm.service /etc/systemd/system/display-manager.service
-printf '[daemon]\nDefaultSession=jr-os-lite.desktop\n' > /etc/gdm3/daemon.conf
+printf '[daemon]\nRemoteLoginEnable=false\n' > /etc/gdm3/daemon.conf
 install -d /usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-settings.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-welcome.desktop /usr/share/applications/
+install -d /usr/share/backgrounds/jr
+install -m 0644 /input/debian/jr-wallpaper.svg /usr/share/backgrounds/jr/
 install -d /usr/share/plymouth/themes/jr
 install -m 0644 /input/debian/plymouth/* /usr/share/plymouth/themes/jr/
 plymouth-set-default-theme jr

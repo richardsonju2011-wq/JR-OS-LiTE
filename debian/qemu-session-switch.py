@@ -1,5 +1,6 @@
 """Disposable VM only: normal GDM password login and real JR mode transitions."""
 import os
+import json
 from pathlib import Path
 import subprocess
 import time
@@ -42,6 +43,7 @@ sentinel.write_text('Shared user data across actual GDM sessions\n')
 os.chown(sentinel.parent, uid, uid)
 os.chown(sentinel, uid, uid)
 for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
+    transition_started = time.monotonic()
     call('python3', '-c', "import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from desktop_mode import remember;remember('"+mode+"')")
     # Use the official selector on re-login. Only the isolated AccountsService
     # test account changes; authentication and PAM remain the real GDM stack.
@@ -52,9 +54,18 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
     call(*(['gnome-session-quit', '--logout', '--no-prompt'] if previous == 'gnome' else ['openbox', '--exit']))
     wait_for(lambda: not process('openbox') and not process('gnome-shell'), 'previous desktop exit')
     wait_for(lambda: call('xdotool', 'getdisplaygeometry', greeter=True).returncode == 0, 'real GDM greeter')
-    time.sleep(8)
-    call('xdotool', 'key', 'Return', greeter=True)
-    time.sleep(5)
+    call('gsettings', 'set', 'org.gnome.desktop.interface', 'toolkit-accessibility', 'true', greeter=True)
+    widgets = {}
+    def widget(kind):
+        result = call('python3', '-B', '/usr/bin/qemu-gdm-widget.py', kind, greeter=True, check=False)
+        if result.returncode:
+            return False
+        widgets[kind] = json.loads(result.stdout)
+        return True
+    wait_for(lambda: widget('user'), 'visible GDM username widget')
+    point = widgets['user']
+    call('xdotool', 'mousemove', str(point['x']), str(point['y']), 'click', '1', greeter=True)
+    wait_for(lambda: widget('password'), 'visible GDM password widget')
     password = Path('/root/jr-ci-password').read_text().strip()
     call('xdotool', 'type', '--clearmodifiers', '--file', '-', greeter=True, input=password)
     call('xdotool', 'key', 'Return', greeter=True)
@@ -67,6 +78,10 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
         return True
     wait_for(accept_remembered, 'official remembered-mode selector')
     wait_for(lambda: ready(mode), 'selected '+mode+' desktop')
+    started = json.loads(Path(f'/run/user/{uid}/jr-desktop-start.json').read_text())
+    print('JR_SWITCH_STARTUP_SECONDS', json.dumps({'mode': mode,
+          'session_launch_to_readiness': time.monotonic()-started['monotonic'],
+          'whole_transition_including_greeter_authentication': time.monotonic()-transition_started}), flush=True)
     assert Path('/proc/sys/kernel/random/boot_id').read_text() == boot, 'Unexpected reboot'
     assert sentinel.read_text() == 'Shared user data across actual GDM sessions\n'
     assert call('python3', '-c', "import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from desktop_mode import selected;print(selected())").stdout.strip() == mode

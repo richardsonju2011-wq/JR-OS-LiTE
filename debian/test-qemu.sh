@@ -42,7 +42,7 @@ cat > "$root/etc/gdm3/daemon.conf" <<EOF
 WaylandEnable=false
 AutomaticLoginEnable=true
 AutomaticLogin=jr-test
-DefaultSession=jr-${JR_TEST_MODE:-lite}.desktop
+RemoteLoginEnable=false
 EOF
 install -d "$root/var/lib/AccountsService/users"
 printf '[User]\nSession=jr-%s\nXSession=jr-%s\nSystemAccount=false\n' \
@@ -51,6 +51,7 @@ install -m 0755 /input/debian/qemu-desktop-check "$root/usr/bin/"
 install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-user-command.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-session-switch.py "$root/usr/bin/"
+install -m 0644 /input/debian/qemu-gdm-widget.py "$root/usr/bin/"
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
