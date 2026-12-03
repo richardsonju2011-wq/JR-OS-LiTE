@@ -1,19 +1,26 @@
-# JR OS Lite · Build 007
+# JR OS Lite · Build 020 development
 
-JR OS Lite targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 007 preserves the Debian rootfs and adds hardware inventory, kernel security review and evidence checks for physical boot readiness. Chromebook boot and firmware acceptance remain unverified.
+JR OS Lite is based on Debian 13 and targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 020 adds genuine GNOME with compatible Yaru themes alongside the optimized Openbox JR Lite desktop. A graphical login/first-use selector and JR Settings remember the user's choice; switching requires logout. Full dual-session qualification is active, not complete. Chromebook boot, firmware acceptance and physical internal-storage isolation remain unverified; physical boot binaries are withheld.
 
 | Area | Status |
 | --- | --- |
-| Native JR desktop | Standalone Python/Tk application with image installer, Android controls, and a system snapshot |
-| Graphical image installer | Creates a new regular disk image file after checking GPT and an expected SHA-256 |
-| Android | Explicit start, status, and stop for a crosvm monitor on Linux. App shortcuts support an existing loopback guest connection. Real guest boot remains unverified |
-| Debian 13 | ARM64 rootfs with systemd, LightDM, Openbox, and Debian-built dependencies |
-| External boot | A file-only pipeline builds a signed research FIT and checks its signature and disk layout. Kernel security, exact SKU, firmware policy and physical isolation need review |
+| JR Lite | Real Openbox/JR shell; native ARM64 and x86-64 UI, window-management and installer-window regression tests pass at both tested resolutions |
+| JR Desktop | Genuine Debian GNOME 48 with Yaru 24.04 themes and Dash to Dock; GDM integration, complete switching and lock tests are in progress. Exact Ubuntu 24.04/GNOME 46 parity is not claimed |
+| Graphical image installer | Streams and verifies new regular image files with capacity, GPT, SHA-256, cancellation and recovery checks. Physical targets remain unavailable |
+| Android | Real x86-64 development AOSP boot/app/security/stop tests passed in previous builds. ARM64 framework, crosvm/KVM and MT8189 Mali remain unqualified. Android stays off at startup |
+| Debian 13 | Shared files, applications and runtime profile; systemd and GDM, with only the chosen desktop launched |
+| External boot | Research FIT/GPT and custom-kernel virtual evidence are preserved. Current firmware policy, production security and physical isolation gates remain open |
 | Build 001 preview | Separate HTML preview of the Try and Install screens |
+
+See [Build 020 implementation and qualification](docs/build020-dual-desktop.md),
+[verified Lite captures and measurements](hardware/build020-evidence/lite-verification.json)
+and [project memory](PROJECT_MEMORY.md). A successful generic-kernel virtual
+desktop is not evidence of Chromebook compatibility.
 
 ## Run the desktop
 
 Use Python 3.10 or later with Tk and a graphical session. On the ThinkPad, run this from the repository.
+This opens the JR controls application; it does not boot JR OS or start GNOME on Windows.
 
 ```powershell
 py -3.12 -B scripts/desktop.py
