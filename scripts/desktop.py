@@ -289,6 +289,7 @@ class Desktop:
         ttk.Label(system, textvariable=self.details, style="JR.TLabel",
                   justify="left").pack(anchor="w", pady=(0, 14))
         ttk.Button(system, text="Refresh", command=self.refresh).pack(anchor="w")
+        ttk.Button(system, text="Desktop mode for next login", command=self.desktop_mode).pack(anchor="w")
         ttk.Label(root, textvariable=self.message, padding=(26, 14),
                   style="Muted.JR.TLabel", wraplength=560).pack(fill="x")
         self.show("Home")
@@ -317,6 +318,12 @@ class Desktop:
             button.state(["disabled"])
         self.buttons.append((button, enabled))
         return button
+
+    def desktop_mode(self):
+        try:
+            subprocess.Popen(script_command('desktop_mode.py'))
+        except OSError as error:
+            self.message.set(f"Could not open desktop settings. {error}")
 
     def install(self):
         if os.environ.get("JR_INSTALLER_VOLATILE_ROOT") == "":

@@ -44,6 +44,7 @@ printf '[daemon]\nDefaultSession=jr-os-lite.desktop\n' > /etc/gdm3/daemon.conf
 install -d /usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-settings.desktop /usr/share/applications/
+install -m 0644 /input/debian/jr-welcome.desktop /usr/share/applications/
 install -d /usr/share/plymouth/themes/jr
 install -m 0644 /input/debian/plymouth/* /usr/share/plymouth/themes/jr/
 plymouth-set-default-theme jr
