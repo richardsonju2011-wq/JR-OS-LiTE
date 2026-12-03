@@ -27,8 +27,8 @@ jobs:
           chmod 777 "$RUNNER_TEMP/dual"
           docker run --rm --network=none --cap-drop=ALL --security-opt no-new-privileges --memory=3g --cpus=2 \
             --user tester --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777 \
-            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/dual:/out" -e HOME=/home/tester \
-            jr-dual sh -c 'python3 -B /input/scripts/test_desktop_mode.py && dbus-run-session -- xvfb-run -a -s "-screen 0 1366x768x24" python3 -B /input/scripts/test_dual_compositors.py'
+            -v "$PWD:/input:ro" -v "$RUNNER_TEMP/dual:/out" -e HOME=/home/tester -e XDG_RUNTIME_DIR=/tmp/runtime -e LIBGL_ALWAYS_SOFTWARE=1 \
+            jr-dual sh -c 'mkdir -m 700 /tmp/runtime; python3 -B /input/scripts/test_desktop_mode.py && dbus-run-session -- xvfb-run -a -s "-screen 0 1366x768x24" python3 -B /input/scripts/test_dual_compositors.py'
       - if: always()
         uses: actions/upload-artifact@v4
         with:
