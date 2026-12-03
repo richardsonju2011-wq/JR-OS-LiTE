@@ -49,6 +49,7 @@ def choose(first=False):
     def select(mode):
         remember(mode); result.append(mode); root.destroy()
     previous=selected()
+    root.bind('<Return>',lambda event:select(previous or 'lite'))
     for mode,text in [('lite','JR Lite — optimized Openbox'),('gnome','JR Desktop — GNOME / Yaru')]:
         if mode==previous:text+=' (remembered)'
         tk.Button(root,text=text,command=lambda m=mode:select(m),bg='#1c2b38',fg='#61ddca',padx=20,pady=10).pack(pady=8)

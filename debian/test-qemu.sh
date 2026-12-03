@@ -21,11 +21,12 @@ mkdir -p "$root/usr/lib/modules"
 cp -a "/lib/modules/$version" "$root/usr/lib/modules/"
 # This temporary, isolated VM login is excluded from the distributable rootfs.
 chroot "$root" useradd -m jr-test
+install -m 0644 /input/debian/jr-lite.desktop "$root/usr/share/xsessions/"
 printf 'jr-test:*\n' | chroot "$root" chpasswd -e
 cat > "$root/etc/lightdm/lightdm.conf.d/90-jr-ci.conf" <<'EOF'
 [Seat:*]
 autologin-user=jr-test
-autologin-session=jr-os-lite
+autologin-session=jr-lite
 autologin-user-timeout=0
 EOF
 install -m 0755 /input/debian/qemu-desktop-check "$root/usr/bin/"

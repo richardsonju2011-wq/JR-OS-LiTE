@@ -33,7 +33,6 @@ done
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-lite-session
 install -m 0755 /input/debian/jr-mode-session /input/debian/jr-gnome-session /usr/bin/
-install -m 0644 /input/debian/jr-lite.desktop /usr/share/xsessions/
 install -m 0644 /input/debian/jr-desktop.service /usr/lib/systemd/user/
 install -m 0644 /input/debian/jr-os-lite.desktop /usr/share/xsessions/
 install -m 0644 /input/debian/lightdm-jr.conf /etc/lightdm/lightdm.conf.d/50-jr.conf
