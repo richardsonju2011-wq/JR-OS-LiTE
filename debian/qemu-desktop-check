@@ -5,6 +5,16 @@ uid=$(id -u jr-test)
 runtime=/run/user/$uid
 i=0
 while [ "$i" -lt 90 ]; do
+    if [ "$(cat /etc/jr-test-mode 2>/dev/null || echo lite)" = gnome ]; then
+        if pgrep -u "$uid" -x gnome-shell >/dev/null && ! pgrep -u "$uid" -x openbox >/dev/null; then
+            sleep 20
+            if pgrep -u "$uid" -x gnome-shell >/dev/null; then
+                printf '\nJR_GNOME_SESSION_READY\nJR_DEBIAN_DESKTOP_READY\n' > /dev/ttyAMA0
+                systemctl poweroff
+                exit
+            fi
+        fi
+    fi
     env XDG_RUNTIME_DIR="$runtime" runuser -u jr-test -- env \
         DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
         systemctl --user is-active --quiet jr-desktop.service && healthy=yes || healthy=no

@@ -1,0 +1,27 @@
+name: Boot actual Build 020 GNOME ARM64 session
+on:
+  push:
+    branches: [build-020]
+    paths: ['debian/**', '.github/workflows/gnome020.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gnome:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    env:
+      BASE: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=gnome "$BASE" bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-gnome-arm64-frames
+          path: ${{ runner.temp }}/frames/*.png
