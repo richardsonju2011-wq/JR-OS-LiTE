@@ -9,6 +9,7 @@ user_command() { python3 -B /usr/bin/qemu-user-command.py "$@"; }
 diagnostics() {
     status=$?
     if [ "$status" -ne 0 ]; then
+        printf 'JR_QEMU_CHECK_FAILED status=%s\n' "$status" > "$serial"
         ps -eo pid,ppid,user,stat,wchan:28,args > "$serial"
         journalctl -b -u gdm -u "user@$uid" --no-pager > "$serial"
         systemctl poweroff

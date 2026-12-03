@@ -55,6 +55,10 @@ install -m 0644 /input/debian/qemu-gdm-widget.py "$root/usr/bin/"
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
+# The test service owns the emulated serial output. A concurrent agetty can
+# vhangup/reset that same TTY and signal probes while they write their samples.
+# This fixture-only mask leaves the archived rootfs and its consoles unchanged.
+systemctl --root="$root" mask "serial-getty@$serial.service"
 truncate -s 6G "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
