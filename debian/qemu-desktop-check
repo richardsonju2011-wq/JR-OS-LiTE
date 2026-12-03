@@ -6,6 +6,15 @@ serial=/dev/ttyAMA0
 uid=$(id -u jr-test)
 runtime=/run/user/$uid
 user_command() { python3 -B /usr/bin/qemu-user-command.py "$@"; }
+diagnostics() {
+    status=$?
+    if [ "$status" -ne 0 ]; then
+        ps -eo pid,ppid,user,stat,wchan:28,args > "$serial"
+        journalctl -b -u gdm -u "user@$uid" --no-pager > "$serial"
+        systemctl poweroff
+    fi
+}
+trap diagnostics EXIT
 switch_test() {
     if [ -e /etc/jr-test-switch ]; then
         if ! python3 -B /usr/bin/qemu-session-switch.py > "$serial" 2>&1; then
@@ -26,7 +35,7 @@ while [ "$i" -lt 90 ]; do
             # appears. Leave a bounded settling period and retain its real logs.
             sleep 90
             if pgrep -u "$uid" -x gnome-shell >/dev/null; then
-                python3 -B /usr/bin/measure-session.py > "$serial"
+                timeout 45 python3 -B /usr/bin/measure-session.py > "$serial"
                 if [ -f /home/jr-test/.xsession-errors ]; then
                     tail -c 64000 /home/jr-test/.xsession-errors > "$serial"
                 fi
@@ -48,7 +57,7 @@ while [ "$i" -lt 90 ]; do
             python3 -c 'import json,time; from pathlib import Path; p=Path("/run/user/'"$uid"'/jr-desktop-start.json"); d=json.loads(p.read_text()); print("JR_SESSION_READY_TIME",d["mode"],time.monotonic()-d["monotonic"])' > "$serial"
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
                 /proc/meminfo > "$serial"
-            python3 -B /usr/bin/measure-session.py > "$serial"
+            timeout 45 python3 -B /usr/bin/measure-session.py > "$serial"
             switch_test
             printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
             systemctl poweroff

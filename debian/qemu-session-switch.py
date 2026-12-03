@@ -90,7 +90,7 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
         assert leftovers.returncode != 0, 'GNOME services remain in Lite: '+leftovers.stdout
     print('JR_ACTUAL_SESSION_SWITCH', previous, 'to', mode, 'same boot/home; remembered selector; exclusive WM', flush=True)
     time.sleep(15)
-    subprocess.run(['python3', '-B', '/usr/bin/measure-session.py'], check=True)
+    subprocess.run(['python3', '-B', '/usr/bin/measure-session.py'], check=True, timeout=45)
 if initial == 'gnome':
     call('gdbus', 'call', '--session', '--dest', 'org.gnome.ScreenSaver',
          '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock')

@@ -6,7 +6,7 @@ import subprocess
 import time
 import tkinter as tk
 from unittest.mock import patch
-from shell import Shell, applications
+from shell import Shell, applications, window_entries
 
 out=Path('/out')
 root=tk.Tk()
@@ -15,7 +15,7 @@ try:
     with patch('subprocess.Popen', wraps=subprocess.Popen) as spawn:
         shell=Shell(root)
         root.update()
-        assert all(call.args[0][0] in ('wmctrl','amixer') for call in spawn.call_args_list), 'Shell autostarted an application'
+        assert all(call.args[0][0] in ('xprop','amixer') for call in spawn.call_args_list), 'Shell autostarted an application'
     def settle(seconds=.8):
         until=time.monotonic()+seconds
         while time.monotonic()<until: root.update(); time.sleep(.03)
@@ -71,6 +71,13 @@ try:
     windows=subprocess.check_output(['wmctrl','-l'],text=True)
     assert 'JR terminal qualification' in windows
     assert 'home' in windows.lower(), windows
+    terminal = next(identity for identity,title in window_entries() if title=='JR terminal qualification')
+    # GDM/X11 clients need not publish WM_CLIENT_MACHINE. The taskbar must still
+    # enumerate such a real window, without relying on wmctrl's hostname parser.
+    subprocess.run(['xprop','-id',terminal,'-remove','WM_CLIENT_MACHINE'],check=True)
+    assert (terminal,'JR terminal qualification') in window_entries()
+    shell.tick(); settle(.3)
+    assert (terminal,'JR terminal qualification') in shell.windows
     capture('terminal')
     before=os.times(); start=time.monotonic(); rss=[]; wm_rss=[]
     for unused in range(31):

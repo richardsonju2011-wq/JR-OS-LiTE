@@ -1,5 +1,6 @@
 """JR's software-rendered X11 desktop. Openbox retains window ownership."""
 import configparser
+import ast
 import json
 import os
 from pathlib import Path
@@ -8,10 +9,33 @@ import shutil
 import subprocess
 import time
 import tkinter as tk
+import re
 from tkinter import colorchooser, filedialog, ttk
 from build_metadata import label
 
 BG, PANEL, FG, ACCENT = '#101923', '#1c2b38', '#e6f2f4', '#61ddca'
+
+
+def window_entries():
+    """Read EWMH titles without assuming every X client publishes a hostname."""
+    properties = subprocess.run(['xprop', '-root', '-notype', '_NET_CLIENT_LIST'],
+                                capture_output=True, text=True, timeout=1)
+    result = []
+    for identity in re.findall(r'0x[0-9a-fA-F]+', properties.stdout):
+        names = subprocess.run(['xprop', '-id', identity, '-notype', '_NET_WM_NAME', 'WM_NAME'],
+                               capture_output=True, text=True, timeout=1)
+        for line in names.stdout.splitlines():
+            if ' = ' not in line:
+                continue
+            try:
+                title = ast.literal_eval(line.split(' = ', 1)[1])
+            except (SyntaxError, ValueError):
+                continue
+            if isinstance(title, str):
+                if title not in ('JR OS Lite Desktop', 'JR Taskbar'):
+                    result.append((identity, title))
+                break
+    return result[:5]
 
 
 def applications(directories=None):
@@ -242,12 +266,9 @@ class Shell:
                 if match: volume='Volume '+match[1]
             except subprocess.SubprocessError: pass
         self.indicators.set(f'{network}  |  {battery}  |  {volume}  |  '+time.strftime('%H:%M'))
-        if shutil.which('wmctrl'):
+        if shutil.which('xprop'):
             try:
-                rows=subprocess.run(['wmctrl','-l'],capture_output=True,text=True,timeout=.3).stdout.splitlines()
-                rows=[r.split(None,3) for r in rows if 'JR OS Lite Desktop' not in r and 'JR Taskbar' not in r]
-                rows=[r for r in rows if len(r)==4][:5]
-                keys=[(r[0],r[3]) for r in rows]
+                keys=window_entries()
                 if keys!=self.windows:
                     self.windows=keys
                     for child in self.window_box.winfo_children(): child.destroy()
