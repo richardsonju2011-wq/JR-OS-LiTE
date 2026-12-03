@@ -3,6 +3,7 @@ import argparse
 import configparser
 import os
 import json
+import time
 from pathlib import Path
 import subprocess
 import tkinter as tk
@@ -82,6 +83,13 @@ def main():
         mode=mode or choose(first=selected() is None)
         if not mode:return
         remember(mode)
+        runtime=os.environ.get('XDG_RUNTIME_DIR')
+        if runtime:
+            import tempfile
+            descriptor,name=tempfile.mkstemp(prefix='.jr-start-',dir=runtime)
+            with os.fdopen(descriptor,'w') as stream:
+                json.dump({'mode':mode,'monotonic':time.monotonic()},stream)
+            os.replace(name,Path(runtime)/'jr-desktop-start.json')
         executable='/usr/bin/jr-lite-session' if mode=='lite' else '/usr/bin/jr-gnome-session'
         os.execv(executable,[executable])
     else:

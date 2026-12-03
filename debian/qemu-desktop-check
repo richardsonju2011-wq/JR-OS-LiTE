@@ -8,7 +8,11 @@ runtime=/run/user/$uid
 i=0
 while [ "$i" -lt 90 ]; do
     if [ "$(cat /etc/jr-test-mode 2>/dev/null || echo lite)" = gnome ]; then
-        if pgrep -u "$uid" -x gnome-shell >/dev/null && ! pgrep -u "$uid" -x openbox >/dev/null; then
+        if pgrep -u "$uid" -x gnome-shell >/dev/null && ! pgrep -u "$uid" -x openbox >/dev/null && \
+            timeout 3 runuser -u jr-test -- env DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
+                gdbus call --session --dest org.gnome.SessionManager --object-path /org/gnome/SessionManager \
+                --method org.gnome.SessionManager.IsSessionRunning 2>/dev/null | grep -q true; then
+            python3 -c 'import json,time; from pathlib import Path; p=Path("/run/user/'"$uid"'/jr-desktop-start.json"); d=json.loads(p.read_text()); print("JR_SESSION_READY_TIME", d["mode"],time.monotonic()-d["monotonic"])' > "$serial"
             # Software-rendered GNOME can still be initializing after its PID
             # appears. Leave a bounded settling period and retain its real logs.
             sleep 90
@@ -41,6 +45,7 @@ while [ "$i" -lt 90 ]; do
         auth=/home/jr-test/.Xauthority
         if runuser -u jr-test -- env DISPLAY=:0 XAUTHORITY="$auth" \
             xwininfo -root -tree 2>/dev/null | grep -q '"JR OS Lite Desktop"'; then
+            python3 -c 'import json,time; from pathlib import Path; p=Path("/run/user/'"$uid"'/jr-desktop-start.json"); d=json.loads(p.read_text()); print("JR_SESSION_READY_TIME",d["mode"],time.monotonic()-d["monotonic"])' > "$serial"
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
                 /proc/meminfo > "$serial"
             printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
