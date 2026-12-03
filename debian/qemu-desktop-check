@@ -9,9 +9,24 @@ i=0
 while [ "$i" -lt 90 ]; do
     if [ "$(cat /etc/jr-test-mode 2>/dev/null || echo lite)" = gnome ]; then
         if pgrep -u "$uid" -x gnome-shell >/dev/null && ! pgrep -u "$uid" -x openbox >/dev/null; then
-            sleep 20
+            # Software-rendered GNOME can still be initializing after its PID
+            # appears. Leave a bounded settling period and retain its real logs.
+            sleep 90
             if pgrep -u "$uid" -x gnome-shell >/dev/null; then
                 python3 -B /usr/bin/measure-session.py > "$serial"
+                if [ -f /home/jr-test/.xsession-errors ]; then
+                    tail -c 64000 /home/jr-test/.xsession-errors > "$serial"
+                fi
+                runuser -u jr-test -- env DISPLAY=:0 XAUTHORITY=/home/jr-test/.Xauthority \
+                    DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
+                    wmctrl -m > "$serial"
+                runuser -u jr-test -- env DISPLAY=:0 XAUTHORITY=/home/jr-test/.Xauthority \
+                    DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
+                    gnome-extensions list --enabled > "$serial" || :
+                runuser -u jr-test -- env DISPLAY=:0 XAUTHORITY=/home/jr-test/.Xauthority \
+                    DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
+                    gnome-control-center > /tmp/jr-settings-test.log 2>&1 &
+                sleep 10
                 printf '\nJR_GNOME_SESSION_READY\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
                 systemctl poweroff
                 exit
