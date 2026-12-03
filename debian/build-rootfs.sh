@@ -27,8 +27,7 @@ if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
     rm /etc/apt/sources.list
 fi
 
-install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions \
-    /etc/lightdm/lightdm.conf.d
+install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions
 for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell desktop_mode; do
     install -m 0644 "/input/scripts/$component.py" /usr/share/jr-os-lite/
 done
@@ -37,8 +36,10 @@ install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-lite-session
 install -m 0755 /input/debian/jr-mode-session /input/debian/jr-gnome-session /usr/bin/
 install -m 0644 /input/debian/jr-desktop.service /usr/lib/systemd/user/
 install -m 0644 /input/debian/jr-os-lite.desktop /usr/share/xsessions/
-install -m 0644 /input/debian/lightdm-jr.conf /etc/lightdm/lightdm.conf.d/50-jr.conf
-systemctl --root=/ enable lightdm.service
+# GDM is required for GNOME's authenticated lock screen. Production never
+# enables autologin; the QEMU harness configures that only in its disposable copy.
+printf '/usr/sbin/gdm3\n' > /etc/X11/default-display-manager
+ln -sfn /usr/lib/systemd/system/gdm.service /etc/systemd/system/display-manager.service
 install -d /usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-settings.desktop /usr/share/applications/

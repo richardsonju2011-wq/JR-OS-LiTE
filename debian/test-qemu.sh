@@ -30,17 +30,19 @@ install -m 0644 /input/debian/jr-lite.desktop "$root/usr/share/xsessions/"
 install -m 0644 /input/debian/jr-gnome.desktop "$root/usr/share/xsessions/"
 printf '%s\n' "${JR_TEST_MODE:-lite}" > "$root/etc/jr-test-mode"
 printf 'jr-test:*\n' | chroot "$root" chpasswd -e
-cat > "$root/etc/lightdm/lightdm.conf.d/90-jr-ci.conf" <<'EOF'
-[Seat:*]
-autologin-user=jr-test
-autologin-session=jr-lite
-autologin-user-timeout=0
+cat > "$root/etc/gdm3/daemon.conf" <<EOF
+[daemon]
+WaylandEnable=false
+AutomaticLoginEnable=true
+AutomaticLogin=jr-test
+DefaultSession=jr-${JR_TEST_MODE:-lite}.desktop
 EOF
-if [ "${JR_TEST_MODE:-lite}" = gnome ]; then
-    sed -i 's/autologin-session=jr-lite/autologin-session=jr-gnome/' "$root/etc/lightdm/lightdm.conf.d/90-jr-ci.conf"
-fi
+install -d "$root/var/lib/AccountsService/users"
+printf '[User]\nSession=jr-%s\nXSession=jr-%s\nSystemAccount=false\n' \
+    "${JR_TEST_MODE:-lite}" "${JR_TEST_MODE:-lite}" > "$root/var/lib/AccountsService/users/jr-test"
 install -m 0755 /input/debian/qemu-desktop-check "$root/usr/bin/"
 install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
+install -m 0644 /input/debian/qemu-user-command.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
 truncate -s 6G "$work/root.ext4"
