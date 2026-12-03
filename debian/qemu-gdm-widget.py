@@ -12,14 +12,18 @@ bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',
               None,GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
 Atspi.init()
 queue = [Atspi.get_desktop(0)]
+observed = []
 for unused in range(3000):
     if not queue:
         break
     item = queue.pop(0)
     try:
         showing = item.get_state_set().contains(Atspi.StateType.SHOWING)
+        name = item.get_name()
+        if name and len(observed)<40:
+            observed.append({'name':name[:100],'role':item.get_role_name(),'showing':showing})
         matches = (item.get_role() == Atspi.Role.PASSWORD_TEXT if sys.argv[1] == 'password'
-                   else item.get_name() == 'jr-test')
+                   else name == 'jr-test')
         if showing and matches:
             bounds = item.get_component_iface().get_extents(Atspi.CoordType.SCREEN)
             if bounds.width > 0 and bounds.height > 0:
@@ -31,4 +35,5 @@ for unused in range(3000):
                 queue.append(child)
     except Exception:
         continue
+print(json.dumps({'observed_accessible_names':observed}))
 sys.exit(1)

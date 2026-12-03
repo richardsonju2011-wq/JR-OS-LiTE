@@ -54,13 +54,15 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
     call(*(['gnome-session-quit', '--logout', '--no-prompt'] if previous == 'gnome' else ['openbox', '--exit']))
     wait_for(lambda: not process('openbox') and not process('gnome-shell'), 'previous desktop exit')
     wait_for(lambda: call('xdotool', 'getdisplaygeometry', greeter=True).returncode == 0, 'real GDM greeter')
+    wait_for(lambda: 'GNOME Shell' in call('wmctrl', '-m', greeter=True).stdout,
+             'GDM compositor window-manager readiness')
     call('gsettings', 'set', 'org.gnome.desktop.interface', 'toolkit-accessibility', 'true', greeter=True)
     widgets = {}
     reported = set()
     def widget(kind):
         result = call('python3', '-B', '/usr/bin/qemu-gdm-widget.py', kind, greeter=True, check=False)
         if result.returncode:
-            reason = (result.returncode,result.stderr[:400])
+            reason = (result.returncode,(result.stderr+result.stdout)[:1800])
             if reason not in reported:
                 print('JR_GREETER_WIDGET_PROBE',kind,*reason,flush=True)
                 reported.add(reason)

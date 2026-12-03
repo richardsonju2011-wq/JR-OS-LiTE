@@ -27,7 +27,9 @@ for process in sorted(Path('/proc').iterdir(), key=priority):
             continue
         # GDM's greeter can use a private session bus, unlike the user's
         # systemd bus. Use the compositor's actual credentials for both.
-        for key in ('DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS', 'XDG_RUNTIME_DIR', 'XDG_SESSION_ID'):
+        for key in ('DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS', 'XDG_RUNTIME_DIR', 'XDG_SESSION_ID',
+                    'AT_SPI_BUS_ADDRESS', 'DCONF_PROFILE', 'XDG_DATA_DIRS', 'XDG_CONFIG_HOME',
+                    'XDG_CONFIG_DIRS', 'GSETTINGS_SCHEMA_DIR', 'LANG', 'LC_ALL'):
             if key.encode() in values:
                 environment[key] = values[key.encode()].decode()
         break
