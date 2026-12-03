@@ -24,7 +24,7 @@ try:
             if 'error' in result: raise RuntimeError(result)
             if 'return' in result:return
     command('qmp_capabilities')
-    for index in range(200):
+    for index in range(420):
         if process.poll() is not None:break
         frame=output/f'boot-{index:03}.ppm'
         try:
@@ -33,7 +33,7 @@ try:
             frame.unlink()
         except (OSError,ValueError,RuntimeError):
             if process.poll() is None:raise
-        time.sleep(1)
+        time.sleep(2)
     sys.exit(process.wait(timeout=220))
 finally:
     if process.poll() is None:process.terminate();process.wait(timeout=10)

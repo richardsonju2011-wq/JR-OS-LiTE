@@ -11,7 +11,7 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 0' TERM INT HUP
 
-# LightDM PAM establishes the user bus and runtime directory.
+# The display manager's PAM stack establishes the user bus/runtime directory.
 systemctl --user import-environment DISPLAY
 if [ -n "${XAUTHORITY:-}" ]; then
     systemctl --user import-environment XAUTHORITY

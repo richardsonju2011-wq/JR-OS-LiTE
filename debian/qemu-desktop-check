@@ -6,6 +6,15 @@ serial=/dev/ttyAMA0
 uid=$(id -u jr-test)
 runtime=/run/user/$uid
 user_command() { python3 -B /usr/bin/qemu-user-command.py "$@"; }
+switch_test() {
+    if [ -e /etc/jr-test-switch ]; then
+        if ! python3 -B /usr/bin/qemu-session-switch.py > "$serial" 2>&1; then
+            journalctl -b -u gdm -u "user@$uid" --no-pager > "$serial"
+            systemctl poweroff
+            exit 1
+        fi
+    fi
+}
 i=0
 while [ "$i" -lt 90 ]; do
     if [ "$(cat /etc/jr-test-mode 2>/dev/null || echo lite)" = gnome ]; then
@@ -25,6 +34,7 @@ while [ "$i" -lt 90 ]; do
                 user_command gnome-extensions list --enabled > "$serial" || :
                 user_command gnome-control-center > /tmp/jr-settings-test.log 2>&1 &
                 sleep 10
+                switch_test
                 printf '\nJR_GNOME_SESSION_READY\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
                 systemctl poweroff
                 exit
@@ -38,8 +48,9 @@ while [ "$i" -lt 90 ]; do
             python3 -c 'import json,time; from pathlib import Path; p=Path("/run/user/'"$uid"'/jr-desktop-start.json"); d=json.loads(p.read_text()); print("JR_SESSION_READY_TIME",d["mode"],time.monotonic()-d["monotonic"])' > "$serial"
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
                 /proc/meminfo > "$serial"
-            printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
             python3 -B /usr/bin/measure-session.py > "$serial"
+            switch_test
+            printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
             systemctl poweroff
             exit
         fi

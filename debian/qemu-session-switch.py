@@ -1,0 +1,91 @@
+"""Disposable VM only: normal GDM password login and real JR mode transitions."""
+import os
+from pathlib import Path
+import subprocess
+import time
+
+HELPER = ['python3', '-B', '/usr/bin/qemu-user-command.py']
+uid = int(subprocess.check_output(['id', '-u', 'jr-test']))
+home = Path('/home/jr-test')
+boot = Path('/proc/sys/kernel/random/boot_id').read_text()
+
+def call(*args, greeter=False, check=True, **kwargs):
+    return subprocess.run([*HELPER, *(['--greeter'] if greeter else []), *args],
+                          check=check, text=True, capture_output=True, timeout=20, **kwargs)
+
+def wait_for(probe, description, seconds=150):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        try:
+            if probe():
+                return
+        except (subprocess.SubprocessError, OSError):
+            pass
+        time.sleep(2)
+    raise RuntimeError('Timed out: ' + description)
+
+def process(name):
+    return subprocess.run(['pgrep', '-u', str(uid), '-x', name], capture_output=True).returncode == 0
+
+def ready(mode):
+    if mode == 'lite':
+        return process('openbox') and not process('gnome-shell') and 'JR OS Lite Desktop' in call('xwininfo', '-root', '-tree').stdout
+    return process('gnome-shell') and not process('openbox') and 'true' in call(
+        'gdbus', 'call', '--session', '--dest', 'org.gnome.SessionManager',
+        '--object-path', '/org/gnome/SessionManager', '--method',
+        'org.gnome.SessionManager.IsSessionRunning').stdout
+
+initial = Path('/etc/jr-test-mode').read_text().strip()
+sentinel = home/'Documents/jr-mode-shared.txt'
+sentinel.parent.mkdir(exist_ok=True)
+sentinel.write_text('Shared user data across actual GDM sessions\n')
+os.chown(sentinel.parent, uid, uid)
+os.chown(sentinel, uid, uid)
+for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
+    call('python3', '-c', "import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from desktop_mode import remember;remember('"+mode+"')")
+    # Use the official selector on re-login. Only the isolated AccountsService
+    # test account changes; authentication and PAM remain the real GDM stack.
+    subprocess.run(['gdbus', 'call', '--system', '--dest', 'org.freedesktop.Accounts',
+                    '--object-path', f'/org/freedesktop/Accounts/User{uid}', '--method',
+                    'org.freedesktop.Accounts.User.SetXSession', 'jr-os-lite'], check=True, capture_output=True)
+    previous = 'lite' if mode == 'gnome' else 'gnome'
+    call(*(['gnome-session-quit', '--logout', '--no-prompt'] if previous == 'gnome' else ['openbox', '--exit']))
+    wait_for(lambda: not process('openbox') and not process('gnome-shell'), 'previous desktop exit')
+    wait_for(lambda: call('xdotool', 'getdisplaygeometry', greeter=True).returncode == 0, 'real GDM greeter')
+    time.sleep(8)
+    call('xdotool', 'key', 'Return', greeter=True)
+    time.sleep(5)
+    password = Path('/root/jr-ci-password').read_text().strip()
+    call('xdotool', 'type', '--clearmodifiers', '--file', '-', greeter=True, input=password)
+    call('xdotool', 'key', 'Return', greeter=True)
+    def accept_remembered():
+        result = call('xdotool', 'search', '--name', '^JR desktop mode$', check=False)
+        if result.returncode:
+            return False
+        window = result.stdout.splitlines()[0]
+        call('xdotool', 'windowfocus', '--sync', window, 'key', 'Return')
+        return True
+    wait_for(accept_remembered, 'official remembered-mode selector')
+    wait_for(lambda: ready(mode), 'selected '+mode+' desktop')
+    assert Path('/proc/sys/kernel/random/boot_id').read_text() == boot, 'Unexpected reboot'
+    assert sentinel.read_text() == 'Shared user data across actual GDM sessions\n'
+    assert call('python3', '-c', "import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from desktop_mode import selected;print(selected())").stdout.strip() == mode
+    if mode == 'lite':
+        leftovers = subprocess.run(['pgrep', '-u', str(uid), '-f', 'gnome-session-binary|/gsd-|localsearch'], capture_output=True, text=True)
+        assert leftovers.returncode != 0, 'GNOME services remain in Lite: '+leftovers.stdout
+    print('JR_ACTUAL_SESSION_SWITCH', previous, 'to', mode, 'same boot/home; remembered selector; exclusive WM', flush=True)
+    time.sleep(15)
+    subprocess.run(['python3', '-B', '/usr/bin/measure-session.py'], check=True)
+if initial == 'gnome':
+    call('gdbus', 'call', '--session', '--dest', 'org.gnome.ScreenSaver',
+         '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock')
+    def locked():
+        return 'true' in call('gdbus', 'call', '--session', '--dest', 'org.gnome.ScreenSaver',
+                             '--object-path', '/org/gnome/ScreenSaver', '--method',
+                             'org.gnome.ScreenSaver.GetActive').stdout
+    wait_for(locked, 'GNOME authenticated lock screen', seconds=30)
+    call('xdotool', 'key', 'Escape')
+    time.sleep(3)
+    assert locked(), 'Unauthenticated Escape unlocked session'
+    print('JR_GNOME_LOCK_ACTIVE_UNAUTHENTICATED_ESCAPE_DENIED', flush=True)
+print('JR_SESSION_SWITCHES_PASSED', flush=True)

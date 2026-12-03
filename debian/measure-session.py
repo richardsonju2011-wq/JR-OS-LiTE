@@ -24,7 +24,7 @@ samples=[]
 for i in range(11):
     samples.append(sample())
     if i<10:time.sleep(1)
-result={'mode':Path('/etc/jr-test-mode').read_text().strip(),
+result={'mode':json.loads(Path(f'/run/user/{uid}/jr-desktop-start.json').read_text())['mode'],
         'scope':'all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services',
         'architecture':os.uname().machine,'samples':samples,
         'rss_kib_max':max(s['rss_kib_sum'] for s in samples),

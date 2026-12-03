@@ -40,6 +40,7 @@ install -m 0644 /input/debian/jr-os-lite.desktop /usr/share/xsessions/
 # enables autologin; the QEMU harness configures that only in its disposable copy.
 printf '/usr/sbin/gdm3\n' > /etc/X11/default-display-manager
 ln -sfn /usr/lib/systemd/system/gdm.service /etc/systemd/system/display-manager.service
+printf '[daemon]\nDefaultSession=jr-os-lite.desktop\n' > /etc/gdm3/daemon.conf
 install -d /usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-settings.desktop /usr/share/applications/
