@@ -8,20 +8,30 @@ permissions:
   contents: read
 jobs:
   gnome:
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+          - runner: ubuntu-24.04
+            arch: amd64
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     env:
-      BASE: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+      BASE: ${{ matrix.base }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: |
           mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" bash /input/debian/build-rootfs.sh
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=gnome "$BASE" bash /input/debian/test-qemu.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: actual-gnome-arm64-frames
+          name: actual-gnome-${{ matrix.arch }}-frames
           path: ${{ runner.temp }}/frames/*.png

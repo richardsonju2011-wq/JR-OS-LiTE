@@ -2,9 +2,11 @@
 set -euo pipefail
 
 # Run inside the pinned Debian ARM64 build container with a fresh output folder.
-[ "$(dpkg --print-architecture)" = arm64 ]
+arch=$(dpkg --print-architecture)
+[ "$arch" = "${JR_BUILD_ARCH:-arm64}" ]
 [ -d /out ] && [ -w /out ]
-test ! -e /out/jr-os-lite-arm64.tar.gz
+archive="jr-os-lite-$arch.tar.gz"
+test ! -e "/out/$archive"
 export DEBIAN_FRONTEND=noninteractive LC_ALL=C
 # The package inventory records the exact versions obtained from the signed mirror.
 # Supply a UTC Debian snapshot stamp to restore matching inputs for repeat builds.
@@ -64,5 +66,5 @@ tar -C / --one-file-system --sort=name --numeric-owner --format=gnu \
     --exclude='./var/lib/apt/lists/*' --exclude='./var/cache/apt/*' \
     --exclude='./etc/resolv.conf' --exclude='./etc/hostname' --exclude='./etc/hosts' \
     --exclude='./var/cache/ldconfig/*' --exclude='./var/cache/fontconfig/*' \
-    -cf - . | gzip -n -1 > /out/jr-os-lite-arm64.tar.gz
-(cd /out && sha256sum jr-os-lite-arm64.tar.gz packages.tsv package-source.txt > SHA256SUMS)
+    -cf - . | gzip -n -1 > "/out/$archive"
+(cd /out && sha256sum "$archive" packages.tsv package-source.txt > SHA256SUMS)

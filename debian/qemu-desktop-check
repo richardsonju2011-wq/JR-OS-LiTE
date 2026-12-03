@@ -1,5 +1,7 @@
 #!/bin/sh
 set -eu
+serial=/dev/ttyAMA0
+[ "$(uname -m)" != x86_64 ] || serial=/dev/ttyS0
 
 uid=$(id -u jr-test)
 runtime=/run/user/$uid
@@ -9,7 +11,7 @@ while [ "$i" -lt 90 ]; do
         if pgrep -u "$uid" -x gnome-shell >/dev/null && ! pgrep -u "$uid" -x openbox >/dev/null; then
             sleep 20
             if pgrep -u "$uid" -x gnome-shell >/dev/null; then
-                printf '\nJR_GNOME_SESSION_READY\nJR_DEBIAN_DESKTOP_READY\n' > /dev/ttyAMA0
+                printf '\nJR_GNOME_SESSION_READY\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
                 systemctl poweroff
                 exit
             fi
@@ -24,8 +26,8 @@ while [ "$i" -lt 90 ]; do
         if runuser -u jr-test -- env DISPLAY=:0 XAUTHORITY="$auth" \
             xwininfo -root -tree 2>/dev/null | grep -q '"JR OS Lite Desktop"'; then
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
-                /proc/meminfo > /dev/ttyAMA0
-            printf '\nJR_DEBIAN_DESKTOP_READY\n' > /dev/ttyAMA0
+                /proc/meminfo > "$serial"
+            printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
             systemctl poweroff
             exit
         fi
@@ -33,6 +35,6 @@ while [ "$i" -lt 90 ]; do
     i=$((i + 1))
     sleep 2
 done
-journalctl -b -u lightdm -u "user@$uid" --no-pager > /dev/ttyAMA0
+journalctl -b -u lightdm -u "user@$uid" --no-pager > "$serial"
 systemctl poweroff
 exit 1

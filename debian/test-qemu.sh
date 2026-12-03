@@ -1,11 +1,16 @@
 #!/bin/bash
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
-test "$(dpkg --print-architecture)" = arm64
+arch=$(dpkg --print-architecture)
+case "$arch" in
+    arm64) emulator=qemu-system-aarch64; machine=virt; kernel_package=linux-image-arm64; serial=ttyAMA0; emulator_package=qemu-system-arm ;;
+    amd64) emulator=qemu-system-x86_64; machine=q35; kernel_package=linux-image-amd64; serial=ttyS0; emulator_package=qemu-system-x86 ;;
+    *) exit 1 ;;
+esac
 cd /out
 sha256sum -c SHA256SUMS
 apt-get update
-apt-get install -y --no-install-recommends qemu-system-arm linux-image-arm64 \
+apt-get install -y --no-install-recommends "$emulator_package" "$kernel_package" \
     initramfs-tools e2fsprogs plymouth plymouth-themes python3-pil
 install -d /usr/share/plymouth/themes/jr
 install -m 0644 /input/debian/plymouth/* /usr/share/plymouth/themes/jr/
@@ -14,7 +19,7 @@ plymouth-set-default-theme -R jr
 work=$(mktemp -d)
 root=$work/root
 mkdir "$root"
-tar -xzf /out/jr-os-lite-arm64.tar.gz -C "$root"
+tar -xzf "/out/jr-os-lite-$arch.tar.gz" -C "$root"
 kernel=$(ls -1 /boot/vmlinuz-* | sort -V | tail -1)
 version=${kernel#/boot/vmlinuz-}
 mkdir -p "$root/usr/lib/modules"
@@ -40,12 +45,12 @@ systemctl --root="$root" enable qemu-desktop-check.service
 truncate -s 6G "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
-timeout 360 python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 3072 \
+timeout 360 python3 -B /input/debian/capture-boot.py "$emulator" -machine "$machine" -cpu max -accel tcg -smp 2 -m 3072 \
     -vnc 127.0.0.1:0 -serial stdio -monitor none -nic none -no-reboot \
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
-    -append "root=/dev/vda rw console=tty0 console=ttyAMA0 splash plymouth.ignore-serial-consoles" | tee "$work/boot.log"
+    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles" | tee "$work/boot.log"
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0
