@@ -56,9 +56,14 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
     wait_for(lambda: call('xdotool', 'getdisplaygeometry', greeter=True).returncode == 0, 'real GDM greeter')
     call('gsettings', 'set', 'org.gnome.desktop.interface', 'toolkit-accessibility', 'true', greeter=True)
     widgets = {}
+    reported = set()
     def widget(kind):
         result = call('python3', '-B', '/usr/bin/qemu-gdm-widget.py', kind, greeter=True, check=False)
         if result.returncode:
+            reason = (result.returncode,result.stderr[:400])
+            if reason not in reported:
+                print('JR_GREETER_WIDGET_PROBE',kind,*reason,flush=True)
+                reported.add(reason)
             return False
         widgets[kind] = json.loads(result.stdout)
         return True

@@ -12,14 +12,22 @@ if arguments[:1] == ['--greeter']:
 user = pwd.getpwnam(username)
 environment = {'DBUS_SESSION_BUS_ADDRESS': f'unix:path=/run/user/{user.pw_uid}/bus',
                'XDG_RUNTIME_DIR': f'/run/user/{user.pw_uid}'}
-for process in Path('/proc').iterdir():
+def priority(process):
+    try:
+        return {'gnome-shell':0,'openbox':1,'python3':2}.get((process/'comm').read_text().strip(),3)
+    except OSError:
+        return 4
+
+for process in sorted(Path('/proc').iterdir(), key=priority):
     try:
         if not process.name.isdigit() or process.stat().st_uid != user.pw_uid:
             continue
         values = dict(item.split(b'=', 1) for item in (process/'environ').read_bytes().split(b'\0') if b'=' in item)
         if b'DISPLAY' not in values or b'XAUTHORITY' not in values:
             continue
-        for key in ('DISPLAY', 'XAUTHORITY'):
+        # GDM's greeter can use a private session bus, unlike the user's
+        # systemd bus. Use the compositor's actual credentials for both.
+        for key in ('DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS', 'XDG_RUNTIME_DIR', 'XDG_SESSION_ID'):
             if key.encode() in values:
                 environment[key] = values[key.encode()].decode()
         break
