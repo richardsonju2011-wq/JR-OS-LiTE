@@ -34,11 +34,35 @@ bus/logind. That is a failed probe, not a functioning GNOME desktop. No fake
 logind service or relaxed sandbox is substituted. The container compositor
 probe is now manual-only to avoid repeating an unsuitable environment.
 
-Actual LightDM/GNOME QEMU boots on ARM64 and x86-64 are configured in
-gnome020.yml; full session, Yaru/extension appearance, resource/startup
-measurements, switching and screenshots remain pending. A compositor-only
-ownership timestamp is not full desktop startup time. No new GNOME performance
-results are claimed. Lite measurements from Build 019 remain historical.
+Actual LightDM/GNOME and Lite QEMU boots passed the session-manager/mapped-window
+probes on both architectures at bee4a8e (run 47022639403). Raw captures show
+GNOME Shell with a left dock and Yaru icons, including a security warning:
+GNOME cannot provide screen locking through LightDM. This disqualifies that
+configuration. The implementation now uses GDM, with normal authenticated
+production login. Autologin and a random disposable password exist only in the
+temporary VM fixture. Replacement GDM boots and actual password-authenticated
+logout/login mode cycles are being tested; they are not yet qualified.
+
+Initial measurements are retained in
+hardware/build020-evidence/initial-vm-measurements.json. These sum RSS for all
+test-user processes (not PSS or whole-system RAM), using 3 GiB/two-vCPU TCG VMs
+and a generic Debian kernel. They are not Chromebook measurements. Lite peaks
+were 105196 KiB ARM64 and 109808 KiB x86-64; GNOME peaks were 1172804 KiB ARM64
+and 1067168 KiB x86-64. Short-window CPU was respectively 3.56%, 1.40%, 16.98%
+and 0.70% of one core; ARM GNOME was still settling. Launch-to-session-manager
+readiness was 43.18/16.97 seconds for GNOME ARM/x86 and launch-to-mapped-window
+21.82/10.98 seconds for Lite ARM/x86. These exclude firmware, kernel boot and
+login. They justify recommending Lite; they do not qualify screen locking,
+warm switching, complete application readiness or hardware performance.
+
+Full-session switching tests use the actual GDM greeter, normal PAM password
+authentication, the official remembered-mode Tk selector and real session
+logout. They require unchanged boot ID, shared home-file contents, no competing
+window manager, and no GNOME session/settings/indexing processes left in Lite.
+GNOME locking is additionally tested for active lock and refusal to unlock on
+unauthenticated Escape. These checks must pass before release qualification.
+Exact Ubuntu 24.04 parity and complete JR-settings integration in GNOME remain
+unqualified; Debian GNOME 48 and Ubuntu GNOME 46 differ.
 
 Relevant source: scripts/desktop_mode.py, debian/jr-gnome-session,
 debian/jr-mode-session and the shared rootfs package list. Free public CI only.
