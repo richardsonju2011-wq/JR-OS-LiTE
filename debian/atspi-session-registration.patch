@@ -1,0 +1,11 @@
+--- a/registryd/registry-main.c
++++ b/registryd/registry-main.c
+@@ -179,7 +179,7 @@
+                                 "RegisterClient",
+                                 g_variant_new ("(ss)", app_id,
+                                                startup_id),
+-                                0, 1000, NULL, &error);
++                                0, 30000, NULL, &error);
+   if (!res)
+     {
+       const char *message = (error && error->message ? error->message

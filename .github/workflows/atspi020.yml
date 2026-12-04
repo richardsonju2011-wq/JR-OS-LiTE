@@ -1,0 +1,53 @@
+name: Qualify exact accessibility registration timeout experiment
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020]
+    paths: ['debian/build-atspi-experiment.sh', 'debian/atspi-session-registration.patch', 'debian/test-atspi-registration.py', '.github/workflows/atspi020.yml']
+permissions:
+  contents: read
+jobs:
+  registration:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [gnome, lite]
+        arch: [arm64, amd64]
+        include:
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+          - runner: ubuntu-24.04
+            arch: amd64
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      BASE: ${{ matrix.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build matching Debian daemon and regress delayed registration
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/atspi"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/atspi:/out" "$BASE" bash /input/debian/build-atspi-experiment.sh 2>&1 | tee "$RUNNER_TEMP/atspi/build.log"
+      - name: Exercise actual authenticated desktop switching and locking
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/atspi:/atspi-out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_ATSPI_DIR=/atspi-out -e JR_TEST_MODE=${{ matrix.mode }} -e JR_TEST_SWITCH=1 "$BASE" bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experimental-atspi-${{ matrix.mode }}-${{ matrix.arch }}-reports
+          path: |
+            ${{ runner.temp }}/atspi/build.log
+            ${{ runner.temp }}/atspi/*SHA256SUMS
+            ${{ runner.temp }}/atspi/atspi-version.txt
+            ${{ runner.temp }}/frames/*.png
+            ${{ runner.temp }}/frames/*.log
+            ${{ runner.temp }}/frames/*SHA256SUMS

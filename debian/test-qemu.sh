@@ -20,6 +20,15 @@ work=$(mktemp -d)
 root=$work/root
 mkdir "$root"
 tar -xzf "/out/jr-os-lite-$arch.tar.gz" -C "$root"
+if [ -n "${JR_TEST_ATSPI_DIR:-}" ]; then
+    # Explicit experiment only: preserve the rootfs archive and all kernel,
+    # authentication and accessibility settings. Replace this exact matching
+    # userspace daemon in the disposable disk; record both original hashes.
+    [ "$JR_TEST_ATSPI_DIR" = /atspi-out ]
+    test "$(dpkg-query --admindir="$root/var/lib/dpkg" -W -f='${Version}' at-spi2-core)" = "$(cat /atspi-out/atspi-version.txt)"
+    sha256sum "$root/usr/libexec/at-spi2-registryd" /atspi-out/atspi-overlay/usr/libexec/at-spi2-registryd > /evidence/atspi-fixture-SHA256SUMS
+    install -m 0755 /atspi-out/atspi-overlay/usr/libexec/at-spi2-registryd "$root/usr/libexec/at-spi2-registryd"
+fi
 kernel=$(ls -1 /boot/vmlinuz-* | sort -V | tail -1)
 version=${kernel#/boot/vmlinuz-}
 boot_initrd=(-initrd "/boot/initrd.img-$version")
