@@ -106,6 +106,14 @@ fragments and locks plus an accessibility=true override before boot. Production
 profiles/rootfs archives are unchanged. This enables widget inspection only;
 PAM, password checks, lock rules and session authentication are not bypassed.
 The actual read-only policy assertion and real-widget/PAM checks remain required.
+Debian source review then identified why the first fixture override had no
+effect: Debian patches 91/92 make GDM regenerate **/var/lib/gdm3/** greeter
+defaults from `/usr/share/gdm/dconf` at service startup. Compiling an upstream
+`/usr/share` database was ineffective. The fixture now adds its accessibility
+fragment to that real source directory; GDM generates the effective profile
+itself, retaining all existing locks. Setup/lock widget probes also enable the
+ordinary accessibility preference for their disposable user only. The human
+GNOME lock test requires `disable-lock-screen=false` without changing it.
 
 ## Acceptance gates still open
 

@@ -137,6 +137,10 @@ if initial == 'lite':
     assert ready('lite'), 'Lite desktop not ready after unlock'
     print('JR_LITE_LOCK_CORRECT_PASSWORD_ACCEPTED',flush=True)
 if initial == 'gnome':
+    assert call('gsettings','get','org.gnome.desktop.lockdown','disable-lock-screen').stdout.strip()=='false', 'Human GNOME session disables locking'
+    # Enable only the disposable human user's accessibility bridge for widget
+    # inspection. Authentication and lock policy remain unchanged.
+    call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
     call('gdbus', 'call', '--session', '--dest', 'org.gnome.ScreenSaver',
          '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock')
     def locked():

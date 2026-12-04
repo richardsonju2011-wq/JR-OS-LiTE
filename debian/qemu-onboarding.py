@@ -35,6 +35,11 @@ def exists():
 
 try:
     assert not exists(),'First-account test was pre-provisioned'
+    wait_for(lambda: call('xdotool','getdisplaygeometry',check=False).returncode==0,
+             'native first-account display')
+    # Normal per-session accessibility preference in this temporary setup
+    # account; no lockdown, password, PAM or account policy is changed.
+    call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
     page=wait_for(widgets,'native GNOME Initial Setup visible accessibility tree')
     print('JR_FIRST_ACCOUNT_NATIVE_UI_VISIBLE',flush=True)
     password=Path('/root/jr-ci-password').read_text().strip()

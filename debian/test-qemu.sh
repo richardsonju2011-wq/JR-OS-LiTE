@@ -74,9 +74,10 @@ if [ "${JR_TEST_SWITCH:-0}" = 1 ] || [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
     # supported bridge only in this disposable automation fixture, retaining
     # every packaged profile fragment/lock and all PAM/authentication settings.
     # The distributable rootfs archive and production greeter are unchanged.
-    cp -a "$root/usr/share/gdm/dconf" "$root/root/jr-gdm-probe-profile"
-    printf '[org/gnome/desktop/interface]\ntoolkit-accessibility=true\n' > "$root/root/jr-gdm-probe-profile/99-jr-accessibility-test"
-    chroot "$root" dconf compile /usr/share/gdm/greeter-dconf-defaults /root/jr-gdm-probe-profile
+    # Debian's ExecStartPre generates /var/lib/gdm3/greeter-dconf-defaults
+    # from this directory. A compiled upstream /usr/share file is not its
+    # effective database (Debian patches 91/92 and generate-config).
+    printf '[org/gnome/desktop/interface]\ntoolkit-accessibility=true\n' > "$root/usr/share/gdm/dconf/99-jr-accessibility-test"
 fi
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
