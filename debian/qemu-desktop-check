@@ -79,6 +79,9 @@ while [ "$i" -lt 90 ]; do
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
                 /proc/meminfo > "$serial"
             timeout 45 python3 -B /usr/bin/measure-session.py > "$serial"
+            if [ -e /etc/jr-test-auth-agent ]; then
+                python3 -B /usr/bin/qemu-auth-agent.py > "$serial" 2>&1
+            fi
             app_center_test
             switch_test
             plymouth_diagnostics

@@ -63,7 +63,7 @@ chmod 600 "$root/root/jr-ci-password"
 if [ "${JR_TEST_FIRST_USER:-0}" != 1 ]; then
 # This temporary, isolated VM login is excluded from the distributable rootfs.
 chroot "$root" useradd -m jr-test
-if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then chroot "$root" usermod -aG sudo jr-test; fi
+if [ "${JR_TEST_APP_CENTER:-0}" = 1 ] || [ -n "${JR_TEST_AUTH_AGENT_PROFILE:-}" ]; then chroot "$root" usermod -aG sudo jr-test; fi
 # Desktop-cycle tests represent an existing account. The separate onboarding
 # suite must qualify first-account creation and the full setup wizard.
 install -d "$root/home/jr-test/.config/jr-os-lite"
@@ -98,9 +98,22 @@ install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-user-command.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-session-switch.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-gdm-widget.py "$root/usr/bin/"
-for component in qemu-accessible-widgets qemu-onboarding qemu-onboarding-resume qemu-setup-ui qemu-refresh-ui qemu-app-center qemu_probe; do
+for component in qemu-accessible-widgets qemu-onboarding qemu-onboarding-resume qemu-setup-ui qemu-refresh-ui qemu-app-center qemu-auth-agent qemu_probe; do
     install -m 0644 "/input/debian/$component.py" "$root/usr/bin/"
 done
+if [ -n "${JR_TEST_AUTH_AGENT_PROFILE:-}" ]; then
+    case "$JR_TEST_AUTH_AGENT_PROFILE" in baseline|software) ;; *) exit 1 ;; esac
+    printf '%s\n' "$JR_TEST_AUTH_AGENT_PROFILE" > "$root/etc/jr-test-auth-agent"
+    if [ "$JR_TEST_AUTH_AGENT_PROFILE" = software ]; then
+        python3 - "$root/usr/bin/jr-lite-session" <<'PY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1]);text=p.read_text();old='    lxpolkit &\n'
+if text.count(old)!=1:raise RuntimeError('Unexpected actual Lite agent launcher')
+p.write_text(text.replace(old,'    GDK_GL=disable lxpolkit &\n'))
+PY
+    fi
+fi
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then touch "$root/etc/jr-test-app-center"; fi
 if [ "${JR_TEST_SWITCH:-0}" = 1 ] || [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
@@ -166,6 +179,7 @@ guest_timeout=900; capture_interval=2
 reboot_policy=(-no-reboot)
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then guest_timeout=1800; capture_interval=4; fi
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=1500; capture_interval=5; fi
+if [ -n "${JR_TEST_AUTH_AGENT_PROFILE:-}" ]; then guest_timeout=600; capture_interval=3; fi
 if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then guest_timeout=1200; capture_interval=3; reboot_policy=(); fi
 timeout "$guest_timeout" env JR_CAPTURE_INTERVAL="$capture_interval" python3 -B /input/debian/capture-boot.py "$emulator" -machine "$machine" -cpu max -accel tcg -smp 2 -m 3072 \
     -vnc 127.0.0.1:0 -serial stdio -monitor none "${network[@]}" "${reboot_policy[@]}" \
@@ -194,5 +208,9 @@ if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then
 fi
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then
     tr -d '\r' < "$work/boot.log" | grep -Fx JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED
+    e2fsck -fn "$work/root.ext4"
+fi
+if [ -n "${JR_TEST_AUTH_AGENT_PROFILE:-}" ]; then
+    tr -d '\r' < "$work/boot.log" | grep -Fx 'JR_AUTH_AGENT_EXPERIMENT_COMPLETED native PAM controls passed; memory target not asserted'
     e2fsck -fn "$work/root.ext4"
 fi
