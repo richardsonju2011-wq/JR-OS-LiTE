@@ -41,8 +41,14 @@ def store_resources():
             'rss_kib_sum':sum(r['rss_kib'] for r in records),
             'cpu_seconds':sum(r['cpu_seconds'] for r in records)}
 def widgets(controls=False):
-    result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
-                *(['--controls'] if controls else []),check=False,timeout=60)
+    try:
+        result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
+                    *(['--controls'] if controls else []),check=False,timeout=60)
+    except subprocess.TimeoutExpired:
+        # The caller's overall deadline still applies, and run_probe has
+        # already terminated this timed-out probe's descendants.
+        print('JR_ACCESSIBILITY_PROBE_RETRY_AFTER_TIMEOUT',flush=True)
+        return []
     return json.loads(result.stdout) if result.returncode==0 else []
 def click(widget):
     call('python3','-B','/usr/bin/qemu-accessible-widgets.py',

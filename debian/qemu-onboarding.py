@@ -61,7 +61,7 @@ try:
         if fingerprint!=previous:
             print('JR_FIRST_ACCOUNT_PAGE',json.dumps(fingerprint),flush=True);previous=fingerprint
         labels={w['name'].replace('_','').strip().lower() for w in page}
-        fields=sorted([w for w in page if w['editable']],key=lambda w:(w['y'],w['x']))
+        fields=sorted([w for w in page if w['editable'] and w['focusable']],key=lambda w:(w['y'],w['x']))
         secrets=sorted([w for w in fields if w['password']],key=lambda w:(w['y'],w['x']))
         if 'time zone' in labels and not timezone_entered and fields:
             enter(fields[0],'New York');time.sleep(3)

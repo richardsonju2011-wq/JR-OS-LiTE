@@ -35,8 +35,12 @@ for unused in range(3000):
         break
     item = queue.pop(0)
     try:
-        showing = item.get_state_set().contains(Atspi.StateType.SHOWING)
         name = item.get_name()
+        # GSD and portal applications can expose slow unrelated trees. The
+        # genuine GDM controls belong to the observed gnome-shell application.
+        if item.get_role()==Atspi.Role.APPLICATION and name!='gnome-shell':
+            continue
+        showing = item.get_state_set().contains(Atspi.StateType.SHOWING)
         if name and len(observed)<40:
             observed.append({'name':name[:100],'role':item.get_role_name(),'showing':showing})
         matches = (item.get_role() == Atspi.Role.PASSWORD_TEXT if sys.argv[1] == 'password'

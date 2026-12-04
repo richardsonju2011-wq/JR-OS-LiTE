@@ -2,6 +2,8 @@
 import json
 import gi
 import sys
+import subprocess
+import time
 gi.require_version('Atspi','2.0')
 from gi.repository import Atspi, Gio, GLib
 
@@ -33,8 +35,16 @@ if len(sys.argv)>1 and not controls_only:
             raise RuntimeError('Native widget action was rejected')
     else:
         component=item.get_component_iface()
-        if component is None or not component.grab_focus():
-            raise RuntimeError('Native widget focus was rejected')
+        try:focused=component is not None and component.grab_focus()
+        except GLib.Error:focused=False
+        if not focused:
+            # GTK 4 can omit GrabFocus. Traverse normally and verify focus.
+            for unused in range(20):
+                item.clear_cache()
+                if item.get_state_set().contains(Atspi.StateType.FOCUSED):break
+                subprocess.run(['xdotool','key','Tab'],check=True,timeout=3)
+                time.sleep(.1)
+            else:raise RuntimeError('Native keyboard traversal could not focus the target')
     print(json.dumps({'action':sys.argv[1],'name':record['name'],'role':record['role']}))
     sys.exit(0)
 queue=[(desktop,[])];widgets=[]
@@ -61,6 +71,7 @@ for unused in range(3000):
                         'native_enabled':states.contains(Atspi.StateType.ENABLED),
                         'sensitive':states.contains(Atspi.StateType.SENSITIVE),
                         'editable':states.contains(Atspi.StateType.EDITABLE),
+                        'focusable':states.contains(Atspi.StateType.FOCUSABLE),
                         'password':item.get_role()==Atspi.Role.PASSWORD_TEXT,
                         'x':bounds.x+bounds.width//2,'y':bounds.y+bounds.height//2})
         for index in range(item.get_child_count()):
