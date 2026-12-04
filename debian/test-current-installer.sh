@@ -4,7 +4,7 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive SOURCE_DATE_EPOCH=1796083200
 apt-get update
 apt-get install -y --no-install-recommends qemu-system-arm e2fsprogs python3 systemd \
-    cgpt vboot-kernel-utils device-tree-compiler u-boot-tools lz4
+    cgpt vboot-kernel-utils device-tree-compiler u-boot-tools lz4 python3-pil
 cd /out
 (cd /current-rootfs && sha256sum -c SHA256SUMS)
 mkdir current-installer
@@ -75,7 +75,9 @@ cp INSTALLER-SHA256SUMS live-root/home/jr-test/expected.sha256
 chown -R "$uid:$gid" live-root/home/jr-test installed-fixture/home/jr-test
 truncate -s 12G live-root.ext4
 mkfs.ext4 -q -F -d live-root live-root.ext4
-timeout 2100 qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 3072 \
+timeout 2100 env JR_CAPTURE_SUBDIR=installer-live JR_CAPTURE_INTERVAL=5 \
+    python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 3072 \
+    -vnc 127.0.0.1:0 \
     -display none -serial stdio -monitor none -nic none -device virtio-gpu-pci \
     -drive "file=$PWD/live-root.ext4,format=raw,if=virtio" \
     -kernel /out/kernel-build/arch/arm64/boot/Image \
@@ -90,7 +92,9 @@ debugfs -R "dump /home/jr-test/.local/share/jr-installer/installed.img $PWD/inst
 sha256sum installed-from-gui.img > INSTALLER-COPY-SHA256SUMS
 test "$(cut -d' ' -f1 INSTALLER-COPY-SHA256SUMS)" = "$(cut -d' ' -f1 INSTALLER-SHA256SUMS)"
 root_uuid=$(cgpt show -i 3 -u installed-from-gui.img | tr 'A-F' 'a-f')
-timeout 600 qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 3072 \
+timeout 600 env JR_CAPTURE_SUBDIR=installer-copied JR_CAPTURE_INTERVAL=5 \
+    python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 3072 \
+    -vnc 127.0.0.1:0 \
     -display none -serial stdio -monitor none -nic none -device virtio-gpu-pci \
     -drive "file=$PWD/installed-from-gui.img,format=raw,if=virtio" \
     -kernel /out/kernel-build/arch/arm64/boot/Image \

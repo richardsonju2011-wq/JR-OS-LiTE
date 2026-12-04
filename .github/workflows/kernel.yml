@@ -87,8 +87,10 @@ jobs:
           done
       - name: Qualify actual full-size installation of the complete current payload
         run: |
+          mkdir "$RUNNER_TEMP/current-installer-frames"
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
             -v "$RUNNER_TEMP/current-rootfs:/current-rootfs:ro" \
+            -v "$RUNNER_TEMP/current-installer-frames:/evidence" \
             "$BASE" bash /input/debian/test-current-installer.sh
       - name: Preserve complete-payload installer evidence only
         if: always()
@@ -100,6 +102,7 @@ jobs:
             ${{ runner.temp }}/jr-kernel/current-installer/*.json
             ${{ runner.temp }}/jr-kernel/current-installer/*.txt
             ${{ runner.temp }}/jr-kernel/current-installer/*SHA256SUMS
+            ${{ runner.temp }}/current-installer-frames/**/*.png
       - name: Preserve current-payload boot evidence without binaries
         if: always()
         uses: actions/upload-artifact@v4

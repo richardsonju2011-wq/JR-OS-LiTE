@@ -1,5 +1,6 @@
 """Capture actual QEMU framebuffers without changing, resizing or composing them."""
 import json
+import os
 from pathlib import Path
 import socket
 import subprocess
@@ -7,7 +8,11 @@ import sys
 import time
 from PIL import Image
 
-output=Path('/evidence'); output.mkdir(exist_ok=True)
+subdir=os.environ.get('JR_CAPTURE_SUBDIR','')
+if subdir not in ('','installer-live','installer-copied'):raise ValueError('Invalid capture directory')
+interval=float(os.environ.get('JR_CAPTURE_INTERVAL','2'))
+if not 2<=interval<=5:raise ValueError('Invalid capture interval')
+output=Path('/evidence')/subdir; output.mkdir(parents=True,exist_ok=True)
 endpoint='/tmp/jr-boot-qmp.sock'
 process=subprocess.Popen([*sys.argv[1:],'-qmp','unix:'+endpoint+',server=on,wait=off'])
 try:
@@ -38,7 +43,7 @@ try:
                 try:process.wait(timeout=1)
                 except subprocess.TimeoutExpired:raise
             break
-        time.sleep(2)
+        time.sleep(interval)
     sys.exit(process.wait(timeout=220))
 finally:
     if process.poll() is None:process.terminate();process.wait(timeout=10)

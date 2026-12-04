@@ -52,8 +52,8 @@ try:
     page=wait_for(widgets,'native GNOME Initial Setup visible accessibility tree')
     print('JR_FIRST_ACCOUNT_NATIVE_UI_VISIBLE',flush=True)
     password=Path('/root/jr-ci-password').read_text().strip()
-    account_entered=password_entered=False
-    end=time.monotonic()+240
+    account_entered=password_entered=timezone_entered=False
+    end=time.monotonic()+600
     previous=None
     while time.monotonic()<end:
         page=wait_for(widgets,'next native provisioning page',seconds=30)
@@ -63,6 +63,10 @@ try:
         labels={w['name'].replace('_','').strip().lower() for w in page}
         fields=sorted([w for w in page if w['editable']],key=lambda w:(w['y'],w['x']))
         secrets=sorted([w for w in fields if w['password']],key=lambda w:(w['y'],w['x']))
+        if 'time zone' in labels and not timezone_entered and fields:
+            enter(fields[0],'New York');time.sleep(3)
+            call('xdotool','key','Down','Return')
+            timezone_entered=True;time.sleep(3);continue
         if len(secrets)>=2 and not password_entered:
             enter(secrets[0],password);enter(secrets[1],password)
             password_entered=True;time.sleep(2);continue

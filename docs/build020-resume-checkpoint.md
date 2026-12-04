@@ -36,3 +36,7 @@ does not qualify this new complete-payload test.
 Include genuine PNGs with each verified visual change. Nonvisual security/build
 changes are documented with logs; do not manufacture screenshots for them.
 Physical firmware, storage, signing and hardware gates remain in force.
+
+## Follow-up
+
+Follow-up at e8ebdb3: native GTK actions now advance initial setup through Welcome, keyboard and privacy on both architectures. It reaches the required Time Zone page; the driver now selects New York through its real search UI. App Center still fails a large accessibility-tree probe; transaction probes now request controls only and retain timeout cleanup. These fixes await CI. The complete-payload installer job 145002994247 is compiling the unchanged kernel; no installation result inferred. Capture-enabled installer/live/copied-disk PNG collection is prepared. RC1 incomplete, Android off, physical gates unchanged, expenditure zero.

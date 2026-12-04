@@ -14,7 +14,7 @@ HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
 APP_HELPER=[*HELPER,'--user-scope']
 PACKAGE='gnome-calculator'
 def call(*args,check=True,**kwargs):
-    result=run_probe([*HELPER,*args],timeout=30,input_data=kwargs.pop('input',None),**kwargs)
+    result=run_probe([*HELPER,*args],timeout=kwargs.pop('timeout',30),input_data=kwargs.pop('input',None),**kwargs)
     if check and result.returncode:raise RuntimeError(result.stderr[-2000:])
     return result
 def installed():
@@ -40,8 +40,9 @@ def store_resources():
     return {'monotonic':time.monotonic(),'processes':records,
             'rss_kib_sum':sum(r['rss_kib'] for r in records),
             'cpu_seconds':sum(r['cpu_seconds'] for r in records)}
-def widgets():
-    result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',check=False)
+def widgets(controls=False):
+    result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
+                *(['--controls'] if controls else []),check=False,timeout=60)
     return json.loads(result.stdout) if result.returncode==0 else []
 def click(widget):
     call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
@@ -69,7 +70,7 @@ def native_task(script,label,*arguments):
         authorizations=0;deadline=time.monotonic()+240
         try:
             while task.poll() is None and time.monotonic()<deadline:
-                fields=[w for w in widgets() if w['password'] and w['enabled']]
+                fields=[w for w in widgets(controls=True) if w['password'] and w['enabled']]
                 if fields:
                     click(fields[0]);call('xdotool','key','ctrl+a')
                     call('xdotool','type','--clearmodifiers','--file','-',input=password)
@@ -119,7 +120,7 @@ try:
                 print('JR_APP_CENTER_TRANSACTION_PASSED',
                       'remove' if removing else 'install','password_dialogs='+str(authorizations),flush=True)
                 return
-            page=widgets()
+            page=widgets(controls=True)
             labels=[(w['name'],w['role']) for w in page if w['name']][:60]
             if labels!=previous:
                 print('JR_APP_CENTER_ACTUAL_WIDGETS',json.dumps(labels),flush=True);previous=labels
