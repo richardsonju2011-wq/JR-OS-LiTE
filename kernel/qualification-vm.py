@@ -112,8 +112,21 @@ def capture_real_try_install():
     if android_processes():raise RuntimeError('Unexpected Android runtime during Try/Install')
     print('JR_REAL_TRY_INSTALL_WINDOW_VISIBLE',width,height,flush=True)
     time.sleep(7)  # Original five-second framebuffer capture, no pixel editing.
-    command(['xdotool','windowclose',windows[0]],user=True)
-    desktop_ready()
+    before=sample()['pid']
+    # XDestroyWindow (xdotool windowclose) bypasses Tk's close protocol.
+    # Send the same EWMH request as the window-manager close button instead.
+    command(['wmctrl','-ic',hex(int(windows[0]))],user=True)
+    end=time.monotonic()+30
+    while time.monotonic()<end:
+        try:
+            remaining=command(['xdotool','search','--onlyvisible','--name','^Welcome to JR OS Lite$'],user=True).splitlines()
+        except subprocess.CalledProcessError:
+            remaining=[]
+        if windows[0] not in remaining:break
+        time.sleep(1)
+    else:raise RuntimeError('Try/Install window did not close normally')
+    assert sample()['pid']==before, 'Closing Try/Install restarted the JR desktop'
+    print('JR_REAL_TRY_INSTALL_NORMAL_CLOSE_DESKTOP_RETAINED',flush=True)
 
 try:
     desktop_ready()

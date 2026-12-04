@@ -1,0 +1,1461 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000] Linux version 6.6.141-jr013+ (jr@ci) (Debian clang version 19.1.7 (3+b1), Debian LLD 19.1.7) #1 SMP PREEMPT 2026-12-01 00:00:00 UTC
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] cma: Reserved 16 MiB at 0x00000000fb400000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 31 pages/cpu s86504 r8192 d32280 u126976
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: Hardware dirty bit management
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/vda rw console=tty0 console=ttyAMA0 splash plymouth.ignore-serial-consoles plymouth.debug=stream:/dev/ttyAMA0
+[    0.000000] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 774144
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x00000000f7000000-0x00000000fb000000] (64MB)
+[    0.000000] Memory: 2964152K/3145728K available (15872K kernel code, 2960K rwdata, 12492K rodata, 1600K init, 621K bss, 165192K reserved, 16384K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 50713 entries in 199 pages
+[    0.000000] ftrace: allocated 199 pages with 5 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: 	Offload RCU callbacks from CPUs: 0-1.
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000046] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.003886] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.010272] Console: colour dummy device 80x25
+[    0.010567] printk: console [tty0] enabled
+[    0.014138] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=1000000)
+[    0.014921] pid_max: default: 32768 minimum: 301
+[    0.016818] LSM: initializing lsm=capability,landlock,lockdown,yama,loadpin,safesetid,chromiumos,selinux,bpf,integrity
+[    0.017444] landlock: Up and running.
+[    0.017502] Kernel is locked down from Kernel configuration; see man kernel_lockdown.7
+[    0.017554] Yama: becoming mindful.
+[    0.017890] LoadPin: ready to pin (currently enforcing)
+[    0.018066] Chromium OS LSM: enabled
+[    0.018084] SELinux:  Initializing.
+[    0.018554] LSM support for eBPF active
+[    0.020263] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.020383] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.049529] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.060319] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.060893] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.061475] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.063250] rcu: Hierarchical SRCU implementation.
+[    0.063321] rcu: 	Max phase no-delay instances is 400.
+[    0.071498] smp: Bringing up secondary CPUs ...
+[    0.078718] Detected PIPT I-cache on CPU1
+[    0.080709] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.084301] smp: Brought up 1 node, 2 CPUs
+[    0.084403] SMP: Total of 2 processors activated.
+[    0.084491] CPU features: detected: Branch Target Identification
+[    0.084542] CPU features: detected: 32-bit EL0 Support
+[    0.084574] CPU features: detected: 32-bit EL1 Support
+[    0.084622] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.084661] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.084702] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.084752] CPU features: detected: Common not Private translations
+[    0.084780] CPU features: detected: CRC32 instructions
+[    0.084802] CPU features: detected: Data independent timing control (DIT)
+[    0.084828] CPU features: detected: E0PD
+[    0.084848] CPU features: detected: Enhanced Counter Virtualization
+[    0.084873] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.084900] CPU features: detected: Enhanced Privileged Access Never
+[    0.084925] CPU features: detected: Enhanced Virtualization Traps
+[    0.085142] CPU features: detected: Fine Grained Traps
+[    0.085185] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.085210] CPU features: detected: LSE atomic instructions
+[    0.085233] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.085310] CPU features: detected: Privileged Access Never
+[    0.085339] CPU features: detected: RAS Extension Support
+[    0.085362] CPU features: detected: Random Number Generator
+[    0.085385] CPU features: detected: Speculation barrier (SB)
+[    0.085410] CPU features: detected: Stage-2 Force Write-Back
+[    0.085434] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.085463] CPU features: detected: TLB range maintenance instructions
+[    0.085489] CPU features: detected: WFx with timeout
+[    0.085539] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.085566] CPU features: detected: Scalable Vector Extension
+[    0.096196] SVE: maximum available vector length 256 bytes per vector
+[    0.104218] SVE: default vector length 64 bytes per vector
+[    0.104665] CPU: All CPU(s) started at EL1
+[    0.104910] alternatives: applying system-wide alternatives
+[    0.155641] devtmpfs: initialized
+[    0.172674] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.173150] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.177767] pinctrl core: initialized pinctrl subsystem
+[    0.190106] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.205618] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.206911] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.208173] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.208476] audit: initializing netlink subsys (disabled)
+[    0.210955] audit: type=2000 audit(0.164:1): state=initialized audit_enabled=0 res=1
+[    0.214931] thermal_sys: Registered thermal governor 'step_wise'
+[    0.215027] thermal_sys: Registered thermal governor 'user_space'
+[    0.215105] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.217131] cpuidle: using governor ladder
+[    0.217438] cpuidle: using governor menu
+[    0.219021] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.219870] ASID allocator initialised with 65536 entries
+[    0.222071] Serial: AMBA PL011 UART driver
+[    0.259852] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.262290] printk: console [ttyAMA0] enabled
+[    0.312401] Modules: 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.312753] Modules: 0 pages in range for non-PLT usage
+[    0.312777] Modules: 515840 pages in range for PLT usage
+[    0.332394] cryptd: max_cpu_qlen set to 1000
+[    0.340371] iommu: Default domain type: Translated
+[    0.340757] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.346651] SCSI subsystem initialized
+[    0.349294] usbcore: registered new interface driver usbfs
+[    0.351244] usbcore: registered new interface driver hub
+[    0.354516] usbcore: registered new device driver usb
+[    0.355418] mc: Linux media interface: v0.10
+[    0.355966] videodev: Linux video capture interface: v2.00
+[    0.360771] scmi_core: SCMI protocol bus registered
+[    0.368065] Advanced Linux Sound Architecture Driver Initialized.
+[    0.383912] vgaarb: loaded
+[    0.388197] clocksource: Switched to clocksource arch_sys_counter
+[    0.395462] VFS: Disk quotas dquot_6.6.0
+[    0.395855] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.462185] NET: Registered PF_INET protocol family
+[    0.464721] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.478654] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.482735] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.483405] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.485702] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.488730] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.492693] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.493405] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.496903] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.498527] PCI: CLS 0 bytes, default 64
+[    0.504647] kvm [1]: HYP mode not available
+[    0.517714] Initialise system trusted keyrings
+[    0.520285] workingset: timestamp_bits=62 max_order=20 bucket_order=0
+[    0.528252] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.569402] Key type asymmetric registered
+[    0.569795] Asymmetric key parser 'x509' registered
+[    0.571324] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    0.573732] io scheduler mq-deadline registered
+[    0.574237] io scheduler kyber registered
+[    0.574729] io scheduler bfq registered
+[    0.581758] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.582740] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.583618] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.583888] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.584724] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.585480] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.587354] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.587818] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.588184] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.588372] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.588531] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.589895] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
+[    0.593566] pci 0000:00:01.0: [1af4:1050] type 00 class 0x038000
+[    0.594148] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.594477] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.595388] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000
+[    0.595687] pci 0000:00:02.0: BAR 0 [io  0x0000-0x007f]
+[    0.595850] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.596139] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.598836] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    0.599520] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    0.599793] pci 0000:00:01.0: BAR 1 [mem 0x10000000-0x10000fff]: assigned
+[    0.600229] pci 0000:00:02.0: BAR 1 [mem 0x10001000-0x10001fff]: assigned
+[    0.600480] pci 0000:00:02.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    0.634737] pci 0000:00:01.0: attach allowed to drvr virtio-pci [internal device]
+[    0.637482] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    0.641771] pci 0000:00:02.0: attach allowed to drvr virtio-pci [internal device]
+[    0.644679] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[    0.650527] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.671639] usbcore: registered new interface driver udl
+[    0.674309] [drm] pci: virtio-gpu-pci detected at 0000:00:01.0
+[    0.675271] [drm] features: -virgl +edid -resource_blob -host_visible
+[    0.675318] [drm] features: -context_init
+[    0.683839] [drm] number of scanouts: 1
+[    0.684168] [drm] number of cap sets: 0
+[    0.699647] [drm] Initialized virtio_gpu 0.1.0 0 for 0000:00:01.0 on minor 0
+[    0.742632] loop: module loaded
+[    0.743827] virtio_blk virtio1: 2/0/0 default/read/poll queues
+[    0.750333] virtio_blk virtio1: [vda] 12582912 512-byte logical blocks (6.44 GB/6.00 GiB)
+[    0.764711] lkdtm: No crash points registered, enable through debugfs
+[    0.786824] PPP generic driver version 2.4.2
+[    0.789504] PPP MPPE Compression module registered
+[    0.795649] usbcore: registered new interface driver cdc_acm
+[    0.795880] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    0.797442] usbcore: registered new interface driver uas
+[    0.797855] usbcore: registered new interface driver usb-storage
+[    0.800229] i2c_dev: i2c /dev entries driver
+[    0.807181] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    0.809170] device-mapper: verity-chromeos: dm-verity-chromeos registered
+[    0.815365] sdhci: Secure Digital Host Controller Interface driver
+[    0.815604] sdhci: Copyright(c) Pierre Ossman
+[    0.816331] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.819804] hid: raw HID events driver (C) Jiri Kosina
+[    0.822258] usbcore: registered new interface driver usbhid
+[    0.822458] usbhid: USB HID core driver
+[    0.822967] SPI driver spi_hid_of_ilitek has no spi_device_id for ilitek,ili79900a
+[    0.842664] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    0.865249] GACT probability NOT on
+[    0.869514] xt_time: kernel timezone is -0000
+[    0.956896] Initializing XFRM netlink socket
+[    0.958088] NET: Registered PF_INET6 protocol family
+[    0.968845] Segment Routing with IPv6
+[    0.969453] In-situ OAM (IOAM) with IPv6
+[    0.971057] NET: Registered PF_PACKET protocol family
+[    0.971339] NET: Registered PF_KEY protocol family
+[    0.972725] NET: Registered PF_VSOCK protocol family
+[    1.001508] registered taskstats version 1
+[    1.003829] Loading compiled-in X.509 certificates
+[    1.036458] Loaded X.509 cert 'Build time autogenerated kernel key: 2a9fe6a8a2181e34acce4e4809f71d795114e2d9'
+[    1.057468] Key type .fscrypt registered
+[    1.057710] Key type fscrypt-provisioning registered
+[    1.060364] Key type encrypted registered
+[    1.073353] clk: Disabling unused clocks
+[    1.074237] ALSA device list:
+[    1.074429]   No soundcards found.
+[    1.079456] uart-pl011 9000000.pl011: no DMA platform data
+[    1.260624] EXT4-fs (vda): mounted filesystem 7ee4c067-7458-48b6-b592-1e941fbdc9ad r/w with ordered data mode. Quota mode: none.
+[    1.263206] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    1.266677] devtmpfs: mounted
+[    1.328803] Freeing unused kernel memory: 1600K
+[    1.332375] Run /sbin/init as init process
+SELinux:  Could not open policy file <= /etc/selinux/default/policy/policy.34:  No such file or directory
+[    1.711459] systemd[1]: System time advanced to built-in epoch: Mon 2026-04-13 19:38:05 UTC
+[    1.754193] systemd[1]: Failed to find module 'autofs4'
+[!p]104[?7h[    1.881311] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    1.882401] systemd[1]: Detected virtualization qemu.
+[    1.883094] systemd[1]: Detected architecture arm64.
+
+[0;1;39mWelcome to [0m[1mJR OS Lite Build 020 RC1 (Debian 13)[0m[0;1;39m![0m
+
+[    1.908558] systemd[1]: Initializing machine ID from random generator.
+[    2.110865] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[    4.110614] systemd[1]: Queued start job for default target graphical.target.
+[    4.155542] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[    4.166451] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[    4.172372] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[    4.176321] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[    4.181448] systemd[1]: Starting of proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point unsupported.
+[[0;1;38:5:185mUNSUPP[0m] Starting of [0;1;39mproc-sys-fs-binfmt_mis…[0mSystem Automount Point unsupported.
+[    4.185658] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+[    4.188474] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[    4.190369] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[    4.192337] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[    4.210845] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[    4.215812] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[    4.220472] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[    4.224454] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[    4.227091] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.227749] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.230666] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[    4.234104] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[    4.238712] systemd[1]: dev-hugepages.mount - Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[    4.241150] systemd[1]: dev-mqueue.mount - POSIX Message Queue File System skipped, unmet condition check ConditionPathExists=/proc/sys/fs/mqueue
+[    4.273826] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+[    4.303433] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+[    4.353816] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+[    4.419878] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+         Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
+[    4.433230] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/6.6.141-jr013+/modules.devname
+[    4.501886] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+[    4.570904] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[    4.656641] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+[    4.756259] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+[    4.765907] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.974400] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    5.073857] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+[    5.090306] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.161561] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[    5.209876] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[    5.225611] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.292343] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+         Starting [0;1;39msystemd-udev-load-credent…[0mLoad udev Rules from Credentials...
+[    5.356337] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[    5.579731] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[    5.602697] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[    5.623719] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[    5.642141] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
+[    5.684778] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    5.721614] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[    5.837493] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    5.850729] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[    5.911541] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    5.923892] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[    5.957142] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    5.968214] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[    6.000110] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[    6.032663] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[    6.086236] systemd[1]: sys-fs-fuse-connections.mount - FUSE Control File System skipped, unmet condition check ConditionPathExists=/sys/fs/fuse/connections
+[    6.142416] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[    6.158239] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    6.163504] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    6.214239] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[    6.277417] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[    6.290645] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.358702] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
+[    6.459814] systemd-journald[98]: Collecting audit messages is disabled.
+[    6.463885] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[    6.568806] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[    6.764304] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[    6.933249] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[    7.024802] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[    7.385738] systemd[1]: Started systemd-journald.service - Journal Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[    8.001612] systemd-journald[98]: Received client request to flush runtime journal.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+         Starting [0;1;39mplymouth-read-write.servi…[0mymouth To Write Out Runtime Data...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[   11.317188] platform gpio-keys: deferred probe pending
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+         Starting [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen...
+00:00:13.281 ../src/main.c:2030:check_logging                              : checking if console messages should be redirected and logged
+00:00:13.286 ../src/main.c:2042:check_logging                              : logging will be enabled!
+00:00:13.286 ../src/main.c:2114:initialize_environment                     : source built on May 27 2025
+00:00:13.292 ../src/main.c:2124:initialize_environment                     : Making sure /run/plymouth exists
+00:00:13.293 ../src/main.c:2128:initialize_environment                     : initialized minimal work environment
+00:00:13.301 ../src/main.c:1878:attach_to_running_session                  : creating new terminal session
+00:00:13.318 ../src/libply/ply-terminal-session.c:219:ply_terminal_session_: ptmx not passed in, creating one
+00:00:13.319 ../src/libply/ply-terminal-session.c:177:open_pseudoterminal  : opening device '/dev/ptmx'
+00:00:13.345 ../src/libply/ply-terminal-session.c:183:open_pseudoterminal  :  opened device '/dev/ptmx'
+00:00:13.361 ../src/libply/ply-terminal-session.c:185:open_pseudoterminal  : unlocking pseudoterminal
+00:00:13.383 ../src/libply/ply-terminal-session.c:192:open_pseudoterminal  : unlocked pseudoterminal
+00:00:13.383 ../src/libply/ply-terminal-session.c:229:ply_terminal_session_: redirecting system console to terminal device
+00:00:13.394 ../src/libply/ply-terminal-session.c:238:ply_terminal_session_: done redirecting system console to terminal device
+00:00:13.394 ../src/libply/ply-terminal-session.c:368:ply_terminal_session_: logging incoming console messages
+00:00:13.396 ../src/main.c:1905:attach_to_running_session                  : Creating new kmsg reader
+00:00:13.398 ../src/main.c:1757:tell_systemd_to_print_details              : telling systemd to start printing details
+00:00:13.400 ../src/main.c:711:get_cache_file_for_mode                     : returning cache file '/var/lib/plymouth/boot-duration'
+00:00:13.404 ../src/main.c:313:load_settings                               : Trying to load /etc/plymouth/plymouthd.conf
+00:00:13.438 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Daemon
+00:00:13.448 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:13.465 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ThemeDir'
+00:00:13.477 ../src/main.c:295:get_theme_path                              : Theme /run/plymouth/themes//jr/jr.plymouth not found
+00:00:13.519 ../src/main.c:292:get_theme_path                              : Theme is /usr/share/plymouth/themes//jr/jr.plymouth
+00:00:13.520 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ShowDelay'
+00:00:13.527 ../src/main.c:331:load_settings                               : Splash delay is set to nan
+00:00:13.532 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceTimeout'
+00:00:13.533 ../src/main.c:336:load_settings                               : Device timeout is set to nan
+00:00:13.548 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceScale'
+00:00:13.563 ../src/main.c:429:find_system_default_splash                  : System configured theme file is '/usr/share/plymouth/themes//jr/jr.plymouth'
+00:00:13.564 ../src/main.c:313:load_settings                               : Trying to load /run/plymouth/plymouthd.defaults
+00:00:13.578 ../src/libply/ply-key-file.c:83:ply_key_file_open_file        : Failed to open key file /run/plymouth/plymouthd.defaults: No such file or directory
+00:00:13.579 ../src/main.c:439:find_distribution_default_splash            : failed to load /run/plymouth/plymouthd.defaults, trying /usr/share/plymouth/
+00:00:13.595 ../src/main.c:313:load_settings                               : Trying to load /usr/share/plymouth/plymouthd.defaults
+00:00:13.616 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Daemon
+00:00:13.618 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:13.641 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ThemeDir'
+00:00:13.642 ../src/main.c:295:get_theme_path                              : Theme /run/plymouth/themes//ceratopsian/ceratopsian.plymouth not found
+00:00:13.663 ../src/main.c:292:get_theme_path                              : Theme is /usr/share/plymouth/themes//ceratopsian/ceratopsian.plymouth
+00:00:13.664 ../src/main.c:331:load_settings                               : Splash delay is set to 0.000000
+00:00:13.695 ../src/main.c:336:load_settings                               : Device timeout is set to 8.000000
+00:00:13.696 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceScale'
+00:00:13.706 ../src/main.c:447:find_distribution_default_splash            : Distribution default theme file is '/usr/share/plymouth/themes//ceratopsian/ceratopsian.plymouth'
+00:00:13.707 ../src/main.c:890:plymouth_should_show_default_splash         : checking if plymouth should show default splash
+00:00:13.712 ../src/main.c:918:plymouth_should_show_default_splash         : using default splash because kernel command line has option "splash"
+00:00:13.730 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group NONE
+00:00:13.738 ../src/libply-splash-core/ply-device-manager.c:850:parse_vcons: KEYMAP: us, XKBLAYOUT: us, XKBMODEL pc105, XKBVARIANT: , XKBOPTIONS: 
+
+00:00:14.608 ../src/libply-splash-core/ply-terminal.c:144:ply_terminal_new : terminal /dev/tty1 keymap: us
+00:00:14.611 ../src/libply-splash-core/ply-terminal.c:650:ply_terminal_open: trying to open terminal '/dev/tty1'
+00:00:14.616 ../src/libply-splash-core/ply-terminal.c:443:ply_terminal_refr: looking up terminal text geometry
+00:00:14.617 ../src/libply-splash-core/ply-terminal.c:455:ply_terminal_refr: terminal is now 80x25 text cells
+00:00:14.622 ../src/libply-splash-core/ply-terminal.c:493:get_active_vt    : Remembering that initial vt is 1
+00:00:14.632 ../src/libply-splash-core/ply-device-manager.c:1194:create_dev: checking for consoles
+00:00:14.633 ../src/libply-splash-core/ply-device-manager.c:1198:create_dev: ignoring all consoles but default console because explicitly told to.
+00:00:14.633 ../src/libply-splash-core/ply-device-manager.c:684:watch_for_u: watching for udev graphics device and input device add and remove events
+00:00:14.702 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for input devices
+00:00:14.725 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for drm devices
+00:00:14.950 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0
+00:00:15.041 ../src/libply-splash-core/ply-device-manager.c:513:create_devi: it's not initialized
+00:00:15.047 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0/card0-Virtual-1
+00:00:15.089 ../src/libply-splash-core/ply-device-manager.c:513:create_devi: it's not initialized
+00:00:15.090 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/renderD128
+00:00:15.119 ../src/libply-splash-core/ply-device-manager.c:513:create_devi: it's not initialized
+00:00:15.120 ../src/main.c:2564:main                                       : entering event loop
+00:00:15.127 ../src/libply/ply-utils.c:1098:ply_get_kmsg_log_levels        : opening /proc/sys/kernel/printk
+00:00:15.142 ../src/libply/ply-utils.c:1106:ply_get_kmsg_log_levels        : reading kmsg log levels
+00:00:15.157 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 209 (/usr/bin/plymouth show-splash) with parent pid 1 (/sbin/init splash)
+00:00:15.158 ../src/ply-boot-server.c:494:ply_boot_connection_on_request   : got show splash request
+00:00:15.159 ../src/main.c:858:plymouth_should_ignore_show_splash_calls    : checking if plymouth should be running
+00:00:15.160 ../src/main.c:1757:tell_systemd_to_print_details              : telling systemd to start printing details
+00:00:15.161 ../src/main.c:1015:on_show_splash                             : no displays available to show splash on, waiting...
+00:00:15.171 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:15.215 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:15.219 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:15.220 ../src/main.c:192:on_update                                   : updating status to 'plymouth-start.service'
+00:00:15.225 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:17.222 ../src/libply-splash-core/ply-device-manager.c:643:on_udev_eve: got add event for device /dev/dri/card0
+00:00:17.232 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:00:17.238 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/card0
+00:00:17.245 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/card0 (renderer type: 1) (terminal: /dev/tty1)
+00:00:17.246 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:17.317 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/card0
+00:00:17.332 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/card0'
+00:00:17.353 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:00:17.368 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:17.381 ../src/plugins/renderers/drm/plugin.c:1414:create_heads_for_ac: (Re)enumerating all outputs
+00:00:17.398 ../src/plugins/renderers/drm/plugin.c:1483:create_heads_for_ac: Using controller 0 for connector 35
+00:00:17.399 ../src/plugins/renderers/drm/plugin.c:1526:create_heads_for_ac: outputs unchanged
+
+00:00:17.405 ../src/plugins/renderers/drm/plugin.c:1581:query_device       : Could not initialize heads
+00:00:17.406 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:17.410 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:00:17.411 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:00:17.437 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/card0
+00:00:17.445 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:00:17.446 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/card0
+00:00:17.463 ../src/libply-splash-core/ply-device-manager.c:643:on_udev_eve: got add event for device /dev/dri/renderD128
+00:00:17.479 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:00:17.479 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/renderD128
+00:00:17.497 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/renderD128 (renderer type: 1) (terminal: /dev/tty1)
+00:00:17.510 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:17.511 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/renderD128
+00:00:17.512 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/renderD128'
+00:00:17.520 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:00:17.520 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:17.532 ../src/plugins/renderers/drm/plugin.c:1576:query_device       : Could not get card resources
+00:00:17.533 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:17.533 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:00:17.533 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:00:17.544 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/renderD128
+00:00:17.545 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:00:17.545 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/renderD128
+00:00:17.898 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:17.898 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:17.904 ../src/main.c:192:on_update                                   : updating status to 'ldconfig.service'
+00:00:17.905 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:18.110 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:18.113 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:18.113 ../src/main.c:192:on_update                                   : updating status to 'systemd-update-done.service'
+00:00:18.114 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:19.174 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:19.180 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:19.181 ../src/main.c:192:on_update                                   : updating status to 'dbus.service'
+00:00:19.186 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:21.089 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:21.090 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:21.095 ../src/main.c:192:on_update                                   : updating status to 'systemd-logind.service'
+00:00:21.096 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:22.663 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:22.670 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:22.670 ../src/main.c:192:on_update                                   : updating status to 'polkit.service'
+00:00:22.671 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:22.802 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:22.809 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:22.810 ../src/main.c:192:on_update                                   : updating status to 'accounts-daemon.service'
+00:00:22.810 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:22.955 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:22.955 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:22.960 ../src/main.c:192:on_update                                   : updating status to 'systemd-hostnamed.service'
+00:00:22.960 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:23.124 ../src/libply-splash-core/ply-device-manager.c:1237:create_dev: Timeout elapsed, looking for devices from udev
+00:00:23.125 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for input devices
+00:00:23.133 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for drm devices
+00:00:23.182 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0
+00:00:23.192 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:00:23.192 ../src/libply-splash-core/ply-device-manager.c:509:create_devi: found node /dev/dri/card0
+00:00:23.195 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:00:23.195 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/card0
+00:00:23.196 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/card0 (renderer type: 1) (terminal: /dev/tty1)
+00:00:23.199 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:23.199 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/card0
+00:00:23.200 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/card0'
+00:00:23.201 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:00:23.201 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:23.201 ../src/plugins/renderers/drm/plugin.c:1414:create_heads_for_ac: (Re)enumerating all outputs
+00:00:23.202 ../src/plugins/renderers/drm/plugin.c:1483:create_heads_for_ac: Using controller 0 for connector 35
+00:00:23.202 ../src/plugins/renderers/drm/plugin.c:1526:create_heads_for_ac: outputs unchanged
+
+00:00:23.203 ../src/plugins/renderers/drm/plugin.c:1581:query_device       : Could not initialize heads
+00:00:23.203 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:23.203 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:00:23.203 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:00:23.204 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/card0
+00:00:23.204 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:00:23.204 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/card0
+00:00:23.211 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0/card0-Virtual-1
+00:00:23.216 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:00:23.219 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/renderD128
+00:00:23.227 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:00:23.228 ../src/libply-splash-core/ply-device-manager.c:509:create_devi: found node /dev/dri/renderD128
+00:00:23.231 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:00:23.231 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/renderD128
+00:00:23.232 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/renderD128 (renderer type: 1) (terminal: /dev/tty1)
+00:00:23.232 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:23.236 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/renderD128
+00:00:23.236 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/renderD128'
+00:00:23.237 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:00:23.238 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:23.241 ../src/plugins/renderers/drm/plugin.c:1576:query_device       : Could not get card resources
+00:00:23.241 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:23.242 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:00:23.242 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:00:23.245 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/renderD128
+00:00:23.246 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:00:23.249 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/renderD128
+00:00:23.250 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for frame buffer devices
+00:00:23.264 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/virtual/graphics/fbcon
+00:00:23.268 ../src/libply-splash-core/ply-device-manager.c:513:create_devi: it's not initialized
+00:00:23.269 ../src/libply-splash-core/ply-device-manager.c:1246:create_dev: Creating non-graphical devices, since there's no suitable graphics hardware
+00:00:23.270 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for  (renderer type: 4294967295) (terminal: /dev/tty1)
+00:00:23.275 ../src/main.c:1063:on_keyboard_added                          : listening for keystrokes
+00:00:23.276 ../src/main.c:1067:on_keyboard_added                          : listening for escape
+00:00:23.277 ../src/main.c:1071:on_keyboard_added                          : listening for backspace
+00:00:23.283 ../src/main.c:1075:on_keyboard_added                          : listening for enter
+00:00:23.284 ../src/libply-splash-core/ply-device-manager.c:1070:create_tex: adding text display for terminal /dev/tty1
+00:00:23.284 ../src/main.c:1144:on_text_display_added                      : text display added before splash loaded, so loading splash now
+00:00:23.292 ../src/main.c:890:plymouth_should_show_default_splash         : checking if plymouth should show default splash
+00:00:23.292 ../src/main.c:918:plymouth_should_show_default_splash         : using default splash because kernel command line has option "splash"
+00:00:23.293 ../src/main.c:456:show_default_splash                         : Showing splash screen
+00:00:23.293 ../src/main.c:464:show_default_splash                         : Trying system default splash
+00:00:23.298 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes//jr/jr.plymouth'
+00:00:23.306 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Plymouth Theme
+00:00:23.307 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group script
+00:00:23.310 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:23.330 ../src/main.c:1824:load_theme                                 : attaching plugin to event loop
+00:00:23.332 ../src/main.c:1827:load_theme                                 : attaching progress to plugin
+00:00:23.332 ../src/libply-splash-core/ply-device-manager.c:1359:ply_device: activating renderers
+00:00:23.336 ../src/libply-splash-core/ply-boot-splash.c:547:ply_boot_splas: showing splash screen
+00:00:23.336 ../src/plugins/splash/script/plugin.c:423:show_splash_screen  : no pixel displays
+00:00:23.337 ../src/libply-splash-core/ply-boot-splash.c:553:ply_boot_splas: can't show splash: Success
+00:00:23.337 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:23.338 ../src/libply/ply-event-loop.c:971:ply_event_loop_stop_watchin: no matching timeout found for removal
+00:00:23.343 ../src/libply-splash-core/ply-boot-splash.c:350:remove_pixel_d: removing pixel displays
+00:00:23.344 ../src/main.c:470:show_default_splash                         : Trying distribution default splash
+00:00:23.345 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes//ceratopsian/ceratopsian.plymouth'
+00:00:23.349 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Plymouth Theme
+00:00:23.350 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group script
+00:00:23.351 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:23.352 ../src/main.c:1824:load_theme                                 : attaching plugin to event loop
+00:00:23.353 ../src/main.c:1827:load_theme                                 : attaching progress to plugin
+00:00:23.354 ../src/libply-splash-core/ply-device-manager.c:1359:ply_device: activating renderers
+00:00:23.354 ../src/libply-splash-core/ply-boot-splash.c:547:ply_boot_splas: showing splash screen
+00:00:23.354 ../src/plugins/splash/script/plugin.c:423:show_splash_screen  : no pixel displays
+00:00:23.354 ../src/libply-splash-core/ply-boot-splash.c:553:ply_boot_splas: can't show splash: Success
+00:00:23.355 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:23.355 ../src/libply/ply-event-loop.c:971:ply_event_loop_stop_watchin: no matching timeout found for removal
+00:00:23.356 ../src/libply-splash-core/ply-boot-splash.c:350:remove_pixel_d: removing pixel displays
+00:00:23.356 ../src/main.c:475:show_default_splash                         : Trying old scheme for default splash
+00:00:23.357 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes/default.plymouth'
+00:00:23.358 ../src/libply/ply-key-file.c:83:ply_key_file_open_file        : Failed to open key file /usr/share/plymouth/themes/default.plymouth: No such file or directory
+00:00:23.359 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:23.359 ../src/main.c:480:show_default_splash                         : Could not start default splash screen,showing text splash screen
+00:00:23.359 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes/text/text.plymouth'
+00:00:23.364 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Plymouth Theme
+00:00:23.365 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:23.369 ../src/plugins/splash/text/plugin.c:304:create_plugin         : creating plugin
+00:00:23.370 ../src/main.c:1824:load_theme                                 : attaching plugin to event loop
+00:00:23.370 ../src/main.c:1827:load_theme                                 : attaching progress to plugin
+00:00:23.372 ../src/libply-splash-core/ply-boot-splash.c:184:ply_boot_splas: adding 80x25 text display
+00:00:23.372 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:23.373 ../src/libply-splash-core/ply-boot-splash.c:547:ply_boot_splas: showing splash screen
+00:00:23.378 ../src/libply-splash-core/ply-boot-splash.c:560:ply_boot_splas: (this is an initial showing)
+00:00:23.383 ../src/libply-splash-core/ply-device-manager.c:1392:ply_device: activating keyboards
+00:00:23.387 ../src/libply-splash-core/ply-keyboard.c:440:ply_keyboard_watc: watching for keyboard input from terminal
+00:00:23.388 ../src/libply-splash-core/ply-device-manager.c:1172:create_dev: activating keyboards
+00:00:23.392 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:23.395 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:23.396 ../src/main.c:192:on_update                                   : updating status to 'udisks2.service'
+00:00:23.396 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:23.398 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:23.672 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:23.672 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:23.677 ../src/main.c:192:on_update                                   : updating status to 'NetworkManager.service'
+00:00:23.677 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:23.678 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:23.987 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:23.988 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:23.988 ../src/main.c:192:on_update                                   : updating status to 'NetworkManager-dispatcher.service'
+00:00:23.988 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:23.989 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:24.076 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:24.077 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:24.077 ../src/main.c:192:on_update                                   : updating status to 'systemd-user-sessions.service'
+00:00:24.080 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:24.080 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:24.920 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:24.921 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:24.921 ../src/main.c:192:on_update                                   : updating status to 'gdm.service'
+00:00:24.925 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:24.927 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 13
+00:00:24.956 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 492 (plymouth --ping) with parent pid 488 (/usr/sbin/gdm3)
+00:00:24.959 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 13
+00:00:24.992 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 493 (plymouth deactivate) with parent pid 488 (/usr/sbin/gdm3)
+00:00:24.993 ../src/ply-boot-server.c:504:ply_boot_connection_on_request   : got deactivate request
+00:00:24.993 ../src/main.c:1365:on_deactivate                              : deactivating
+00:00:24.994 ../src/libply/ply-event-loop.c:971:ply_event_loop_stop_watchin: no matching timeout found for removal
+00:00:24.994 ../src/libply-splash-core/ply-device-manager.c:1434:ply_device: ply_device_manager_pause() called, stopping watching for udev events
+00:00:24.995 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 11
+00:00:24.995 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 11
+00:00:24.996 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 11, removing source
+00:00:24.996 ../src/libply-splash-core/ply-device-manager.c:1414:ply_device: deactivating keyboards
+00:00:24.997 ../src/libply-splash-core/ply-keyboard.c:452:ply_keyboard_stop: no longer watching for keyboard input from terminal
+00:00:24.998 ../src/libply-splash-core/ply-boot-splash.c:801:ply_boot_splas: telling splash to become idle
+00:00:25.009 ../src/main.c:1322:on_boot_splash_idle                        : boot splash idle
+00:00:25.009 ../src/main.c:1338:on_boot_splash_idle                        : deactivating splash
+00:00:25.009 ../src/main.c:1765:tell_systemd_to_stop_printing_details      : telling systemd to stop printing details
+00:00:25.010 ../src/main.c:1940:detach_from_running_session                : stopping kmsg reader
+00:00:25.011 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 10
+00:00:25.011 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 10
+00:00:25.011 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 10, removing source
+00:00:25.012 ../src/main.c:1943:detach_from_running_session                : detaching from terminal session
+00:00:25.012 ../src/libply/ply-terminal-session.c:255:ply_terminal_session_: stopping terminal logger
+00:00:25.013 ../src/libply/ply-terminal-session.c:392:ply_terminal_session_: stopping logging of incoming console messages
+00:00:25.013 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 9
+00:00:25.013 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 9
+00:00:25.014 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 9, removing source
+00:00:25.014 ../src/libply/ply-terminal-session.c:260:ply_terminal_session_: unredirecting console messages
+00:00:25.015 ../src/libply/ply-terminal-session.c:265:ply_terminal_session_: ptmx wasn't originally passed in, destroying created one
+00:00:25.017 ../src/main.c:1292:deactivate_console                         : deactivating terminal
+00:00:25.018 ../src/libply-splash-core/ply-terminal.c:719:ply_terminal_clos: restoring color palette
+00:00:25.018 ../src/libply-splash-core/ply-terminal.c:723:ply_terminal_clos: stop watching tty fd
+00:00:25.019 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 7
+00:00:25.019 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 7
+00:00:25.020 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 7, removing source
+00:00:25.020 ../src/libply-splash-core/ply-terminal.c:729:ply_terminal_clos: stop watching SIGWINCH signal
+00:00:25.021 ../src/libply-splash-core/ply-terminal.c:733:ply_terminal_clos: setting buffered input
+00:00:25.021 ../src/ply-boot-server.c:334:ply_boot_connection_on_deactivate: deactivated
+00:00:25.024 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 13
+00:00:26.598 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:26.598 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:26.599 ../src/main.c:192:on_update                                   : updating status to 'run-user-1000.mount'
+00:00:26.599 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:26.600 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 7
+00:00:26.635 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:26.635 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:26.636 ../src/main.c:192:on_update                                   : updating status to 'user-runtime-dir@1000.service'
+00:00:26.641 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:26.642 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 7
+00:00:28.503 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:28.508 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:28.508 ../src/main.c:192:on_update                                   : updating status to 'user@1000.service'
+00:00:28.509 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:28.514 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 7
+00:00:50.064 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 634 (plymouth quit --retain-splash) with parent pid 1 (/sbin/init splash)
+00:00:50.065 ../src/ply-boot-server.c:532:ply_boot_connection_on_request   : got quit --retain-splash request
+00:00:50.068 ../src/main.c:1419:on_quit                                    : quitting (retain splash: true)
+00:00:50.069 ../src/main.c:1436:on_quit                                    : system not initialized so skipping saving boot-duration file
+00:00:50.069 ../src/main.c:1441:on_quit                                    : closing log
+00:00:50.070 ../src/libply-splash-core/ply-device-manager.c:1414:ply_device: deactivating keyboards
+00:00:50.070 ../src/main.c:1447:on_quit                                    : unloading splash
+00:00:50.071 ../src/libply-splash-core/ply-boot-splash.c:801:ply_boot_splas: telling splash to become idle
+00:00:50.082 ../src/main.c:1322:on_boot_splash_idle                        : boot splash idle
+00:00:50.082 ../src/main.c:1333:on_boot_splash_idle                        : quitting splash
+00:00:50.082 ../src/main.c:1196:quit_splash                                : quitting splash
+00:00:50.084 ../src/main.c:1198:quit_splash                                : freeing splash
+00:00:50.084 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:50.085 ../src/libply-splash-core/ply-boot-splash.c:380:remove_text_di: removing text displays
+00:00:50.085 ../src/libply-splash-core/ply-boot-splash.c:394:remove_text_di: Removing 80x25 text display
+00:00:50.088 ../src/plugins/splash/text/plugin.c:349:destroy_plugin        : destroying plugin
+00:00:50.088 ../src/plugins/splash/text/plugin.c:572:hide_splash_screen    : hiding splash screen
+00:00:50.089 ../src/plugins/splash/text/plugin.c:319:detach_from_event_loop: detaching from event loop
+00:00:50.089 ../src/libply-splash-core/ply-device-manager.c:1414:ply_device: deactivating keyboards
+00:00:50.092 ../src/main.c:1335:on_boot_splash_idle                        : quitting program
+00:00:50.092 ../src/main.c:1264:quit_program                               : cleaning up devices
+00:00:50.093 ../src/libply-splash-core/ply-device-manager.c:915:ply_device_: freeing device manager
+00:00:50.093 ../src/libply/ply-event-loop.c:971:ply_event_loop_stop_watchin: no matching timeout found for removal
+00:00:50.097 ../src/main.c:1267:quit_program                               : exiting event loop
+00:00:50.098 ../src/ply-boot-server.c:349:ply_boot_connection_on_quit_compl: quit complete
+00:00:50.100 ../src/main.c:2566:main                                       : exited event loop
+00:00:50.101 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:50.103 ../src/main.c:2576:main                                       : freeing terminal session
+00:00:50.103 ../src/libply/ply-terminal-session.c:392:ply_terminal_session_: stopping logging of incoming console messages
+00:00:50.104 ../src/main.c:2582:main                                       : exiting with code 0
+JR_KERNEL_RELEASE=6.6.141-jr013+
+JR_GRAPHICAL_TARGET_ACTIVE
+JR_ACTIVE_LSMS=capability,landlock,lockdown,yama,loadpin,safesetid,chromiumos,selinux,bpfJR_DEVPTS_PINNED_MOUNT_PTY_PASSED
+[   51.264821] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-regression-ez35i5/target" pid=658 cmdline="jr-test-mount-compat"
+[   51.265568] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR_SECURE_MOUNT_REGRESSION_PASSED
+JR_UNPRIVILEGED_PTY_ALLOCATION_PASSED
+[   52.093327] LoadPin: vda (254:0): writable
+[   52.096348] LoadPin: kernel-module pinned obj="/usr/lib/jr-kernel-tests/signed.ko" pid=665 cmdline="insmod /usr/lib/jr-kernel-tests/signed.ko"
+[   52.110673] jr_probe: loading out-of-tree module taints kernel.
+[   52.121240] JR_SIGNED_MODULE_LOADED
+[   52.246158] Loading of unsigned module is rejected
+insmod: ERROR: could not insert module /usr/lib/jr-kernel-tests/unsigned.ko: Key was rejected by service
+JR_UNSIGNED_MODULE_REJECTED
+[   52.393419] LoadPin: kernel-module denied obj="/run/jr-signed.ko" pid=670 cmdline="insmod /run/jr-signed.ko"
+insmod: ERROR: could not insert module /run/jr-signed.ko: Operation not permitted
+JR_LOADPIN_OTHER_FILESYSTEM_REJECTED
+JR_ORDINARY_MOUNT_CONTROL_PASSED
+[   52.605679] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-target" pid=675 cmdline="jr-mount-probe /run/jr-mount-link"
+[   52.606329] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR mount(2) probe: Too many levels of symbolic links
+JR_CHROMIUMOS_SYMLINK_MOUNT_REJECTED
+[    1.332695]     TERM=linux
+[    1.711459] systemd[1]: System time advanced to built-in epoch: Mon 2026-04-13 19:38:05 UTC
+[    1.754193] systemd[1]: Failed to find module 'autofs4'
+[    1.881311] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    1.882401] systemd[1]: Detected virtualization qemu.
+[    1.883094] systemd[1]: Detected architecture arm64.
+[    1.908558] systemd[1]: Initializing machine ID from random generator.
+[    2.110865] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[    4.110614] systemd[1]: Queued start job for default target graphical.target.
+[    4.155542] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    4.166451] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    4.172372] systemd[1]: Created slice user.slice - User and Session Slice.
+[    4.176321] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    4.181448] systemd[1]: Starting of proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point unsupported.
+[    4.185658] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[    4.188474] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    4.190369] systemd[1]: Reached target slices.target - Slice Units.
+[    4.192337] systemd[1]: Reached target swap.target - Swaps.
+[    4.210845] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    4.215812] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    4.220472] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    4.224454] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    4.227091] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.227749] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.230666] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    4.234104] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    4.238712] systemd[1]: dev-hugepages.mount - Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[    4.241150] systemd[1]: dev-mqueue.mount - POSIX Message Queue File System skipped, unmet condition check ConditionPathExists=/proc/sys/fs/mqueue
+[    4.273826] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[    4.303433] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    4.353816] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    4.419878] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[    4.433230] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/6.6.141-jr013+/modules.devname
+[    4.501886] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    4.570904] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    4.656641] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    4.756259] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    4.765907] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.974400] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    5.073857] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    5.090306] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.161561] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    5.209876] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    5.225611] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.292343] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    5.356337] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    5.579731] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[    5.602697] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    5.623719] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    5.642141] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[    5.684778] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    5.721614] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[    5.837493] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    5.850729] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[    5.911541] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    5.923892] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    5.957142] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    5.968214] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    6.000110] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    6.032663] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    6.086236] systemd[1]: sys-fs-fuse-connections.mount - FUSE Control File System skipped, unmet condition check ConditionPathExists=/sys/fs/fuse/connections
+[    6.142416] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    6.158239] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    6.163504] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    6.214239] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    6.277417] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    6.290645] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    6.358702] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    6.459814] systemd-journald[98]: Collecting audit messages is disabled.
+[    6.463885] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    6.568806] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+[    6.764304] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    6.933249] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    7.024802] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    7.385738] systemd[1]: Started systemd-journald.service - Journal Service.
+[    8.001612] systemd-journald[98]: Received client request to flush runtime journal.
+[   11.312353] gpio-keys gpio-keys: using DT '/gpio-keys/poweroff' for '(null)' GPIO lookup
+[   11.312496] gpio-keys gpio-keys: No GPIO consumer (null) found
+[   11.317188] platform gpio-keys: deferred probe pending
+[   32.160244] Xorg[541]: memfd_create() called without MFD_EXEC or MFD_NOEXEC_SEAL set
+[   51.264821] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-regression-ez35i5/target" pid=658 cmdline="jr-test-mount-compat"
+[   51.265568] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+[   52.093327] LoadPin: vda (254:0): writable
+[   52.096348] LoadPin: kernel-module pinned obj="/usr/lib/jr-kernel-tests/signed.ko" pid=665 cmdline="insmod /usr/lib/jr-kernel-tests/signed.ko"
+[   52.110673] jr_probe: loading out-of-tree module taints kernel.
+[   52.121240] JR_SIGNED_MODULE_LOADED
+[   52.246158] Loading of unsigned module is rejected
+[   52.393419] LoadPin: kernel-module denied obj="/run/jr-signed.ko" pid=670 cmdline="insmod /run/jr-signed.ko"
+[   52.605679] Chromium OS LSM: sb_mount Mount path with symlinks prohibited obj="/run/jr-mount-target" pid=675 cmdline="jr-mount-probe /run/jr-mount-link"
+[   52.606329] Chromium OS LSM: sb_mount dev=none type=tmpfs flags=0x0
+JR_KERNEL_SECURITY_READY
+JR_SESSION_READY_TIME lite 34.029957438000004
+JR_QEMU MemTotal:        2982136 kB
+JR_QEMU MemAvailable:    2798992 kB
+JR_METRICS_BEGIN
+JR_METRICS_SAMPLE 0 76.979906856
+JR_METRICS_SAMPLE 1 78.302649082
+JR_METRICS_SAMPLE 2 79.541726021
+JR_METRICS_SAMPLE 3 80.772893831
+JR_METRICS_SAMPLE 4 81.996431929
+JR_METRICS_SAMPLE 5 83.375647717
+JR_METRICS_SAMPLE 6 84.662539278
+JR_METRICS_SAMPLE 7 85.892728988
+JR_METRICS_SAMPLE 8 87.133336675
+JR_METRICS_SAMPLE 9 88.350200415
+JR_METRICS_SAMPLE 10 89.615433415
+JR_USER_METRICS {"mode": "lite", "classification_version": 2, "scope": "all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services", "architecture": "aarch64", "samples": [{"monotonic": 76.979906856, "rss_kib_sum": 307604, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 23.83}, "display_server": {"rss_kib_sum": 95136, "processes": 1, "cpu_seconds": 4.03}, "other_user_services_and_apps": {"rss_kib_sum": 70944, "processes": 11, "cpu_seconds": 4.71}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2789240, "cpu_seconds": 32.57}, {"monotonic": 78.302649082, "rss_kib_sum": 307604, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 23.84}, "display_server": {"rss_kib_sum": 95136, "processes": 1, "cpu_seconds": 4.03}, "other_user_services_and_apps": {"rss_kib_sum": 70944, "processes": 11, "cpu_seconds": 4.71}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2789240, "cpu_seconds": 32.58}, {"monotonic": 79.541726021, "rss_kib_sum": 307624, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 23.93}, "display_server": {"rss_kib_sum": 95152, "processes": 1, "cpu_seconds": 4.06}, "other_user_services_and_apps": {"rss_kib_sum": 70948, "processes": 11, "cpu_seconds": 4.75}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2787740, "cpu_seconds": 32.74}, {"monotonic": 80.772893831, "rss_kib_sum": 307624, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 23.94}, "display_server": {"rss_kib_sum": 95152, "processes": 1, "cpu_seconds": 4.06}, "other_user_services_and_apps": {"rss_kib_sum": 70948, "processes": 11, "cpu_seconds": 4.75}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2787740, "cpu_seconds": 32.75}, {"monotonic": 81.996431929, "rss_kib_sum": 307624, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 23.96}, "display_server": {"rss_kib_sum": 95152, "processes": 1, "cpu_seconds": 4.06}, "other_user_services_and_apps": {"rss_kib_sum": 70948, "processes": 11, "cpu_seconds": 4.75}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2787740, "cpu_seconds": 32.77}, {"monotonic": 83.375647717, "rss_kib_sum": 307624, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 23.97}, "display_server": {"rss_kib_sum": 95152, "processes": 1, "cpu_seconds": 4.06}, "other_user_services_and_apps": {"rss_kib_sum": 70948, "processes": 11, "cpu_seconds": 4.75}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2786480, "cpu_seconds": 32.78}, {"monotonic": 84.662539278, "rss_kib_sum": 307652, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 24.05}, "display_server": {"rss_kib_sum": 95176, "processes": 1, "cpu_seconds": 4.09}, "other_user_services_and_apps": {"rss_kib_sum": 70952, "processes": 11, "cpu_seconds": 4.79}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2786236, "cpu_seconds": 32.93}, {"monotonic": 85.892728988, "rss_kib_sum": 307652, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 24.06}, "display_server": {"rss_kib_sum": 95176, "processes": 1, "cpu_seconds": 4.09}, "other_user_services_and_apps": {"rss_kib_sum": 70952, "processes": 11, "cpu_seconds": 4.79}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2786236, "cpu_seconds": 32.94}, {"monotonic": 87.133336675, "rss_kib_sum": 307652, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 24.08}, "display_server": {"rss_kib_sum": 95176, "processes": 1, "cpu_seconds": 4.09}, "other_user_services_and_apps": {"rss_kib_sum": 70952, "processes": 11, "cpu_seconds": 4.79}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2786236, "cpu_seconds": 32.96}, {"monotonic": 88.350200415, "rss_kib_sum": 307652, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 24.09}, "display_server": {"rss_kib_sum": 95176, "processes": 1, "cpu_seconds": 4.09}, "other_user_services_and_apps": {"rss_kib_sum": 70952, "processes": 11, "cpu_seconds": 4.79}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2786236, "cpu_seconds": 32.97}, {"monotonic": 89.615433415, "rss_kib_sum": 307652, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141524, "processes": 5, "cpu_seconds": 24.1}, "display_server": {"rss_kib_sum": 95176, "processes": 1, "cpu_seconds": 4.09}, "other_user_services_and_apps": {"rss_kib_sum": 70952, "processes": 11, "cpu_seconds": 4.79}}, "whole_system_memtotal_kib": 2982136, "whole_system_memavailable_kib": 2785984, "cpu_seconds": 32.98}], "final_processes": [{"pid": 504, "name": "systemd", "rss_kib": 11840, "group": "other_user_services_and_apps"}, {"pid": 506, "name": "(sd-pam)", "rss_kib": 3712, "group": "other_user_services_and_apps"}, {"pid": 524, "name": "dbus-daemon", "rss_kib": 3904, "group": "other_user_services_and_apps"}, {"pid": 526, "name": "pipewire", "rss_kib": 6328, "group": "other_user_services_and_apps"}, {"pid": 528, "name": "pipewire", "rss_kib": 4484, "group": "other_user_services_and_apps"}, {"pid": 529, "name": "pulseaudio", "rss_kib": 7396, "group": "other_user_services_and_apps"}, {"pid": 531, "name": "gnome-keyring-d", "rss_kib": 9176, "group": "other_user_services_and_apps"}, {"pid": 537, "name": "gdm-x-session", "rss_kib": 5928, "group": "other_user_services_and_apps"}, {"pid": 541, "name": "Xorg", "rss_kib": 95176, "group": "display_server"}, {"pid": 555, "name": "jr-lite-session", "rss_kib": 1552, "group": "desktop"}, {"pid": 590, "name": "openbox", "rss_kib": 18156, "group": "desktop"}, {"pid": 591, "name": "lxpolkit", "rss_kib": 68968, "group": "desktop"}, {"pid": 592, "name": "xss-lock", "rss_kib": 5896, "group": "desktop"}, {"pid": 614, "name": "python3", "rss_kib": 46952, "group": "desktop"}, {"pid": 617, "name": "at-spi-bus-laun", "rss_kib": 7268, "group": "other_user_services_and_apps"}, {"pid": 624, "name": "dbus-daemon", "rss_kib": 3712, "group": "other_user_services_and_apps"}, {"pid": 629, "name": "at-spi2-registr", "rss_kib": 7204, "group": "other_user_services_and_apps"}], "rss_kib_max": 307652, "cpu_percent_one_core": 3.2448192648367544, "groups": {"desktop": {"rss_kib_max": 141524, "cpu_percent_one_core": 2.1368321987949783}, "display_server": {"rss_kib_max": 95176, "cpu_percent_one_core": 0.4748515997322088}, "other_user_services_and_apps": {"rss_kib_max": 70952, "cpu_percent_one_core": 0.6331354663096164}}, "memory_notice": "RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.", "effective_enable_animations": "false"}
+
+JR_CANDIDATE_PLYMOUTH_DEBUG_BEGIN
+00:00:13.281 ../src/main.c:2030:check_logging                              : checking if console messages should be redirected and logged
+00:00:13.286 ../src/main.c:2042:check_logging                              : logging will be enabled!
+00:00:13.286 ../src/main.c:2114:initialize_environment                     : source built on May 27 2025
+00:00:13.292 ../src/main.c:2124:initialize_environment                     : Making sure /run/plymouth exists
+00:00:13.293 ../src/main.c:2128:initialize_environment                     : initialized minimal work environment
+00:00:13.301 ../src/main.c:1878:attach_to_running_session                  : creating new terminal session
+00:00:13.318 ../src/libply/ply-terminal-session.c:219:ply_terminal_session_: ptmx not passed in, creating one
+00:00:13.319 ../src/libply/ply-terminal-session.c:177:open_pseudoterminal  : opening device '/dev/ptmx'
+00:00:13.345 ../src/libply/ply-terminal-session.c:183:open_pseudoterminal  :  opened device '/dev/ptmx'
+00:00:13.361 ../src/libply/ply-terminal-session.c:185:open_pseudoterminal  : unlocking pseudoterminal
+00:00:13.383 ../src/libply/ply-terminal-session.c:192:open_pseudoterminal  : unlocked pseudoterminal
+00:00:13.383 ../src/libply/ply-terminal-session.c:229:ply_terminal_session_: redirecting system console to terminal device
+00:00:13.394 ../src/libply/ply-terminal-session.c:238:ply_terminal_session_: done redirecting system console to terminal device
+00:00:13.394 ../src/libply/ply-terminal-session.c:368:ply_terminal_session_: logging incoming console messages
+00:00:13.396 ../src/main.c:1905:attach_to_running_session                  : Creating new kmsg reader
+00:00:13.398 ../src/main.c:1757:tell_systemd_to_print_details              : telling systemd to start printing details
+00:00:13.400 ../src/main.c:711:get_cache_file_for_mode                     : returning cache file '/var/lib/plymouth/boot-duration'
+00:00:13.404 ../src/main.c:313:load_settings                               : Trying to load /etc/plymouth/plymouthd.conf
+00:00:13.438 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Daemon
+00:00:13.448 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:13.465 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ThemeDir'
+00:00:13.477 ../src/main.c:295:get_theme_path                              : Theme /run/plymouth/themes//jr/jr.plymouth not found
+00:00:13.519 ../src/main.c:292:get_theme_path                              : Theme is /usr/share/plymouth/themes//jr/jr.plymouth
+00:00:13.520 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ShowDelay'
+00:00:13.527 ../src/main.c:331:load_settings                               : Splash delay is set to nan
+00:00:13.532 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceTimeout'
+00:00:13.533 ../src/main.c:336:load_settings                               : Device timeout is set to nan
+00:00:13.548 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceScale'
+00:00:13.563 ../src/main.c:429:find_system_default_splash                  : System configured theme file is '/usr/share/plymouth/themes//jr/jr.plymouth'
+00:00:13.564 ../src/main.c:313:load_settings                               : Trying to load /run/plymouth/plymouthd.defaults
+00:00:13.578 ../src/libply/ply-key-file.c:83:ply_key_file_open_file        : Failed to open key file /run/plymouth/plymouthd.defaults: No such file or directory
+00:00:13.579 ../src/main.c:439:find_distribution_default_splash            : failed to load /run/plymouth/plymouthd.defaults, trying /usr/share/plymouth/
+00:00:13.595 ../src/main.c:313:load_settings                               : Trying to load /usr/share/plymouth/plymouthd.defaults
+00:00:13.616 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Daemon
+00:00:13.618 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:13.641 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ThemeDir'
+00:00:13.642 ../src/main.c:295:get_theme_path                              : Theme /run/plymouth/themes//ceratopsian/ceratopsian.plymouth not found
+00:00:13.663 ../src/main.c:292:get_theme_path                              : Theme is /usr/share/plymouth/themes//ceratopsian/ceratopsian.plymouth
+00:00:13.664 ../src/main.c:331:load_settings                               : Splash delay is set to 0.000000
+00:00:13.695 ../src/main.c:336:load_settings                               : Device timeout is set to 8.000000
+00:00:13.696 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceScale'
+00:00:13.706 ../src/main.c:447:find_distribution_default_splash            : Distribution default theme file is '/usr/share/plymouth/themes//ceratopsian/ceratopsian.plymouth'
+00:00:13.707 ../src/main.c:890:plymouth_should_show_default_splash         : checking if plymouth should show default splash
+00:00:13.712 ../src/main.c:918:plymouth_should_show_default_splash         : using default splash because kernel command line has option "splash"
+00:00:13.730 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group NONE
+00:00:13.738 ../src/libply-splash-core/ply-device-manager.c:850:parse_vcons: KEYMAP: us, XKBLAYOUT: us, XKBMODEL pc105, XKBVARIANT: , XKBOPTIONS: 
+
+00:00:14.608 ../src/libply-splash-core/ply-terminal.c:144:ply_terminal_new : terminal /dev/tty1 keymap: us
+00:00:14.611 ../src/libply-splash-core/ply-terminal.c:650:ply_terminal_open: trying to open terminal '/dev/tty1'
+00:00:14.616 ../src/libply-splash-core/ply-terminal.c:443:ply_terminal_refr: looking up terminal text geometry
+00:00:14.617 ../src/libply-splash-core/ply-terminal.c:455:ply_terminal_refr: terminal is now 80x25 text cells
+00:00:14.622 ../src/libply-splash-core/ply-terminal.c:493:get_active_vt    : Remembering that initial vt is 1
+00:00:14.632 ../src/libply-splash-core/ply-device-manager.c:1194:create_dev: checking for consoles
+00:00:14.633 ../src/libply-splash-core/ply-device-manager.c:1198:create_dev: ignoring all consoles but default console because explicitly told to.
+00:00:14.633 ../src/libply-splash-core/ply-device-manager.c:684:watch_for_u: watching for udev graphics device and input device add and remove events
+00:00:14.702 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for input devices
+00:00:14.725 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for drm devices
+00:00:14.950 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0
+00:00:15.041 ../src/libply-splash-core/ply-device-manager.c:513:create_devi: it's not initialized
+00:00:15.047 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0/card0-Virtual-1
+00:00:15.089 ../src/libply-splash-core/ply-device-manager.c:513:create_devi: it's not initialized
+00:00:15.090 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/renderD128
+00:00:15.119 ../src/libply-splash-core/ply-device-manager.c:513:create_devi: it's not initialized
+00:00:15.120 ../src/main.c:2564:main                                       : entering event loop
+00:00:15.127 ../src/libply/ply-utils.c:1098:ply_get_kmsg_log_levels        : opening /proc/sys/kernel/printk
+00:00:15.142 ../src/libply/ply-utils.c:1106:ply_get_kmsg_log_levels        : reading kmsg log levels
+00:00:15.157 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 209 (/usr/bin/plymouth show-splash) with parent pid 1 (/sbin/init splash)
+00:00:15.158 ../src/ply-boot-server.c:494:ply_boot_connection_on_request   : got show splash request
+00:00:15.159 ../src/main.c:858:plymouth_should_ignore_show_splash_calls    : checking if plymouth should be running
+00:00:15.160 ../src/main.c:1757:tell_systemd_to_print_details              : telling systemd to start printing details
+00:00:15.161 ../src/main.c:1015:on_show_splash                             : no displays available to show splash on, waiting...
+00:00:15.171 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:15.215 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:15.219 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:15.220 ../src/main.c:192:on_update                                   : updating status to 'plymouth-start.service'
+00:00:15.225 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:17.222 ../src/libply-splash-core/ply-device-manager.c:643:on_udev_eve: got add event for device /dev/dri/card0
+00:00:17.232 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:00:17.238 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/card0
+00:00:17.245 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/card0 (renderer type: 1) (terminal: /dev/tty1)
+00:00:17.246 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:17.317 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/card0
+00:00:17.332 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/card0'
+00:00:17.353 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:00:17.368 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:17.381 ../src/plugins/renderers/drm/plugin.c:1414:create_heads_for_ac: (Re)enumerating all outputs
+00:00:17.398 ../src/plugins/renderers/drm/plugin.c:1483:create_heads_for_ac: Using controller 0 for connector 35
+00:00:17.399 ../src/plugins/renderers/drm/plugin.c:1526:create_heads_for_ac: outputs unchanged
+
+00:00:17.405 ../src/plugins/renderers/drm/plugin.c:1581:query_device       : Could not initialize heads
+00:00:17.406 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:17.410 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:00:17.411 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:00:17.437 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/card0
+00:00:17.445 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:00:17.446 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/card0
+00:00:17.463 ../src/libply-splash-core/ply-device-manager.c:643:on_udev_eve: got add event for device /dev/dri/renderD128
+00:00:17.479 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:00:17.479 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/renderD128
+00:00:17.497 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/renderD128 (renderer type: 1) (terminal: /dev/tty1)
+00:00:17.510 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:17.511 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/renderD128
+00:00:17.512 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/renderD128'
+00:00:17.520 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:00:17.520 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:17.532 ../src/plugins/renderers/drm/plugin.c:1576:query_device       : Could not get card resources
+00:00:17.533 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:17.533 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:00:17.533 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:00:17.544 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/renderD128
+00:00:17.545 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:00:17.545 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/renderD128
+00:00:17.898 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:17.898 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:17.904 ../src/main.c:192:on_update                                   : updating status to 'ldconfig.service'
+00:00:17.905 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:18.110 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:18.113 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:18.113 ../src/main.c:192:on_update                                   : updating status to 'systemd-update-done.service'
+00:00:18.114 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:19.174 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:19.180 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:19.181 ../src/main.c:192:on_update                                   : updating status to 'dbus.service'
+00:00:19.186 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:21.089 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:21.090 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:21.095 ../src/main.c:192:on_update                                   : updating status to 'systemd-logind.service'
+00:00:21.096 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:22.663 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:22.670 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:22.670 ../src/main.c:192:on_update                                   : updating status to 'polkit.service'
+00:00:22.671 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:22.802 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:22.809 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:22.810 ../src/main.c:192:on_update                                   : updating status to 'accounts-daemon.service'
+00:00:22.810 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:22.955 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:22.955 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:22.960 ../src/main.c:192:on_update                                   : updating status to 'systemd-hostnamed.service'
+00:00:22.960 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:23.124 ../src/libply-splash-core/ply-device-manager.c:1237:create_dev: Timeout elapsed, looking for devices from udev
+00:00:23.125 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for input devices
+00:00:23.133 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for drm devices
+00:00:23.182 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0
+00:00:23.192 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:00:23.192 ../src/libply-splash-core/ply-device-manager.c:509:create_devi: found node /dev/dri/card0
+00:00:23.195 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:00:23.195 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/card0
+00:00:23.196 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/card0 (renderer type: 1) (terminal: /dev/tty1)
+00:00:23.199 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:23.199 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/card0
+00:00:23.200 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/card0'
+00:00:23.201 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:00:23.201 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:23.201 ../src/plugins/renderers/drm/plugin.c:1414:create_heads_for_ac: (Re)enumerating all outputs
+00:00:23.202 ../src/plugins/renderers/drm/plugin.c:1483:create_heads_for_ac: Using controller 0 for connector 35
+00:00:23.202 ../src/plugins/renderers/drm/plugin.c:1526:create_heads_for_ac: outputs unchanged
+
+00:00:23.203 ../src/plugins/renderers/drm/plugin.c:1581:query_device       : Could not initialize heads
+00:00:23.203 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:23.203 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:00:23.203 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:00:23.204 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/card0
+00:00:23.204 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:00:23.204 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/card0
+00:00:23.211 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0/card0-Virtual-1
+00:00:23.216 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:00:23.219 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/renderD128
+00:00:23.227 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:00:23.228 ../src/libply-splash-core/ply-device-manager.c:509:create_devi: found node /dev/dri/renderD128
+00:00:23.231 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:00:23.231 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/renderD128
+00:00:23.232 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/renderD128 (renderer type: 1) (terminal: /dev/tty1)
+00:00:23.232 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:23.236 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/renderD128
+00:00:23.236 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/renderD128'
+00:00:23.237 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:00:23.238 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:23.241 ../src/plugins/renderers/drm/plugin.c:1576:query_device       : Could not get card resources
+00:00:23.241 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:00:23.242 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:00:23.242 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:00:23.245 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/renderD128
+00:00:23.246 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:00:23.249 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/renderD128
+00:00:23.250 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for frame buffer devices
+00:00:23.264 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/virtual/graphics/fbcon
+00:00:23.268 ../src/libply-splash-core/ply-device-manager.c:513:create_devi: it's not initialized
+00:00:23.269 ../src/libply-splash-core/ply-device-manager.c:1246:create_dev: Creating non-graphical devices, since there's no suitable graphics hardware
+00:00:23.270 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for  (renderer type: 4294967295) (terminal: /dev/tty1)
+00:00:23.275 ../src/main.c:1063:on_keyboard_added                          : listening for keystrokes
+00:00:23.276 ../src/main.c:1067:on_keyboard_added                          : listening for escape
+00:00:23.277 ../src/main.c:1071:on_keyboard_added                          : listening for backspace
+00:00:23.283 ../src/main.c:1075:on_keyboard_added                          : listening for enter
+00:00:23.284 ../src/libply-splash-core/ply-device-manager.c:1070:create_tex: adding text display for terminal /dev/tty1
+00:00:23.284 ../src/main.c:1144:on_text_display_added                      : text display added before splash loaded, so loading splash now
+00:00:23.292 ../src/main.c:890:plymouth_should_show_default_splash         : checking if plymouth should show default splash
+00:00:23.292 ../src/main.c:918:plymouth_should_show_default_splash         : using default splash because kernel command line has option "splash"
+00:00:23.293 ../src/main.c:456:show_default_splash                         : Showing splash screen
+00:00:23.293 ../src/main.c:464:show_default_splash                         : Trying system default splash
+00:00:23.298 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes//jr/jr.plymouth'
+00:00:23.306 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Plymouth Theme
+00:00:23.307 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group script
+00:00:23.310 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:23.330 ../src/main.c:1824:load_theme                                 : attaching plugin to event loop
+00:00:23.332 ../src/main.c:1827:load_theme                                 : attaching progress to plugin
+00:00:23.332 ../src/libply-splash-core/ply-device-manager.c:1359:ply_device: activating renderers
+00:00:23.336 ../src/libply-splash-core/ply-boot-splash.c:547:ply_boot_splas: showing splash screen
+00:00:23.336 ../src/plugins/splash/script/plugin.c:423:show_splash_screen  : no pixel displays
+00:00:23.337 ../src/libply-splash-core/ply-boot-splash.c:553:ply_boot_splas: can't show splash: Success
+00:00:23.337 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:23.338 ../src/libply/ply-event-loop.c:971:ply_event_loop_stop_watchin: no matching timeout found for removal
+00:00:23.343 ../src/libply-splash-core/ply-boot-splash.c:350:remove_pixel_d: removing pixel displays
+00:00:23.344 ../src/main.c:470:show_default_splash                         : Trying distribution default splash
+00:00:23.345 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes//ceratopsian/ceratopsian.plymouth'
+00:00:23.349 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Plymouth Theme
+00:00:23.350 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group script
+00:00:23.351 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:23.352 ../src/main.c:1824:load_theme                                 : attaching plugin to event loop
+00:00:23.353 ../src/main.c:1827:load_theme                                 : attaching progress to plugin
+00:00:23.354 ../src/libply-splash-core/ply-device-manager.c:1359:ply_device: activating renderers
+00:00:23.354 ../src/libply-splash-core/ply-boot-splash.c:547:ply_boot_splas: showing splash screen
+00:00:23.354 ../src/plugins/splash/script/plugin.c:423:show_splash_screen  : no pixel displays
+00:00:23.354 ../src/libply-splash-core/ply-boot-splash.c:553:ply_boot_splas: can't show splash: Success
+00:00:23.355 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:23.355 ../src/libply/ply-event-loop.c:971:ply_event_loop_stop_watchin: no matching timeout found for removal
+00:00:23.356 ../src/libply-splash-core/ply-boot-splash.c:350:remove_pixel_d: removing pixel displays
+00:00:23.356 ../src/main.c:475:show_default_splash                         : Trying old scheme for default splash
+00:00:23.357 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes/default.plymouth'
+00:00:23.358 ../src/libply/ply-key-file.c:83:ply_key_file_open_file        : Failed to open key file /usr/share/plymouth/themes/default.plymouth: No such file or directory
+00:00:23.359 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:23.359 ../src/main.c:480:show_default_splash                         : Could not start default splash screen,showing text splash screen
+00:00:23.359 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes/text/text.plymouth'
+00:00:23.364 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Plymouth Theme
+00:00:23.365 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:00:23.369 ../src/plugins/splash/text/plugin.c:304:create_plugin         : creating plugin
+00:00:23.370 ../src/main.c:1824:load_theme                                 : attaching plugin to event loop
+00:00:23.370 ../src/main.c:1827:load_theme                                 : attaching progress to plugin
+00:00:23.372 ../src/libply-splash-core/ply-boot-splash.c:184:ply_boot_splas: adding 80x25 text display
+00:00:23.372 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty1 is already open
+00:00:23.373 ../src/libply-splash-core/ply-boot-splash.c:547:ply_boot_splas: showing splash screen
+00:00:23.378 ../src/libply-splash-core/ply-boot-splash.c:560:ply_boot_splas: (this is an initial showing)
+00:00:23.383 ../src/libply-splash-core/ply-device-manager.c:1392:ply_device: activating keyboards
+00:00:23.387 ../src/libply-splash-core/ply-keyboard.c:440:ply_keyboard_watc: watching for keyboard input from terminal
+00:00:23.388 ../src/libply-splash-core/ply-device-manager.c:1172:create_dev: activating keyboards
+00:00:23.392 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:23.395 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:23.396 ../src/main.c:192:on_update                                   : updating status to 'udisks2.service'
+00:00:23.396 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:23.398 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:23.672 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:23.672 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:23.677 ../src/main.c:192:on_update                                   : updating status to 'NetworkManager.service'
+00:00:23.677 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:23.678 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:23.987 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:23.988 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:23.988 ../src/main.c:192:on_update                                   : updating status to 'NetworkManager-dispatcher.service'
+00:00:23.988 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:23.989 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:24.076 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:24.077 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:24.077 ../src/main.c:192:on_update                                   : updating status to 'systemd-user-sessions.service'
+00:00:24.080 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:24.080 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 12
+00:00:24.920 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:24.921 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:24.921 ../src/main.c:192:on_update                                   : updating status to 'gdm.service'
+00:00:24.925 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:24.927 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 13
+00:00:24.956 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 492 (plymouth --ping) with parent pid 488 (/usr/sbin/gdm3)
+00:00:24.959 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 13
+00:00:24.992 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 493 (plymouth deactivate) with parent pid 488 (/usr/sbin/gdm3)
+00:00:24.993 ../src/ply-boot-server.c:504:ply_boot_connection_on_request   : got deactivate request
+00:00:24.993 ../src/main.c:1365:on_deactivate                              : deactivating
+00:00:24.994 ../src/libply/ply-event-loop.c:971:ply_event_loop_stop_watchin: no matching timeout found for removal
+00:00:24.994 ../src/libply-splash-core/ply-device-manager.c:1434:ply_device: ply_device_manager_pause() called, stopping watching for udev events
+00:00:24.995 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 11
+00:00:24.995 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 11
+00:00:24.996 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 11, removing source
+00:00:24.996 ../src/libply-splash-core/ply-device-manager.c:1414:ply_device: deactivating keyboards
+00:00:24.997 ../src/libply-splash-core/ply-keyboard.c:452:ply_keyboard_stop: no longer watching for keyboard input from terminal
+00:00:24.998 ../src/libply-splash-core/ply-boot-splash.c:801:ply_boot_splas: telling splash to become idle
+00:00:25.009 ../src/main.c:1322:on_boot_splash_idle                        : boot splash idle
+00:00:25.009 ../src/main.c:1338:on_boot_splash_idle                        : deactivating splash
+00:00:25.009 ../src/main.c:1765:tell_systemd_to_stop_printing_details      : telling systemd to stop printing details
+00:00:25.010 ../src/main.c:1940:detach_from_running_session                : stopping kmsg reader
+00:00:25.011 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 10
+00:00:25.011 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 10
+00:00:25.011 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 10, removing source
+00:00:25.012 ../src/main.c:1943:detach_from_running_session                : detaching from terminal session
+00:00:25.012 ../src/libply/ply-terminal-session.c:255:ply_terminal_session_: stopping terminal logger
+00:00:25.013 ../src/libply/ply-terminal-session.c:392:ply_terminal_session_: stopping logging of incoming console messages
+00:00:25.013 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 9
+00:00:25.013 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 9
+00:00:25.014 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 9, removing source
+00:00:25.014 ../src/libply/ply-terminal-session.c:260:ply_terminal_session_: unredirecting console messages
+00:00:25.015 ../src/libply/ply-terminal-session.c:265:ply_terminal_session_: ptmx wasn't originally passed in, destroying created one
+00:00:25.017 ../src/main.c:1292:deactivate_console                         : deactivating terminal
+00:00:25.018 ../src/libply-splash-core/ply-terminal.c:719:ply_terminal_clos: restoring color palette
+00:00:25.018 ../src/libply-splash-core/ply-terminal.c:723:ply_terminal_clos: stop watching tty fd
+00:00:25.019 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 7
+00:00:25.019 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 7
+00:00:25.020 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 7, removing source
+00:00:25.020 ../src/libply-splash-core/ply-terminal.c:729:ply_terminal_clos: stop watching SIGWINCH signal
+00:00:25.021 ../src/libply-splash-core/ply-terminal.c:733:ply_terminal_clos: setting buffered input
+00:00:25.021 ../src/ply-boot-server.c:334:ply_boot_connection_on_deactivate: deactivated
+00:00:25.024 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 13
+00:00:26.598 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:26.598 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:26.599 ../src/main.c:192:on_update                                   : updating status to 'run-user-1000.mount'
+00:00:26.599 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:26.600 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 7
+00:00:26.635 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:26.635 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:26.636 ../src/main.c:192:on_update                                   : updating status to 'user-runtime-dir@1000.service'
+00:00:26.641 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:26.642 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 7
+00:00:28.503 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:00:28.508 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:00:28.508 ../src/main.c:192:on_update                                   : updating status to 'user@1000.service'
+00:00:28.509 ../src/plugins/splash/text/plugin.c:531:update_status         : status update
+00:00:28.514 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5e21647fd0, 0x5e21647408) of fd 7
+00:00:50.064 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 634 (plymouth quit --retain-splash) with parent pid 1 (/sbin/init splash)
+00:00:50.065 ../src/ply-boot-server.c:532:ply_boot_connection_on_request   : got quit --retain-splash request
+00:00:50.068 ../src/main.c:1419:on_quit                                    : quitting (retain splash: true)
+00:00:50.069 ../src/main.c:1436:on_quit                                    : system not initialized so skipping saving boot-duration file
+00:00:50.069 ../src/main.c:1441:on_quit                                    : closing log
+00:00:50.070 ../src/libply-splash-core/ply-device-manager.c:1414:ply_device: deactivating keyboards
+00:00:50.070 ../src/main.c:1447:on_quit                                    : unloading splash
+00:00:50.071 ../src/libply-splash-core/ply-boot-splash.c:801:ply_boot_splas: telling splash to become idle
+00:00:50.082 ../src/main.c:1322:on_boot_splash_idle                        : boot splash idle
+00:00:50.082 ../src/main.c:1333:on_boot_splash_idle                        : quitting splash
+00:00:50.082 ../src/main.c:1196:quit_splash                                : quitting splash
+00:00:50.084 ../src/main.c:1198:quit_splash                                : freeing splash
+00:00:50.084 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:50.085 ../src/libply-splash-core/ply-boot-splash.c:380:remove_text_di: removing text displays
+00:00:50.085 ../src/libply-splash-core/ply-boot-splash.c:394:remove_text_di: Removing 80x25 text display
+00:00:50.088 ../src/plugins/splash/text/plugin.c:349:destroy_plugin        : destroying plugin
+00:00:50.088 ../src/plugins/splash/text/plugin.c:572:hide_splash_screen    : hiding splash screen
+00:00:50.089 ../src/plugins/splash/text/plugin.c:319:detach_from_event_loop: detaching from event loop
+00:00:50.089 ../src/libply-splash-core/ply-device-manager.c:1414:ply_device: deactivating keyboards
+00:00:50.092 ../src/main.c:1335:on_boot_splash_idle                        : quitting program
+00:00:50.092 ../src/main.c:1264:quit_program                               : cleaning up devices
+00:00:50.093 ../src/libply-splash-core/ply-device-manager.c:915:ply_device_: freeing device manager
+00:00:50.093 ../src/libply/ply-event-loop.c:971:ply_event_loop_stop_watchin: no matching timeout found for removal
+00:00:50.097 ../src/main.c:1267:quit_program                               : exiting event loop
+00:00:50.098 ../src/ply-boot-server.c:349:ply_boot_connection_on_quit_compl: quit complete
+00:00:50.100 ../src/main.c:2566:main                                       : exited event loop
+00:00:50.101 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:00:50.103 ../src/main.c:2576:main                                       : freeing terminal session
+00:00:50.103 ../src/libply/ply-terminal-session.c:392:ply_terminal_session_: stopping logging of incoming console messages
+00:00:50.104 ../src/main.c:2582:main                                       : exiting with code 0
+
+JR_CANDIDATE_PLYMOUTH_DEBUG_END
+
+JR_DEBIAN_DESKTOP_READY
+00:01:32.563 ../src/main.c:2030:check_logging                              : checking if console messages should be redirected and logged
+00:01:32.564 ../src/main.c:2042:check_logging                              : logging will be enabled!
+00:01:32.565 ../src/main.c:2114:initialize_environment                     : source built on May 27 2025
+00:01:32.565 ../src/main.c:2124:initialize_environment                     : Making sure /run/plymouth exists
+00:01:32.566 ../src/libply/ply-utils.c:609:ply_create_directory            : directory '/run/plymouth' already exists
+00:01:32.566 ../src/main.c:2128:initialize_environment                     : initialized minimal work environment
+00:01:32.567 ../src/main.c:1878:attach_to_running_session                  : creating new terminal session
+00:01:32.568 ../src/libply/ply-terminal-session.c:219:ply_terminal_session_: ptmx not passed in, creating one
+00:01:32.569 ../src/libply/ply-terminal-session.c:177:open_pseudoterminal  : opening device '/dev/ptmx'
+00:01:32.571 ../src/libply/ply-terminal-session.c:183:open_pseudoterminal  :  opened device '/dev/ptmx'
+00:01:32.571 ../src/libply/ply-terminal-session.c:185:open_pseudoterminal  : unlocking pseudoterminal
+00:01:32.571 ../src/libply/ply-terminal-session.c:192:open_pseudoterminal  : unlocked pseudoterminal
+00:01:32.572 ../src/libply/ply-terminal-session.c:229:ply_terminal_session_: redirecting system console to terminal device
+00:01:32.577 ../src/libply/ply-terminal-session.c:238:ply_terminal_session_: done redirecting system console to terminal device
+00:01:32.577 ../src/libply/ply-terminal-session.c:368:ply_terminal_session_: logging incoming console messages
+00:01:32.580 ../src/main.c:1905:attach_to_running_session                  : Creating new kmsg reader
+00:01:32.581 ../src/main.c:1757:tell_systemd_to_print_details              : telling systemd to start printing details
+00:01:32.584 ../src/main.c:711:get_cache_file_for_mode                     : returning cache file '/var/lib/plymouth/shutdown-duration'
+00:01:32.585 ../src/main.c:313:load_settings                               : Trying to load /etc/plymouth/plymouthd.conf
+00:01:32.591 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Daemon
+00:01:32.591 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:01:32.596 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ThemeDir'
+00:01:32.596 ../src/main.c:295:get_theme_path                              : Theme /run/plymouth/themes//jr/jr.plymouth not found
+00:01:32.597 ../src/main.c:292:get_theme_path                              : Theme is /usr/share/plymouth/themes//jr/jr.plymouth
+00:01:32.600 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ShowDelay'
+00:01:32.601 ../src/main.c:331:load_settings                               : Splash delay is set to nan
+00:01:32.601 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceTimeout'
+00:01:32.604 ../src/main.c:336:load_settings                               : Device timeout is set to nan
+00:01:32.605 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceScale'
+00:01:32.605 ../src/main.c:429:find_system_default_splash                  : System configured theme file is '/usr/share/plymouth/themes//jr/jr.plymouth'
+00:01:32.606 ../src/main.c:313:load_settings                               : Trying to load /run/plymouth/plymouthd.defaults
+00:01:32.610 ../src/libply/ply-key-file.c:83:ply_key_file_open_file        : Failed to open key file /run/plymouth/plymouthd.defaults: No such file or directory
+00:01:32.611 ../src/main.c:439:find_distribution_default_splash            : failed to load /run/plymouth/plymouthd.defaults, trying /usr/share/plymouth/
+00:01:32.614 ../src/main.c:313:load_settings                               : Trying to load /usr/share/plymouth/plymouthd.defaults
+00:01:32.615 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Daemon
+00:01:32.621 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:01:32.625 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'ThemeDir'
+00:01:32.626 ../src/main.c:295:get_theme_path                              : Theme /run/plymouth/themes//ceratopsian/ceratopsian.plymouth not found
+00:01:32.627 ../src/main.c:292:get_theme_path                              : Theme is /usr/share/plymouth/themes//ceratopsian/ceratopsian.plymouth
+00:01:32.627 ../src/main.c:331:load_settings                               : Splash delay is set to 0.000000
+00:01:32.627 ../src/main.c:336:load_settings                               : Device timeout is set to 8.000000
+00:01:32.628 ../src/libply/ply-key-file.c:358:ply_key_file_get_raw_value   : key file does not have entry for key 'DeviceScale'
+00:01:32.628 ../src/main.c:447:find_distribution_default_splash            : Distribution default theme file is '/usr/share/plymouth/themes//ceratopsian/ceratopsian.plymouth'
+00:01:32.636 ../src/main.c:890:plymouth_should_show_default_splash         : checking if plymouth should show default splash
+00:01:32.637 ../src/main.c:918:plymouth_should_show_default_splash         : using default splash because kernel command line has option "splash"
+00:01:32.643 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group NONE
+00:01:32.649 ../src/libply-splash-core/ply-device-manager.c:850:parse_vcons: KEYMAP: us, XKBLAYOUT: us, XKBMODEL pc105, XKBVARIANT: , XKBOPTIONS: 
+
+00:01:33.063 ../src/libply-splash-core/ply-terminal.c:144:ply_terminal_new : terminal /dev/tty63 keymap: us
+00:01:33.063 ../src/libply-splash-core/ply-terminal.c:650:ply_terminal_open: trying to open terminal '/dev/tty63'
+00:01:33.076 ../src/libply-splash-core/ply-terminal.c:443:ply_terminal_refr: looking up terminal text geometry
+00:01:33.076 ../src/libply-splash-core/ply-terminal.c:455:ply_terminal_refr: terminal is now 80x25 text cells
+00:01:33.091 ../src/libply-splash-core/ply-terminal.c:493:get_active_vt    : Remembering that initial vt is 2
+00:01:33.092 ../src/libply-splash-core/ply-device-manager.c:1194:create_dev: checking for consoles
+00:01:33.092 ../src/libply-splash-core/ply-device-manager.c:1198:create_dev: ignoring all consoles but default console because explicitly told to.
+00:01:33.104 ../src/libply-splash-core/ply-device-manager.c:684:watch_for_u: watching for udev graphics device and input device add and remove events
+00:01:33.114 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for input devices
+00:01:33.119 ../src/libply-splash-core/ply-device-manager.c:478:create_devi: creating objects for drm devices
+00:01:33.188 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0
+00:01:33.205 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:01:33.205 ../src/libply-splash-core/ply-device-manager.c:509:create_devi: found node /dev/dri/card0
+00:01:33.208 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:01:33.208 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/card0
+00:01:33.211 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/card0 (renderer type: 1) (terminal: /dev/tty63)
+00:01:33.213 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:01:33.237 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/card0
+00:01:33.237 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/card0'
+00:01:33.244 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:01:33.245 ../src/libply-splash-core/ply-terminal.c:646:ply_terminal_open: terminal /dev/tty63 is already open
+00:01:33.245 ../src/plugins/renderers/drm/plugin.c:1414:create_heads_for_ac: (Re)enumerating all outputs
+00:01:33.254 ../src/plugins/renderers/drm/plugin.c:1086:output_get_controll: Found already lit monitor on connector 35 using controller 34
+00:01:33.254 ../src/plugins/renderers/drm/plugin.c:1095:output_get_controll: connector 35 encoder 36 possible controllers 0x00000001/0x00000001
+00:01:33.266 ../src/plugins/renderers/drm/plugin.c:542:ply_renderer_connect: link-status 0
+00:01:33.266 ../src/plugins/renderers/drm/plugin.c:1157:get_preferred_mode : Found preferred mode 1920x1080 at index 0
+00:01:33.274 ../src/plugins/renderers/drm/plugin.c:1483:create_heads_for_ac: Using controller 34 for connector 35
+00:01:33.279 ../src/plugins/renderers/drm/plugin.c:586:ply_renderer_head_ad: Adding connector with id 35 to 1920x1080 head
+00:01:33.284 ../src/plugins/renderers/drm/plugin.c:634:ply_renderer_head_ne: Creating 1920x1080 renderer head
+00:01:33.504 ../src/plugins/renderers/drm/plugin.c:1526:create_heads_for_ac: outputs changed
+
+00:01:33.505 ../src/plugins/renderers/drm/plugin.c:253:ply_renderer_buffer_: returning 32x32 buffer with stride 128
+00:01:33.507 ../src/libply-splash-core/ply-renderer.c:255:ply_renderer_open: opened renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:01:33.508 ../src/main.c:1063:on_keyboard_added                          : listening for keystrokes
+00:01:33.508 ../src/main.c:1067:on_keyboard_added                          : listening for escape
+00:01:33.509 ../src/main.c:1071:on_keyboard_added                          : listening for backspace
+00:01:33.510 ../src/main.c:1075:on_keyboard_added                          : listening for enter
+00:01:33.510 ../src/libply-splash-core/ply-device-manager.c:1034:create_pix: Adding displays for 1 heads
+00:01:33.512 ../src/libply-splash-core/ply-terminal.c:443:ply_terminal_refr: looking up terminal text geometry
+00:01:33.512 ../src/libply-splash-core/ply-terminal.c:455:ply_terminal_refr: terminal is now 80x25 text cells
+00:01:33.513 ../src/libply-splash-core/ply-device-manager.c:1070:create_tex: adding text display for terminal /dev/tty63
+00:01:33.513 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/card0/card0-Virtual-1
+00:01:33.517 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:01:33.518 ../src/libply-splash-core/ply-device-manager.c:498:create_devi: found device /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/drm/renderD128
+00:01:33.521 ../src/libply-splash-core/ply-device-manager.c:505:create_devi: device is initialized
+00:01:33.521 ../src/libply-splash-core/ply-device-manager.c:509:create_devi: found node /dev/dri/renderD128
+00:01:33.522 ../src/libply-splash-core/ply-device-manager.c:396:create_devi: device subsystem is drm
+00:01:33.523 ../src/libply-splash-core/ply-device-manager.c:403:create_devi: found DRM device /dev/dri/renderD128
+00:01:33.523 ../src/libply-splash-core/ply-device-manager.c:1097:create_dev: creating devices for /dev/dri/renderD128 (renderer type: 1) (terminal: none)
+00:01:33.524 ../src/libply-splash-core/ply-renderer.c:235:ply_renderer_open: trying to open renderer plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:01:33.525 ../src/plugins/renderers/drm/plugin.c:894:create_backend      : creating renderer backend for device /dev/dri/renderD128
+00:01:33.526 ../src/plugins/renderers/drm/plugin.c:977:load_driver         : Opening '/dev/dri/renderD128'
+00:01:33.527 ../src/plugins/renderers/drm/plugin.c:987:load_driver         : drm driver: virtio_gpu
+00:01:33.527 ../src/plugins/renderers/drm/plugin.c:1576:query_device       : Could not get card resources
+00:01:33.528 ../src/libply-splash-core/ply-renderer.c:248:ply_renderer_open: could not query rendering device for plugin /usr/lib/aarch64-linux-gnu/plymouth/renderers/drm.so
+00:01:33.528 ../src/plugins/renderers/drm/plugin.c:1052:close_device       : closing device
+00:01:33.529 ../src/plugins/renderers/drm/plugin.c:1007:unload_backend     : unloading backend
+00:01:33.530 ../src/plugins/renderers/drm/plugin.c:920:destroy_backend     : destroying renderer backend for device /dev/dri/renderD128
+00:01:33.531 ../src/libply-splash-core/ply-renderer.c:287:ply_renderer_open: could not find suitable rendering plugin
+00:01:33.531 ../src/libply-splash-core/ply-device-manager.c:1112:create_dev: could not open renderer for /dev/dri/renderD128
+00:01:33.532 ../src/main.c:2564:main                                       : entering event loop
+00:01:33.532 ../src/libply/ply-utils.c:1098:ply_get_kmsg_log_levels        : opening /proc/sys/kernel/printk
+00:01:33.533 ../src/libply/ply-utils.c:1106:ply_get_kmsg_log_levels        : reading kmsg log levels
+00:01:33.537 ../src/ply-boot-server.c:395:print_connection_process_identity: connection is from pid 777 (/usr/bin/plymouth show-splash) with parent pid 1 (/sbin/init splash)
+00:01:33.537 ../src/ply-boot-server.c:494:ply_boot_connection_on_request   : got show splash request
+00:01:33.538 ../src/main.c:858:plymouth_should_ignore_show_splash_calls    : checking if plymouth should be running
+00:01:33.538 ../src/main.c:1757:tell_systemd_to_print_details              : telling systemd to start printing details
+00:01:33.545 ../src/main.c:1012:on_show_splash                             : at least one display already available, so loading splash
+00:01:33.546 ../src/main.c:890:plymouth_should_show_default_splash         : checking if plymouth should show default splash
+00:01:33.547 ../src/main.c:918:plymouth_should_show_default_splash         : using default splash because kernel command line has option "splash"
+00:01:33.547 ../src/main.c:456:show_default_splash                         : Showing splash screen
+00:01:33.549 ../src/main.c:464:show_default_splash                         : Trying system default splash
+00:01:33.551 ../src/main.c:1808:load_theme                                 : Loading boot splash theme '/usr/share/plymouth/themes//jr/jr.plymouth'
+00:01:33.552 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group Plymouth Theme
+00:01:33.553 ../src/libply/ply-key-file.c:174:ply_key_file_load_group      : trying to load group script
+00:01:33.554 ../src/libply/ply-key-file.c:261:ply_key_file_load_groups     : key file has no more groups
+00:01:33.565 ../src/main.c:1824:load_theme                                 : attaching plugin to event loop
+00:01:33.566 ../src/main.c:1827:load_theme                                 : attaching progress to plugin
+00:01:33.566 ../src/libply-splash-core/ply-boot-splash.c:142:ply_boot_splas: adding 1920x1080 pixel display
+00:01:33.567 ../src/libply-splash-core/ply-device-manager.c:1359:ply_device: activating renderers
+00:01:33.568 ../src/libply-splash-core/ply-boot-splash.c:547:ply_boot_splas: showing splash screen
+00:01:33.568 ../src/plugins/splash/script/plugin.c:434:show_splash_screen  : starting boot animation
+00:01:33.569 ../src/plugins/splash/script/plugin.c:303:start_animation     : parsing script file
+00:01:33.621 ../src/plugins/splash/script/plugin.c:280:start_script_animati: executing script file
+00:01:36.692 ../src/plugins/controls/label-pango/plugin.c:325:size_control : Text 'JR' has dimensions 85x88
+00:01:36.697 ../src/plugins/controls/label-pango/plugin.c:325:size_control : Text 'JR' has dimensions 85x88
+00:01:36.699 ../src/plugins/controls/label-pango/plugin.c:325:size_control : Text 'JR' has dimensions 85x88
+00:01:36.717 ../src/libply-splash-graphics/ply-label.c:89:ply_label_free   : Unloading label control plugin
+00:01:36.740 ../src/plugins/controls/label-pango/plugin.c:325:size_control : Text 'OS LITE' has dimensions 92x29
+00:01:36.742 ../src/plugins/controls/label-pango/plugin.c:325:size_control : Text 'OS LITE' has dimensions 92x29
+00:01:36.745 ../src/plugins/controls/label-pango/plugin.c:325:size_control : Text 'OS LITE' has dimensions 92x29
+00:01:36.749 ../src/libply-splash-graphics/ply-label.c:89:ply_label_free   : Unloading label control plugin
+00:01:36.787 ../src/plugins/renderers/drm/plugin.c:749:ply_renderer_head_ma: Creating buffer for 1920x1080 renderer head
+00:01:36.817 ../src/plugins/renderers/drm/plugin.c:253:ply_renderer_buffer_: returning 1920x1080 buffer with stride 7680
+00:01:36.819 ../src/plugins/renderers/drm/plugin.c:757:ply_renderer_head_ma: Mapping buffer for 1920x1080 renderer head
+00:01:36.822 ../src/libply-splash-core/ply-boot-splash.c:560:ply_boot_splas: (this is an initial showing)
+00:01:36.823 ../src/libply-splash-core/ply-boot-splash.c:564:ply_boot_splas: Pausing 1 already added displays
+00:01:36.824 ../src/libply-splash-core/ply-device-manager.c:1392:ply_device: activating keyboards
+00:01:36.825 ../src/libply-splash-core/ply-keyboard.c:376:ply_keyboard_watc: Watching for keyboard input from renderer
+00:01:36.827 ../src/libply/ply-utils.c:1098:ply_get_kmsg_log_levels        : opening /proc/sys/kernel/printk
+00:01:36.828 ../src/libply/ply-utils.c:1106:ply_get_kmsg_log_levels        : reading kmsg log levels
+00:01:36.831 ../src/plugins/renderers/drm/plugin.c:963:on_active_vt_changed: activating on vt change
+00:01:36.832 ../src/plugins/renderers/drm/plugin.c:938:activate            : taking master and scanning out
+00:01:36.859 ../src/plugins/renderers/drm/plugin.c:711:ply_renderer_head_se: Setting scan out buffer of 1920x1080 head to our buffer
+00:01:36.868 ../src/plugins/renderers/drm/plugin.c:1758:flush_head         : Needed to reset scan out buffer on 1920x1080 renderer head
+00:01:36.873 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5fd0477fd0, 0x5fd0477408) of fd 13
+00:01:36.875 ../src/ply-boot-server.c:391:print_connection_process_identity: connection is from toplevel init process (/sbin/init splash)
+00:01:36.875 ../src/ply-boot-server.c:446:ply_boot_connection_on_request   : got update request
+00:01:36.875 ../src/main.c:192:on_update                                   : updating status to 'plymouth-poweroff.service'
+00:01:36.876 ../src/libply/ply-event-loop.c:1142:ply_event_loop_free_destin: freeing destination (1, 0x5fd0477fd0, 0x5fd0477408) of fd 13
+[   97.207173] systemd-shutdown[1]: Syncing filesystems and block devices.
+[   97.238429] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+00:01:37.226 ../src/main.c:2291:on_term_signal                             : received SIGTERM
+[   97.306205] systemd-journald[98]: Received SIGTERM from PID 1 (systemd-shutdow).
+00:01:37.241 ../src/main.c:1419:on_quit                                    : quitting (retain splash: true)
+00:01:37.245 ../src/main.c:1436:on_quit                                    : system not initialized so skipping saving boot-duration file
+00:01:37.245 ../src/main.c:1441:on_quit                                    : closing log
+00:01:37.246 ../src/libply-splash-core/ply-device-manager.c:1414:ply_device: deactivating keyboards
+00:01:37.249 ../src/libply-splash-core/ply-keyboard.c:395:ply_keyboard_stop: No longer watching for keyboard input from renderer
+00:01:37.254 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 7
+00:01:37.254 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 7
+00:01:37.259 ../src/main.c:1447:on_quit                                    : unloading splash
+00:01:37.260 ../src/libply-splash-core/ply-boot-splash.c:801:ply_boot_splas: telling splash to become idle
+00:01:37.263 ../src/libply-splash-core/ply-boot-splash.c:777:on_idle       : splash now idle
+00:01:37.276 ../src/main.c:1322:on_boot_splash_idle                        : boot splash idle
+00:01:37.277 ../src/main.c:1333:on_boot_splash_idle                        : quitting splash
+00:01:37.277 ../src/main.c:1196:quit_splash                                : quitting splash
+00:01:37.277 ../src/main.c:1198:quit_splash                                : freeing splash
+00:01:37.277 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:01:37.279 ../src/libply-splash-core/ply-boot-splash.c:350:remove_pixel_d: removing pixel displays
+00:01:37.279 ../src/libply-splash-core/ply-boot-splash.c:364:remove_pixel_d: Removing 1920x1080 pixel display
+00:01:37.284 ../src/libply-splash-core/ply-device-manager.c:1414:ply_device: deactivating keyboards
+00:01:37.285 ../src/main.c:1765:tell_systemd_to_stop_printing_details      : telling systemd to stop printing details
+00:01:37.285 ../src/main.c:1940:detach_from_running_session                : stopping kmsg reader
+00:01:37.285 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 10
+00:01:37.286 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 10
+00:01:37.286 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 10, removing source
+00:01:37.286 ../src/main.c:1943:detach_from_running_session                : detaching from terminal session
+00:01:37.287 ../src/libply/ply-terminal-session.c:255:ply_terminal_session_: stopping terminal logger
+00:01:37.287 ../src/libply/ply-terminal-session.c:392:ply_terminal_session_: stopping logging of incoming console messages
+00:01:37.287 ../src/libply/ply-event-loop.c:765:ply_event_loop_stop_watchin: stopping watching fd 9
+00:01:37.288 ../src/libply/ply-event-loop.c:781:ply_event_loop_stop_watchin: removing destination for fd 9
+00:01:37.288 ../src/libply/ply-event-loop.c:790:ply_event_loop_stop_watchin: no more destinations remaing for fd 9, removing source
+00:01:37.288 ../src/libply/ply-terminal-session.c:260:ply_terminal_session_: unredirecting console messages
+00:01:37.289 ../src/libply/ply-terminal-session.c:265:ply_terminal_session_: ptmx wasn't originally passed in, destroying created one
+00:01:37.289 ../src/main.c:1335:on_boot_splash_idle                        : quitting program
+00:01:37.290 ../src/main.c:1264:quit_program                               : cleaning up devices
+00:01:37.290 ../src/libply-splash-core/ply-device-manager.c:915:ply_device_: freeing device manager
+00:01:37.291 ../src/libply-splash-core/ply-renderer.c:91:ply_renderer_free : Unloading renderer backend plugin
+00:01:37.291 ../src/main.c:1267:quit_program                               : exiting event loop
+00:01:37.292 ../src/main.c:2566:main                                       : exited event loop
+00:01:37.292 ../src/libply-splash-core/ply-boot-splash.c:405:ply_boot_splas: freeing splash
+00:01:37.293 ../src/main.c:2576:main                                       : freeing terminal session
+00:01:37.293 ../src/libply/ply-terminal-session.c:392:ply_terminal_session_: stopping logging of incoming console messages
+00:01:37.293 ../src/main.c:2582:main                                       : exiting with code 0
+[   97.387571] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[   97.436716] systemd-shutdown[1]: Process 819 (plymouthd-fd-es) has been marked to be excluded from killing. It is running from the root file system, and thus likely to block re-mounting of the root file system to read-only. Please consider moving it into an initrd file system instead.
+[   97.441849] systemd-shutdown[1]: Unmounting file systems.
+[   97.455435] (sd-umount)[820]: Unmounting '/run/credentials/systemd-journald.service'.
+[   97.466266] (sd-remount)[821]: Remounting '/' read-only with options ''.
+[   97.512387] EXT4-fs (vda): re-mounted 7ee4c067-7458-48b6-b592-1e941fbdc9ad ro.
+[   97.530100] systemd-shutdown[1]: All filesystems unmounted.
+[   97.530450] systemd-shutdown[1]: Deactivating swaps.
+[   97.531351] systemd-shutdown[1]: All swaps deactivated.
+[   97.531628] systemd-shutdown[1]: Detaching loop devices.
+[   97.585092] systemd-shutdown[1]: All loop devices detached.
+[   97.585414] systemd-shutdown[1]: Stopping MD devices.
+[   97.587275] systemd-shutdown[1]: All MD devices stopped.
+[   97.587519] systemd-shutdown[1]: Detaching DM devices.
+[   97.589159] systemd-shutdown[1]: All DM devices detached.
+[   97.589416] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[   97.594502] systemd-shutdown[1]: Syncing filesystems and block devices.
+[   97.600187] systemd-shutdown[1]: Powering off.
+[   97.602257] reboot: Power down

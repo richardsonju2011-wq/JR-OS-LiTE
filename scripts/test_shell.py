@@ -61,7 +61,15 @@ try:
     shell.controls('Android'); capture('android-controls')
     for window in list(root.winfo_children()):
         if isinstance(window,tk.Toplevel) and window is not shell.dock: window.destroy()
-    shell.welcome(); capture('try-install')
+    welcome=shell.welcome(); capture('try-install')
+    rows=subprocess.check_output(['wmctrl','-l'],text=True).splitlines()
+    identity=next(row.split()[0] for row in rows if row.endswith('Welcome to JR OS Lite'))
+    subprocess.run(['wmctrl','-ic',identity],check=True)
+    settle(1)
+    assert not welcome.winfo_exists(), 'Normal window-manager close left Try/Install open'
+    assert root.winfo_exists(), 'Normal popup close terminated the desktop'
+    shell.tick();settle(.2)
+    capture('desktop-after-try-install-close')
     ui=shell.install(); settle(2); capture('installer')
     assert ui.installer is not None and ui.installer.poll() is None
     ui.installer.terminate(); ui.installer.wait(timeout=5)

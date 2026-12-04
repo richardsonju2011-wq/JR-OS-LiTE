@@ -25,7 +25,7 @@ if profile=='software' and environment.get(b'GDK_GL')!=b'disable':
     raise RuntimeError('Requested agent-only renderer profile was not applied')
 print('JR_AUTH_AGENT_PROFILE',profile,'pid='+str(pid),'GDK_GL='+environment.get(b'GDK_GL',b'default').decode(),flush=True)
 password=Path('/root/jr-ci-password').read_text().strip()
-before=failures();wrong=False;correct=False;prompt_time=None
+before=failures();wrong=False;correct=False;acknowledged=False;prompt_time=None
 log=Path('/tmp/jr-auth-agent-setup.log')
 with log.open('w') as output:
     task=subprocess.Popen([*HELPER,'--user-scope','python3','-B','/usr/bin/qemu-setup-ui.py',
@@ -35,7 +35,29 @@ with log.open('w') as output:
         result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--passwords')
         secrets=[w for w in json.loads(result.stdout) if w['password'] and w['enabled']]
         rejected=failures()>before
-        if secrets and (not wrong or (rejected and not correct)):
+        if wrong and rejected and not acknowledged:
+            # LXPolkit presents a real modal failure message before resetting
+            # its password entry. A parent password field can remain showing
+            # behind that dialog; typing there would lose the retry.
+            result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--auth-dialogs')
+            page=json.loads(result.stdout)
+            errors=[w for w in page if 'Authentication failed!' in w['name'] and 'Wrong password?' in w['name']]
+            buttons=[]
+            if errors:
+                error=max(errors,key=lambda w:len(w['trail']))
+                dialogs=[w for w in page if w['role'] in ('dialog','alert','frame','window')
+                         and error['trail'][:len(w['trail'])]==w['trail']]
+                if dialogs:
+                    dialog=max(dialogs,key=lambda w:len(w['trail']))
+                    buttons=[w for w in page if w['name']=='OK' and w['role'] in ('button','push button')
+                             and w['enabled'] and w['trail'][:len(dialog['trail'])]==dialog['trail']]
+            if len(buttons)==1:
+                call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--activate',input=json.dumps(buttons[0]))
+                acknowledged=True
+                print('JR_AUTH_AGENT_NATIVE_FAILURE_MESSAGE_ACKNOWLEDGED',flush=True)
+            time.sleep(2)
+            continue
+        if secrets and (not wrong or (rejected and acknowledged and not correct)):
             if prompt_time is None:
                 prompt_time=time.monotonic()
                 # Exercise an actual human-length delay beyond GDBus's
@@ -53,7 +75,7 @@ with log.open('w') as output:
     print('JR_AUTH_AGENT_SETUP_RESULT returncode='+str(task.poll()),flush=True)
     print(log.read_text()[-12000:],flush=True)
     if task.poll() is None:raise RuntimeError('Native setup authorization exceeded its finite bound')
-    if task.returncode or not wrong or not correct or failures()<=before:
+    if task.returncode or not wrong or not correct or not acknowledged or failures()<=before:
         raise RuntimeError('Delayed actual native authorization/negative control did not complete')
 print('JR_AUTH_AGENT_DELAYED_CORRECT_AUTHORIZATION_PASSED seconds='+str(time.monotonic()-prompt_time),flush=True)
 if int(call('pgrep','-u',uid,'-x','lxpolkit').stdout.strip())!=pid:
