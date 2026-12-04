@@ -2,7 +2,7 @@ name: Qualify native JR first-account provisioning
 on:
   push:
     branches: [build-020]
-    paths: ['.github/workflows/onboarding020.yml', 'debian/qemu-onboarding.py', 'debian/qemu-onboarding-resume.py', 'debian/qemu-setup-ui.py', 'debian/qemu-accessible-widgets.py', 'debian/qemu-gdm-widget.py', 'debian/qemu-user-command.py', 'debian/qemu_probe.py', 'debian/test-qemu.sh', 'debian/packages.txt', 'debian/build-rootfs.sh', 'scripts/first_setup.py']
+    paths: ['.github/workflows/onboarding020.yml', 'debian/qemu-onboarding.py', 'debian/qemu-onboarding-resume.py', 'debian/qemu-setup-ui.py', 'debian/qemu-accessible-widgets.py', 'debian/qemu-gdm-widget.py', 'debian/qemu-user-command.py', 'debian/qemu_probe.py', 'debian/test-qemu.sh', 'debian/packages.txt', 'debian/build-rootfs.sh', 'debian/prepare-rootfs-builder.sh', 'debian/rootfs-builder.Dockerfile', 'debian/install-atspi-compat.py', 'debian/build-atspi-experiment.sh', 'debian/atspi-session-registration.patch', 'debian/test-atspi-registration.py', 'scripts/package_policy.py', 'scripts/first_setup.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,8 +26,9 @@ jobs:
           persist-credentials: false
       - name: Build signed-Debian rootfs and drive actual first-account GUI
         run: |
+          builder=$(bash debian/prepare-rootfs-builder.sh '${{ matrix.base }}')
           mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z '${{ matrix.base }}' bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_FIRST_USER=1 '${{ matrix.base }}' bash /input/debian/test-qemu.sh
       - if: always()
         uses: actions/upload-artifact@v4

@@ -79,9 +79,10 @@ jobs:
             "$BASE" /bin/bash /input/kernel/test-extended.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/extended-test.log"
       - name: Boot the current complete Debian payload with the unchanged candidate kernel
         run: |
+          builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
           mkdir "$RUNNER_TEMP/current-rootfs"
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/current-rootfs:/out" \
-            -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" bash /input/debian/build-rootfs.sh
+            -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           for mode in lite gnome; do
             mkdir "$RUNNER_TEMP/current-$mode-frames"
             docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/current-rootfs:/out:ro" \

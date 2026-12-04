@@ -11,10 +11,8 @@ on:
       - '!debian/qemu-onboarding.py'
       - '!debian/qemu-onboarding-resume.py'
       - '!debian/qemu-setup-ui.py'
-      - '!debian/build-atspi-experiment.sh'
-      - '!debian/atspi-session-registration.patch'
-      - '!debian/test-atspi-registration.py'
       - '!debian/test-current-installer.sh'
+      - 'scripts/package_policy.py'
       - 'scripts/desktop.py'
       - 'scripts/shell.py'
       - 'scripts/desktop_mode.py'
@@ -39,11 +37,14 @@ jobs:
           persist-credentials: false
       - name: Build native Debian ARM64 rootfs
         run: |
+          export JR_ROOTFS_BUILDER
+          JR_ROOTFS_BUILDER=$(bash debian/prepare-rootfs-builder.sh "$BASE")
+          echo "JR_ROOTFS_BUILDER=$JR_ROOTFS_BUILDER" >> "$GITHUB_ENV"
           mkdir "$RUNNER_TEMP/jr-debian"
           docker run --rm --platform linux/arm64 \
             -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-debian:/out" \
             -e JR_DEBIAN_SNAPSHOT=20261130T000000Z \
-            "$BASE" /bin/bash /input/debian/build-rootfs.sh
+            "$JR_ROOTFS_BUILDER" /bin/bash /input/debian/build-rootfs.sh
           ls -lh "$RUNNER_TEMP/jr-debian"
           cat "$RUNNER_TEMP/jr-debian/SHA256SUMS"
       - name: Check repeated builds from the pinned inputs
@@ -52,7 +53,7 @@ jobs:
           docker run --rm --platform linux/arm64 \
             -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-debian-repeat:/out" \
             -e JR_DEBIAN_SNAPSHOT=20261130T000000Z \
-            "$BASE" /bin/bash /input/debian/build-rootfs.sh
+            "$JR_ROOTFS_BUILDER" /bin/bash /input/debian/build-rootfs.sh
           cmp "$RUNNER_TEMP/jr-debian/packages.tsv" "$RUNNER_TEMP/jr-debian-repeat/packages.tsv"
           if cmp -s "$RUNNER_TEMP/jr-debian/SHA256SUMS" "$RUNNER_TEMP/jr-debian-repeat/SHA256SUMS"; then
             echo "The repeated rootfs matched byte for byte."

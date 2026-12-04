@@ -30,9 +30,27 @@ cd ..
 mkdir /out/atspi-overlay
 arch=$(dpkg --print-architecture)
 dpkg-deb -x "at-spi2-core_${version}_${arch}.deb" /out/atspi-overlay
+# Independently repeated native builds and real switching/locking qualified
+# these exact daemons at 696eb5e. An unexplained compiler/output change fails.
+case "$arch" in
+    arm64) expected=68fdee3a7e4c86f9d58e84a67d1660db6a02f52742c250bfa474fac114b62a0f ;;
+    amd64) expected=0160a9ef0f99a977b81e226e14d076335664d85a2fdfa7ad31afadb48ea294b0 ;;
+    *) exit 1 ;;
+esac
+printf '%s  %s\n' "$expected" /out/atspi-overlay/usr/libexec/at-spi2-registryd | sha256sum -c -
 printf '%s\n' "$version" > /out/atspi-version.txt
 sha256sum "at-spi2-core_${version}_${arch}.deb" /input/debian/atspi-session-registration.patch /out/atspi-overlay/usr/libexec/at-spi2-registryd > /out/atspi-patch-SHA256SUMS
 # Reproduce the lost-registration-reply bug with the real stock daemon, then
 # require the patched daemon's real QueryEndSession response on a private bus.
 xvfb-run -a dbus-run-session -- python3 -B /input/debian/test-atspi-registration.py /usr/libexec/at-spi2-registryd timeout
 xvfb-run -a dbus-run-session -- python3 -B /input/debian/test-atspi-registration.py /out/atspi-overlay/usr/libexec/at-spi2-registryd response
+python3 - <<'PY'
+import hashlib,json
+from pathlib import Path
+record={'schema':1,'debian_source_version':Path('/out/atspi-version.txt').read_text().strip(),
+        'patch_sha256':hashlib.sha256(Path('/input/debian/atspi-session-registration.patch').read_bytes()).hexdigest(),
+        'daemon_sha256':hashlib.sha256(Path('/out/atspi-overlay/usr/libexec/at-spi2-registryd').read_bytes()).hexdigest(),
+        'source_checksums':Path('/out/atspi-source-SHA256SUMS').read_text(),
+        'protocol_regression':'Real stock daemon loses delayed registration reply; patched daemon answers QueryEndSession. Not a real desktop qualification.'}
+Path('/out/atspi-runtime.json').write_text(json.dumps(record,indent=2)+'\n')
+PY

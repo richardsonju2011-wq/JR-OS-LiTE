@@ -26,6 +26,14 @@ xargs -r apt-get install -y --no-install-recommends < /input/debian/packages.txt
 # CA bundle; never bypass TLS verification for store screenshots or downloads.
 test -s /etc/ssl/certs/ca-certificates.crt
 printf 'JR_TRUSTED_CA_CERTIFICATES %s\n' "$(grep -c 'BEGIN CERTIFICATE' /etc/ssl/certs/ca-certificates.crt)"
+if [ -f /opt/jr-build-atspi/runtime.json ]; then
+    python3 -B /input/debian/install-atspi-compat.py
+elif [ "${JR_ATSPI_STOCK_EXPERIMENT:-0}" = 1 ]; then
+    printf 'JR_ATSPI_STOCK_EXPERIMENT: stock archive only; runtime overlay qualification remains separate\n'
+else
+    printf 'Use the pinned prepared rootfs builder; matching userspace compatibility component is missing\n' >&2
+    exit 1
+fi
 if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
     mv /tmp/jr-debian.sources /etc/apt/sources.list.d/debian.sources
     rm /etc/apt/sources.list
@@ -131,6 +139,7 @@ printf '%s\n' "${JR_DEBIAN_SNAPSHOT:-signed-stable-mirror}" > /out/package-sourc
 tar -C / --one-file-system --sort=name --numeric-owner --format=gnu \
     --mtime="@${SOURCE_DATE_EPOCH:-1796083200}" \
     --exclude='./out' --exclude='./input' --exclude='./.dockerenv' \
+    --exclude='./opt/jr-build-atspi' \
     --exclude='./dev/*' --exclude='./proc/*' --exclude='./sys/*' --exclude='./run/*' \
     --exclude='./tmp/*' --exclude='./var/tmp/*' --exclude='./var/log/*' \
     --exclude='./var/lib/apt/lists/*' --exclude='./var/cache/apt/*' \

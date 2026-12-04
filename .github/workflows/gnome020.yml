@@ -2,7 +2,7 @@ name: Qualify Build 020 actual desktop sessions
 on:
   push:
     branches: [build-020]
-    paths: ['debian/**', '!debian/qemu-app-center.py', '!debian/qemu-refresh-ui.py', '!debian/qemu-onboarding.py', '!debian/qemu-onboarding-resume.py', '!debian/qemu-setup-ui.py', '!debian/build-atspi-experiment.sh', '!debian/atspi-session-registration.patch', '!debian/test-atspi-registration.py', '!debian/test-current-installer.sh', 'scripts/desktop_mode.py', 'scripts/desktop.py', 'scripts/shell.py', 'scripts/build_metadata.py', 'scripts/installer.py', 'scripts/inspect_image.py', 'scripts/android*.py', '.github/workflows/gnome020.yml']
+    paths: ['debian/**', '!debian/qemu-app-center.py', '!debian/qemu-refresh-ui.py', '!debian/qemu-onboarding.py', '!debian/qemu-onboarding-resume.py', '!debian/qemu-setup-ui.py', '!debian/test-current-installer.sh', 'scripts/package_policy.py', 'scripts/desktop_mode.py', 'scripts/desktop.py', 'scripts/shell.py', 'scripts/build_metadata.py', 'scripts/installer.py', 'scripts/inspect_image.py', 'scripts/android*.py', '.github/workflows/gnome020.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,8 +29,9 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
           mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=${{ matrix.mode }} -e JR_TEST_SWITCH=1 "$BASE" bash /input/debian/test-qemu.sh
       - if: always()
         uses: actions/upload-artifact@v4

@@ -1,5 +1,6 @@
 """Protect JR's boot compatibility packages while retaining signed Debian APT."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,8 +9,9 @@ import subprocess
 
 POLICY = Path('/usr/share/jr-os-lite/package-policy.json')
 CRITICAL = ('systemd', 'systemd-sysv', 'libsystemd-shared', 'libsystemd0',
-            'libpam-systemd', 'libnss-systemd', 'udev', 'libudev1')
-BLOCKED_FAMILIES = 'systemd* libsystemd* libudev* udev linux-image* linux-headers* jr-os-lite*'
+            'libpam-systemd', 'libnss-systemd', 'udev', 'libudev1',
+            'at-spi2-core', 'at-spi2-common', 'libatspi2.0-0t64')
+BLOCKED_FAMILIES = 'systemd* libsystemd* libudev* udev linux-image* linux-headers* jr-os-lite* at-spi2-* libatspi*'
 
 
 def render_preferences(versions):
@@ -36,7 +38,13 @@ def configure_rootfs():
     preferences = render_preferences(versions)
     Path('/etc/apt/preferences.d/99-jr-compatibility').write_text(preferences)
     subprocess.run(['apt-mark', 'hold', *sorted(versions)], check=True)
+    overrides = {}
+    manifest = Path('/usr/share/jr-os-lite/compatibility/atspi-runtime.json')
+    if manifest.is_file():
+        record = json.loads(manifest.read_text())
+        overrides['/usr/libexec/at-spi2-registryd'] = record['daemon_sha256']
     POLICY.write_text(json.dumps({'schema': 1, 'protected_versions': versions,
+        'userspace_overrides': overrides,
         'updates': 'manual', 'repositories': 'signed Debian sources only',
         'notice': 'Core security updates require a JR-qualified compatibility package. '
                   'These RC1 holds are not production security qualification.'}, indent=2)+'\n')
@@ -51,6 +59,10 @@ def verify_installed_policy():
         actual = subprocess.check_output(['dpkg-query', '-W', '-f=${Version}', name], text=True)
         if actual != expected or name not in held:
             raise RuntimeError(f'JR compatibility guard needs repair for {name}; App Center is unavailable')
+    for path, expected in data.get('userspace_overrides', {}).items():
+        if (path != '/usr/libexec/at-spi2-registryd' or not re.fullmatch(r'[0-9a-f]{64}', expected)
+                or hashlib.sha256(Path(path).read_bytes()).hexdigest() != expected):
+            raise RuntimeError('JR userspace compatibility integrity needs repair; App Center is unavailable')
     return data
 
 
