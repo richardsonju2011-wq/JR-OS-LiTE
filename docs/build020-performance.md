@@ -18,3 +18,20 @@ The initial x86 GNOME window, after the longer 90-second settling period, measur
 Whole-system available RAM and every display-server/other-service CPU window are retained in the [derived JSON](../hardware/build020-evidence/8a9210d-47335995389/measured-session-comparison.json) alongside original logs and provenance. Warm readiness is the existing session-readiness marker, not first visible paint. Whole transition timings include automated greeter/password/selector interaction and are not startup benchmarks.
 
 Android was not started by these tests. Its unchanged prior x86 runtime measurements remain separate; these results do not qualify ARM Android, KVM, Mali, hardware acceleration or physical-device performance. No claim of improved performance is made without a controlled before/after experiment.
+
+## Integrated session qualification at 1d534bd
+
+All four actual session jobs passed in run 47443449785. Measurements below combine their short native probe windows, including post-switch GNOME activity. They are **not steady-idle or Chromebook benchmarks**, and do not establish a before/after optimization. RSS includes repeated shared pages; desktop includes its native authorization/locking agents and excludes Xorg, external applications and other user/system services. Android remained off. Full groups, samples, whole-system observations and transition timings are retained in [derived data and original logs](../hardware/build020-evidence/1d534bd-47443449785/derived-session-metrics.json).
+
+| Architecture | Mode | Desktop peak RSS per window (MiB) | Xorg peak RSS (MiB) | Desktop CPU (% of one core) | Session launch to readiness |
+| --- | --- | --- | --- | --- | --- |
+| aarch64 | lite | 138.5–138.9 | 94.4–97.7 | 1.39–2.91% | 10.05–20.29 s |
+| aarch64 | gnome | 616.5–708.8 | 86.2–99.7 | 0.92–105.26% | 18.32–37.58 s |
+| x86_64 | lite | 141.2–141.5 | 99.4–104.2 | 1.55–1.79% | 7.75–8.00 s |
+| x86_64 | gnome | 686.2–707.3 | 98.5–109.9 | 0.56–114.64% | 13.06–15.05 s |
+
+The complete Lite group remains above 100 MiB. The isolated agent-renderer experiment has not produced an accepted memory improvement. Whole authenticated transitions also include greeter/authentication/probe time and are available separately in the data; they must not be presented as desktop startup alone.
+
+Integrated App Center source 977ee7a passed both architecture workflows. Busy native-store samples were 229,684–338,404 KiB RSS on x86 (127.80% of one core across 5.689 s) and 266,844–312,112 KiB on ARM64 (129.30% across 5.499 s). These short busy windows are not idle benchmarks and exclude PackageKit/desktop/system services. Both stopped-store snapshots had zero processes, RSS and CPU; PackageKit exited natively after its idle interval. Original logs: hardware/build020-evidence/977ee7a-47442957220.
+
+The initial two-attempt native authorization experiment at 1bf0c50 failed on both architectures: both real setup operations reported a request timeout. No memory result is accepted. The pending product fix uses gdbus `--timeout 90` for interactive AccountsService changes, inside the existing 120-second subprocess bound; it changes no PAM/Polkit policy. The actual delayed wrong/correct-password regression is mandatory before accepting either agent profile. GLib documents the [gdbus tool timeout in seconds and its default argument](https://github.com/GNOME/glib/blob/2.84.4/gio/gdbus-tool.c); the precise effect of this fix remains subject to runtime tests.

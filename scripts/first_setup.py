@@ -112,7 +112,7 @@ def apply_preferences(values,home=None):
         if not match:raise RuntimeError('Cannot verify current automatic-login policy')
         desired='true' if values.automatic_login else 'false'
         if match[1]!=desired:
-            command(['gdbus','call','--system','--interactive','--dest','org.freedesktop.Accounts',
+            command(['gdbus','call','--system','--interactive','--timeout','90','--dest','org.freedesktop.Accounts',
                 '--object-path',f'/org/freedesktop/Accounts/User{os.getuid()}',
                 '--method','org.freedesktop.Accounts.User.SetAutomaticLogin',desired])
         if f'<{desired}>' not in account_property('AutomaticLogin'):

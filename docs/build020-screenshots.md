@@ -38,3 +38,7 @@ boot binary or target-hardware compatibility is established by these captures.
 ## Integrated native account qualification at 977ee7a
 
 [Actual ARM64 password setup, 1920×1080](../hardware/build020-evidence/977ee7a-47442956808/first-account-arm64/boot-080.png). Both ARM64 and x86 native account/setup/reboot/password/persistence jobs passed in run 47442956808; original images and logs are retained for both. This is a real upstream native screen with the deployed Cairo renderer, not a mockup. Optional autologin/browser variants remain separate acceptance gates.
+
+[ARM64 App Center preparing its actual Calculator installation, 1920×1080](../hardware/build020-evidence/977ee7a-47442957220/app-center-arm64/boot-160.png). The same actual run completed password-authorized installation, application launch, native negative/positive lock checks and removal; the PNG itself depicts preparation, not completion. Missing upstream application preview images are preserved as drawn. Both architecture original store captures are retained beside it.
+
+[ARM64 App Center showing the installed Calculator with Open/removal controls, 1920×1080](../hardware/build020-evidence/977ee7a-47442957220/app-center-arm64/boot-200.png). Original capture from the completed native transaction workflow; upstream missing preview-image placeholders are preserved.

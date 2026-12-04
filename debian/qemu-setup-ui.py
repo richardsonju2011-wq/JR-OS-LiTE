@@ -11,7 +11,9 @@ from first_setup import SetupWizard, read_preferences, save_preferences
 values,_=read_preferences()
 save_preferences(values,complete=False)
 
-root=tk.Tk();wizard=SetupWizard(root);deadline=time.monotonic()+90
+if sys.argv[1:] not in ([],['--allow-authentication-retry']):raise ValueError('Unknown setup qualification argument')
+root=tk.Tk();wizard=SetupWizard(root)
+deadline=time.monotonic()+(180 if sys.argv[1:] else 90)
 def drive():
     if time.monotonic()>deadline:
         print('JR_SETUP_UI_TIMEOUT',wizard.status.get(),flush=True);root.destroy();return

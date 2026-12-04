@@ -25,38 +25,37 @@ if profile=='software' and environment.get(b'GDK_GL')!=b'disable':
     raise RuntimeError('Requested agent-only renderer profile was not applied')
 print('JR_AUTH_AGENT_PROFILE',profile,'pid='+str(pid),'GDK_GL='+environment.get(b'GDK_GL',b'default').decode(),flush=True)
 password=Path('/root/jr-ci-password').read_text().strip()
-before=failures()
-# A rejected privileged setup operation returns an incomplete wizard result.
-# Retry the real operation in a fresh wizard instead of typing the correct
-# password into a dialog whose original operation has already failed.
-for attempt,secret in (('negative','invalid-'+password),('positive',password)):
-    log=Path('/tmp/jr-auth-agent-setup-'+attempt+'.log')
-    submitted=False
-    with log.open('w') as output:
-        task=subprocess.Popen([*HELPER,'--user-scope','python3','-B','/usr/bin/qemu-setup-ui.py'],stdout=output,stderr=output)
-        end=time.monotonic()+240
-        while task.poll() is None and time.monotonic()<end:
-            if not submitted:
-                result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--passwords')
-                secrets=[w for w in json.loads(result.stdout) if w['password'] and w['enabled']]
-                if secrets:
-                    call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--focus',input=json.dumps(secrets[0]))
-                    call('xdotool','key','ctrl+a')
-                    call('xdotool','type','--clearmodifiers','--file','-',input=secret)
-                    call('xdotool','key','Return')
-                    submitted=True
-            time.sleep(2)
-        print('JR_AUTH_AGENT_SETUP_ATTEMPT',attempt,'returncode='+str(task.poll()),flush=True)
-        print(log.read_text()[-12000:],flush=True)
-        if task.poll() is None:raise RuntimeError('Native setup authorization exceeded its finite bound')
-    if not submitted:raise RuntimeError('Native authorization password dialog was not exercised')
-    if attempt=='negative':
-        if task.returncode==0 or failures()<=before:
-            raise RuntimeError('Incorrect native password did not fail the actual setup operation')
-        print('JR_AUTH_AGENT_ACTUAL_WRONG_PASSWORD_DENIED',flush=True)
-    elif task.returncode:
-        raise RuntimeError('Correct native authorization retry did not complete real setup')
-print('JR_AUTH_AGENT_ACTUAL_CORRECT_AUTHORIZATION_PASSED',flush=True)
+before=failures();wrong=False;correct=False;prompt_time=None
+log=Path('/tmp/jr-auth-agent-setup.log')
+with log.open('w') as output:
+    task=subprocess.Popen([*HELPER,'--user-scope','python3','-B','/usr/bin/qemu-setup-ui.py',
+                           '--allow-authentication-retry'],stdout=output,stderr=output)
+    end=time.monotonic()+240
+    while task.poll() is None and time.monotonic()<end:
+        result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--passwords')
+        secrets=[w for w in json.loads(result.stdout) if w['password'] and w['enabled']]
+        rejected=failures()>before
+        if secrets and (not wrong or (rejected and not correct)):
+            if prompt_time is None:
+                prompt_time=time.monotonic()
+                # Exercise an actual human-length delay beyond GDBus's
+                # implicit default; the product's finite timeout must cover it.
+                time.sleep(30)
+            call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--focus',input=json.dumps(secrets[0]))
+            call('xdotool','key','ctrl+a')
+            call('xdotool','type','--clearmodifiers','--file','-',input=password if wrong else 'invalid-'+password)
+            call('xdotool','key','Return')
+            if not wrong:wrong=True
+            else:
+                correct=True
+                print('JR_AUTH_AGENT_ACTUAL_WRONG_PASSWORD_DENIED',flush=True)
+        time.sleep(2)
+    print('JR_AUTH_AGENT_SETUP_RESULT returncode='+str(task.poll()),flush=True)
+    print(log.read_text()[-12000:],flush=True)
+    if task.poll() is None:raise RuntimeError('Native setup authorization exceeded its finite bound')
+    if task.returncode or not wrong or not correct or failures()<=before:
+        raise RuntimeError('Delayed actual native authorization/negative control did not complete')
+print('JR_AUTH_AGENT_DELAYED_CORRECT_AUTHORIZATION_PASSED seconds='+str(time.monotonic()-prompt_time),flush=True)
 if int(call('pgrep','-u',uid,'-x','lxpolkit').stdout.strip())!=pid:
     raise RuntimeError('Authorization agent was unexpectedly replaced')
 time.sleep(10)
