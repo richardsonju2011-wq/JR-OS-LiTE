@@ -26,7 +26,8 @@ def desktop_ready():
     while time.monotonic() < deadline:
         try:
             assert command(['systemctl','--user','is-active','jr-desktop.service'],user=True)=='active'
-            assert '"JR OS Lite"' in command(['xwininfo','-root','-tree'],user=True)
+            windows=command(['xwininfo','-root','-tree'],user=True)
+            assert any(title in windows for title in ('"JR OS Lite Desktop"','"JR OS Lite"'))
             return
         except (AssertionError, subprocess.SubprocessError):
             time.sleep(1)

@@ -32,7 +32,12 @@ try:
             with Image.open(frame) as pixels: pixels.save(frame.with_suffix('.png'))
             frame.unlink()
         except (OSError,ValueError,RuntimeError):
-            if process.poll() is None:raise
+            # QEMU can close QMP just before its exit status becomes visible
+            # during normal poweroff. A live transport failure remains fatal.
+            if process.poll() is None:
+                try:process.wait(timeout=1)
+                except subprocess.TimeoutExpired:raise
+            break
         time.sleep(2)
     sys.exit(process.wait(timeout=220))
 finally:

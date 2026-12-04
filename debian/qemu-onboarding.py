@@ -4,6 +4,7 @@ from pathlib import Path
 import pwd
 import subprocess
 import time
+import traceback
 
 HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
 def call(*args,initial=True,check=True,**kwargs):
@@ -94,7 +95,10 @@ try:
     call('python3','-B','/usr/bin/qemu-setup-ui.py',initial=False,timeout=120)
     print('JR_FIRST_ACCOUNT_AND_SETUP_PASSED',flush=True)
 except Exception:
-    subprocess.run(['journalctl','-b','-u','gdm','--no-pager'],check=False)
+    traceback.print_exc()
+    print('JR_FIRST_ACCOUNT_FAILED',flush=True)
+    initial_uid=pwd.getpwnam('gnome-initial-setup').pw_uid
+    subprocess.run(['journalctl','-b','-u','gdm','-u',f'user@{initial_uid}','--no-pager'],check=False)
     raise
 finally:
     subprocess.run(['systemctl','poweroff'],check=False)

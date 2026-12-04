@@ -23,7 +23,8 @@ def ready():
     for _ in range(90):
         try:
             assert user('systemctl', '--user', 'is-active', 'jr-desktop.service') == 'active'
-            assert '"JR OS Lite"' in user('xwininfo', '-root', '-tree')
+            windows=user('xwininfo','-root','-tree')
+            assert any(title in windows for title in ('"JR OS Lite Desktop"','"JR OS Lite"'))
             return user('systemctl', '--user', 'show', 'jr-desktop.service', '-p', 'MainPID', '--value')
         except (AssertionError, subprocess.SubprocessError):
             time.sleep(1)

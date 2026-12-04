@@ -56,9 +56,14 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
     call('python3', '-c', "import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from desktop_mode import remember;remember('"+mode+"')")
     # Use the official selector on re-login. Only the isolated AccountsService
     # test account changes; authentication and PAM remain the real GDM stack.
-    subprocess.run(['gdbus', 'call', '--system', '--dest', 'org.freedesktop.Accounts',
-                    '--object-path', f'/org/freedesktop/Accounts/User{uid}', '--method',
-                    'org.freedesktop.Accounts.User.SetXSession', 'jr-os-lite'], check=True, capture_output=True)
+    for method,value in [('SetSession','jr-os-lite'),('SetSessionType','x11')]:
+        subprocess.run(['gdbus','call','--system','--dest','org.freedesktop.Accounts',
+            '--object-path',f'/org/freedesktop/Accounts/User{uid}','--method',
+            'org.freedesktop.Accounts.User.'+method,value],check=True,capture_output=True)
+    current=subprocess.check_output(['gdbus','call','--system','--dest','org.freedesktop.Accounts',
+        '--object-path',f'/org/freedesktop/Accounts/User{uid}','--method',
+        'org.freedesktop.DBus.Properties.Get','org.freedesktop.Accounts.User','Session'],text=True)
+    assert 'jr-os-lite' in current,'GDM primary saved Session was not updated'
     previous = 'lite' if mode == 'gnome' else 'gnome'
     call(*(['gnome-session-quit', '--logout', '--no-prompt'] if previous == 'gnome' else ['openbox', '--exit']))
     wait_for(lambda: not process('openbox') and not process('gnome-shell'), 'previous desktop exit')

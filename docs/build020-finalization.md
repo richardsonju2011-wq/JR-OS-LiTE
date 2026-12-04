@@ -56,6 +56,31 @@ No screenshots were synthesized or resized to claim a native resolution.
 
 ## Actual checkpoint results
 
+Later source `bc99817` reached `JR_GDM_ACCESSIBILITY_POLICY true
+writable=false` and logged a successful **gdm-password** PAM session for
+`jr-test`, then failed waiting for the remembered selector. GDM 48 source
+(`gdm-session-settings.c`, upstream archive SHA-256
+`1bc06daff093ec7b5e37ecb4f92e5da3474a1b1ba076edb9151ee967d1c30adf`)
+confirms it reads AccountsService **Session/SessionType**, not the deprecated
+XSession field the fixture changed. The fixture now sets/verifies those real
+fields; this is not a PAM or authentication relaxation. Full mode cycles and
+locking remain unqualified until the corrected run completes.
+
+Secure-kernel rerun `144744411721` got past the repaired desktop observer,
+then failed extended readiness because the old test demanded the exact window
+title `JR OS Lite` while the real shell is titled `JR OS Lite Desktop`.
+Only the two qualification scripts' mapped-window assertions are updated to
+accept either known actual UI title. Service-active, kernel-security, stability,
+installer, reboot and fsck requirements remain intact. No fresh full-size copy
+pass is claimed. First-account failure traces are now flushed before requesting
+poweroff; QMP capture tolerates only the bounded normal shutdown socket race,
+and success still requires the guest's explicit qualification markers.
+
+Actual x86-64 AOSP baseline/compact workflow jobs `144744429516` and
+`144744429899` at `6edf870` passed through the current JR shell selection.
+ARM64 host probe `144744429877` passed; that is not an ARM64 Android boot.
+No Android runtime source was changed.
+
 The first full-size attempt, run `47237963244` / job `144721918224`, compiled
 the unchanged kernel and reached `JR_KERNEL_SECURITY_READY` (signed-module
 success, unsigned/cross-filesystem module rejection and symlink-mount denial
