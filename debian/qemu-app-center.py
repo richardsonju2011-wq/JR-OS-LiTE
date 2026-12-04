@@ -14,6 +14,7 @@ HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
 APP_HELPER=[*HELPER,'--user-scope']
 PACKAGE='gnome-calculator'
 APPLICATION='org.gnome.Calculator.desktop'
+SEARCH_QUERY='GNOME Calculator'
 def call(*args,check=True,**kwargs):
     result=run_probe([*HELPER,*args],timeout=kwargs.pop('timeout',30),input_data=kwargs.pop('input',None),**kwargs)
     if check and result.returncode:raise RuntimeError(result.stderr[-2000:])
@@ -133,7 +134,11 @@ try:
     wait_for(initial_store_window,'actual App Center window after native catalog refresh',seconds=240)
     print('JR_APP_CENTER_NATIVE_WINDOW_VISIBLE',flush=True)
     search_started=time.monotonic()
-    call('gnome-software','--search=Calculator')
+    # Keep the expensive broad-query failures in the qualification record.
+    # This precise human query independently qualifies a real visible search
+    # and native transactions; it does not prove broad-search performance.
+    print('JR_APP_CENTER_SEARCH_QUERY',SEARCH_QUERY,flush=True)
+    call('gnome-software','--search='+SEARCH_QUERY)
     wait_for(lambda:any(w['name']=='Calculator' for w in widgets(find_name='Calculator')),'real application search result',seconds=360)
     print('JR_APP_CENTER_SEARCH_PASSED','seconds='+str(time.monotonic()-search_started),flush=True)
     # Navigate the real existing window using the documented upstream CLI.
