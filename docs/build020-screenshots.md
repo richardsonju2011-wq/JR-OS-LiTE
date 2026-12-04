@@ -26,3 +26,5 @@ failure screens are never relabeled as successful qualification. No physical
 boot binary or target-hardware compatibility is established by these captures.
 
 | [Actual ARM64 authenticated login after a real reboot](../hardware/build020-evidence/49b84c7-47387112217/first-account-arm64/boot-300.png) | 1920x1080, ARM64 QEMU. Actual native account/JR setup, changed boot ID, wrong-password PAM rejection, correct GDM login, preserved preferences/files, exclusive remembered Lite, clean shutdown/fsck passed. This is a disposable test account, not a target-hardware capture. |
+
+| [Candidate-kernel GNOME after the verified terminal fix](../hardware/build020-evidence/987131e-47394115705/current-payload-candidate-kernel-frames/current-gnome-frames/boot-040.png) | 1920x1080, actual ARM64 candidate kernel, updated userspace systemd library and real GNOME. New PTY and prior negative security controls pass; no early visible splash or physical compatibility pass. The offline fixture clock is not a wall-clock qualification. |
