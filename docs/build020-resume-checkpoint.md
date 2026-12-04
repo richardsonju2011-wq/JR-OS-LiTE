@@ -1,5 +1,9 @@
 # Build 020 resumed checkpoint
 
+Current continuation: candidate PTY/security fix is runtime-verified at 987131e; ARM account/reboot persistence passed at 49b84c7; x86 store native lock recovery/install/remove passed at 2fd9ebf. Exact source/job scopes and remaining acceptance gates are maintained in docs/build020-finalization.md; measured desktop comparison is in docs/build020-performance.md. The matching accessibility-daemon experiment passed the real delayed-registration protocol and x86 GNOME authenticated switching/locking, but is not in the production rootfs and ARM qualification is pending. Updated full-size virtual installation and visible captures are running at f91b46a. RC1 remains incomplete; Android off, physical gates unchanged, no purchases ($0).
+
+## Historical checkpoints
+
 Active branch: build-020. RC1 remains incomplete. Budget spent: $0. Later verified results and remaining gates are recorded below; 78f99c4 is a historical checkpoint.
 
 All four actual GNOME/Lite session jobs at this source passed on ARM64 and

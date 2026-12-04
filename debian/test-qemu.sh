@@ -150,6 +150,9 @@ truncate -s 6G "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
 guest_timeout=900; capture_interval=2
+# The direct-kernel virtual connector can report no modes before Xorg starts.
+# The candidate-only mode hint below tests early QEMU Virtual-1 availability;
+# it changes neither the kernel/config nor the physical FIT command line.
 reboot_policy=(-no-reboot)
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then guest_timeout=1500; capture_interval=4; fi
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=1500; capture_interval=5; fi
@@ -159,7 +162,7 @@ timeout "$guest_timeout" env JR_CAPTURE_INTERVAL="$capture_interval" python3 -B 
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" "${boot_initrd[@]}" \
-    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles ${JR_TEST_KERNEL_DIR:+plymouth.debug=stream:/dev/$serial}" | tee "$work/boot.log" /evidence/boot.log
+    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles ${JR_TEST_KERNEL_DIR:+plymouth.debug=stream:/dev/$serial video=Virtual-1:1920x1080@60e}" | tee "$work/boot.log" /evidence/boot.log
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0
