@@ -15,20 +15,24 @@ def call(*args, greeter=False, check=True, **kwargs):
                             check=False, text=True, capture_output=True, timeout=20, **kwargs)
     if check and result.returncode:
         # Passwords are provided only over stdin, never command arguments.
-        raise RuntimeError(f'Guest probe {args!r} exited {result.returncode}: '
-                           f'{result.stdout[-3000:]}\n{result.stderr[-3000:]}')
+        error = subprocess.CalledProcessError(result.returncode, args,
+                                             output=result.stdout, stderr=result.stderr)
+        error.add_note(f'Guest probe stdout: {result.stdout[-3000:]}\n'
+                       f'Guest probe stderr: {result.stderr[-3000:]}')
+        raise error
     return result
 
 def wait_for(probe, description, seconds=150):
     end = time.monotonic() + seconds
+    last_error = None
     while time.monotonic() < end:
         try:
             if probe():
                 return
-        except (subprocess.SubprocessError, OSError):
-            pass
+        except (subprocess.SubprocessError, OSError) as error:
+            last_error = error
         time.sleep(2)
-    raise RuntimeError('Timed out: ' + description)
+    raise RuntimeError('Timed out: ' + description) from last_error
 
 def process(name):
     return subprocess.run(['pgrep', '-u', str(uid), '-x', name], capture_output=True).returncode == 0
