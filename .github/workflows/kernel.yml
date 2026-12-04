@@ -85,6 +85,21 @@ jobs:
               -e JR_TEST_KERNEL_DIR=/kernel-out -e JR_TEST_MODE="$mode" \
               "$BASE" bash /input/debian/test-qemu.sh
           done
+      - name: Qualify actual full-size installation of the complete current payload
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
+            -v "$RUNNER_TEMP/current-rootfs:/current-rootfs:ro" \
+            "$BASE" bash /input/debian/test-current-installer.sh
+      - name: Preserve complete-payload installer evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-payload-installer-reports
+          path: |
+            ${{ runner.temp }}/jr-kernel/current-installer/*.log
+            ${{ runner.temp }}/jr-kernel/current-installer/*.json
+            ${{ runner.temp }}/jr-kernel/current-installer/*.txt
+            ${{ runner.temp }}/jr-kernel/current-installer/*SHA256SUMS
       - name: Preserve current-payload boot evidence without binaries
         if: always()
         uses: actions/upload-artifact@v4

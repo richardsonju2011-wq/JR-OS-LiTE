@@ -18,7 +18,10 @@ user_env = dict(os.environ, XDG_RUNTIME_DIR=f'/run/user/{uid}',
  XAUTHORITY='/home/jr-test/.Xauthority')
 
 def command(args, *, user=False):
-    if user: args = ['runuser','-u','jr-test','--',*args]
+    if user:
+        helper=Path('/usr/bin/qemu-user-command.py')
+        args = (['python3','-B',str(helper),*args] if helper.is_file()
+                else ['runuser','-u','jr-test','--',*args])
     return subprocess.check_output(args,env=user_env,text=True,stderr=subprocess.STDOUT,timeout=40).strip()
 
 def desktop_ready():
@@ -45,7 +48,7 @@ def android_processes():
 def sample():
     desktop_ready()
     assert not android_processes(), 'Android runtime unexpectedly active'
-    for unit in ('graphical.target','lightdm.service','systemd-logind.service'):
+    for unit in ('graphical.target','display-manager.service','systemd-logind.service'):
         assert command(['systemctl','is-active',unit])=='active', unit
     pid=int(command(['systemctl','--user','show','jr-desktop.service','-p','MainPID','--value'],user=True))
     status={line.split(':',1)[0]:line.split(':',1)[1].strip()
@@ -113,6 +116,6 @@ try:
         subprocess.run(['systemctl','--no-wall','poweroff'],check=True,timeout=30)
 except BaseException as error:
     print('JR_EXTENDED_FAILED '+repr(error),flush=True)
-    subprocess.run(['journalctl','-b','-u','lightdm','-u','systemd-logind','--no-pager'],check=False)
+    subprocess.run(['journalctl','-b','-u','gdm','-u','lightdm','-u','systemd-logind','--no-pager'],check=False)
     subprocess.run(['systemctl','--no-wall','poweroff'],check=False)
     raise

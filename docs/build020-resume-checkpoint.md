@@ -1,0 +1,38 @@
+# Build 020 resumed checkpoint
+
+Published baseline: 78f99c4. RC1 remains incomplete. Budget spent: $0.
+
+All four actual GNOME/Lite session jobs at this source passed on ARM64 and
+x86-64: 144800010295, 144800010666, 144800010694, 144800010686. Both component
+suites and repeated ARM64 rootfs/native Lite boot also passed. Account creation
+and complete App Center transactions failed and are not qualified.
+
+The unchanged candidate kernel and complete Debian ARM64 payload passed both
+desktop boots and enforcement controls in job 144792609038, run 47258739135,
+source 2ab70fa. Original reports/PNGs and a serial-log-derived summary are in
+hardware/build020-evidence/2ab70fa-47258739135. Independent rootfs builds matched
+SHA-256 157c7678211163207bc2e1bc20d97166e5e39a4848349cd1e3aaa87a454549d2.
+The candidate VM clock falls back to an earlier date; target RTC/time synchronization
+is not qualified. Screenshots are unmodified, including their displayed clocks.
+
+The remaining GTK 4 test failure was measured directly: Next was reported at
+screen coordinates (33,17), while its actual window was elsewhere. Native
+AT-SPI activation/focus now replaces coordinate clicking for these test widgets,
+with visible/actionable state, identity and tree-path checks. Passwords still
+travel through keyboard stdin; no account/PAM/package-install backend is bypassed.
+The normal optional Skip button is supported; account/password completion remains
+mandatory and verified. These corrections require live CI qualification.
+
+The new disposable complete-payload installer test uses the actual compiled
+candidate, preserved keyboard/audio overlays and UFS isolation, genuine signed
+FIT/GPT construction, and the current rootfs. It attempts the real 2,485,125,120-byte
+GUI cancellation/retry/copy, checksum, copied-image boot, restarts/reboot and fsck.
+It fails if the complete payload cannot fit rather than substituting a test image.
+No binaries, signing keys or physical targets are published/accessed. Kernel
+qualification helper changes are test-only; kernel source/config and Android
+runtime remain unchanged. The previously passed full-size legacy-rootfs test
+does not qualify this new complete-payload test.
+
+Include genuine PNGs with each verified visual change. Nonvisual security/build
+changes are documented with logs; do not manufacture screenshots for them.
+Physical firmware, storage, signing and hardware gates remain in force.

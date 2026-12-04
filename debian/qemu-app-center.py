@@ -44,7 +44,9 @@ def widgets():
     result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',check=False)
     return json.loads(result.stdout) if result.returncode==0 else []
 def click(widget):
-    call('xdotool','mousemove',str(widget['x']),str(widget['y']),'click','1')
+    call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
+         '--activate' if widget['role'] in ('button','push button') else '--focus',
+         input=json.dumps(widget))
 def wait_for(probe,label,seconds=180):
     end=time.monotonic()+seconds
     while time.monotonic()<end:

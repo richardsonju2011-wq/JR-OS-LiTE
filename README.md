@@ -1,5 +1,7 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+Current resumed status: see docs/build020-resume-checkpoint.md. At 78f99c4 all four ARM64/x86-64 native session jobs passed. Complete-payload candidate-kernel boots passed at 2ab70fa; account creation/App Center remain unqualified. Native accessibility-action corrections and the complete-payload full-size installer test await CI. RC1 incomplete; Android off; no physical changes or spending. Genuine screenshots accompany verified visual changes.
+
 Build 020 RC1 is **incomplete**. Both Linux component suites and repeated ARM64 rootfs/native Lite boot pass. ARM64 and x86-64 now pass four authenticated GNOME/Lite transitions from the Lite fixture, with remembered selection, shared files and Lite lock tests. Native first-account creation, reliable GNOME lock qualification, complete App Center transactions and the current-payload custom-kernel gate remain open. See the [current finalization record](docs/build020-finalization.md).
 
 Real existing-account JR setup and native authorization pass on both architectures. Actual catalog cancellation/retry passes on x86-64, which reaches genuine Calculator discovery; ARM confirms cancellation but hits a catalog-verification timeout. New fixes for that timeout, missing Debian TLS certificates and GTK 4 actionable-widget detection require CI qualification. Original screenshots and scoped measurements retain source/job/checksum provenance. Android stays off; no physical changes, boot-binary release, Build 021 or expenditure ($0).

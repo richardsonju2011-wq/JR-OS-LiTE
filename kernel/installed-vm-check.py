@@ -16,7 +16,10 @@ env = dict(os.environ, DISPLAY=':0', XAUTHORITY='/home/jr-test/.Xauthority',
            DBUS_SESSION_BUS_ADDRESS='unix:path=/run/user/' + uid + '/bus')
 
 def user(*args):
-    return subprocess.check_output(['runuser', '-u', 'jr-test', '--', *args],
+    helper=Path('/usr/bin/qemu-user-command.py')
+    arguments=(['python3','-B',str(helper),*args] if helper.is_file()
+               else ['runuser','-u','jr-test','--',*args])
+    return subprocess.check_output(arguments,
                                    env=env, text=True, timeout=30).strip()
 
 def ready():

@@ -28,8 +28,13 @@ def widgets():
     return json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py').stdout)
 def click(widget):
     if widget['role'] in ('button','push button'):
-        print('JR_NATIVE_BUTTON_CLICK',widget['name'],widget['x'],widget['y'],flush=True)
-    call('xdotool','mousemove',str(widget['x']),str(widget['y']),'click','1')
+        print('JR_NATIVE_BUTTON_ACTIVATE',widget['name'],flush=True)
+    # GTK 4 X11 reported local (33,17) for the actual screen's Next button.
+    # Use its normal accessibility action/focus, then real keyboard input;
+    # no account/password API or backend completion is invoked directly.
+    call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
+         '--activate' if widget['role'] in ('button','push button') else '--focus',
+         input=json.dumps(widget))
 def enter(widget,text):
     click(widget);call('xdotool','key','ctrl+a')
     call('xdotool','type','--clearmodifiers','--file','-',input=text)
@@ -72,7 +77,9 @@ try:
             assert account_entered and password_entered,'Account/password pages were not completed'
             time.sleep(3);click(start);break
         next_button=next((w for w in buttons if w['name'].replace('_','').strip().lower() in ('next','start setup')),None)
+        skip=next((w for w in buttons if w['name'].replace('_','').strip().lower()=='skip'),None)
         if next_button:time.sleep(3);click(next_button)
+        elif skip:time.sleep(3);click(skip)  # only the upstream page's optional Skip action
         else:time.sleep(2)
     else:raise RuntimeError('Native account provisioning did not finish')
     wait_for(exists,'new human account')

@@ -1,6 +1,7 @@
 """Read real visible AT-SPI widget labels/bounds; never read entry contents."""
 import json
 import gi
+import sys
 gi.require_version('Atspi','2.0')
 from gi.repository import Atspi, Gio, GLib
 
@@ -9,10 +10,36 @@ bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',None,
               GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
 Atspi.init()
 Atspi.set_timeout(1000,5000)
-queue=[Atspi.get_desktop(0)];widgets=[]
+desktop=Atspi.get_desktop(0)
+if len(sys.argv)>1:
+    if sys.argv[1] not in ('--activate','--focus'):raise ValueError('Unsupported native UI action')
+    record=json.loads(sys.stdin.read(16385));trail=record['trail']
+    if not isinstance(trail,list) or len(trail)>80 or not all(type(i) is int and 0<=i<10000 for i in trail):
+        raise ValueError('Invalid accessible widget trail')
+    item=desktop
+    for index in trail:
+        item=item.get_child_at_index(index)
+        if item is None:raise RuntimeError('Native UI changed; query its widgets again')
+    if item.get_name()!=record['name'] or item.get_role_name()!=record['role']:
+        raise RuntimeError('Native UI identity changed; refusing stale widget action')
+    states=item.get_state_set()
+    if (not states.contains(Atspi.StateType.SHOWING) or
+            not (states.contains(Atspi.StateType.ENABLED) or states.contains(Atspi.StateType.SENSITIVE))):
+        raise RuntimeError('Native widget is not visible/actionable')
+    if sys.argv[1]=='--activate':
+        action=item.get_action_iface()
+        if action is None or action.get_n_actions()<1 or not action.do_action(0):
+            raise RuntimeError('Native widget action was rejected')
+    else:
+        component=item.get_component_iface()
+        if component is None or not component.grab_focus():
+            raise RuntimeError('Native widget focus was rejected')
+    print(json.dumps({'action':sys.argv[1],'name':record['name'],'role':record['role']}))
+    sys.exit(0)
+queue=[(desktop,[])];widgets=[]
 for unused in range(3000):
     if not queue:break
-    item=queue.pop(0)
+    item,trail=queue.pop(0)
     try:
         states=item.get_state_set()
         if states.contains(Atspi.StateType.SHOWING):
@@ -20,7 +47,7 @@ for unused in range(3000):
             if component is not None:
                 bounds=component.get_extents(Atspi.CoordType.SCREEN)
                 if bounds.width>0 and bounds.height>0:
-                    widgets.append({'name':item.get_name()[:160],'role':item.get_role_name(),
+                    widgets.append({'name':item.get_name()[:160],'role':item.get_role_name(),'trail':trail,
                         # GTK 4.18 exports SENSITIVE for actionable widgets and
                         # does not export the older ENABLED bit at all. GTK 3
                         # and Clutter can still provide ENABLED. Disabled GTK 4
@@ -34,6 +61,6 @@ for unused in range(3000):
                         'x':bounds.x+bounds.width//2,'y':bounds.y+bounds.height//2})
         for index in range(item.get_child_count()):
             child=item.get_child_at_index(index)
-            if child is not None:queue.append(child)
+            if child is not None:queue.append((child,trail+[index]))
     except Exception:continue
 print(json.dumps(widgets))
