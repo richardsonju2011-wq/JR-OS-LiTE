@@ -114,9 +114,10 @@ try:
         return bool(result.stdout.strip())
     wait_for(initial_store_window,'actual App Center window after native catalog refresh',seconds=240)
     print('JR_APP_CENTER_NATIVE_WINDOW_VISIBLE',flush=True)
+    search_started=time.monotonic()
     call('gnome-software','--search=Calculator')
-    wait_for(lambda:any(w['name']=='Calculator' for w in widgets()),'real application search result')
-    print('JR_APP_CENTER_SEARCH_PASSED',flush=True)
+    wait_for(lambda:any(w['name']=='Calculator' for w in widgets()),'real application search result',seconds=360)
+    print('JR_APP_CENTER_SEARCH_PASSED','seconds='+str(time.monotonic()-search_started),flush=True)
     # Navigate the real existing window using the documented upstream CLI.
     # This does not execute a package transaction or bypass authorization.
     # The package-only route creates a fresh anonymous GsApp in upstream
