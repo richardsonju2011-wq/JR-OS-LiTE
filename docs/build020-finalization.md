@@ -79,6 +79,34 @@ reported independently; it does not recast whole-user RSS as desktop memory.
 
 ## Acceptance gates still open
 
+Lite lock integration now uses Debian `xss-lock` plus `i3lock --nofork` with
+standard PAM and logind pre-suspend delay inhibition, scoped to the Lite
+session. It retains normal password checks and does not use debug/password
+logging. Session cleanup owns the authorization and lock agents. GNOME keeps
+its own native lock. The new Lite positive/negative authentication tests are
+pending; installing a locker is not itself a qualification pass. See the
+[Debian i3lock manual](https://manpages.debian.org/trixie/i3lock/i3lock.1.en.html)
+and [xss-lock manual](https://manpages.debian.org/trixie/xss-lock/xss-lock.1.en.html).
+
+The downloaded, SHA-256-verified run `47237966299` evidence is preserved in
+`hardware/build020-evidence/requalification-6075dcb`, including genuine PNGs
+at both resolutions on both architectures. This source predates onboarding,
+App Center and the new Lite lock agent:
+
+| Native X11 test | Shell + Openbox max RSS | Shell CPU, one core | Sample |
+| --- | ---: | ---: | ---: |
+| ARM64 1366×768 | 63,948 KiB | 0.304% | 6.59 s |
+| ARM64 1920×1080 | 63,920 KiB | 0.152% | 6.58 s |
+| x86-64 1366×768 | 66,280 KiB | 0.598% | 6.69 s |
+| x86-64 1920×1080 | 66,248 KiB | 0.748% | 6.69 s |
+
+These short samples are not extended stability or a new GNOME comparison.
+Display-server/system/Android memory is excluded from these RSS values.
+Component job `144732462697` at `0d9d71d` passed on x86-64, including all
+11 mandatory review regressions and all six setup tests. Setup authorization
+cases remain mocked backend contracts; no live Polkit success is inferred.
+ARM64 and the current complete-image jobs are still pending at this checkpoint.
+
 1. Diagnose GDM accessibility failure from actual logs; qualify repeated normal
    password sessions and both positive/negative authenticated lock tests.
 2. Boot new image on both architectures; test native initial account provisioning,

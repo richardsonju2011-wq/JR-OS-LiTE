@@ -278,6 +278,7 @@ class Shell:
     def settings(self):
         window=self.panel('Settings & quick controls')
         for title,action in [('Appearance: desktop color',self.appearance),('Choose PNG wallpaper',self.choose_wallpaper),
+                             ('Lock screen',self.lock_screen),
                              ('Desktop mode for next login',lambda:self.spawn(['/usr/bin/python3','-s','-E','-B',str(Path(__file__).parent/'desktop_mode.py')])),
                              ('JR setup & preferences',lambda:self.spawn(['/usr/bin/python3','-s','-E','-B',str(Path(__file__).parent/'first_setup.py')])),
                              ('JR App Center / manual updates',lambda:self.spawn(['/usr/bin/python3','-s','-E','-B',str(Path(__file__).parent/'app_center.py')])),
@@ -296,6 +297,12 @@ class Shell:
         listing.pack(fill='both',expand=True,padx=22,pady=14)
         for note in self.notes: listing.insert('end',note)
         self.button(window,'Clear',lambda:(self.notes.clear(),listing.delete(0,'end'))).pack(pady=8)
+
+    def lock_screen(self):
+        session=os.environ.get('XDG_SESSION_ID')
+        if not session:
+            self.notify('Locking requires a registered Linux login session.'); self.notifications(); return
+        self.spawn(['loginctl','lock-session',session])
 
     def tick(self):
         self.children[:]=[p for p in self.children if p.poll() is None]

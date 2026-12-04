@@ -5,9 +5,16 @@ openbox-session &
 wm=$!
 auth_agent=
 setup_pid=
+locker_pid=
 if command -v lxpolkit >/dev/null 2>&1; then
     lxpolkit &
     auth_agent=$!
+fi
+if command -v xss-lock >/dev/null 2>&1 && command -v i3lock >/dev/null 2>&1; then
+    # Debian PAM authentication and logind's pre-suspend delay inhibitor.
+    # No custom password handler or debug/password logging is introduced.
+    xss-lock --transfer-sleep-lock -- i3lock --nofork --color=101923 &
+    locker_pid=$!
 fi
 cleanup() {
     systemctl --user stop jr-desktop.service 2>/dev/null || :
@@ -21,6 +28,10 @@ cleanup() {
         kill "$setup_pid" 2>/dev/null || :
         wait "$setup_pid" 2>/dev/null || :
     fi
+    if [ -n "$locker_pid" ]; then
+        kill "$locker_pid" 2>/dev/null || :
+        wait "$locker_pid" 2>/dev/null || :
+    fi
 }
 trap cleanup EXIT
 trap 'exit 0' TERM INT HUP
@@ -29,6 +40,9 @@ trap 'exit 0' TERM INT HUP
 systemctl --user import-environment DISPLAY
 if [ -n "${XAUTHORITY:-}" ]; then
     systemctl --user import-environment XAUTHORITY
+fi
+if [ -n "${XDG_SESSION_ID:-}" ]; then
+    systemctl --user import-environment XDG_SESSION_ID
 fi
 # The window manager owns the login session. An explicit desktop service
 # restart must not end the session and run cleanup against the replacement app.

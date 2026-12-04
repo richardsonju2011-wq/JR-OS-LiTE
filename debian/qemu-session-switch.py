@@ -113,9 +113,29 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
     if mode == 'lite':
         leftovers = subprocess.run(['pgrep', '-u', str(uid), '-f', 'gnome-session-binary|/gsd-|localsearch'], capture_output=True, text=True)
         assert leftovers.returncode != 0, 'GNOME services remain in Lite: '+leftovers.stdout
+    else:
+        assert not process('xss-lock'), 'Lite lock agent remains in GNOME'
     print('JR_ACTUAL_SESSION_SWITCH', previous, 'to', mode, 'same boot/home; remembered selector; exclusive WM', flush=True)
     time.sleep(15)
     subprocess.run(['python3', '-B', '/usr/bin/measure-session.py'], check=True, timeout=45)
+if initial == 'lite':
+    assert process('xss-lock'), 'Lite session has no logind lock agent'
+    call('sh','-c','test -n "$XDG_SESSION_ID" && loginctl lock-session "$XDG_SESSION_ID"')
+    wait_for(lambda: process('i3lock'), 'Lite PAM lock screen', seconds=30)
+    call('xdotool','key','Escape')
+    time.sleep(2)
+    assert process('i3lock'), 'Escape removed Lite lock'
+    call('xdotool','type','--clearmodifiers','--file','-',input='invalid-'+password)
+    call('xdotool','key','Return')
+    time.sleep(4)
+    assert process('i3lock'), 'Wrong password removed Lite lock'
+    print('JR_LITE_LOCK_ESCAPE_AND_WRONG_PASSWORD_DENIED',flush=True)
+    call('xdotool','key','Escape')
+    call('xdotool','type','--clearmodifiers','--file','-',input=password)
+    call('xdotool','key','Return')
+    wait_for(lambda: not process('i3lock'), 'authenticated Lite unlock', seconds=30)
+    assert ready('lite'), 'Lite desktop not ready after unlock'
+    print('JR_LITE_LOCK_CORRECT_PASSWORD_ACCEPTED',flush=True)
 if initial == 'gnome':
     call('gdbus', 'call', '--session', '--dest', 'org.gnome.ScreenSaver',
          '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock')
