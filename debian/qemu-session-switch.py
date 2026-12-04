@@ -171,11 +171,11 @@ if initial == 'gnome':
     # inspection. Authentication and lock policy remain unchanged.
     call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
     call('gdbus', 'call', '--session', '--dest', 'org.gnome.ScreenSaver',
-         '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock')
+         '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock',timeout=60)
     def locked():
         return 'true' in call('gdbus', 'call', '--session', '--dest', 'org.gnome.ScreenSaver',
                              '--object-path', '/org/gnome/ScreenSaver', '--method',
-                             'org.gnome.ScreenSaver.GetActive').stdout
+                             'org.gnome.ScreenSaver.GetActive',timeout=60).stdout
     wait_for(locked, 'GNOME authenticated lock screen', seconds=30)
     call('xdotool', 'key', 'Escape')
     time.sleep(3)

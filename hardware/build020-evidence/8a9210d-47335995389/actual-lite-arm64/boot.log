@@ -1,0 +1,547 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000] Linux version 6.12.118+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.118-1 (2026-11-20)
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xff9fabc0-0xff9fe2ff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] cma: Reserved 64 MiB at 0x00000000f8600000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 34 pages/cpu s101528 r8192 d29544 u139264
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Address authentication (IMP DEF algorithm)
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: 52-bit Virtual Addressing (LPA2)
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/vda rw console=tty0 console=ttyAMA0 splash plymouth.ignore-serial-consoles
+[    0.000000] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 786432
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 3MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 4MB
+[    0.000000] software IO TLB: mapped [mem 0x00000000f7c00000-0x00000000f8000000] (4MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 50765 entries in 200 pages
+[    0.000000] ftrace: allocated 200 pages with 3 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=2.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000046] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.014922] Console: colour dummy device 80x25
+[    0.016949] printk: legacy console [tty0] enabled
+[    0.024061] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=4000000)
+[    0.024906] pid_max: default: 32768 minimum: 301
+[    0.027206] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
+[    0.029245] landlock: Up and running.
+[    0.029331] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.033785] AppArmor: AppArmor initialized
+[    0.034499] TOMOYO Linux initialized
+[    0.038868] LSM support for eBPF active
+[    0.043553] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.043829] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.097148] rcu: Hierarchical SRCU implementation.
+[    0.097297] rcu: 	Max phase no-delay instances is 1000.
+[    0.099519] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.109128] EFI services will not be available.
+[    0.111589] smp: Bringing up secondary CPUs ...
+[    0.118175] Detected PIPT I-cache on CPU1
+[    0.121219] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.125660] smp: Brought up 1 node, 2 CPUs
+[    0.125835] SMP: Total of 2 processors activated.
+[    0.125911] CPU: All CPU(s) started at EL1
+[    0.126265] CPU features: detected: Branch Target Identification
+[    0.126379] CPU features: detected: 32-bit EL0 Support
+[    0.126424] CPU features: detected: 32-bit EL1 Support
+[    0.126461] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.126547] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.126614] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.126706] CPU features: detected: Common not Private translations
+[    0.126746] CPU features: detected: CRC32 instructions
+[    0.126781] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.126825] CPU features: detected: Data cache clean to Point of Persistence
+[    0.126866] CPU features: detected: Data independent timing control (DIT)
+[    0.126905] CPU features: detected: E0PD
+[    0.126939] CPU features: detected: Enhanced Counter Virtualization
+[    0.126977] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.127018] CPU features: detected: Enhanced Privileged Access Never
+[    0.127056] CPU features: detected: Enhanced Virtualization Traps
+[    0.127095] CPU features: detected: Fine Grained Traps
+[    0.127178] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.127288] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.127360] CPU features: detected: 52-bit Virtual Addressing for KVM (LPA2)
+[    0.127401] CPU features: detected: LSE atomic instructions
+[    0.127437] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.127501] CPU features: detected: Privileged Access Never
+[    0.127541] CPU features: detected: RAS Extension Support
+[    0.127577] CPU features: detected: Random Number Generator
+[    0.127613] CPU features: detected: Speculation barrier (SB)
+[    0.127650] CPU features: detected: Stage-2 Force Write-Back
+[    0.127687] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.127731] CPU features: detected: TLB range maintenance instructions
+[    0.127770] CPU features: detected: WFx with timeout
+[    0.127835] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.127876] CPU features: detected: Scalable Vector Extension
+[    0.138424] alternatives: applying system-wide alternatives
+[    0.158163] CPU features: detected: Hardware dirty bit management on CPU0-1
+[    0.159058] SVE: maximum available vector length 256 bytes per vector
+[    0.159176] SVE: default vector length 64 bytes per vector
+[    0.208925] node 0 deferred pages initialised in 20ms
+[    0.210006] Memory: 2920672K/3145728K available (15808K kernel code, 3822K rwdata, 13996K rodata, 3136K init, 938K bss, 156060K reserved, 65536K cma-reserved)
+[    0.227973] devtmpfs: initialized
+[    0.259763] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.263717] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.263858] 0 pages in range for non-PLT usage
+[    0.263912] 514800 pages in range for PLT usage
+[    0.267623] pinctrl core: initialized pinctrl subsystem
+[    0.279749] DMI not present or invalid.
+[    0.303579] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.317054] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.318756] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.320831] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.321296] audit: initializing netlink subsys (disabled)
+[    0.323788] audit: type=2000 audit(0.284:1): state=initialized audit_enabled=0 res=1
+[    0.333734] thermal_sys: Registered thermal governor 'fair_share'
+[    0.333804] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.333878] thermal_sys: Registered thermal governor 'step_wise'
+[    0.333919] thermal_sys: Registered thermal governor 'user_space'
+[    0.333959] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.334672] cpuidle: using governor ladder
+[    0.335091] cpuidle: using governor menu
+[    0.336438] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.337439] ASID allocator initialised with 65536 entries
+[    0.342290] Serial: AMBA PL011 UART driver
+[    0.398145] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.399872] printk: legacy console [ttyAMA0] enabled
+[    0.440082] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.440398] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.440615] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.440778] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.440926] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.441074] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.441217] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.442389] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.463644] ACPI: Interpreter disabled.
+[    0.468953] iommu: Default domain type: Translated
+[    0.469239] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.475849] pps_core: LinuxPPS API ver. 1 registered
+[    0.476102] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.476425] PTP clock support registered
+[    0.476896] EDAC MC: Ver: 3.0.0
+[    0.479062] scmi_core: SCMI protocol bus registered
+[    0.494513] NetLabel: Initializing
+[    0.494741] NetLabel:  domain hash size = 128
+[    0.494881] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.496026] NetLabel:  unlabeled traffic allowed by default
+[    0.497652] vgaarb: loaded
+[    0.503919] clocksource: Switched to clocksource arch_sys_counter
+[    0.543051] VFS: Disk quotas dquot_6.6.0
+[    0.543859] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.551150] AppArmor: AppArmor Filesystem Enabled
+[    0.552302] pnp: PnP ACPI: disabled
+[    0.612655] NET: Registered PF_INET protocol family
+[    0.614692] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.738522] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.739129] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.739836] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.741120] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.741952] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.744037] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    0.744744] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.745263] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.747155] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.747985] NET: Registered PF_XDP protocol family
+[    0.748333] PCI: CLS 0 bytes, default 64
+[    0.752688] kvm [1]: HYP mode not available
+[    0.754197] Trying to unpack rootfs image as initramfs...
+[    0.758505] Initialise system trusted keyrings
+[    0.761336] Key type blacklist registered
+[    0.763972] workingset: timestamp_bits=42 max_order=20 bucket_order=0
+[    0.764562] zbud: loaded
+[    0.767085] fuse: init (API version 7.41)
+[    0.771078] integrity: Platform Keyring initialized
+[    0.771662] integrity: Machine keyring initialized
+[    0.902096] Key type asymmetric registered
+[    0.902536] Asymmetric key parser 'x509' registered
+[    2.128877] Freeing initrd memory: 49132K
+[    2.268469] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    2.270059] io scheduler mq-deadline registered
+[    2.305168] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    2.307885] ledtrig-cpu: registered to indicate activity on CPUs
+[    2.309147] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    2.310993] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    2.312202] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    2.312938] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    2.313254] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    2.314023] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    2.314777] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    2.316860] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    2.317375] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    2.317658] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    2.317870] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    2.318051] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    2.319769] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    2.324130] pci 0000:00:01.0: [1af4:1050] type 00 class 0x038000 conventional PCI endpoint
+[    2.324613] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.324887] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.325949] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    2.326294] pci 0000:00:02.0: BAR 0 [io  0x0000-0x007f]
+[    2.326475] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.326690] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.330046] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    2.330588] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    2.330879] pci 0000:00:01.0: BAR 1 [mem 0x10000000-0x10000fff]: assigned
+[    2.331101] pci 0000:00:02.0: BAR 1 [mem 0x10001000-0x10001fff]: assigned
+[    2.331320] pci 0000:00:02.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    2.332119] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    2.332343] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    2.332547] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    2.367396] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    2.371976] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[    2.377991] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.390201] Serial: AMBA driver
+[    2.392312] msm_serial: driver initialized
+[    2.392915] SuperH (H)SCI(F) driver initialized
+[    2.405601] mousedev: PS/2 mouse device common for all mice
+[    2.413423] rtc-pl031 9010000.pl031: registered as rtc0
+[    2.414294] rtc-pl031 9010000.pl031: setting system clock to 2026-12-04T12:41:16 UTC (1796388076)
+[    2.433423] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    2.440630] NET: Registered PF_INET6 protocol family
+[    2.521465] Segment Routing with IPv6
+[    2.522167] In-situ OAM (IOAM) with IPv6
+[    2.522905] mip6: Mobile IPv6
+[    2.523489] NET: Registered PF_PACKET protocol family
+[    2.525145] mpls_gso: MPLS GSO support
+[    2.564174] registered taskstats version 1
+[    2.568070] Loading compiled-in X.509 certificates
+[    2.716965] Loaded X.509 cert 'Build time autogenerated kernel key: dda5f6e92c6f67cb89fde1ca2c5227ba3fab8e72'
+[    2.756628] Demotion targets for Node 0: null
+[    2.758749] Key type .fscrypt registered
+[    2.758984] Key type fscrypt-provisioning registered
+[    3.125412] Key type encrypted registered
+[    3.125791] AppArmor: AppArmor sha256 policy hashing enabled
+[    3.126578] ima: No TPM chip found, activating TPM-bypass!
+[    3.126855] ima: Allocated hash algorithm: sha256
+[    3.128714] ima: No architecture policies found
+[    3.129575] evm: Initialising EVM extended attributes:
+[    3.129778] evm: security.selinux
+[    3.129912] evm: security.SMACK64 (disabled)
+[    3.130040] evm: security.SMACK64EXEC (disabled)
+[    3.130177] evm: security.SMACK64TRANSMUTE (disabled)
+[    3.130312] evm: security.SMACK64MMAP (disabled)
+[    3.130440] evm: security.apparmor
+[    3.130561] evm: security.ima
+[    3.130658] evm: security.capability
+[    3.130785] evm: HMAC attrs: 0x1
+[    3.504790] clk: Disabling unused clocks
+[    3.505254] PM: genpd: Disabling unused power domains
+[    3.599727] Freeing unused kernel memory: 3136K
+[    3.983678] Checked W+X mappings: passed, no W+X pages found
+[    3.984568] Run /init as init process
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+[    7.422862] virtio_blk virtio1: 2/0/0 default/read/poll queues
+[    7.442505] virtio_blk virtio1: [vda] 12582912 512-byte logical blocks (6.44 GB/6.00 GiB)
+[    7.865916] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    8.232777] [drm] pci: virtio-gpu-pci detected at 0000:00:01.0
+[    8.233848] [drm] features: -virgl +edid -resource_blob -host_visible
+[    8.233898] [drm] features: -context_init
+[    8.238152] [drm] number of scanouts: 1
+[    8.238407] [drm] number of cap sets: 0
+[    8.265791] [drm] Initialized virtio_gpu 0.1.0 for 0000:00:01.0 on minor 0
+[    8.465247] Console: switching to colour frame buffer device 240x67
+[    8.516808] virtio-pci 0000:00:01.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... [   10.236914] EXT4-fs (vda): mounted filesystem 94be3d60-ecce-49b8-b123-0765d72c68c2 r/w with ordered data mode. Quota mode: none.
+[   11.171908] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[   11.573951] systemd[1]: Inserted module 'autofs4'
+[   11.821605] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[   11.822512] systemd[1]: Detected virtualization qemu.
+[   11.822961] systemd[1]: Detected architecture arm64.
+[   11.838377] systemd[1]: No hostname configured, using default hostname.
+[   11.840676] systemd[1]: Hostname set to <localhost>.
+[   11.848739] systemd[1]: Initializing machine ID from random generator.
+[   12.068518] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[   14.217232] systemd[1]: Queued start job for default target graphical.target.
+[   14.372472] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[   14.387859] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[   14.397423] systemd[1]: Created slice user.slice - User and Session Slice.
+[   14.401956] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[   14.411365] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[   14.414207] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[   14.416393] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[   14.418590] systemd[1]: Reached target slices.target - Slice Units.
+[   14.420858] systemd[1]: Reached target swap.target - Swaps.
+[   14.441803] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[   14.446575] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[   14.451410] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[   14.456237] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[   14.458781] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[   14.460159] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   14.462678] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[   14.466411] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[   14.503130] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[   14.542009] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[   14.602531] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[   14.662072] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   14.749772] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[   14.838313] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[   14.981061] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[   15.079223] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[   15.174924] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   15.289932] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[   15.394189] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[   15.403903] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   15.607143] systemd[1]: Starting systemd-journald.service - Journal Service...
+[   15.702946] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[   15.737002] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[   15.803273] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[   15.814934] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   15.886289] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[   15.962874] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[   16.342870] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[   16.370535] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[   16.397029] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[   16.410086] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[   16.424756] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[   16.438411] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[   16.477503] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[   16.515287] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[   16.535274] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[   16.560998] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   16.567793] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   16.586030] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[   16.596641] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   16.614606] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   16.623418] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[   16.641232] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   16.659076] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   16.662636] systemd-journald[253]: Collecting audit messages is disabled.
+[   16.682313] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   16.734353] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[   16.793863] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[   16.810166] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[   16.824930] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[   16.915437] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   17.094631] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[   17.344302] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[   17.372393] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   17.511865] systemd[1]: Started systemd-journald.service - Journal Service.
+[   18.852588] systemd-journald[253]: Received client request to flush runtime journal.
+JR_SESSION_READY_TIME lite 33.804805731
+JR_QEMU MemTotal:        3041936 kB
+JR_QEMU MemAvailable:    2787816 kB
+JR_METRICS_BEGIN
+JR_METRICS_SAMPLE 0 92.298554042
+JR_METRICS_SAMPLE 1 93.626020035
+JR_METRICS_SAMPLE 2 94.903539091
+JR_METRICS_SAMPLE 3 96.135127276
+JR_METRICS_SAMPLE 4 97.451966541
+JR_METRICS_SAMPLE 5 98.718384526
+JR_METRICS_SAMPLE 6 100.011130207
+JR_METRICS_SAMPLE 7 101.267634207
+JR_METRICS_SAMPLE 8 102.566211311
+JR_METRICS_SAMPLE 9 103.874717748
+JR_METRICS_SAMPLE 10 105.177877766
+JR_USER_METRICS {"mode": "lite", "classification_version": 2, "scope": "all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services", "architecture": "aarch64", "samples": [{"monotonic": 92.298554042, "rss_kib_sum": 314160, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.08}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.02}, "other_user_services_and_apps": {"rss_kib_sum": 71868, "processes": 11, "cpu_seconds": 6.56}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2778368, "cpu_seconds": 40.66}, {"monotonic": 93.626020035, "rss_kib_sum": 314160, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.1}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.02}, "other_user_services_and_apps": {"rss_kib_sum": 71868, "processes": 11, "cpu_seconds": 6.56}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2778372, "cpu_seconds": 40.68}, {"monotonic": 94.903539091, "rss_kib_sum": 314160, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.12}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.02}, "other_user_services_and_apps": {"rss_kib_sum": 71868, "processes": 11, "cpu_seconds": 6.56}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2776124, "cpu_seconds": 40.7}, {"monotonic": 96.135127276, "rss_kib_sum": 314172, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.22}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.07}, "other_user_services_and_apps": {"rss_kib_sum": 71880, "processes": 11, "cpu_seconds": 6.61}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2776364, "cpu_seconds": 40.9}, {"monotonic": 97.451966541, "rss_kib_sum": 314172, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.23}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.07}, "other_user_services_and_apps": {"rss_kib_sum": 71880, "processes": 11, "cpu_seconds": 6.61}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2776364, "cpu_seconds": 40.91}, {"monotonic": 98.718384526, "rss_kib_sum": 314172, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.25}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.07}, "other_user_services_and_apps": {"rss_kib_sum": 71880, "processes": 11, "cpu_seconds": 6.61}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2776364, "cpu_seconds": 40.93}, {"monotonic": 100.011130207, "rss_kib_sum": 314172, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.27}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.07}, "other_user_services_and_apps": {"rss_kib_sum": 71880, "processes": 11, "cpu_seconds": 6.61}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2776364, "cpu_seconds": 40.95}, {"monotonic": 101.267634207, "rss_kib_sum": 314184, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141836, "processes": 5, "cpu_seconds": 28.31}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.07}, "other_user_services_and_apps": {"rss_kib_sum": 71888, "processes": 11, "cpu_seconds": 6.63}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2776364, "cpu_seconds": 41.01}, {"monotonic": 102.566211311, "rss_kib_sum": 314172, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.38}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.1}, "other_user_services_and_apps": {"rss_kib_sum": 71880, "processes": 11, "cpu_seconds": 6.65}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2778548, "cpu_seconds": 41.13}, {"monotonic": 103.874717748, "rss_kib_sum": 314172, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141832, "processes": 5, "cpu_seconds": 28.4}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.1}, "other_user_services_and_apps": {"rss_kib_sum": 71880, "processes": 11, "cpu_seconds": 6.65}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2778548, "cpu_seconds": 41.15}, {"monotonic": 105.177877766, "rss_kib_sum": 314576, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142236, "processes": 5, "cpu_seconds": 28.41}, "display_server": {"rss_kib_sum": 100460, "processes": 1, "cpu_seconds": 6.1}, "other_user_services_and_apps": {"rss_kib_sum": 71880, "processes": 11, "cpu_seconds": 6.65}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2771592, "cpu_seconds": 41.16}], "final_processes": [{"pid": 425, "name": "systemd", "rss_kib": 12220, "group": "other_user_services_and_apps"}, {"pid": 438, "name": "(sd-pam)", "rss_kib": 3844, "group": "other_user_services_and_apps"}, {"pid": 474, "name": "dbus-daemon", "rss_kib": 3932, "group": "other_user_services_and_apps"}, {"pid": 477, "name": "pipewire", "rss_kib": 6388, "group": "other_user_services_and_apps"}, {"pid": 478, "name": "pipewire", "rss_kib": 4544, "group": "other_user_services_and_apps"}, {"pid": 479, "name": "pulseaudio", "rss_kib": 7388, "group": "other_user_services_and_apps"}, {"pid": 481, "name": "gnome-keyring-d", "rss_kib": 9216, "group": "other_user_services_and_apps"}, {"pid": 490, "name": "gdm-x-session", "rss_kib": 5996, "group": "other_user_services_and_apps"}, {"pid": 493, "name": "Xorg", "rss_kib": 100460, "group": "display_server"}, {"pid": 512, "name": "jr-lite-session", "rss_kib": 1548, "group": "desktop"}, {"pid": 551, "name": "openbox", "rss_kib": 18332, "group": "desktop"}, {"pid": 552, "name": "lxpolkit", "rss_kib": 68968, "group": "desktop"}, {"pid": 553, "name": "xss-lock", "rss_kib": 5956, "group": "desktop"}, {"pid": 576, "name": "python3", "rss_kib": 47432, "group": "desktop"}, {"pid": 594, "name": "at-spi-bus-laun", "rss_kib": 7308, "group": "other_user_services_and_apps"}, {"pid": 601, "name": "dbus-daemon", "rss_kib": 3780, "group": "other_user_services_and_apps"}, {"pid": 607, "name": "at-spi2-registr", "rss_kib": 7264, "group": "other_user_services_and_apps"}], "rss_kib_max": 314576, "cpu_percent_one_core": 3.8821914155964143, "groups": {"desktop": {"rss_kib_max": 142236, "cpu_percent_one_core": 2.562246334293648}, "display_server": {"rss_kib_max": 100460, "cpu_percent_one_core": 0.6211506264954268}, "other_user_services_and_apps": {"rss_kib_max": 71888, "cpu_percent_one_core": 0.6987944548073605}}, "memory_notice": "RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.", "effective_enable_animations": "false"}
+JR_GDM_ACCESSIBILITY_POLICY true writable=false
+JR_GREETER_PROBE_CONTEXT {"user": "Debian-gdm", "uid": 103, "source": {"pid": 827, "name": "gnome-shell"}, "environment": {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/tmp/dbus-8LBiyVBLt0,guid=49eca6a84c23edd10f1239836b12b564", "XDG_RUNTIME_DIR": "/run/user/103", "DISPLAY": ":0", "XAUTHORITY": "/run/user/103/gdm/Xauthority", "DCONF_PROFILE": "Debian-gdm", "XDG_CURRENT_DESKTOP": "GNOME-Greeter:GNOME", "XDG_SESSION_TYPE": "x11", "XDG_SESSION_CLASS": "greeter", "XDG_DATA_DIRS": "/usr/share/gdm/greeter:/usr/share:/usr/local/share/:/usr/share/", "LANG": "C.UTF-8"}}
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=369e212a154482c7f2bcb8866b12b566
+JR_TEST_ATSPI_INITIALIZED
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=369e212a154482c7f2bcb8866b12b566
+JR_TEST_ATSPI_INITIALIZED
+JR_TEST_ATSPI_APPLICATION gsd-keyboard
+JR_TEST_ATSPI_APPLICATION gsd-color
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=369e212a154482c7f2bcb8866b12b566
+JR_TEST_ATSPI_INITIALIZED
+JR_TEST_ATSPI_APPLICATION 
+JR_TEST_ATSPI_APPLICATION gsd-keyboard
+JR_TEST_ATSPI_APPLICATION gsd-color
+JR_TEST_ATSPI_APPLICATION gsd-media-keys
+JR_TEST_ATSPI_APPLICATION gsd-wacom
+JR_TEST_ATSPI_APPLICATION gsd-power
+JR_TEST_ATSPI_APPLICATION xdg-desktop-portal-gtk
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_SWITCH_STARTUP_SECONDS {"mode": "gnome", "session_launch_to_readiness": 40.84252896800001, "whole_transition_including_greeter_authentication": 236.36516791399998}
+JR_ACTUAL_SESSION_SWITCH lite to gnome same boot/home; remembered selector; exclusive WM
+JR_METRICS_BEGIN
+JR_METRICS_SAMPLE 0 365.315506808
+JR_METRICS_SAMPLE 1 366.829106926
+JR_METRICS_SAMPLE 2 368.371957206
+JR_METRICS_SAMPLE 3 369.83099555
+JR_METRICS_SAMPLE 4 371.533774483
+JR_METRICS_SAMPLE 5 373.074863155
+JR_METRICS_SAMPLE 6 374.615409533
+JR_METRICS_SAMPLE 7 376.121934036
+JR_METRICS_SAMPLE 8 377.607061178
+JR_METRICS_SAMPLE 9 379.132489281
+JR_METRICS_SAMPLE 10 380.645901374
+JR_USER_METRICS {"mode": "gnome", "classification_version": 2, "scope": "all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services", "architecture": "aarch64", "samples": [{"monotonic": 365.315506808, "rss_kib_sum": 991184, "processes": 50, "groups": {"desktop": {"rss_kib_sum": 689336, "processes": 25, "cpu_seconds": 51.28}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 3.81}, "other_user_services_and_apps": {"rss_kib_sum": 212700, "processes": 24, "cpu_seconds": 18.31}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2592676, "cpu_seconds": 73.4}, {"monotonic": 366.829106926, "rss_kib_sum": 1057120, "processes": 53, "groups": {"desktop": {"rss_kib_sum": 689416, "processes": 25, "cpu_seconds": 51.47}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 3.86}, "other_user_services_and_apps": {"rss_kib_sum": 278556, "processes": 27, "cpu_seconds": 20.29}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2579928, "cpu_seconds": 75.62}, {"monotonic": 368.371957206, "rss_kib_sum": 1085368, "processes": 54, "groups": {"desktop": {"rss_kib_sum": 689404, "processes": 25, "cpu_seconds": 51.48}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 3.86}, "other_user_services_and_apps": {"rss_kib_sum": 306816, "processes": 28, "cpu_seconds": 22.81}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2575716, "cpu_seconds": 78.15}, {"monotonic": 369.83099555, "rss_kib_sum": 1099160, "processes": 54, "groups": {"desktop": {"rss_kib_sum": 690384, "processes": 25, "cpu_seconds": 52.07}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 3.86}, "other_user_services_and_apps": {"rss_kib_sum": 319628, "processes": 28, "cpu_seconds": 24.39}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2573404, "cpu_seconds": 80.32}, {"monotonic": 371.533774483, "rss_kib_sum": 1123484, "processes": 54, "groups": {"desktop": {"rss_kib_sum": 713148, "processes": 25, "cpu_seconds": 53.73}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 3.87}, "other_user_services_and_apps": {"rss_kib_sum": 321188, "processes": 28, "cpu_seconds": 25.2}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2547164, "cpu_seconds": 82.8}, {"monotonic": 373.074863155, "rss_kib_sum": 1128128, "processes": 54, "groups": {"desktop": {"rss_kib_sum": 715812, "processes": 25, "cpu_seconds": 54.99}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 3.92}, "other_user_services_and_apps": {"rss_kib_sum": 323168, "processes": 28, "cpu_seconds": 26.39}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2547528, "cpu_seconds": 85.3}, {"monotonic": 374.615409533, "rss_kib_sum": 1139688, "processes": 56, "groups": {"desktop": {"rss_kib_sum": 715812, "processes": 25, "cpu_seconds": 56.21}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 3.92}, "other_user_services_and_apps": {"rss_kib_sum": 334728, "processes": 30, "cpu_seconds": 27.59}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2545624, "cpu_seconds": 87.72}, {"monotonic": 376.121934036, "rss_kib_sum": 1153220, "processes": 57, "groups": {"desktop": {"rss_kib_sum": 716292, "processes": 25, "cpu_seconds": 56.77}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 3.92}, "other_user_services_and_apps": {"rss_kib_sum": 347780, "processes": 31, "cpu_seconds": 29.61}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2542892, "cpu_seconds": 90.3}, {"monotonic": 377.607061178, "rss_kib_sum": 1055400, "processes": 56, "groups": {"desktop": {"rss_kib_sum": 603960, "processes": 24, "cpu_seconds": 53.3}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 4.25}, "other_user_services_and_apps": {"rss_kib_sum": 362292, "processes": 31, "cpu_seconds": 35.09}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2559348, "cpu_seconds": 92.64}, {"monotonic": 379.132489281, "rss_kib_sum": 1070736, "processes": 57, "groups": {"desktop": {"rss_kib_sum": 611800, "processes": 24, "cpu_seconds": 54.3}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 4.4}, "other_user_services_and_apps": {"rss_kib_sum": 369788, "processes": 32, "cpu_seconds": 36.11}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2562020, "cpu_seconds": 94.81}, {"monotonic": 380.645901374, "rss_kib_sum": 1085168, "processes": 57, "groups": {"desktop": {"rss_kib_sum": 619856, "processes": 24, "cpu_seconds": 55.84}, "display_server": {"rss_kib_sum": 89148, "processes": 1, "cpu_seconds": 4.4}, "other_user_services_and_apps": {"rss_kib_sum": 376164, "processes": 32, "cpu_seconds": 37.12}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2559660, "cpu_seconds": 97.36}], "final_processes": [{"pid": 1266, "name": "systemd", "rss_kib": 12400, "group": "other_user_services_and_apps"}, {"pid": 1268, "name": "(sd-pam)", "rss_kib": 3844, "group": "other_user_services_and_apps"}, {"pid": 1286, "name": "dbus-daemon", "rss_kib": 4860, "group": "other_user_services_and_apps"}, {"pid": 1290, "name": "pipewire", "rss_kib": 6396, "group": "other_user_services_and_apps"}, {"pid": 1291, "name": "pipewire", "rss_kib": 4576, "group": "other_user_services_and_apps"}, {"pid": 1292, "name": "pulseaudio", "rss_kib": 7400, "group": "other_user_services_and_apps"}, {"pid": 1294, "name": "gnome-keyring-d", "rss_kib": 9632, "group": "other_user_services_and_apps"}, {"pid": 1306, "name": "gdm-x-session", "rss_kib": 5992, "group": "other_user_services_and_apps"}, {"pid": 1308, "name": "Xorg", "rss_kib": 89148, "group": "display_server"}, {"pid": 1323, "name": "gnome-session-b", "rss_kib": 13420, "group": "desktop"}, {"pid": 1369, "name": "dconf-service", "rss_kib": 5676, "group": "other_user_services_and_apps"}, {"pid": 1492, "name": "at-spi-bus-laun", "rss_kib": 7328, "group": "other_user_services_and_apps"}, {"pid": 1499, "name": "dbus-daemon", "rss_kib": 3872, "group": "other_user_services_and_apps"}, {"pid": 1517, "name": "gcr-ssh-agent", "rss_kib": 6836, "group": "other_user_services_and_apps"}, {"pid": 1518, "name": "gnome-session-c", "rss_kib": 4656, "group": "desktop"}, {"pid": 1526, "name": "gvfsd", "rss_kib": 7628, "group": "other_user_services_and_apps"}, {"pid": 1534, "name": "gnome-session-b", "rss_kib": 15104, "group": "desktop"}, {"pid": 1562, "name": "gnome-shell", "rss_kib": 198456, "group": "desktop"}, {"pid": 1614, "name": "mutter-x11-fram", "rss_kib": 119672, "group": "desktop"}, {"pid": 1625, "name": "at-spi2-registr", "rss_kib": 7352, "group": "other_user_services_and_apps"}, {"pid": 1641, "name": "xdg-desktop-por", "rss_kib": 15368, "group": "other_user_services_and_apps"}, {"pid": 1646, "name": "xdg-permission-", "rss_kib": 6164, "group": "other_user_services_and_apps"}, {"pid": 1651, "name": "xdg-document-po", "rss_kib": 6672, "group": "other_user_services_and_apps"}, {"pid": 1657, "name": "fusermount3", "rss_kib": 1760, "group": "other_user_services_and_apps"}, {"pid": 1721, "name": "gjs", "rss_kib": 28092, "group": "desktop"}, {"pid": 1739, "name": "gsd-a11y-settin", "rss_kib": 6236, "group": "desktop"}, {"pid": 1740, "name": "gsd-color", "rss_kib": 19008, "group": "desktop"}, {"pid": 1741, "name": "gsd-datetime", "rss_kib": 9036, "group": "desktop"}, {"pid": 1745, "name": "gsd-housekeepin", "rss_kib": 7580, "group": "desktop"}, {"pid": 1746, "name": "gsd-keyboard", "rss_kib": 18248, "group": "desktop"}, {"pid": 1748, "name": "gsd-media-keys", "rss_kib": 22188, "group": "desktop"}, {"pid": 1751, "name": "gsd-power", "rss_kib": 20376, "group": "desktop"}, {"pid": 1757, "name": "gsd-print-notif", "rss_kib": 10348, "group": "desktop"}, {"pid": 1758, "name": "gsd-rfkill", "rss_kib": 6632, "group": "desktop"}, {"pid": 1760, "name": "gsd-screensaver", "rss_kib": 5912, "group": "desktop"}, {"pid": 1764, "name": "gsd-sharing", "rss_kib": 10944, "group": "desktop"}, {"pid": 1765, "name": "gsd-smartcard", "rss_kib": 7848, "group": "desktop"}, {"pid": 1768, "name": "gsd-sound", "rss_kib": 8480, "group": "desktop"}, {"pid": 1769, "name": "gsd-usb-protect", "rss_kib": 6800, "group": "desktop"}, {"pid": 1770, "name": "gsd-wacom", "rss_kib": 19112, "group": "desktop"}, {"pid": 1773, "name": "gsd-xsettings", "rss_kib": 19356, "group": "desktop"}, {"pid": 1840, "name": "gjs", "rss_kib": 28148, "group": "desktop"}, {"pid": 1864, "name": "gsd-printer", "rss_kib": 14204, "group": "desktop"}, {"pid": 1887, "name": "gvfs-udisks2-vo", "rss_kib": 10344, "group": "other_user_services_and_apps"}, {"pid": 1912, "name": "localsearch-3", "rss_kib": 23044, "group": "other_user_services_and_apps"}, {"pid": 1914, "name": "xdg-desktop-por", "rss_kib": 105336, "group": "other_user_services_and_apps"}, {"pid": 1918, "name": "gvfs-afc-volume", "rss_kib": 8264, "group": "other_user_services_and_apps"}, {"pid": 1929, "name": "gvfs-mtp-volume", "rss_kib": 6228, "group": "other_user_services_and_apps"}, {"pid": 1937, "name": "gvfs-gphoto2-vo", "rss_kib": 6512, "group": "other_user_services_and_apps"}, {"pid": 1942, "name": "gvfs-goa-volume", "rss_kib": 6048, "group": "other_user_services_and_apps"}, {"pid": 1952, "name": "goa-daemon", "rss_kib": 23904, "group": "other_user_services_and_apps"}, {"pid": 1963, "name": "goa-identity-se", "rss_kib": 8736, "group": "other_user_services_and_apps"}, {"pid": 1979, "name": "dbus-daemon", "rss_kib": 2420, "group": "other_user_services_and_apps"}, {"pid": 1980, "name": "nautilus", "rss_kib": 30468, "group": "other_user_services_and_apps"}, {"pid": 1981, "name": "gvfsd-trash", "rss_kib": 8392, "group": "other_user_services_and_apps"}, {"pid": 2004, "name": "dbus-daemon", "rss_kib": 2448, "group": "other_user_services_and_apps"}, {"pid": 2005, "name": "gnome-control-c", "rss_kib": 10264, "group": "other_user_services_and_apps"}], "rss_kib_max": 1153220, "cpu_percent_one_core": 156.29082406749583, "groups": {"desktop": {"rss_kib_max": 716292, "cpu_percent_one_core": 29.744831291643635}, "display_server": {"rss_kib_max": 89148, "cpu_percent_one_core": 3.8485636978223123}, "other_user_services_and_apps": {"rss_kib_max": 376164, "cpu_percent_one_core": 122.69742907802993}}, "memory_notice": "RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.", "effective_enable_animations": "false"}
+JR_LOGOUT_REGISTERED_CLIENTS [{"path": "/org/gnome/SessionManager/Client19", "app_id": "gsd-printer"}, {"path": "/org/gnome/SessionManager/Client2", "app_id": ""}, {"path": "/org/gnome/SessionManager/Client11", "app_id": "datetime"}, {"path": "/org/gnome/SessionManager/Client5", "app_id": "housekeeping"}, {"path": "/org/gnome/SessionManager/Client14", "app_id": "keyboard"}, {"path": "/org/gnome/SessionManager/Client8", "app_id": "usb-protection"}, {"path": "/org/gnome/SessionManager/Client17", "app_id": "media-keys"}, {"path": "/org/gnome/SessionManager/Client3", "app_id": "at-spi-registryd.desktop"}, {"path": "/org/gnome/SessionManager/Client12", "app_id": "sharing"}, {"path": "/org/gnome/SessionManager/Client6", "app_id": "screensaver-proxy"}, {"path": "/org/gnome/SessionManager/Client15", "app_id": "color"}, {"path": "/org/gnome/SessionManager/Client9", "app_id": "smartcard"}, {"path": "/org/gnome/SessionManager/Client18", "app_id": "power"}, {"path": "/org/gnome/SessionManager/Client20", "app_id": "wacom"}, {"path": "/org/gnome/SessionManager/Client1", "app_id": "at-spi-bus-launcher"}, {"path": "/org/gnome/SessionManager/Client10", "app_id": "sound"}, {"path": "/org/gnome/SessionManager/Client4", "app_id": "a11y-settings"}, {"path": "/org/gnome/SessionManager/Client13", "app_id": "print-notifications"}, {"path": "/org/gnome/SessionManager/Client7", "app_id": "rfkill"}, {"path": "/org/gnome/SessionManager/Client16", "app_id": "xsettings"}]
+JR_GDM_ACCESSIBILITY_POLICY true writable=false
+JR_GREETER_PROBE_CONTEXT {"user": "Debian-gdm", "uid": 103, "source": {"pid": 2378, "name": "gnome-shell"}, "environment": {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/tmp/dbus-FY73z3dNVA,guid=1bef523eeb8c117fcabea5816b12b69b", "XDG_RUNTIME_DIR": "/run/user/103", "DISPLAY": ":0", "XAUTHORITY": "/run/user/103/gdm/Xauthority", "DCONF_PROFILE": "Debian-gdm", "XDG_CURRENT_DESKTOP": "GNOME-Greeter:GNOME", "XDG_SESSION_TYPE": "x11", "XDG_SESSION_CLASS": "greeter", "XDG_DATA_DIRS": "/usr/share/gdm/greeter:/usr/share:/usr/local/share/:/usr/share/", "LANG": "C.UTF-8"}}
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=8e832f459448b60bf3c11c876b12b69d
+JR_TEST_ATSPI_INITIALIZED
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=8e832f459448b60bf3c11c876b12b69d
+JR_TEST_ATSPI_INITIALIZED
+JR_TEST_ATSPI_APPLICATION gsd-keyboard
+JR_TEST_ATSPI_APPLICATION gsd-color
+JR_TEST_ATSPI_APPLICATION gsd-media-keys
+JR_TEST_ATSPI_APPLICATION gsd-wacom
+JR_TEST_ATSPI_APPLICATION gsd-power
+JR_TEST_ATSPI_APPLICATION xdg-desktop-portal-gtk
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_SWITCH_STARTUP_SECONDS {"mode": "lite", "session_launch_to_readiness": 23.625560636000046, "whole_transition_including_greeter_authentication": 242.98331495999997}
+JR_ACTUAL_SESSION_SWITCH gnome to lite same boot/home; remembered selector; exclusive WM
+JR_METRICS_BEGIN
+JR_METRICS_SAMPLE 0 645.131688281
+JR_METRICS_SAMPLE 1 646.514812251
+JR_METRICS_SAMPLE 2 647.797830481
+JR_METRICS_SAMPLE 3 649.057010856
+JR_METRICS_SAMPLE 4 650.31765854
+JR_METRICS_SAMPLE 5 651.635331568
+JR_METRICS_SAMPLE 6 652.882102042
+JR_METRICS_SAMPLE 7 654.16269584
+JR_METRICS_SAMPLE 8 655.391753626
+JR_METRICS_SAMPLE 9 656.692325185
+JR_METRICS_SAMPLE 10 658.004578551
+JR_USER_METRICS {"mode": "lite", "classification_version": 2, "scope": "all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services", "architecture": "aarch64", "samples": [{"monotonic": 645.131688281, "rss_kib_sum": 311060, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 20.98}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.62}, "other_user_services_and_apps": {"rss_kib_sum": 72208, "processes": 11, "cpu_seconds": 5.9}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.5}, {"monotonic": 646.514812251, "rss_kib_sum": 311060, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.0}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.62}, "other_user_services_and_apps": {"rss_kib_sum": 72208, "processes": 11, "cpu_seconds": 5.9}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.52}, {"monotonic": 647.797830481, "rss_kib_sum": 311060, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.02}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.62}, "other_user_services_and_apps": {"rss_kib_sum": 72208, "processes": 11, "cpu_seconds": 5.9}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.54}, {"monotonic": 649.057010856, "rss_kib_sum": 311064, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141960, "processes": 5, "cpu_seconds": 21.06}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.62}, "other_user_services_and_apps": {"rss_kib_sum": 72208, "processes": 11, "cpu_seconds": 5.9}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.58}, {"monotonic": 650.31765854, "rss_kib_sum": 311068, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.12}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.66}, "other_user_services_and_apps": {"rss_kib_sum": 72216, "processes": 11, "cpu_seconds": 5.94}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.72}, {"monotonic": 651.635331568, "rss_kib_sum": 311068, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.14}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.66}, "other_user_services_and_apps": {"rss_kib_sum": 72216, "processes": 11, "cpu_seconds": 5.94}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.74}, {"monotonic": 652.882102042, "rss_kib_sum": 311068, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.16}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.66}, "other_user_services_and_apps": {"rss_kib_sum": 72216, "processes": 11, "cpu_seconds": 5.94}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.76}, {"monotonic": 654.16269584, "rss_kib_sum": 311068, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.17}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.66}, "other_user_services_and_apps": {"rss_kib_sum": 72216, "processes": 11, "cpu_seconds": 5.94}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.77}, {"monotonic": 655.391753626, "rss_kib_sum": 311068, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.28}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.7}, "other_user_services_and_apps": {"rss_kib_sum": 72216, "processes": 11, "cpu_seconds": 6.0}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.98}, {"monotonic": 656.692325185, "rss_kib_sum": 311068, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.29}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.7}, "other_user_services_and_apps": {"rss_kib_sum": 72216, "processes": 11, "cpu_seconds": 6.0}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 30.99}, {"monotonic": 658.004578551, "rss_kib_sum": 311068, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141956, "processes": 5, "cpu_seconds": 21.3}, "display_server": {"rss_kib_sum": 96896, "processes": 1, "cpu_seconds": 3.7}, "other_user_services_and_apps": {"rss_kib_sum": 72216, "processes": 11, "cpu_seconds": 6.0}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2753792, "cpu_seconds": 31.0}], "final_processes": [{"pid": 2785, "name": "systemd", "rss_kib": 12004, "group": "other_user_services_and_apps"}, {"pid": 2788, "name": "(sd-pam)", "rss_kib": 3844, "group": "other_user_services_and_apps"}, {"pid": 2806, "name": "dbus-daemon", "rss_kib": 3956, "group": "other_user_services_and_apps"}, {"pid": 2810, "name": "pipewire", "rss_kib": 6396, "group": "other_user_services_and_apps"}, {"pid": 2811, "name": "pipewire", "rss_kib": 4572, "group": "other_user_services_and_apps"}, {"pid": 2812, "name": "pulseaudio", "rss_kib": 7412, "group": "other_user_services_and_apps"}, {"pid": 2814, "name": "gnome-keyring-d", "rss_kib": 9632, "group": "other_user_services_and_apps"}, {"pid": 2824, "name": "gdm-x-session", "rss_kib": 6000, "group": "other_user_services_and_apps"}, {"pid": 2826, "name": "Xorg", "rss_kib": 96896, "group": "display_server"}, {"pid": 2843, "name": "jr-lite-session", "rss_kib": 1548, "group": "desktop"}, {"pid": 2884, "name": "openbox", "rss_kib": 17836, "group": "desktop"}, {"pid": 2885, "name": "lxpolkit", "rss_kib": 69332, "group": "desktop"}, {"pid": 2886, "name": "xss-lock", "rss_kib": 5972, "group": "desktop"}, {"pid": 2952, "name": "python3", "rss_kib": 47268, "group": "desktop"}, {"pid": 2960, "name": "at-spi-bus-laun", "rss_kib": 7332, "group": "other_user_services_and_apps"}, {"pid": 2970, "name": "dbus-daemon", "rss_kib": 3784, "group": "other_user_services_and_apps"}, {"pid": 2975, "name": "at-spi2-registr", "rss_kib": 7284, "group": "other_user_services_and_apps"}], "rss_kib_max": 311068, "cpu_percent_one_core": 3.8841316092411713, "groups": {"desktop": {"rss_kib_max": 141960, "cpu_percent_one_core": 2.4858442299143517}, "display_server": {"rss_kib_max": 96896, "cpu_percent_one_core": 0.6214610574785879}, "other_user_services_and_apps": {"rss_kib_max": 72216, "cpu_percent_one_core": 0.7768263218482314}}, "memory_notice": "RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.", "effective_enable_animations": "false"}
+JR_GDM_ACCESSIBILITY_POLICY true writable=false
+JR_GREETER_PROBE_CONTEXT {"user": "Debian-gdm", "uid": 103, "source": {"pid": 3202, "name": "gnome-shell"}, "environment": {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/tmp/dbus-PoiE83N5nB,guid=8e1966216d6347106a46633b6b12b78b", "XDG_RUNTIME_DIR": "/run/user/103", "DISPLAY": ":0", "XAUTHORITY": "/run/user/103/gdm/Xauthority", "DCONF_PROFILE": "Debian-gdm", "XDG_CURRENT_DESKTOP": "GNOME-Greeter:GNOME", "XDG_SESSION_TYPE": "x11", "XDG_SESSION_CLASS": "greeter", "XDG_DATA_DIRS": "/usr/share/gdm/greeter:/usr/share:/usr/local/share/:/usr/share/", "LANG": "C.UTF-8"}}
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=89bb5de94bd4c7a2fcf602416b12b78d
+JR_TEST_ATSPI_INITIALIZED
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=89bb5de94bd4c7a2fcf602416b12b78d
+JR_TEST_ATSPI_INITIALIZED
+JR_TEST_ATSPI_APPLICATION gsd-keyboard
+JR_TEST_ATSPI_APPLICATION gsd-color
+JR_TEST_ATSPI_APPLICATION gsd-media-keys
+JR_TEST_ATSPI_APPLICATION gsd-wacom
+JR_TEST_ATSPI_APPLICATION xdg-desktop-portal-gtk
+JR_TEST_ATSPI_APPLICATION gsd-power
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_SWITCH_STARTUP_SECONDS {"mode": "gnome", "session_launch_to_readiness": 39.29819123800007, "whole_transition_including_greeter_authentication": 222.226554406}
+JR_ACTUAL_SESSION_SWITCH lite to gnome same boot/home; remembered selector; exclusive WM
+JR_METRICS_BEGIN
+JR_METRICS_SAMPLE 0 903.054352661
+JR_METRICS_SAMPLE 1 904.557285441
+JR_METRICS_SAMPLE 2 906.092703705
+JR_METRICS_SAMPLE 3 907.613359483
+JR_METRICS_SAMPLE 4 909.30717091
+JR_METRICS_SAMPLE 5 910.919453026
+JR_METRICS_SAMPLE 6 912.344976446
+JR_METRICS_SAMPLE 7 913.917005253
+JR_METRICS_SAMPLE 8 915.718006976
+JR_METRICS_SAMPLE 9 917.282045399
+JR_METRICS_SAMPLE 10 918.764328215
+JR_USER_METRICS {"mode": "gnome", "classification_version": 2, "scope": "all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services", "architecture": "aarch64", "samples": [{"monotonic": 903.054352661, "rss_kib_sum": 885992, "processes": 48, "groups": {"desktop": {"rss_kib_sum": 591860, "processes": 24, "cpu_seconds": 49.42}, "display_server": {"rss_kib_sum": 89096, "processes": 1, "cpu_seconds": 4.07}, "other_user_services_and_apps": {"rss_kib_sum": 205036, "processes": 23, "cpu_seconds": 18.08}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2616420, "cpu_seconds": 71.57}, {"monotonic": 904.557285441, "rss_kib_sum": 938040, "processes": 48, "groups": {"desktop": {"rss_kib_sum": 596588, "processes": 24, "cpu_seconds": 49.9}, "display_server": {"rss_kib_sum": 89096, "processes": 1, "cpu_seconds": 4.1}, "other_user_services_and_apps": {"rss_kib_sum": 252356, "processes": 23, "cpu_seconds": 19.88}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2595520, "cpu_seconds": 73.88}, {"monotonic": 906.092703705, "rss_kib_sum": 972384, "processes": 51, "groups": {"desktop": {"rss_kib_sum": 596436, "processes": 24, "cpu_seconds": 49.99}, "display_server": {"rss_kib_sum": 89096, "processes": 1, "cpu_seconds": 4.11}, "other_user_services_and_apps": {"rss_kib_sum": 286852, "processes": 26, "cpu_seconds": 22.32}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2590512, "cpu_seconds": 76.42}, {"monotonic": 907.613359483, "rss_kib_sum": 993272, "processes": 51, "groups": {"desktop": {"rss_kib_sum": 596560, "processes": 24, "cpu_seconds": 50.03}, "display_server": {"rss_kib_sum": 89096, "processes": 1, "cpu_seconds": 4.12}, "other_user_services_and_apps": {"rss_kib_sum": 307616, "processes": 26, "cpu_seconds": 24.49}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2586836, "cpu_seconds": 78.64}, {"monotonic": 909.30717091, "rss_kib_sum": 1005492, "processes": 51, "groups": {"desktop": {"rss_kib_sum": 599392, "processes": 24, "cpu_seconds": 51.26}, "display_server": {"rss_kib_sum": 89096, "processes": 1, "cpu_seconds": 4.12}, "other_user_services_and_apps": {"rss_kib_sum": 317004, "processes": 26, "cpu_seconds": 25.55}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2564196, "cpu_seconds": 80.93}, {"monotonic": 910.919453026, "rss_kib_sum": 1018304, "processes": 51, "groups": {"desktop": {"rss_kib_sum": 610340, "processes": 24, "cpu_seconds": 52.85}, "display_server": {"rss_kib_sum": 89096, "processes": 1, "cpu_seconds": 4.2}, "other_user_services_and_apps": {"rss_kib_sum": 318868, "processes": 26, "cpu_seconds": 26.32}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2561884, "cpu_seconds": 83.37}, {"monotonic": 912.344976446, "rss_kib_sum": 1017824, "processes": 51, "groups": {"desktop": {"rss_kib_sum": 609860, "processes": 24, "cpu_seconds": 53.94}, "display_server": {"rss_kib_sum": 89096, "processes": 1, "cpu_seconds": 4.52}, "other_user_services_and_apps": {"rss_kib_sum": 318868, "processes": 26, "cpu_seconds": 26.33}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2561964, "cpu_seconds": 84.79}, {"monotonic": 913.917005253, "rss_kib_sum": 1018404, "processes": 51, "groups": {"desktop": {"rss_kib_sum": 610296, "processes": 24, "cpu_seconds": 55.16}, "display_server": {"rss_kib_sum": 89232, "processes": 1, "cpu_seconds": 4.66}, "other_user_services_and_apps": {"rss_kib_sum": 318876, "processes": 26, "cpu_seconds": 26.45}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2559704, "cpu_seconds": 86.27}, {"monotonic": 915.718006976, "rss_kib_sum": 1061528, "processes": 54, "groups": {"desktop": {"rss_kib_sum": 618528, "processes": 24, "cpu_seconds": 56.39}, "display_server": {"rss_kib_sum": 89236, "processes": 1, "cpu_seconds": 4.67}, "other_user_services_and_apps": {"rss_kib_sum": 353764, "processes": 29, "cpu_seconds": 27.96}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2541648, "cpu_seconds": 89.02}, {"monotonic": 917.282045399, "rss_kib_sum": 1083876, "processes": 56, "groups": {"desktop": {"rss_kib_sum": 627700, "processes": 24, "cpu_seconds": 58.31}, "display_server": {"rss_kib_sum": 89236, "processes": 1, "cpu_seconds": 4.67}, "other_user_services_and_apps": {"rss_kib_sum": 366940, "processes": 31, "cpu_seconds": 28.58}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2539840, "cpu_seconds": 91.56}, {"monotonic": 918.764328215, "rss_kib_sum": 1101228, "processes": 56, "groups": {"desktop": {"rss_kib_sum": 633192, "processes": 24, "cpu_seconds": 60.21}, "display_server": {"rss_kib_sum": 89236, "processes": 1, "cpu_seconds": 4.67}, "other_user_services_and_apps": {"rss_kib_sum": 378800, "processes": 31, "cpu_seconds": 29.21}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2532856, "cpu_seconds": 94.09}], "final_processes": [{"pid": 3607, "name": "systemd", "rss_kib": 12468, "group": "other_user_services_and_apps"}, {"pid": 3610, "name": "(sd-pam)", "rss_kib": 3840, "group": "other_user_services_and_apps"}, {"pid": 3628, "name": "dbus-daemon", "rss_kib": 4856, "group": "other_user_services_and_apps"}, {"pid": 3632, "name": "pipewire", "rss_kib": 6392, "group": "other_user_services_and_apps"}, {"pid": 3633, "name": "pipewire", "rss_kib": 4576, "group": "other_user_services_and_apps"}, {"pid": 3634, "name": "pulseaudio", "rss_kib": 7396, "group": "other_user_services_and_apps"}, {"pid": 3637, "name": "gnome-keyring-d", "rss_kib": 9652, "group": "other_user_services_and_apps"}, {"pid": 3647, "name": "gdm-x-session", "rss_kib": 5988, "group": "other_user_services_and_apps"}, {"pid": 3649, "name": "Xorg", "rss_kib": 89236, "group": "display_server"}, {"pid": 3665, "name": "gnome-session-b", "rss_kib": 13440, "group": "desktop"}, {"pid": 3753, "name": "at-spi-bus-laun", "rss_kib": 7340, "group": "other_user_services_and_apps"}, {"pid": 3760, "name": "dbus-daemon", "rss_kib": 3876, "group": "other_user_services_and_apps"}, {"pid": 3778, "name": "gcr-ssh-agent", "rss_kib": 6836, "group": "other_user_services_and_apps"}, {"pid": 3779, "name": "gnome-session-c", "rss_kib": 4660, "group": "desktop"}, {"pid": 3787, "name": "gvfsd", "rss_kib": 7552, "group": "other_user_services_and_apps"}, {"pid": 3795, "name": "gnome-session-b", "rss_kib": 15112, "group": "desktop"}, {"pid": 3820, "name": "gnome-shell", "rss_kib": 199164, "group": "desktop"}, {"pid": 3878, "name": "mutter-x11-fram", "rss_kib": 126096, "group": "desktop"}, {"pid": 3886, "name": "at-spi2-registr", "rss_kib": 7344, "group": "other_user_services_and_apps"}, {"pid": 3902, "name": "xdg-desktop-por", "rss_kib": 15352, "group": "other_user_services_and_apps"}, {"pid": 3907, "name": "xdg-permission-", "rss_kib": 6164, "group": "other_user_services_and_apps"}, {"pid": 3912, "name": "xdg-document-po", "rss_kib": 6700, "group": "other_user_services_and_apps"}, {"pid": 3919, "name": "fusermount3", "rss_kib": 1756, "group": "other_user_services_and_apps"}, {"pid": 3981, "name": "gjs", "rss_kib": 28164, "group": "desktop"}, {"pid": 3997, "name": "gsd-a11y-settin", "rss_kib": 6240, "group": "desktop"}, {"pid": 3998, "name": "gsd-color", "rss_kib": 19964, "group": "desktop"}, {"pid": 3999, "name": "gsd-datetime", "rss_kib": 9044, "group": "desktop"}, {"pid": 4001, "name": "gsd-housekeepin", "rss_kib": 7720, "group": "desktop"}, {"pid": 4002, "name": "gsd-keyboard", "rss_kib": 19216, "group": "desktop"}, {"pid": 4004, "name": "gsd-media-keys", "rss_kib": 23176, "group": "desktop"}, {"pid": 4005, "name": "gsd-power", "rss_kib": 21316, "group": "desktop"}, {"pid": 4008, "name": "gsd-print-notif", "rss_kib": 10352, "group": "desktop"}, {"pid": 4009, "name": "gsd-rfkill", "rss_kib": 6632, "group": "desktop"}, {"pid": 4010, "name": "gsd-screensaver", "rss_kib": 5896, "group": "desktop"}, {"pid": 4011, "name": "gsd-sharing", "rss_kib": 10960, "group": "desktop"}, {"pid": 4012, "name": "gsd-smartcard", "rss_kib": 7836, "group": "desktop"}, {"pid": 4013, "name": "gsd-sound", "rss_kib": 8492, "group": "desktop"}, {"pid": 4014, "name": "gsd-usb-protect", "rss_kib": 6760, "group": "desktop"}, {"pid": 4015, "name": "gsd-wacom", "rss_kib": 20080, "group": "desktop"}, {"pid": 4016, "name": "gsd-xsettings", "rss_kib": 20508, "group": "desktop"}, {"pid": 4110, "name": "gjs", "rss_kib": 28168, "group": "desktop"}, {"pid": 4125, "name": "gsd-printer", "rss_kib": 14196, "group": "desktop"}, {"pid": 4150, "name": "gvfs-udisks2-vo", "rss_kib": 10388, "group": "other_user_services_and_apps"}, {"pid": 4171, "name": "localsearch-3", "rss_kib": 25816, "group": "other_user_services_and_apps"}, {"pid": 4172, "name": "xdg-desktop-por", "rss_kib": 115824, "group": "other_user_services_and_apps"}, {"pid": 4178, "name": "gvfs-afc-volume", "rss_kib": 8280, "group": "other_user_services_and_apps"}, {"pid": 4195, "name": "gvfs-mtp-volume", "rss_kib": 6112, "group": "other_user_services_and_apps"}, {"pid": 4200, "name": "gvfs-gphoto2-vo", "rss_kib": 6512, "group": "other_user_services_and_apps"}, {"pid": 4210, "name": "gvfs-goa-volume", "rss_kib": 6052, "group": "other_user_services_and_apps"}, {"pid": 4216, "name": "goa-daemon", "rss_kib": 23912, "group": "other_user_services_and_apps"}, {"pid": 4225, "name": "goa-identity-se", "rss_kib": 8784, "group": "other_user_services_and_apps"}, {"pid": 4249, "name": "dbus-daemon", "rss_kib": 2404, "group": "other_user_services_and_apps"}, {"pid": 4250, "name": "nautilus", "rss_kib": 24604, "group": "other_user_services_and_apps"}, {"pid": 4251, "name": "gvfsd-trash", "rss_kib": 8392, "group": "other_user_services_and_apps"}, {"pid": 4264, "name": "dbus-daemon", "rss_kib": 2428, "group": "other_user_services_and_apps"}, {"pid": 4265, "name": "gnome-control-c", "rss_kib": 11204, "group": "other_user_services_and_apps"}], "rss_kib_max": 1101228, "cpu_percent_one_core": 143.34840893031296, "groups": {"desktop": {"rss_kib_max": 633192, "cpu_percent_one_core": 68.68247479387549}, "display_server": {"rss_kib_max": 89236, "cpu_percent_one_core": 3.8192293675927034}, "other_user_services_and_apps": {"rss_kib_max": 378800, "cpu_percent_one_core": 70.8467047688447}}, "memory_notice": "RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.", "effective_enable_animations": "false"}
+JR_LOGOUT_REGISTERED_CLIENTS [{"path": "/org/gnome/SessionManager/Client19", "app_id": "wacom"}, {"path": "/org/gnome/SessionManager/Client2", "app_id": ""}, {"path": "/org/gnome/SessionManager/Client11", "app_id": "print-notifications"}, {"path": "/org/gnome/SessionManager/Client5", "app_id": "a11y-settings"}, {"path": "/org/gnome/SessionManager/Client14", "app_id": "keyboard"}, {"path": "/org/gnome/SessionManager/Client8", "app_id": "smartcard"}, {"path": "/org/gnome/SessionManager/Client17", "app_id": "power"}, {"path": "/org/gnome/SessionManager/Client3", "app_id": "at-spi-registryd.desktop"}, {"path": "/org/gnome/SessionManager/Client12", "app_id": "datetime"}, {"path": "/org/gnome/SessionManager/Client6", "app_id": "screensaver-proxy"}, {"path": "/org/gnome/SessionManager/Client15", "app_id": "xsettings"}, {"path": "/org/gnome/SessionManager/Client9", "app_id": "usb-protection"}, {"path": "/org/gnome/SessionManager/Client18", "app_id": "media-keys"}, {"path": "/org/gnome/SessionManager/Client20", "app_id": "gsd-printer"}, {"path": "/org/gnome/SessionManager/Client1", "app_id": "at-spi-bus-launcher"}, {"path": "/org/gnome/SessionManager/Client10", "app_id": "sound"}, {"path": "/org/gnome/SessionManager/Client4", "app_id": "housekeeping"}, {"path": "/org/gnome/SessionManager/Client13", "app_id": "sharing"}, {"path": "/org/gnome/SessionManager/Client7", "app_id": "rfkill"}, {"path": "/org/gnome/SessionManager/Client16", "app_id": "color"}]
+JR_GDM_ACCESSIBILITY_POLICY true writable=false
+JR_GREETER_PROBE_CONTEXT {"user": "Debian-gdm", "uid": 103, "source": {"pid": 4632, "name": "gnome-shell"}, "environment": {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/tmp/dbus-gSwCvhrAY4,guid=61352fee0adffc6e21b20e3a6b12b8b3", "XDG_RUNTIME_DIR": "/run/user/103", "DISPLAY": ":0", "XAUTHORITY": "/run/user/103/gdm/Xauthority", "DCONF_PROFILE": "Debian-gdm", "XDG_CURRENT_DESKTOP": "GNOME-Greeter:GNOME", "XDG_SESSION_TYPE": "x11", "XDG_SESSION_CLASS": "greeter", "XDG_DATA_DIRS": "/usr/share/gdm/greeter:/usr/share:/usr/local/share/:/usr/share/", "LANG": "C.UTF-8"}}
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=9feed413904e216de369c7ff6b12b8b5
+JR_TEST_ATSPI_INITIALIZED
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_GREETER_WIDGET_PROBE user 1 JR_TEST_A11Y_BUS_ENABLED {"before": true, "after": true}
+JR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus_0,guid=9feed413904e216de369c7ff6b12b8b5
+JR_TEST_ATSPI_INITIALIZED
+JR_TEST_ATSPI_APPLICATION gsd-color
+JR_TEST_ATSPI_APPLICATION gsd-keyboard
+JR_TEST_ATSPI_APPLICATION gsd-media-keys
+JR_TEST_ATSPI_APPLICATION gsd-wacom
+JR_TEST_ATSPI_APPLICATION gsd-power
+JR_TEST_ATSPI_APPLICATION xdg-desktop-portal-gtk
+{"observed_accessible_names": [{"name": "main", "role": "desktop frame", "showing": false}]}
+
+JR_SWITCH_STARTUP_SECONDS {"mode": "lite", "session_launch_to_readiness": 21.344322695000074, "whole_transition_including_greeter_authentication": 239.76174323300006}
+JR_ACTUAL_SESSION_SWITCH gnome to lite same boot/home; remembered selector; exclusive WM
+JR_METRICS_BEGIN
+JR_METRICS_SAMPLE 0 1180.168883872
+JR_METRICS_SAMPLE 1 1181.413781852
+JR_METRICS_SAMPLE 2 1182.700459891
+JR_METRICS_SAMPLE 3 1183.933190387
+JR_METRICS_SAMPLE 4 1185.242519262
+JR_METRICS_SAMPLE 5 1186.473043818
+JR_METRICS_SAMPLE 6 1187.741255947
+JR_METRICS_SAMPLE 7 1188.994546623
+JR_METRICS_SAMPLE 8 1190.339608755
+JR_METRICS_SAMPLE 9 1191.680265525
+JR_METRICS_SAMPLE 10 1193.045760406
+JR_USER_METRICS {"mode": "lite", "classification_version": 2, "scope": "all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services", "architecture": "aarch64", "samples": [{"monotonic": 1180.168883872, "rss_kib_sum": 311264, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142232, "processes": 5, "cpu_seconds": 20.75}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.62}, "other_user_services_and_apps": {"rss_kib_sum": 72144, "processes": 11, "cpu_seconds": 5.5}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 29.87}, {"monotonic": 1181.413781852, "rss_kib_sum": 311244, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 20.81}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.67}, "other_user_services_and_apps": {"rss_kib_sum": 72128, "processes": 11, "cpu_seconds": 5.51}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 29.99}, {"monotonic": 1182.700459891, "rss_kib_sum": 311244, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 20.83}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.67}, "other_user_services_and_apps": {"rss_kib_sum": 72128, "processes": 11, "cpu_seconds": 5.51}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.01}, {"monotonic": 1183.933190387, "rss_kib_sum": 311244, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 20.84}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.67}, "other_user_services_and_apps": {"rss_kib_sum": 72128, "processes": 11, "cpu_seconds": 5.51}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.02}, {"monotonic": 1185.242519262, "rss_kib_sum": 311244, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 20.86}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.67}, "other_user_services_and_apps": {"rss_kib_sum": 72128, "processes": 11, "cpu_seconds": 5.51}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.04}, {"monotonic": 1186.473043818, "rss_kib_sum": 311252, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 20.94}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.71}, "other_user_services_and_apps": {"rss_kib_sum": 72136, "processes": 11, "cpu_seconds": 5.56}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.21}, {"monotonic": 1187.741255947, "rss_kib_sum": 311252, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 20.97}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.71}, "other_user_services_and_apps": {"rss_kib_sum": 72136, "processes": 11, "cpu_seconds": 5.56}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.24}, {"monotonic": 1188.994546623, "rss_kib_sum": 311252, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 20.98}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.71}, "other_user_services_and_apps": {"rss_kib_sum": 72136, "processes": 11, "cpu_seconds": 5.56}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.25}, {"monotonic": 1190.339608755, "rss_kib_sum": 311252, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 21.0}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.71}, "other_user_services_and_apps": {"rss_kib_sum": 72136, "processes": 11, "cpu_seconds": 5.56}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.27}, {"monotonic": 1191.680265525, "rss_kib_sum": 311252, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 21.12}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.76}, "other_user_services_and_apps": {"rss_kib_sum": 72136, "processes": 11, "cpu_seconds": 5.62}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.5}, {"monotonic": 1193.045760406, "rss_kib_sum": 311252, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142228, "processes": 5, "cpu_seconds": 21.14}, "display_server": {"rss_kib_sum": 96888, "processes": 1, "cpu_seconds": 3.76}, "other_user_services_and_apps": {"rss_kib_sum": 72136, "processes": 11, "cpu_seconds": 5.62}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2749660, "cpu_seconds": 30.52}], "final_processes": [{"pid": 5037, "name": "systemd", "rss_kib": 11976, "group": "other_user_services_and_apps"}, {"pid": 5040, "name": "(sd-pam)", "rss_kib": 3844, "group": "other_user_services_and_apps"}, {"pid": 5058, "name": "dbus-daemon", "rss_kib": 3936, "group": "other_user_services_and_apps"}, {"pid": 5062, "name": "pipewire", "rss_kib": 6392, "group": "other_user_services_and_apps"}, {"pid": 5063, "name": "pipewire", "rss_kib": 4556, "group": "other_user_services_and_apps"}, {"pid": 5064, "name": "pulseaudio", "rss_kib": 7396, "group": "other_user_services_and_apps"}, {"pid": 5066, "name": "gnome-keyring-d", "rss_kib": 9636, "group": "other_user_services_and_apps"}, {"pid": 5073, "name": "gdm-x-session", "rss_kib": 6000, "group": "other_user_services_and_apps"}, {"pid": 5079, "name": "Xorg", "rss_kib": 96888, "group": "display_server"}, {"pid": 5094, "name": "jr-lite-session", "rss_kib": 1548, "group": "desktop"}, {"pid": 5135, "name": "openbox", "rss_kib": 17820, "group": "desktop"}, {"pid": 5136, "name": "lxpolkit", "rss_kib": 69324, "group": "desktop"}, {"pid": 5137, "name": "xss-lock", "rss_kib": 5972, "group": "desktop"}, {"pid": 5179, "name": "python3", "rss_kib": 47564, "group": "desktop"}, {"pid": 5213, "name": "at-spi-bus-laun", "rss_kib": 7332, "group": "other_user_services_and_apps"}, {"pid": 5221, "name": "dbus-daemon", "rss_kib": 3784, "group": "other_user_services_and_apps"}, {"pid": 5226, "name": "at-spi2-registr", "rss_kib": 7284, "group": "other_user_services_and_apps"}], "rss_kib_max": 311264, "cpu_percent_one_core": 5.047807970230514, "groups": {"desktop": {"rss_kib_max": 142232, "cpu_percent_one_core": 3.0286847821383196}, "display_server": {"rss_kib_max": 96888, "cpu_percent_one_core": 1.0872201782034951}, "other_user_services_and_apps": {"rss_kib_max": 72144, "cpu_percent_one_core": 0.9319030098887131}}, "memory_notice": "RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.", "effective_enable_animations": "false"}
+JR_LITE_LOCK_ESCAPE_AND_WRONG_PASSWORD_DENIED
+JR_LITE_LOCK_CORRECT_PASSWORD_ACCEPTED
+JR_SESSION_SWITCHES_PASSED
+
+JR_DEBIAN_DESKTOP_READY
+[ 1219.298301] systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 1219.322747] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[ 1219.408541] systemd-journald[253]: Received SIGTERM from PID 1 (systemd-shutdow).
+[ 1219.494456] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[ 1219.565431] systemd-shutdown[1]: Process 5424 (plymouthd-fd-es) has been marked to be excluded from killing. It is running from the root file system, and thus likely to block re-mounting of the root file system to read-only. Please consider moving it into an initrd file system instead.
+[ 1219.572312] systemd-shutdown[1]: Unmounting file systems.
+[ 1219.584469] (sd-umount)[5425]: Unmounting '/run/credentials/systemd-journald.service'.
+[ 1219.597382] (sd-remount)[5426]: Remounting '/' read-only with options ''.
+[ 1219.681080] EXT4-fs (vda): re-mounted 94be3d60-ecce-49b8-b123-0765d72c68c2 ro.
+[ 1219.720473] systemd-shutdown[1]: All filesystems unmounted.
+[ 1219.720861] systemd-shutdown[1]: Deactivating swaps.
+[ 1219.721781] systemd-shutdown[1]: All swaps deactivated.
+[ 1219.722056] systemd-shutdown[1]: Detaching loop devices.
+[ 1219.776254] systemd-shutdown[1]: All loop devices detached.
+[ 1219.776660] systemd-shutdown[1]: Stopping MD devices.
+[ 1219.778437] systemd-shutdown[1]: All MD devices stopped.
+[ 1219.778756] systemd-shutdown[1]: Detaching DM devices.
+[ 1219.780636] systemd-shutdown[1]: All DM devices detached.
+[ 1219.780941] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[ 1219.787389] systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 1219.795083] systemd-shutdown[1]: Powering off.
+[ 1219.801450] reboot: Power down

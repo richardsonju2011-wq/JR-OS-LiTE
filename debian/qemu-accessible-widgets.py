@@ -16,7 +16,11 @@ os.environ['AT_SPI_BUS_ADDRESS']=address.unpack()[0]
 Atspi.init()
 Atspi.set_timeout(1000,5000)
 desktop=Atspi.get_desktop(0)
-store_only=sys.argv[1:] in (['--store'],['--store-controls'])
+find_name=None
+if len(sys.argv)==2 and sys.argv[1].startswith('--store-find='):
+    find_name=sys.argv[1].split('=',1)[1]
+    if not find_name or len(find_name)>160:raise ValueError('Invalid store widget name')
+store_only=sys.argv[1:] in (['--store'],['--store-controls']) or find_name is not None
 setup_only=sys.argv[1:]==['--initial-setup']
 controls_only=sys.argv[1:] in (['--controls'],['--store-controls'])
 passwords_only=sys.argv[1:]==['--passwords']
@@ -94,6 +98,9 @@ for unused in range(3000):
                         'password':item.get_role()==Atspi.Role.PASSWORD_TEXT,
                         'parent_name':item.get_parent().get_name()[:160] if states.contains(Atspi.StateType.EDITABLE) and item.get_role()!=Atspi.Role.PASSWORD_TEXT and item.get_parent() is not None else '',
                         'x':bounds.x+bounds.width//2,'y':bounds.y+bounds.height//2})
+                    if find_name is not None and widgets[-1]['name']==find_name:
+                        widgets=[widgets[-1]]
+                        break
         for index in range(item.get_child_count()):
             child=item.get_child_at_index(index)
             if child is not None:queue.append((child,trail+[index]))

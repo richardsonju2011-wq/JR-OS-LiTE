@@ -150,7 +150,7 @@ timeout "$guest_timeout" env JR_CAPTURE_INTERVAL="$capture_interval" python3 -B 
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" "${boot_initrd[@]}" \
-    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles" | tee "$work/boot.log" /evidence/boot.log
+    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles ${JR_TEST_KERNEL_DIR:+plymouth.debug=stream:/dev/$serial}" | tee "$work/boot.log" /evidence/boot.log
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0

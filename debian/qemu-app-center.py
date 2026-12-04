@@ -41,10 +41,10 @@ def store_resources():
     return {'monotonic':time.monotonic(),'processes':records,
             'rss_kib_sum':sum(r['rss_kib'] for r in records),
             'cpu_seconds':sum(r['cpu_seconds'] for r in records)}
-def widgets(controls=False,passwords=False):
+def widgets(controls=False,passwords=False,find_name=None):
     try:
         result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
-                    *(['--passwords'] if passwords else ['--store-controls'] if controls else ['--store']),check=False,timeout=60)
+                    *(['--passwords'] if passwords else ['--store-find='+find_name] if find_name is not None else ['--store-controls'] if controls else ['--store']),check=False,timeout=60)
     except subprocess.TimeoutExpired:
         # The caller's overall deadline still applies, and run_probe has
         # already terminated this timed-out probe's descendants.
@@ -116,7 +116,7 @@ try:
     print('JR_APP_CENTER_NATIVE_WINDOW_VISIBLE',flush=True)
     search_started=time.monotonic()
     call('gnome-software','--search=Calculator')
-    wait_for(lambda:any(w['name']=='Calculator' for w in widgets()),'real application search result',seconds=360)
+    wait_for(lambda:any(w['name']=='Calculator' for w in widgets(find_name='Calculator')),'real application search result',seconds=360)
     print('JR_APP_CENTER_SEARCH_PASSED','seconds='+str(time.monotonic()-search_started),flush=True)
     # Navigate the real existing window using the documented upstream CLI.
     # This does not execute a package transaction or bypass authorization.

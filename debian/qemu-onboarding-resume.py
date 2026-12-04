@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import pwd
+import platform
 import subprocess
 import time
 import traceback
@@ -41,9 +42,13 @@ try:
     wait_for(lambda:'GNOME Shell' in call('wmctrl','-m',greeter=True).stdout,
              'real GDM compositor')
     print('JR_SETUP_REBOOT_GREETER_CONTEXT',call('--describe',greeter=True).stdout.strip(),flush=True)
-    time.sleep(15)
+    # The failed ARM capture still showed the user card: its compositor was
+    # available well before the greeter finished loading. Keep ordinary input
+    # but allow that observed TCG startup phase; actual PAM results remain
+    # mandatory, so this delay alone can never qualify login.
+    time.sleep(90 if platform.machine()=='aarch64' else 15)
     call('xdotool','key','Return',greeter=True)
-    time.sleep(5)
+    time.sleep(15 if platform.machine()=='aarch64' else 5)
     password=Path('/root/jr-ci-password').read_text().strip()
     # A wrong password must fail through actual PAM before the correct one.
     def failures():
