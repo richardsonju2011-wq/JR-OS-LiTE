@@ -1,5 +1,6 @@
 """Locate actual greeter widgets through accessibility; no authentication bypass."""
 import json
+import os
 import sys
 import gi
 gi.require_version('Atspi', '2.0')
@@ -24,8 +25,11 @@ if not before:
 after=a11y_enabled()
 print('JR_TEST_A11Y_BUS_ENABLED',json.dumps({'before':before,'after':after}),file=sys.stderr)
 if after is not True:raise RuntimeError('Native accessibility bus did not enable its bridge')
-bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',
+address=bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',
               None,GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
+# Use this actual session's returned bus, rather than letting libatspi select
+# an inherited address or an X11 root property from another session.
+os.environ['AT_SPI_BUS_ADDRESS']=address.unpack()[0]
 Atspi.init()
 Atspi.set_timeout(1000,5000)
 queue = [Atspi.get_desktop(0)]

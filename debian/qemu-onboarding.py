@@ -73,7 +73,10 @@ try:
         if 'about you' in labels and not account_entered:
             fields=[w for w in fields if not w['password']]
             assert len(fields)>=2,'Account fields not exposed through real accessibility'
-            enter(fields[0],'JR Qualification');enter(fields[1],'jr-test')
+            full=next((w for w in fields if w['name']=='Full Name' or w['parent_name']=='Full Name'),None)
+            username=next((w for w in fields if w['name']=='Username' or w['parent_name']=='Username'),None)
+            assert full is not None and username is not None and full['trail']!=username['trail'], 'Native account labels do not identify distinct editable fields'
+            enter(full,'JR Qualification');enter(username,'jr-test')
             account_entered=True;time.sleep(2);continue
         buttons=[w for w in page if w['role'] in ('push button','button') and w['enabled']]
         start=next((w for w in buttons if 'start using' in w['name'].replace('_','').lower()),None)

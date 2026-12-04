@@ -1,5 +1,6 @@
 """Read real visible AT-SPI widget labels/bounds; never read entry contents."""
 import json
+import os
 import gi
 import sys
 import subprocess
@@ -8,8 +9,9 @@ gi.require_version('Atspi','2.0')
 from gi.repository import Atspi, Gio, GLib
 
 bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
-bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',None,
+address=bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',None,
               GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
+os.environ['AT_SPI_BUS_ADDRESS']=address.unpack()[0]
 Atspi.init()
 Atspi.set_timeout(1000,5000)
 desktop=Atspi.get_desktop(0)
@@ -76,6 +78,7 @@ for unused in range(3000):
                         'editable':states.contains(Atspi.StateType.EDITABLE),
                         'focusable':states.contains(Atspi.StateType.FOCUSABLE),
                         'password':item.get_role()==Atspi.Role.PASSWORD_TEXT,
+                        'parent_name':item.get_parent().get_name()[:160] if states.contains(Atspi.StateType.EDITABLE) and item.get_role()!=Atspi.Role.PASSWORD_TEXT and item.get_parent() is not None else '',
                         'x':bounds.x+bounds.width//2,'y':bounds.y+bounds.height//2})
         for index in range(item.get_child_count()):
             child=item.get_child_at_index(index)

@@ -38,6 +38,11 @@ trap 'exit 0' TERM INT HUP
 
 # The display manager's PAM stack establishes the user bus/runtime directory.
 systemctl --user import-environment DISPLAY
+for variable in XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE XDG_SESSION_CLASS; do
+    if printenv "$variable" >/dev/null 2>&1; then
+        systemctl --user import-environment "$variable"
+    fi
+done
 if [ -n "${XAUTHORITY:-}" ]; then
     systemctl --user import-environment XAUTHORITY
 fi
