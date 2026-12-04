@@ -10,6 +10,15 @@ remains disabled at startup. No physical disks or Chromebook settings are touche
 
 ## Implemented source, pending runtime qualification
 
+Lite audio/window status probes now run in one bounded worker instead of
+blocking Tk callbacks. X11 task enumeration has a time/count budget; widget
+changes stay on the UI thread. Two real Tk regressions passed locally: a
+deliberately blocked probe leaves UI callbacks responsive, duplicate polls do
+not overlap, and a failed probe preserves existing taskbar state. These are
+responsiveness regressions, not new CPU/RSS or application-launch measurements.
+The Android workflow now selects the existing JR shell test path on build-020
+as well as build-019; Android runtime code remains unchanged.
+
 - Six-page genuine Tk JR preferences wizard: desktop, genuine captured previews,
   Firefox ESR/Chromium/install-later, password login or explicitly warned automatic
   login, manual updates, reduced animations and final review. Atomic per-user

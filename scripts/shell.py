@@ -12,6 +12,8 @@ import tkinter as tk
 import re
 import struct
 import zlib
+from queue import Empty, SimpleQueue
+from threading import Thread
 from tkinter import colorchooser, filedialog, ttk
 from build_metadata import label
 
@@ -72,12 +74,14 @@ def load_appearance(shell):
 
 def window_entries():
     """Read EWMH titles without assuming every X client publishes a hostname."""
+    deadline=time.monotonic()+2
     properties = subprocess.run(['xprop', '-root', '-notype', '_NET_CLIENT_LIST'],
-                                capture_output=True, text=True, timeout=1)
+                                capture_output=True, text=True, timeout=.5)
     result = []
-    for identity in re.findall(r'0x[0-9a-fA-F]+', properties.stdout):
+    for identity in re.findall(r'0x[0-9a-fA-F]+', properties.stdout)[:32]:
+        if time.monotonic()>=deadline or len(result)>=5:break
         names = subprocess.run(['xprop', '-id', identity, '-notype', '_NET_WM_NAME', 'WM_NAME'],
-                               capture_output=True, text=True, timeout=1)
+                               capture_output=True, text=True, timeout=min(.4,max(.01,deadline-time.monotonic())))
         for line in names.stdout.splitlines():
             if ' = ' not in line:
                 continue
@@ -90,6 +94,35 @@ def window_entries():
                     result.append((identity, title))
                 break
     return result[:5]
+
+
+def collect_status():
+    """Bounded OS probes only; the worker must never read or write a Tk object."""
+    battery='Bat: n/a'
+    for path in Path('/sys/class/power_supply').glob('*/capacity'):
+        try:
+            if (path.parent/'type').read_text().strip()!='Battery':continue
+            battery='Bat: '+path.read_text().strip()+'%';break
+        except OSError:pass
+    network='Net: n/a'
+    for path in Path('/sys/class/net').glob('*/operstate'):
+        try:
+            if path.parent.name!='lo' and path.read_text().strip()=='up':
+                network=('Wi-Fi link: ' if (path.parent/'wireless').exists() else 'Link up: ')+path.parent.name
+                break
+        except OSError:pass
+    volume='Vol: n/a'
+    if shutil.which('amixer'):
+        try:
+            result=subprocess.run(['amixer','get','Master'],capture_output=True,text=True,timeout=.3)
+            match=re.search(r'\[([0-9]+%)\]',result.stdout)
+            if match:volume='Volume '+match[1]
+        except (OSError,subprocess.SubprocessError):pass
+    windows=None
+    if shutil.which('xprop'):
+        try:windows=window_entries()
+        except (OSError,subprocess.SubprocessError):pass
+    return network,battery,volume,windows
 
 
 def applications(directories=None):
@@ -111,6 +144,8 @@ class Shell:
     def __init__(self, root, profile=None, runtime_dir=None):
         self.root, self.profile, self.runtime_dir = root, profile, runtime_dir
         self.children, self.windows, self.notes = [], [], []
+        self._status_pending=False
+        self._status_messages=SimpleQueue()
         self.config = Path.home()/'.config/jr-os-lite/appearance.json'
         self.wallpaper = None
         self.color = BG
@@ -135,6 +170,7 @@ class Shell:
             self.button(self.dock,text,action).pack(side='left',padx=4,pady=8)
         self.window_box = tk.Frame(self.dock,bg=PANEL); self.window_box.pack(side='left',fill='x',expand=True)
         self.indicators = tk.StringVar()
+        self.indicators.set('Checking session status…')
         self.button(self.dock,'Notifications',self.notifications).pack(side='right',padx=6)
         self.button(self.dock,'Quick settings',self.settings).pack(side='right',padx=6)
         tk.Label(self.dock,textvariable=self.indicators,bg=PANEL,fg=FG).pack(side='right',padx=8)
@@ -305,34 +341,27 @@ class Shell:
         self.spawn(['loginctl','lock-session',session])
 
     def tick(self):
+        if self._status_pending:return
         self.children[:]=[p for p in self.children if p.poll() is None]
-        battery='Bat: n/a'
-        for path in Path('/sys/class/power_supply').glob('*/capacity'):
-            try: battery='Bat: '+path.read_text().strip()+'%'; break
-            except OSError: pass
-        network='Net: n/a'
-        for path in Path('/sys/class/net').glob('*/operstate'):
-            try:
-                if path.parent.name!='lo' and path.read_text().strip()=='up':
-                    network=('Wi-Fi link: ' if (path.parent/'wireless').exists() else 'Link up: ')+path.parent.name
-                    break
-            except OSError: pass
-        volume='Vol: n/a'
-        if shutil.which('amixer'):
-            try:
-                result=subprocess.run(['amixer','get','Master'],capture_output=True,text=True,timeout=.3)
-                import re
-                match=re.search(r'\[([0-9]+%)\]',result.stdout)
-                if match: volume='Volume '+match[1]
-            except subprocess.SubprocessError: pass
-        self.indicators.set(f'{network}  |  {battery}  |  {volume}  |  '+time.strftime('%H:%M'))
-        if shutil.which('xprop'):
-            try:
-                keys=window_entries()
-                if keys!=self.windows:
-                    self.windows=keys
-                    for child in self.window_box.winfo_children(): child.destroy()
-                    for identity,title in keys:
-                        self.button(self.window_box,title[:14],lambda i=identity:self.spawn(['wmctrl','-ia',i])).pack(side='left')
-            except subprocess.SubprocessError: pass
+        self._status_pending=True
+        def worker():
+            try:self._status_messages.put((collect_status(),None))
+            except Exception as error:self._status_messages.put((None,str(error)))
+        Thread(target=worker,name='jr-status-probe',daemon=True).start()
+        self.root.after(50,self.status_result)
+
+    def status_result(self):
+        try:values,error=self._status_messages.get_nowait()
+        except Empty:
+            self.root.after(100,self.status_result);return
+        self._status_pending=False
+        if error:self.notify('Status probe failed: '+error[:150])
+        else:
+            network,battery,volume,keys=values
+            self.indicators.set(f'{network}  |  {battery}  |  {volume}  |  '+time.strftime('%H:%M'))
+            if keys is not None and keys!=self.windows:
+                self.windows=keys
+                for child in self.window_box.winfo_children():child.destroy()
+                for identity,title in keys:
+                    self.button(self.window_box,title[:14],lambda i=identity:self.spawn(['wmctrl','-ia',i])).pack(side='left')
         self.root.after(5000,self.tick)
