@@ -3,10 +3,24 @@ set -eu
 
 openbox-session &
 wm=$!
+auth_agent=
+setup_pid=
+if command -v lxpolkit >/dev/null 2>&1; then
+    lxpolkit &
+    auth_agent=$!
+fi
 cleanup() {
     systemctl --user stop jr-desktop.service 2>/dev/null || :
     kill "$wm" 2>/dev/null || :
     wait "$wm" 2>/dev/null || :
+    if [ -n "$auth_agent" ]; then
+        kill "$auth_agent" 2>/dev/null || :
+        wait "$auth_agent" 2>/dev/null || :
+    fi
+    if [ -n "$setup_pid" ]; then
+        kill "$setup_pid" 2>/dev/null || :
+        wait "$setup_pid" 2>/dev/null || :
+    fi
 }
 trap cleanup EXIT
 trap 'exit 0' TERM INT HUP
@@ -19,4 +33,10 @@ fi
 # The window manager owns the login session. An explicit desktop service
 # restart must not end the session and run cleanup against the replacement app.
 systemctl --user start jr-desktop.service
+# Openbox's optional XDG autostart helper is not assumed to be installed.
+# GNOME uses its own XDG entry; Lite owns and cleans up this one-time wizard.
+if [ -f /usr/share/jr-os-lite/first_setup.py ]; then
+    python3 -s -E -B /usr/share/jr-os-lite/first_setup.py --autostart &
+    setup_pid=$!
+fi
 wait "$wm"

@@ -1,6 +1,6 @@
-# JR OS Lite · Build 020 development
+# JR OS Lite · Build 020 RC1 (incomplete)
 
-RC1 review fixes are implemented locally but remain unpublished and Linux-unqualified under current access limits. See the [complete handoff](docs/build020-rc1-review.md) and [focused diff](docs/review020/focused-review.patch). The full setup wizard and App Center are not complete.
+The four mandatory review fixes are published at f3c1617. Fresh Linux qualification is active. The JR setup wizard and Debian GNOME Software App Center are integrated in source; account provisioning, package transactions, authenticated switching/locking and the complete new image still require runtime qualification. See the [current finalization record](docs/build020-finalization.md). RC1 is incomplete; physical boot binaries remain withheld.
 
 JR OS Lite is based on Debian 13 and targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 020 adds genuine GNOME with compatible Yaru themes alongside the optimized Openbox JR Lite desktop. A graphical login/first-use selector and JR Settings remember the user's choice; switching requires logout. Full dual-session qualification is active, not complete. Chromebook boot, firmware acceptance and physical internal-storage isolation remain unverified; physical boot binaries are withheld.
 

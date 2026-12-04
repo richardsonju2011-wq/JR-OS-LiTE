@@ -1,0 +1,102 @@
+# Build 020 RC1 finalization — active, incomplete
+
+Resume baseline: published `f3c1617`, branch `build-020`. This is continuing the
+existing history, not a new OS or repository. The selected workspace is a linked
+worktree; the original checkout and its untracked captures are preserved.
+
+The owner revoked prior AGENTS instructions. The current finalization request
+governs scope. No kernel, firmware or Android runtime code is changed. Android
+remains disabled at startup. No physical disks or Chromebook settings are touched.
+
+## Implemented source, pending runtime qualification
+
+- Six-page genuine Tk JR preferences wizard: desktop, genuine captured previews,
+  Firefox ESR/Chromium/install-later, password login or explicitly warned automatic
+  login, manual updates, reduced animations and final review. Atomic per-user
+  preferences record completion only after successful verified application.
+- Account provisioning uses Debian's native GNOME Initial Setup and
+  AccountsService. JR never collects or stores passwords. Its upstream 48.1
+  source was inspected: administrator creation, nonempty matching password
+  validation and standard GDM password verification are retained. Source review
+  does not prove JR's first-account boot flow works.
+- Login-policy changes use interactive AccountsService/Polkit authorization and
+  read back the resulting property. A failed/cancelled change leaves setup
+  incomplete and identifies partial changes. Completion suppresses future
+  onboarding autostart. Lite explicitly owns the wizard process; GNOME uses XDG.
+- JR App Center opens the real Debian GNOME Software/PackageKit application.
+  Search, categories, installed applications, package details, progress,
+  transactions and authorization are upstream functionality to qualify in JR,
+  not newly claimed successful JR tests. Normal APT is retained. No third-party
+  repositories or Snap/Flatpak plugins are added.
+- Automatic APT periodic work and GNOME Software update downloads are disabled;
+  manual update UI remains enabled. On-demand Software autostart is suppressed.
+  Background process behavior still needs measurement after actual transactions.
+- Exact installed systemd/udev compatibility versions are pinned at priority
+  1001 and held; other boot-critical versions are blocked. The image builder
+  checks real APT candidate priorities, installed holds and manual-update policy.
+  App Center fails closed on a mismatched/missing guard. This is an RC1 safeguard:
+  a qualified security-update pipeline is still required for production, since
+  holding core packages can defer security fixes.
+- Metadata fingerprints include installed optional setup/App Center modules.
+  Preserved legacy test images missing these modules remain distinguishable and
+  supported by metadata; they do not qualify the complete new desktop payload.
+
+Previews retain source/hash provenance in `debian/setup-previews/provenance.json`.
+The GNOME preview is an older actual virtual overview before wallpaper refinements.
+No screenshots were synthesized or resized to claim a native resolution.
+
+## Actual checkpoint results
+
+| Test | Result / scope |
+| --- | --- |
+| Local setup/policy/Tk tests | 4 passed; 2 Linux backend tests skipped on Windows. Backend authorization mocks are contract tests only |
+| Local existing metadata + desktop mode tests | 7 passed, including actual Tk selector |
+| Local mandatory review regressions | 10 passed; hard-link success skipped because sandbox denies links. Actual Tk and worker tests ran |
+| Linux native Lite run 47237966299 at 6075dcb | Passed workflow, ARM64/x86-64 and both resolutions; detailed new metrics/captures not yet imported |
+| Repeated ARM64 rootfs + desktop run 47237726687 at 6075dcb | Passed workflow; source predates new onboarding/App Center |
+| Desktop cycle run 47237726712 at 6075dcb | Failed; diagnostic RuntimeError interrupted readiness. 5ae5fef preserves error diagnostics using the retried subprocess exception type |
+| Corrected cycle run 47239499994 at 5ae5fef | Pending at checkpoint; no authentication/locking pass claimed |
+| Full-size installer/security run 47237963244 at 6075dcb | Pending at checkpoint. Uses existing exact custom-kernel and real 2,485,125,120-byte installation harness; no new full-size pass claimed |
+| Component run 47239499877 at 5ae5fef | x86-64 passed; ARM64 pending at checkpoint |
+
+Read-only Actions job-list requests returned repeated HTTP 502; commit check-runs
+worked. This is a retrieval error, not evidence of a test passing or failing.
+GDM's prior accessibility-setting error still requires its actual stderr. The
+new image workflow retains serial boot logs alongside unmodified framebuffer
+PNGs even on failure. Existing-account session tests intentionally pre-mark
+onboarding complete; they cannot qualify account creation or the wizard.
+
+## Acceptance gates still open
+
+1. Diagnose GDM accessibility failure from actual logs; qualify repeated normal
+   password sessions and both positive/negative authenticated lock tests.
+2. Boot new image on both architectures; test native initial account provisioning,
+   JR preferences, authorization cancellation, persistence across reboot and mode
+   switching. Do not count mocks as runtime authentication.
+3. Perform real App Center install/removal, trusted metadata refresh, manual
+   updates, safe cancellation and critical-package protection tests.
+4. Finish actual full-size virtual install, retry/cancellation/SHA/GPT, copied
+   image boot, clean shutdown/reboot and read-only filesystem verification.
+   Preserved legacy-rootfs success alone does not qualify the new GNOME payload.
+5. Collect current separate desktop/display-server/system/Android measurements
+   and genuine requested captures. Historical Lite 63,904–66,304 KiB desktop RSS
+   and 0.60–0.76% shell CPU are not new-payload performance measurements. No
+   comparable fully qualified current GNOME result is available yet.
+6. Recheck existing x86-64 Android without runtime edits. ARM64 Android framework,
+   SurfaceFlinger, crosvm/KVM and MT8189 Mali remain unresolved.
+
+RC1 completion is withheld. Physical firmware acceptance, early UFS isolation,
+production security and target peripherals remain separate hardware gates.
+Physical boot binaries remain withheld. Total expenditure: $0.
+
+## Reproduction
+
+Use the checked-in workflows `validate.yml`, `gnome020.yml`, `desktop019.yml`,
+`debian.yml` and unchanged `kernel.yml` on authorized free GitHub Linux runners.
+The rootfs builder installs only signed Debian packages inside its pinned
+disposable container. `scripts/test_setup020.py` uses `JR_TEST_GUI=1` for actual
+Tk tests under Xvfb; it explicitly distinguishes Linux-only and mocked tests.
+Never run image-builder root commands directly on the ThinkPad or Chromebook.
+
+Build 021 must not start without owner approval. Recommended next-build scope
+will be determined from the final RC1 failures, not presumed complete here.

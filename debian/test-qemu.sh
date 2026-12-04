@@ -26,6 +26,11 @@ mkdir -p "$root/usr/lib/modules"
 cp -a "/lib/modules/$version" "$root/usr/lib/modules/"
 # This temporary, isolated VM login is excluded from the distributable rootfs.
 chroot "$root" useradd -m jr-test
+# Desktop-cycle tests represent an existing account. The separate onboarding
+# suite must qualify first-account creation and the full setup wizard.
+install -d "$root/home/jr-test/.config/jr-os-lite"
+printf '%s\n' '{"schema":1,"preferences":{"desktop":"lite","browser":"later","automatic_login":false,"performance":"maximum","updates":"manual"},"complete":true,"applied":[]}' > "$root/home/jr-test/.config/jr-os-lite/setup.json"
+chown -R "$(chroot "$root" id -u jr-test):$(chroot "$root" id -g jr-test)" "$root/home/jr-test/.config"
 install -m 0644 /input/debian/jr-lite.desktop "$root/usr/share/xsessions/"
 install -m 0644 /input/debian/jr-gnome.desktop "$root/usr/share/xsessions/"
 printf '%s\n' "${JR_TEST_MODE:-lite}" > "$root/etc/jr-test-mode"
@@ -67,7 +72,7 @@ timeout 900 python3 -B /input/debian/capture-boot.py "$emulator" -machine "$mach
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
-    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles" | tee "$work/boot.log"
+    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles" | tee "$work/boot.log" /evidence/boot.log
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0

@@ -290,6 +290,8 @@ class Desktop:
                   justify="left").pack(anchor="w", pady=(0, 14))
         ttk.Button(system, text="Refresh", command=self.refresh).pack(anchor="w")
         ttk.Button(system, text="Desktop mode for next login", command=self.desktop_mode).pack(anchor="w")
+        ttk.Button(system, text="JR setup & preferences", command=lambda:self.open_jr_app('first_setup.py')).pack(anchor="w")
+        ttk.Button(system, text="JR App Center / manual updates", command=lambda:self.open_jr_app('app_center.py')).pack(anchor="w")
         ttk.Label(root, textvariable=self.message, padding=(26, 14),
                   style="Muted.JR.TLabel", wraplength=560).pack(fill="x")
         self.show("Home")
@@ -318,6 +320,14 @@ class Desktop:
             button.state(["disabled"])
         self.buttons.append((button, enabled))
         return button
+
+    def open_jr_app(self,name):
+        try:
+            path=Path(__file__).with_name(name)
+            if not path.is_file():raise OSError('This image does not include '+name)
+            subprocess.Popen(script_command(name))
+        except OSError as error:
+            self.message.set(f"Could not open JR application. {error}")
 
     def desktop_mode(self):
         try:

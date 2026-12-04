@@ -28,7 +28,7 @@ if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
 fi
 
 install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions
-for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell desktop_mode; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell desktop_mode package_policy app_center first_setup; do
     install -m 0644 "/input/scripts/$component.py" /usr/share/jr-os-lite/
 done
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
@@ -55,6 +55,38 @@ install -d /usr/share/applications
 install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-settings.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-welcome.desktop /usr/share/applications/
+install -m 0644 /input/debian/jr-app-center.desktop /usr/share/applications/
+install -m 0644 /input/debian/jr-setup-settings.desktop /usr/share/applications/
+install -m 0644 /input/debian/jr-first-setup.desktop /etc/xdg/autostart/
+install -d /usr/share/jr-os-lite/setup-previews
+install -m 0644 /input/debian/setup-previews/* /usr/share/jr-os-lite/setup-previews/
+install -m 0644 /input/debian/90-jr-software.gschema.override /usr/share/glib-2.0/schemas/
+glib-compile-schemas --strict /usr/share/glib-2.0/schemas
+install -m 0644 /input/debian/52jr-manual-updates /etc/apt/apt.conf.d/
+install -d /etc/gnome-initial-setup /usr/share/jr-os-lite/upstream-autostart
+install -m 0644 /input/debian/initial-setup-vendor.conf /etc/gnome-initial-setup/vendor.conf
+# Start Software only on demand; JR replaces existing-user onboarding. GDM's
+# separate native first-account provisioning session is retained.
+for entry in /etc/xdg/autostart/*.desktop; do
+    if grep -Eq 'Exec=.*(gnome-software|gnome-initial-setup.*existing-user|lxpolkit)' "$entry"; then
+        dpkg-divert --local --rename --divert "/usr/share/jr-os-lite/upstream-autostart/$(basename "$entry")" --add "$entry"
+        printf '[Desktop Entry]\nType=Application\nHidden=true\n' > "$entry"
+    fi
+done
+python3 -B /input/scripts/package_policy.py --configure-rootfs
+python3 -B /input/debian/test-package-policy.py
+# Brand the Debian base without changing its ABI/repository identity. Preserve
+# upstream metadata through a diversion so base-files updates retain JR branding.
+dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+cat > /usr/lib/os-release <<'EOF'
+PRETTY_NAME="JR OS Lite Build 020 RC1 (Debian 13)"
+NAME="JR OS Lite"
+VERSION_ID="13"
+VERSION="13 (Build 020 RC1)"
+ID=debian
+ID_LIKE=debian
+HOME_URL="https://github.com/richardsonju2011-wq/JR-OS-LiTE"
+EOF
 install -d /usr/share/backgrounds/jr
 install -m 0644 /input/debian/jr-wallpaper.svg /usr/share/backgrounds/jr/
 install -d /usr/share/plymouth/themes/jr
