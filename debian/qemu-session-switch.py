@@ -65,7 +65,16 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
     wait_for(lambda: call('xdotool', 'getdisplaygeometry', greeter=True).returncode == 0, 'real GDM greeter')
     wait_for(lambda: 'GNOME Shell' in call('wmctrl', '-m', greeter=True).stdout,
              'GDM compositor window-manager readiness')
-    call('gsettings', 'set', 'org.gnome.desktop.interface', 'toolkit-accessibility', 'true', greeter=True)
+    # GDM deliberately locks this key in its system dconf profile. The old
+    # probe failed by writing an administrator-owned greeter preference, even
+    # when its effective value already enabled accessibility. Verify the real
+    # profile instead of replacing it or weakening any GDM policy.
+    accessibility = call('gsettings', 'get', 'org.gnome.desktop.interface',
+                         'toolkit-accessibility', greeter=True).stdout.strip()
+    writable = call('gsettings', 'writable', 'org.gnome.desktop.interface',
+                    'toolkit-accessibility', greeter=True).stdout.strip()
+    print('JR_GDM_ACCESSIBILITY_POLICY', accessibility, 'writable='+writable, flush=True)
+    assert accessibility == 'true', 'GDM accessibility is not enabled in its effective system profile'
     widgets = {}
     reported = set()
     def widget(kind):
@@ -119,4 +128,21 @@ if initial == 'gnome':
     time.sleep(3)
     assert locked(), 'Unauthenticated Escape unlocked session'
     print('JR_GNOME_LOCK_ACTIVE_UNAUTHENTICATED_ESCAPE_DENIED', flush=True)
+    call('xdotool', 'key', 'Return')
+    def password_prompt():
+        return call('python3', '-B', '/usr/bin/qemu-gdm-widget.py', 'password', check=False).returncode == 0
+    wait_for(password_prompt, 'actual locked-session password prompt', seconds=30)
+    # Both password values travel through stdin only, never logs or argv.
+    call('xdotool', 'type', '--clearmodifiers', '--file', '-', input='invalid-'+password)
+    call('xdotool', 'key', 'Return')
+    time.sleep(4)
+    assert locked(), 'Incorrect password unlocked the session'
+    print('JR_GNOME_LOCK_WRONG_PASSWORD_DENIED', flush=True)
+    wait_for(password_prompt, 'password prompt after rejection', seconds=30)
+    call('xdotool', 'key', 'ctrl+a')
+    call('xdotool', 'type', '--clearmodifiers', '--file', '-', input=password)
+    call('xdotool', 'key', 'Return')
+    wait_for(lambda: not locked(), 'authenticated GNOME unlock', seconds=30)
+    assert ready('gnome'), 'Desktop not ready after authenticated unlock'
+    print('JR_GNOME_LOCK_CORRECT_PASSWORD_ACCEPTED', flush=True)
 print('JR_SESSION_SWITCHES_PASSED', flush=True)

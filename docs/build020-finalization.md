@@ -66,6 +66,17 @@ new image workflow retains serial boot logs alongside unmodified framebuffer
 PNGs even on failure. Existing-account session tests intentionally pre-mark
 onboarding complete; they cannot qualify account creation or the wizard.
 
+Subsequent diagnosis: job `144727091688` at `5ae5fef` reached the real
+GDM greeter, then failed with **The key is not writable** from the attempted
+`toolkit-accessibility` write. The probe now reads/verifies the effective GDM
+policy instead of writing its locked system profile. It still requires actual
+visible accessible widgets and normal password authentication. The corrected
+cycle also adds wrong-password denial and successful password unlock, after
+the existing unauthenticated Escape check. These new checks are not passes
+until their runtime job completes. Measurement now separates desktop processes,
+display server and other user processes, with whole-system available RAM
+reported independently; it does not recast whole-user RSS as desktop memory.
+
 ## Acceptance gates still open
 
 1. Diagnose GDM accessibility failure from actual logs; qualify repeated normal
