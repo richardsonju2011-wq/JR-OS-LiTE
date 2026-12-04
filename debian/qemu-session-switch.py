@@ -51,7 +51,7 @@ sentinel.parent.mkdir(exist_ok=True)
 sentinel.write_text('Shared user data across actual GDM sessions\n')
 os.chown(sentinel.parent, uid, uid)
 os.chown(sentinel, uid, uid)
-for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
+for mode in [('gnome' if initial == 'lite' else 'lite'), initial]*2:
     transition_started = time.monotonic()
     call('python3', '-c', "import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from desktop_mode import remember;remember('"+mode+"')")
     # Use the official selector on re-login. Only the isolated AccountsService
