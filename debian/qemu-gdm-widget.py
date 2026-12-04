@@ -52,7 +52,7 @@ for unused in range(3000):
         if name and len(observed)<40:
             observed.append({'name':name[:100],'role':item.get_role_name(),'showing':showing})
         matches = (item.get_role() == Atspi.Role.PASSWORD_TEXT if sys.argv[1] == 'password'
-                   else name == 'jr-test')
+                   else name == (sys.argv[2] if len(sys.argv)>2 else 'jr-test'))
         if showing and matches:
             bounds = item.get_component_iface().get_extents(Atspi.CoordType.SCREEN)
             if bounds.width > 0 and bounds.height > 0:

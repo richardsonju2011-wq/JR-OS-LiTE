@@ -1,5 +1,8 @@
 # Build log
 
+Added pending actual first-account reboot qualification: only after native account creation and JR setup succeed, a disposable root-owned marker records boot ID and hashes of setup/mode/shared-user-file state. The VM then performs a real guest reboot, verifies the boot ID changed, requires wrong-password PAM rejection followed by correct-password GDM login, checks exclusive remembered Lite, unchanged preference/file hashes and manual-update/password-login settings, and shuts down for read-only fsck. No plaintext password is saved in the marker; the existing random fixture secret remains disposable and excluded from reports/rootfs releases. This is test-fixture code only and has not passed runtime qualification yet. Python/Bash syntax passed. RC1 incomplete; Android off; kernel/config/overlays/Android runtime unchanged; no physical modifications, binary release or spending ($0).
+
+
 Native x86 first-account setup at 261b212 successfully filled Full Name/Username and advanced to Password, proving the combo fix. It then stalled because GTK4 Password entries expose generic text roles, not PASSWORD_TEXT. Pending driver identifies the actual Password/Confirm Password editable labels without reading contents or revealing passwords; native policy remains unchanged. Evidence: hardware/build020-evidence/261b212-47330123937/first-account-amd64. No account-creation pass inferred. RC1 remains incomplete; Android off; kernel/config/overlays/Android runtime unchanged, no physical/firmware changes or expenditure.
 
 

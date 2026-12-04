@@ -1,0 +1,84 @@
+"""Disposable VM: authenticate the newly provisioned account after real reboot."""
+import hashlib
+import json
+from pathlib import Path
+import pwd
+import subprocess
+import time
+import traceback
+from qemu_probe import run
+
+HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
+state={}
+
+def call(*args,greeter=False,check=True,timeout=30,input=None):
+    result=run([*HELPER,*(['--greeter'] if greeter else []),*args],timeout=timeout,input_data=input)
+    if check and result.returncode:raise RuntimeError(result.stderr[-1600:])
+    return result
+
+def wait_for(probe,label,seconds=180):
+    end=time.monotonic()+seconds;last=None
+    while time.monotonic()<end:
+        try:
+            value=probe()
+            if value:return value
+        except (OSError,ValueError,subprocess.SubprocessError,RuntimeError) as error:last=error
+        time.sleep(2)
+    raise RuntimeError('Timed out after reboot: '+label) from last
+
+try:
+    state=json.loads(Path('/var/lib/jr-onboarding-test.json').read_text())
+    assert Path('/proc/sys/kernel/random/boot_id').read_text()!=state['boot_id'],'No real guest reboot occurred'
+    assert pwd.getpwnam('jr-test').pw_uid==state['uid'],'Provisioned account changed'
+    assert subprocess.check_output(['passwd','-S','jr-test'],text=True).split()[1]=='P'
+    for relative,digest in state['files'].items():
+        assert hashlib.sha256((Path('/home/jr-test')/relative).read_bytes()).hexdigest()==digest,'Persisted user state changed: '+relative
+    print('JR_SETUP_REBOOT_DISK_STATE_PASSED',flush=True)
+    def widget(kind):
+        result=call('python3','-B','/usr/bin/qemu-gdm-widget.py',kind,'JR Qualification',
+                    greeter=True,check=False,timeout=60)
+        return json.loads(result.stdout) if result.returncode==0 else None
+    user=wait_for(lambda:widget('user'),'visible newly provisioned GDM account')
+    call('xdotool','mousemove',str(user['x']),str(user['y']),'click','1',greeter=True)
+    wait_for(lambda:widget('password'),'native GDM password entry')
+    password=Path('/root/jr-ci-password').read_text().strip()
+    # A wrong password must fail through actual PAM before the correct one.
+    def failures():
+        return subprocess.check_output(['journalctl','-b','-o','cat','--no-pager'],text=True).count('pam_unix(gdm-password:auth): authentication failure')
+    before=failures()
+    call('xdotool','type','--clearmodifiers','--file','-',greeter=True,input='invalid-'+password)
+    call('xdotool','key','Return',greeter=True)
+    wait_for(lambda:failures()>before,'actual PAM wrong-password rejection',seconds=60)
+    assert subprocess.run(['pgrep','-u',str(state['uid']),'-x','openbox'],capture_output=True).returncode!=0
+    print('JR_SETUP_REBOOT_WRONG_PASSWORD_DENIED',flush=True)
+    time.sleep(5)
+    call('xdotool','key','ctrl+a',greeter=True)
+    call('xdotool','type','--clearmodifiers','--file','-',greeter=True,input=password)
+    call('xdotool','key','Return',greeter=True)
+    def selector():
+        result=call('xdotool','search','--name','^JR desktop mode$',check=False)
+        return result.stdout.splitlines()[0] if result.returncode==0 else None
+    window=wait_for(selector,'remembered JR desktop selector after password login')
+    call('xdotool','windowfocus','--sync',window,'key','Return')
+    wait_for(lambda:'JR OS Lite Desktop' in call('xwininfo','-root','-tree').stdout,'remembered Lite desktop')
+    assert subprocess.run(['pgrep','-u',str(state['uid']),'-x','gnome-shell'],capture_output=True).returncode!=0
+    for relative,digest in state['files'].items():
+        assert hashlib.sha256((Path('/home/jr-test')/relative).read_bytes()).hexdigest()==digest,'Login changed saved setup: '+relative
+    for schema,key,expected in (('org.gnome.desktop.interface','enable-animations','false'),
+                                ('org.gnome.software','download-updates','false')):
+        assert call('gsettings','get',schema,key).stdout.strip()==expected
+    automatic=call('gdbus','call','--system','--dest','org.freedesktop.Accounts',
+        '--object-path','/org/freedesktop/Accounts/User'+str(state['uid']),
+        '--method','org.freedesktop.DBus.Properties.Get','org.freedesktop.Accounts.User','AutomaticLogin')
+    assert '<false>' in automatic.stdout,'Password-login preference did not survive reboot'
+    time.sleep(5)
+    assert call('xdotool','search','--name','^Welcome to JR OS Lite$',check=False).returncode!=0,'Completed setup relaunched'
+    print('JR_SETUP_AUTHENTICATED_REBOOT_PERSISTENCE_PASSED',flush=True)
+except Exception:
+    traceback.print_exc()
+    print('JR_SETUP_AUTHENTICATED_REBOOT_PERSISTENCE_FAILED',flush=True)
+    subprocess.run(['ps','-eo','pid,ppid,uid,stat,comm'],check=False)
+    subprocess.run(['journalctl','-b','-u','gdm','-u','user@'+str(state.get('uid','unknown')),'--no-pager'],check=False)
+    raise
+finally:
+    subprocess.run(['systemctl','poweroff'],check=False)

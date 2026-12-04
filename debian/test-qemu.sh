@@ -84,7 +84,7 @@ install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-user-command.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-session-switch.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-gdm-widget.py "$root/usr/bin/"
-for component in qemu-accessible-widgets qemu-onboarding qemu-setup-ui qemu-refresh-ui qemu-app-center qemu_probe; do
+for component in qemu-accessible-widgets qemu-onboarding qemu-onboarding-resume qemu-setup-ui qemu-refresh-ui qemu-app-center qemu_probe; do
     install -m 0644 "/input/debian/$component.py" "$root/usr/bin/"
 done
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
@@ -136,10 +136,11 @@ truncate -s 6G "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
 guest_timeout=900; capture_interval=2
+reboot_policy=(-no-reboot)
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=1500; capture_interval=5; fi
-if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then guest_timeout=1200; capture_interval=3; fi
+if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then guest_timeout=1200; capture_interval=3; reboot_policy=(); fi
 timeout "$guest_timeout" env JR_CAPTURE_INTERVAL="$capture_interval" python3 -B /input/debian/capture-boot.py "$emulator" -machine "$machine" -cpu max -accel tcg -smp 2 -m 3072 \
-    -vnc 127.0.0.1:0 -serial stdio -monitor none "${network[@]}" -no-reboot \
+    -vnc 127.0.0.1:0 -serial stdio -monitor none "${network[@]}" "${reboot_policy[@]}" \
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" "${boot_initrd[@]}" \
@@ -154,6 +155,7 @@ if [ -n "${JR_TEST_KERNEL_DIR:-}" ]; then
 fi
 if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
     tr -d '\r' < "$work/boot.log" | grep -Fx JR_FIRST_ACCOUNT_AND_SETUP_PASSED
+    tr -d '\r' < "$work/boot.log" | grep -Fx JR_SETUP_AUTHENTICATED_REBOOT_PERSISTENCE_PASSED
     e2fsck -fn "$work/root.ext4"
     debugfs -R 'cat /home/jr-test/.config/jr-os-lite/setup.json' "$work/root.ext4" 2>/dev/null | python3 -c 'import json,sys; assert json.load(sys.stdin)["complete"] is True; print("JR_SETUP_ON_DISK_AFTER_SHUTDOWN_PASSED")'
 else

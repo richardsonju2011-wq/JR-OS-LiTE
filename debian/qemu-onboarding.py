@@ -1,11 +1,18 @@
 """Disposable VM: create its first account through the real upstream GIS UI."""
 import json
+import hashlib
+import os
 from pathlib import Path
 import pwd
 import subprocess
 import time
 import traceback
 from qemu_probe import run as run_probe
+
+reboot_state=Path('/var/lib/jr-onboarding-test.json')
+reboot_requested=False
+if reboot_state.is_file():
+    os.execv('/usr/bin/python3',['python3','-B','/usr/bin/qemu-onboarding-resume.py'])
 
 HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
 def call(*args,initial=True,check=True,**kwargs):
@@ -126,6 +133,19 @@ try:
     time.sleep(4)
     call('xdotool','windowclose',window,initial=False)
     call('--user-scope','python3','-B','/usr/bin/qemu-setup-ui.py',initial=False,timeout=120)
+    account=pwd.getpwnam('jr-test')
+    home=Path(account.pw_dir)
+    sentinel=home/'Documents/jr-onboarding-shared.txt'
+    sentinel.parent.mkdir(exist_ok=True)
+    sentinel.write_text('JR first-account shared file survives actual reboot\n')
+    os.chown(sentinel,account.pw_uid,account.pw_gid)
+    os.chown(sentinel.parent,account.pw_uid,account.pw_gid)
+    files={relative:hashlib.sha256((home/relative).read_bytes()).hexdigest() for relative in
+        ('.config/jr-os-lite/setup.json','.config/jr-os-lite/desktop-mode.json','Documents/jr-onboarding-shared.txt')}
+    reboot_state.write_text(json.dumps({'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text(),
+        'uid':account.pw_uid,'files':files})+'\n')
+    reboot_state.chmod(0o600)
+    reboot_requested=True
     print('JR_FIRST_ACCOUNT_AND_SETUP_PASSED',flush=True)
 except Exception:
     traceback.print_exc()
@@ -139,4 +159,4 @@ except Exception:
     print('JR_NATIVE_SETUP_PROBE_CONTEXT',call('--describe',check=False).stdout,flush=True)
     raise
 finally:
-    subprocess.run(['systemctl','poweroff'],check=False)
+    subprocess.run(['systemctl','reboot' if reboot_requested else 'poweroff'],check=False)
