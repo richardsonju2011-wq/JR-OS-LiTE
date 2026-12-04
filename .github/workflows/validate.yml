@@ -34,6 +34,8 @@ jobs:
       - run: python3 -B scripts/test_debian_session.py
       - run: python3 -B debian/test_qemu_probe.py
       - run: python3 -B kernel/test_qualification_report.py
+      - name: Compile userspace mount regression without mounting on the runner
+        run: cc -O2 -Wall -Wextra -Werror -c kernel/test-mount-compat.c -o "$RUNNER_TEMP/jr-mount-compat.o"
       - name: Exercise the Linux inventory collector
         run: python3 -B scripts/hardware_report.py > "$RUNNER_TEMP/runner-hardware.json"
       - name: Check integration shell files

@@ -12,6 +12,8 @@ done
 test "$(cat /proc/sys/kernel/dmesg_restrict)" = 1 || fail dmesg_restrict
 test "$(cat /sys/module/module/parameters/sig_enforce)" = Y || fail sig_enforce
 jr-test-mount-compat || fail secure_mount_regression
+runuser -u jr-test -- python3 -I -c 'import os; master,slave=os.openpty(); assert os.isatty(master) and os.isatty(slave); os.close(slave); os.close(master)' || fail unprivileged_pty_allocation
+printf 'JR_UNPRIVILEGED_PTY_ALLOCATION_PASSED\n'
 insmod /usr/lib/jr-kernel-tests/signed.ko || fail signed_module
 rmmod jr_probe || fail signed_module_unload
 if insmod /usr/lib/jr-kernel-tests/unsigned.ko; then

@@ -1,14 +1,48 @@
 # Build 020 RC1 finalization — active, incomplete
 
+Build 020 continuation: source 49b84c7 passed actual ARM64 first-account setup/reboot/password/persistence qualification (job 145230289662, run 47387112217), both architecture component suites, both x86 authenticated session jobs, repeated generic ARM rootfs/desktop, and candidate-kernel boot/security job 145230445922. The repeated x86 account job failed before PAM; a pending fixture verifies focus on the actual visible GDM-owned stage before normal keyboard input. Both current ARM session jobs timed out during ordinary GNOME logout. Both current App Center jobs reached native installation but failed the repeated-authorization assertion; no current store or ARM switching reliability pass is inferred.
+
+Candidate serial Plymouth debug now identifies /dev/ptmx ENODEV, not a guessed graphics or security-policy failure. The userspace systemd mount adapter omitted the exact devpts pseudo-filesystem label. Pending correction adds devpts only to the existing source/type-matched allowlist, retaining pinned targets, no-symlink restrictions and missing-source rejection. New regression mounts a disposable private devpts instance, tests actual master/slave transfer and retained nosuid/noexec flags, and rejects a missing devpts source; QEMU also requires unprivileged global PTY allocation. Linux CI compiles the regression on both architectures; actual mount tests run only inside disposable guests. This edits userspace systemd compatibility code located under kernel/, not the kernel source/configuration. Compilation/runtime qualification is pending. Performance comparison is in docs/build020-performance.md. RC1 incomplete; Android off; no kernel/config/overlay/Android runtime, physical storage, firmware or security-setting changes. Physical binaries withheld; $0 spent.
+
 Resume baseline: published `f3c1617`, branch `build-020`. This is continuing the
 existing history, not a new OS or repository. The selected workspace is a linked
 worktree; the original checkout and its untracked captures are preserved.
 
-The owner revoked prior AGENTS instructions. The current finalization request
-governs scope. No kernel, firmware or Android runtime code is changed. Android
+The current AGENTS instructions and finalization request govern scope.
+No kernel, firmware or Android runtime code is changed. Android
 remains disabled at startup. No physical disks or Chromebook settings are touched.
 
-## Current live results — source 2ab70fa
+## Current software acceptance checkpoints
+
+RC1 is **incomplete**. Each pass below is tied to its tested source; it does not
+silently qualify later payloads or physical Chromebook operation. The active
+remaining tests at `49b84c7` have not supplied runtime conclusions yet.
+
+| Requirement | Verified result and remaining scope |
+| --- | --- |
+| Regression components / mandatory review fixes | Both architecture component suites pass at `49b84c7`. Linux runtime evidence remains separate from local Windows tests and mocked backend contracts. |
+| Complete-payload installation | **Passed** at `00c6f65`, job 145020547476: actual 2,485,125,120-byte GUI cancellation/retry/copy, matching SHA-256, installed-image desktop, five restarts per disk, actual reboots, security replay and read-only fsck. Installer peak RSS 45,140 KiB. [Original evidence and scoped summary](../hardware/build020-evidence/00c6f65-47326980259). |
+| Rootfs reproducibility | Independent job 145020535881 repeated the complete `00c6f65` rootfs byte-for-byte; its SHA-256 matches the kernel job's fresh rootfs: `3337720be0be5ecf4c5cf70d1c56b80f7095bd26f18138b26e33c44be014e4ca`. |
+| Candidate-kernel desktop / enforcement | Both complete ARM64 desktop modes and positive/negative controls passed again at `8a9210d`, job 145051531204. This was a **boot-only** run: full-size installation was explicitly skipped and its earlier evidence retained. |
+| Native account creation / JR setup | **Passed on ARM64 and x86-64** at `81bedd0`, jobs 145039901944 / 145039902323, including real password setup, JR preferences, shutdown and filesystem/on-disk completion checks. |
+| New-account reboot / authentication / persistence | **x86-64 passed** at `469bb01`, job 145053797069: new boot ID, unchanged saved files, wrong-password PAM rejection, correct-password GDM login, remembered exclusive Lite and preference readback. ARM64 failed before a PAM rejection; its capture still showed the account card. Corrected input timing remains pending. |
+| Repeated desktop switching / locking | Both x86-64 jobs and ARM64 Lite-initial job 145051379223 **passed** at `8a9210d`: four authenticated transitions, same boot/shared home/remembered choice/exclusive WM and lock controls. ARM64 GNOME-initial completed four transitions but its lock request hit the 20-second probe bound; a finite 60-second request/read remains pending. |
+| App Center | **x86-64 passed** at `52e7a50`, job 145038894433: real catalog cancel/retry, search, password-authorized install/launch/remove, protected-package checks, manual metadata refresh, native idle exit, zero stopped store processes and fsck. ARM64 search/transactions remain unqualified after observed loading and accessibility timeouts. |
+| Performance | Lite core is about 64–67 MiB RSS; its measured group including authorization/locking agents is about 139–142 MiB, so the complete desktop's 100 MiB target is **not met**. RSS sums include shared pages repeatedly. GNOME, display-server, other-service, whole-system and Android measurements must remain separate. TCG timing is not target-hardware performance. |
+| Splash and captures | Genuine [screenshots and their scope](build020-screenshots.md) are preserved. Candidate-kernel Plymouth exit 69 and inactive-display installer capture gaps remain open. No empty/deferred debug log is treated as a diagnosis or pass. |
+| Android | Unchanged x86-64 functionality and its prior evidence are preserved; Android stays off at startup. ARM64 framework/SurfaceFlinger/crosvm/KVM/Mali remain unresolved. No Android runtime code changes in this pass. |
+| Physical / production release | **Withheld**. Offline keyboard/audio/UFS/FIT/GPT checks do not qualify firmware acceptance, early physical UFS isolation, peripheral operation or production security. No physical storage, firmware or Chromebook settings changes. Expenditure: **$0**. |
+
+Remaining work stays in Build 020. Build 021 requires owner approval and has not
+started. Software RC1 completion and physical/Stable qualification remain
+separate gates.
+
+The [measured desktop comparison](build020-performance.md) separates warm
+startup activity, display-server memory, other user services and the longer
+initial settling window. No controlled performance improvement is inferred
+from these observations.
+
+## Historical live results — source 2ab70fa
 
 * Both Linux component jobs passed: 144792428497 ARM64 / 144792427912 x86-64.
   Repeated ARM64 rootfs/native Lite job 144792428124 also passed.

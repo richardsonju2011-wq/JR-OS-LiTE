@@ -2,6 +2,9 @@
 #define _GNU_SOURCE
 #include <stdlib.h>
 #include <sys/statvfs.h>
+#include <sys/ioctl.h>
+#include <termios.h>
+#include <poll.h>
 #include "systemd-jr-mount.h"
 #define CHECK(expr) do { if (!(expr)) { perror(#expr); return 1; } } while (0)
 int main(void) {
@@ -15,6 +18,38 @@ int main(void) {
         CHECK(mkdir(name, 0700) == 0 && mkdir(victim, 0700) == 0);
         CHECK(jr_mount_nofollow("none", name, "tmpfs", MS_NOSUID | MS_NODEV, "size=1m") == 0);
         CHECK(umount(name) == 0);
+        /* systemd's standard devpts source is a pseudo-filesystem label,
+         * not a file to reopen below the pinned mount target. Missing paths
+         * must still fail; the real devpts instance must allocate working
+         * master/slave terminals without relaxing target or mount policy. */
+        int pty_old_cwd = open(".", O_PATH | O_CLOEXEC);
+        CHECK(pty_old_cwd >= 0 && chdir(path) == 0);
+        errno = 0;
+        CHECK(jr_mount_nofollow("missing-devpts-source", name, "devpts",
+              MS_NOSUID | MS_NOEXEC, "newinstance,ptmxmode=0666,mode=0620") < 0 && errno == ENOENT);
+        CHECK(jr_mount_nofollow("devpts", name, "devpts", MS_NOSUID | MS_NOEXEC,
+              "newinstance,ptmxmode=0666,mode=0620") == 0);
+        snprintf(link, sizeof(link), "%s/ptmx", name);
+        int pty_master = open(link, O_RDWR | O_NOCTTY | O_CLOEXEC);
+        CHECK(pty_master >= 0 && grantpt(pty_master) == 0 && unlockpt(pty_master) == 0);
+        int pty_slave = ioctl(pty_master, TIOCGPTPEER, O_RDWR | O_NOCTTY | O_CLOEXEC);
+        CHECK(pty_slave >= 0);
+        struct termios pty_mode;
+        CHECK(tcgetattr(pty_slave, &pty_mode) == 0);
+        cfmakeraw(&pty_mode);
+        CHECK(tcsetattr(pty_slave, TCSANOW, &pty_mode) == 0);
+        CHECK(write(pty_master, "JR", 2) == 2);
+        struct pollfd pty_poll = {.fd = pty_slave, .events = POLLIN};
+        CHECK(poll(&pty_poll, 1, 1000) == 1);
+        char pty_data[2];
+        CHECK(read(pty_slave, pty_data, 2) == 2 && memcmp(pty_data, "JR", 2) == 0);
+        close(pty_slave); close(pty_master);
+        struct statvfs pty_flags;
+        CHECK(statvfs(name, &pty_flags) == 0);
+        CHECK((pty_flags.f_flag & (ST_NOSUID | ST_NOEXEC)) == (ST_NOSUID | ST_NOEXEC));
+        CHECK(umount(name) == 0 && fchdir(pty_old_cwd) == 0); close(pty_old_cwd);
+        puts("JR_DEVPTS_PINNED_MOUNT_PTY_PASSED");
+        snprintf(link, sizeof(link), "%s/link", path);
         CHECK(symlink(name, link) == 0);
         errno = 0;
         CHECK(jr_mount_nofollow("none", link, "tmpfs", 0, NULL) < 0 && errno == ELOOP);

@@ -42,6 +42,30 @@ try:
     wait_for(lambda:'GNOME Shell' in call('wmctrl','-m',greeter=True).stdout,
              'real GDM compositor')
     print('JR_SETUP_REBOOT_GREETER_CONTEXT',call('--describe',greeter=True).stdout.strip(),flush=True)
+    def focus_greeter():
+        context=json.loads(call('--describe',greeter=True).stdout)
+        source=context['source']
+        if source is None or source['name']!='gnome-shell':return False
+        result=call('xdotool','search','--onlyvisible','--pid',str(source['pid']),greeter=True,check=False)
+        if result.returncode:return False
+        width,height=map(int,call('xdotool','getdisplaygeometry',greeter=True).stdout.split())
+        candidates=[]
+        for window in result.stdout.splitlines()[:16]:
+            geometry=call('xdotool','getwindowgeometry','--shell',window,greeter=True,check=False)
+            if geometry.returncode:continue
+            values=dict(line.split('=',1) for line in geometry.stdout.splitlines() if '=' in line)
+            area=int(values.get('WIDTH',0))*int(values.get('HEIGHT',0))
+            if area>=width*height//2:candidates.append((area,window))
+        if not candidates:return False
+        window=max(candidates)[1]
+        before=call('xdotool','getwindowfocus',greeter=True).stdout.strip()
+        call('xdotool','windowfocus','--sync',window,greeter=True)
+        after=call('xdotool','getwindowfocus',greeter=True).stdout.strip()
+        assert int(after)==int(window),'Greeter stage did not receive actual X11 input focus'
+        print('JR_SETUP_REBOOT_INPUT_FOCUS',json.dumps({'compositor_pid':source['pid'],
+            'before_window':before,'focused_window':after,'verified_visible_owned_stage':True}),flush=True)
+        return True
+    wait_for(focus_greeter,'actual visible greeter input focus')
     # The failed ARM capture still showed the user card: its compositor was
     # available well before the greeter finished loading. Keep ordinary input
     # but allow that observed TCG startup phase; actual PAM results remain

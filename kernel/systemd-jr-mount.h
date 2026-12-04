@@ -99,7 +99,7 @@ static int jr_mount_pinned(const char *source, int target_fd, const char *type,
                          * the target cwd. Only known pseudo-filesystem labels
                          * may remain unresolved strings; no path fallback. */
                         static const char *const pseudo[] = {
-                                "proc", "sysfs", "devtmpfs", "tmpfs", "ramfs", "securityfs",
+                                "proc", "sysfs", "devtmpfs", "devpts", "tmpfs", "ramfs", "securityfs",
                                 "selinuxfs", "bpf", "debugfs", "tracefs", "configfs", "cgroup",
                                 "cgroup2", "mqueue", "hugetlbfs", "pstore", "efivarfs",
                                 "fusectl", "binfmt_misc",
