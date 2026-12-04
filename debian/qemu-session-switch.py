@@ -11,8 +11,13 @@ home = Path('/home/jr-test')
 boot = Path('/proc/sys/kernel/random/boot_id').read_text()
 
 def call(*args, greeter=False, check=True, **kwargs):
-    return subprocess.run([*HELPER, *(['--greeter'] if greeter else []), *args],
-                          check=check, text=True, capture_output=True, timeout=20, **kwargs)
+    result = subprocess.run([*HELPER, *(['--greeter'] if greeter else []), *args],
+                            check=False, text=True, capture_output=True, timeout=20, **kwargs)
+    if check and result.returncode:
+        # Passwords are provided only over stdin, never command arguments.
+        raise RuntimeError(f'Guest probe {args!r} exited {result.returncode}: '
+                           f'{result.stdout[-3000:]}\n{result.stderr[-3000:]}')
+    return result
 
 def wait_for(probe, description, seconds=150):
     end = time.monotonic() + seconds
