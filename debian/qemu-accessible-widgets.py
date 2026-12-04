@@ -3,7 +3,6 @@ import json
 import gi
 gi.require_version('Atspi','2.0')
 from gi.repository import Atspi, Gio, GLib
-import sys
 
 bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
 bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',None,

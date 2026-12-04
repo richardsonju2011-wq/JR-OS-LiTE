@@ -22,8 +22,26 @@ mkdir "$root"
 tar -xzf "/out/jr-os-lite-$arch.tar.gz" -C "$root"
 kernel=$(ls -1 /boot/vmlinuz-* | sort -V | tail -1)
 version=${kernel#/boot/vmlinuz-}
+boot_initrd=(-initrd "/boot/initrd.img-$version")
+if [ -n "${JR_TEST_KERNEL_DIR:-}" ]; then
+    # Test only: a read-only mount from this same CI job, never a host/physical
+    # installation. The rootfs archive and kernel source/config stay unchanged.
+    [ "$arch" = arm64 ]
+    [ "$JR_TEST_KERNEL_DIR" = /kernel-out ]
+    kernel=/kernel-out/kernel-build/arch/arm64/boot/Image
+    version=$(cat /kernel-out/kernel-version.txt)
+    test -s "$kernel"
+    test "$(dpkg-query --admindir="$root/var/lib/dpkg" -W -f='${Version}' libsystemd-shared)" = "$(cat /kernel-out/systemd-version.txt)"
+    cp -a /kernel-out/systemd-overlay/usr/. "$root/usr/"
+    cp -a /kernel-out/new-modules/lib/modules "$root/usr/lib/"
+    # This candidate has built-in VirtIO/ext4 root support. Do not introduce
+    # an unrelated Debian kernel's initramfs/module ABI into its boot test.
+    boot_initrd=()
+fi
 mkdir -p "$root/usr/lib/modules"
-cp -a "/lib/modules/$version" "$root/usr/lib/modules/"
+if [ -z "${JR_TEST_KERNEL_DIR:-}" ]; then
+    cp -a "/lib/modules/$version" "$root/usr/lib/modules/"
+fi
 # Random credentials belong only to this disposable virtual disk, never to the
 # distributable rootfs, reports or uploaded artifacts.
 python3 -c 'import secrets; print(secrets.token_hex(16))' > "$root/root/jr-ci-password"
@@ -66,7 +84,7 @@ install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-user-command.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-session-switch.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-gdm-widget.py "$root/usr/bin/"
-for component in qemu-accessible-widgets qemu-onboarding qemu-setup-ui qemu-app-center qemu_probe; do
+for component in qemu-accessible-widgets qemu-onboarding qemu-setup-ui qemu-refresh-ui qemu-app-center qemu_probe; do
     install -m 0644 "/input/debian/$component.py" "$root/usr/bin/"
 done
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
@@ -83,6 +101,19 @@ if [ "${JR_TEST_SWITCH:-0}" = 1 ] || [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
 fi
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
+if [ -n "${JR_TEST_KERNEL_DIR:-}" ]; then
+    # Run the original positive/negative controls before the normal desktop
+    # observer. A timer avoids ordering the graphical target behind its check.
+    systemctl --root="$root" disable qemu-desktop-check.service
+    install -m 0755 /input/kernel/qemu-security-check "$root/usr/bin/"
+    install -m 0755 /kernel-out/jr-mount-probe /kernel-out/jr-test-mount-compat "$root/usr/bin/"
+    install -d "$root/usr/lib/jr-kernel-tests"
+    install -m 0644 /kernel-out/jr-probe-signed.ko "$root/usr/lib/jr-kernel-tests/signed.ko"
+    install -m 0644 /kernel-out/jr-probe-unsigned.ko "$root/usr/lib/jr-kernel-tests/unsigned.ko"
+    printf '[Unit]\nAfter=graphical.target\n[Service]\nType=oneshot\nExecStart=/usr/bin/qemu-security-check\n' > "$root/etc/systemd/system/jr-candidate-check.service"
+    printf '[Timer]\nOnBootSec=20\nUnit=jr-candidate-check.service\n[Install]\nWantedBy=timers.target\n' > "$root/etc/systemd/system/jr-candidate-check.timer"
+    systemctl --root="$root" enable jr-candidate-check.timer
+fi
 network=(-nic none)
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then
     network=(-netdev user,id=jr-net -device virtio-net-pci,netdev=jr-net,romfile=)
@@ -108,11 +139,16 @@ timeout 900 python3 -B /input/debian/capture-boot.py "$emulator" -machine "$mach
     -vnc 127.0.0.1:0 -serial stdio -monitor none "${network[@]}" -no-reboot \
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
-    -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
+    -kernel "$kernel" "${boot_initrd[@]}" \
     -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles" | tee "$work/boot.log" /evidence/boot.log
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0
+if [ -n "${JR_TEST_KERNEL_DIR:-}" ]; then
+    tr -d '\r' < "$work/boot.log" | grep -Fx JR_KERNEL_SECURITY_READY
+    ! grep -q 'JR_KERNEL_SECURITY_FAILED\|Kernel panic' "$work/boot.log"
+    e2fsck -fn "$work/root.ext4"
+fi
 if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
     tr -d '\r' < "$work/boot.log" | grep -Fx JR_FIRST_ACCOUNT_AND_SETUP_PASSED
     e2fsck -fn "$work/root.ext4"

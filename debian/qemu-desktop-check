@@ -15,6 +15,8 @@ diagnostics() {
         printf 'JR_QEMU_CHECK_FAILED status=%s\n' "$status" > "$serial"
         ps -eo pid,ppid,user,stat,wchan:28,args > "$serial"
         journalctl -b -u gdm -u "user@$uid" --no-pager > "$serial"
+        greeter_uid=$(id -u Debian-gdm)
+        journalctl -b "_UID=$greeter_uid" --no-pager > "$serial"
         systemctl poweroff
     fi
 }

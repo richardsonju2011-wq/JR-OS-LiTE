@@ -3,6 +3,11 @@ on:
   push:
     branches: [build-015]
   workflow_dispatch:
+    inputs:
+      current_payload_only:
+        description: 'Skip already-passed legacy-rootfs installer/compose tests; test current complete desktop payload'
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: read
@@ -12,7 +17,7 @@ defaults:
 jobs:
   kernel:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       BASE: docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
     steps:
@@ -54,17 +59,42 @@ jobs:
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" -v "$RUNNER_TEMP/jr-ccache:/ccache" \
             "$BASE" /bin/bash /input/kernel/build.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/build.log"
       - name: Boot this kernel and test enforcement and desktop
+        if: inputs.current_payload_only != true
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
             "$BASE" /bin/bash /input/kernel/test-qemu.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/qemu.log"
       - name: Build and verify updated FIT and GPT candidate
+        if: inputs.current_payload_only != true
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
             "$BASE" /bin/bash /input/kernel/compose.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/compose.log"
       - name: Extended stability reboot installer and copied-image boot qualification
+        if: inputs.current_payload_only != true
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
             "$BASE" /bin/bash /input/kernel/test-extended.sh 2>&1 | tee "$RUNNER_TEMP/jr-kernel/extended-test.log"
+      - name: Boot the current complete Debian payload with the unchanged candidate kernel
+        run: |
+          mkdir "$RUNNER_TEMP/current-rootfs"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/current-rootfs:/out" \
+            -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$BASE" bash /input/debian/build-rootfs.sh
+          for mode in lite gnome; do
+            mkdir "$RUNNER_TEMP/current-$mode-frames"
+            docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/current-rootfs:/out:ro" \
+              -v "$RUNNER_TEMP/jr-kernel:/kernel-out:ro" -v "$RUNNER_TEMP/current-$mode-frames:/evidence" \
+              -e JR_TEST_KERNEL_DIR=/kernel-out -e JR_TEST_MODE="$mode" \
+              "$BASE" bash /input/debian/test-qemu.sh
+          done
+      - name: Preserve current-payload boot evidence without binaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-payload-candidate-kernel-frames
+          path: |
+            ${{ runner.temp }}/current-*-frames/*.png
+            ${{ runner.temp }}/current-*-frames/boot.log
+            ${{ runner.temp }}/current-rootfs/SHA256SUMS
+            ${{ runner.temp }}/current-rootfs/packages.tsv
       - name: Keep test reports only; never upload kernels, keys or disk images
         if: always()
         uses: actions/upload-artifact@v4

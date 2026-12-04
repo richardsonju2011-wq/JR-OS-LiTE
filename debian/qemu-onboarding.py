@@ -64,7 +64,7 @@ try:
             assert len(fields)>=2,'Account fields not exposed through real accessibility'
             enter(fields[0],'JR Qualification');enter(fields[1],'jr-test')
             account_entered=True;time.sleep(2);continue
-        buttons=[w for w in page if w['role']=='push button' and w['enabled']]
+        buttons=[w for w in page if w['role'] in ('push button','button') and w['enabled']]
         start=next((w for w in buttons if 'start using' in w['name'].replace('_','').lower()),None)
         if start:
             assert account_entered and password_entered,'Account/password pages were not completed'
@@ -93,7 +93,7 @@ try:
     window=wait_for(wizard,'JR first-time setup autostart')
     time.sleep(4)
     call('xdotool','windowclose',window,initial=False)
-    call('python3','-B','/usr/bin/qemu-setup-ui.py',initial=False,timeout=120)
+    call('--user-scope','python3','-B','/usr/bin/qemu-setup-ui.py',initial=False,timeout=120)
     print('JR_FIRST_ACCOUNT_AND_SETUP_PASSED',flush=True)
 except Exception:
     traceback.print_exc()

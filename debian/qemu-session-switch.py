@@ -81,6 +81,7 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]*2:
     writable = call('gsettings', 'writable', 'org.gnome.desktop.interface',
                     'toolkit-accessibility', greeter=True).stdout.strip()
     print('JR_GDM_ACCESSIBILITY_POLICY', accessibility, 'writable='+writable, flush=True)
+    print('JR_GREETER_PROBE_CONTEXT',call('--describe',greeter=True).stdout.strip(),flush=True)
     assert accessibility == 'true', 'GDM accessibility is not enabled in its effective system profile'
     widgets = {}
     reported = set()
@@ -159,11 +160,12 @@ if initial == 'gnome':
     time.sleep(3)
     assert locked(), 'Unauthenticated Escape unlocked session'
     print('JR_GNOME_LOCK_ACTIVE_UNAUTHENTICATED_ESCAPE_DENIED', flush=True)
-    width,height=map(int,call('xdotool','getdisplaygeometry').stdout.split())
-    call('xdotool','mousemove',str(width//2),str(height//2),'click','1')
-    time.sleep(3)
+    call('xdotool','key','Return')
+    def password_prompt():
+        return call('python3','-B','/usr/bin/qemu-gdm-widget.py','password',check=False).returncode==0
+    wait_for(password_prompt,'actual locked-session password prompt',seconds=30)
     def pam_rejections():
-        text=subprocess.check_output(['journalctl','-b','-u','gdm','--no-pager','-o','cat'],text=True)
+        text=subprocess.check_output(['journalctl','-b','--no-pager','-o','cat'],text=True)
         return text.count('pam_unix(gdm-password:auth): authentication failure')
     rejected_before=pam_rejections()
     # Both password values travel through stdin only, never logs or argv.
@@ -172,6 +174,7 @@ if initial == 'gnome':
     wait_for(lambda:pam_rejections()>rejected_before,'actual PAM wrong-password rejection',seconds=40)
     assert locked(), 'Incorrect password unlocked the session'
     print('JR_GNOME_LOCK_WRONG_PASSWORD_DENIED', flush=True)
+    wait_for(password_prompt,'password prompt after rejection',seconds=30)
     call('xdotool', 'key', 'ctrl+a')
     call('xdotool', 'type', '--delay','80','--clearmodifiers', '--file', '-', input=password)
     call('xdotool', 'key', 'Return')

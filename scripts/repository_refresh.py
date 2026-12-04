@@ -18,7 +18,7 @@ def catalog_available():
 class RepositoryRefresh:
     def __init__(self,root):
         self.root=root;self.messages=SimpleQueue();self.running=False
-        self.allow_cancel=False;self.cancellable=None;self.success=False
+        self.allow_cancel=False;self.cancellable=None;self.success=False;self.outcome=None
         root.title('Refresh JR application catalog');root.geometry('650x300')
         root.configure(bg='#101923');style=ttk.Style(root);style.theme_use('clam')
         style.configure('.',background='#101923',foreground='#e6f2f4')
@@ -40,7 +40,7 @@ class RepositoryRefresh:
 
     def start(self):
         if self.running:return
-        self.running=True;self.allow_cancel=False;self.cancellable=None
+        self.running=True;self.allow_cancel=False;self.cancellable=None;self.outcome=None
         self.retry.state(['disabled']);self.cancel.state(['disabled'])
         self.cancel.configure(text='Cancel')
         self.status.set('Refreshing trusted repository metadata…')
@@ -49,13 +49,16 @@ class RepositoryRefresh:
             try:
                 import gi
                 gi.require_version('PackageKitGlib','1.0')
-                from gi.repository import PackageKitGlib as Pk, Gio
+                from gi.repository import PackageKitGlib as Pk, Gio, GLib
                 cancellable=Gio.Cancellable();self.messages.put(('cancellable',cancellable))
                 client=Pk.Client();client.set_interactive(True);client.set_background(False)
                 def progress(value,kind,*unused):
                     self.messages.put(('progress',(value.get_percentage(),value.get_allow_cancel())))
                 result=client.refresh_cache(True,cancellable,progress,None)
                 error=result.get_error_code()
+                if (result.get_exit_code()==Pk.ExitEnum.CANCELLED or
+                        (error is not None and error.get_code()==Pk.ErrorEnum.TRANSACTION_CANCELLED)):
+                    self.messages.put(('cancelled',None));return
                 if error is not None:raise RuntimeError(error.get_details())
                 if result.get_exit_code()!=Pk.ExitEnum.SUCCESS:
                     raise RuntimeError('PackageKit did not complete the refresh')
@@ -63,6 +66,11 @@ class RepositoryRefresh:
                     raise RuntimeError('Repository refresh finished, but no Debian application candidate is available. Check the connection and repository configuration, then retry.')
                 self.messages.put(('success',None))
             except Exception as error:
+                # A request is not proof of cancellation. Only acknowledge the
+                # backend's cancellation result or its native cancelled error.
+                if ('GLib' in locals() and isinstance(error,GLib.Error) and
+                        error.matches(Gio.io_error_quark(),Gio.IOErrorEnum.CANCELLED)):
+                    self.messages.put(('cancelled',None));return
                 self.messages.put(('error',str(error)))
         Thread(target=worker,name='jr-catalog-refresh').start()
         self.root.after(80,self.poll)
@@ -79,13 +87,14 @@ class RepositoryRefresh:
                         self.progress.stop();self.progress.configure(mode='determinate',value=percentage)
                         self.status.set(f'Refreshing repository metadata: {percentage}%')
                 elif kind=='success':
-                    self.running=False;self.success=True;self.progress.stop();self.root.destroy();return
-                elif kind=='error':
+                    self.running=False;self.success=True;self.outcome='success';self.progress.stop();self.root.destroy();return
+                elif kind in ('error','cancelled'):
                     self.running=False;self.allow_cancel=False;self.progress.stop()
-                    self.status.set('Refresh incomplete: '+value)
+                    self.outcome=kind
+                    self.status.set('Refresh cancelled safely. Retry when ready.' if kind=='cancelled' else 'Refresh incomplete: '+value)
                     self.retry.state(['!disabled']);self.cancel.state(['!disabled'])
                     self.cancel.configure(text='Close')
-                    print('JR_CATALOG_REFRESH_ERROR',value,flush=True)
+                    print('JR_CATALOG_REFRESH_RESULT',kind,value,flush=True)
                     return
         except Empty:self.root.after(100,self.poll)
 

@@ -6,6 +6,8 @@ import sys
 import json
 
 arguments = sys.argv[1:]
+user_scope=arguments[:1]==['--user-scope']
+if user_scope:arguments.pop(0)
 username = 'jr-test'
 if arguments[:1] == ['--greeter']:
     username = 'Debian-gdm'
@@ -52,6 +54,13 @@ for process in sorted(Path('/proc').iterdir(), key=priority):
 if arguments==['--describe']:
     print(json.dumps({'user':username,'uid':user.pw_uid,'source':source,'environment':environment}));sys.exit(0)
 if not arguments:raise ValueError('A probe command is required')
+if user_scope:
+    if username!='jr-test':raise ValueError('User scope is only for the disposable human account')
+    # Dropping UID alone leaves a process in the root check service's cgroup.
+    # Polkit 126 resolves graphical sessions using systemd cgroup ownership;
+    # normal JR applications are user-manager children. Match that context,
+    # retaining the real active user and unchanged native authorization agent.
+    arguments=['systemd-run','--user','--scope','--quiet','--collect','--',*arguments]
 # Drop to the actual fixture UID/GID without creating extra PAM sessions or a
 # forking runuser intermediary. Real login/unlock still goes through GDM/PAM.
 os.execvp('setpriv', ['setpriv','--reuid',str(user.pw_uid),'--regid',str(user.pw_gid),

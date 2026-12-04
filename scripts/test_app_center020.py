@@ -40,6 +40,17 @@ class LifecycleTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get('JR_TEST_GUI')=='1','native Tk opt-in')
 class RefreshGuiTests(unittest.TestCase):
+    def test_backend_cancelled_result_preserves_retry_without_claiming_success(self):
+        root=tk.Tk()
+        try:
+            dialog=refresh.RepositoryRefresh(root);dialog.running=True
+            dialog.messages.put(('cancelled',None));dialog.poll()
+            self.assertFalse(dialog.running);self.assertFalse(dialog.success)
+            self.assertEqual(dialog.outcome,'cancelled')
+            self.assertNotIn('disabled',dialog.retry.state())
+            self.assertIn('cancelled safely',dialog.status.get())
+        finally:root.destroy()
+
     def test_cancel_obeys_actual_backend_allow_cancel_flag(self):
         from unittest.mock import Mock
         root=tk.Tk()

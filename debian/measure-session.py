@@ -14,8 +14,9 @@ latest=[]
 
 def category(name,command):
     if name in ('Xorg','Xwayland'):return 'display_server'
-    if (name in ('openbox','gnome-shell','gnome-shell-cal','gnome-session-b','jr-lite-session',
+    if (name in ('openbox','gnome-shell','gnome-shell-cal','gnome-session-b','gnome-session-c','jr-lite-session',
                  'jr-gnome-session','lxpolkit','xss-lock','i3lock')
+            or name.startswith('mutter-') or '/gnome-shell/' in command
             or '/gsd-' in command or any('/'+module+'.py' in command for module in
                ('shell','desktop','desktop_mode','first_setup'))):return 'desktop'
     return 'other_user_services_and_apps'
@@ -54,6 +55,7 @@ for i in range(11):
 marker=Path(f'/run/user/{uid}/jr-desktop-start.json')
 mode=json.loads(marker.read_text())['mode'] if marker.is_file() else 'legacy-direct-lite'
 result={'mode':mode,
+        'classification_version':2,
         'scope':'all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services',
         'architecture':os.uname().machine,'samples':samples,
         'final_processes':latest,

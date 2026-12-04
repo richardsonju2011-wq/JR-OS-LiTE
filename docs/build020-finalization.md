@@ -8,6 +8,65 @@ The owner revoked prior AGENTS instructions. The current finalization request
 governs scope. No kernel, firmware or Android runtime code is changed. Android
 remains disabled at startup. No physical disks or Chromebook settings are touched.
 
+## Follow-up qualification — a208068 and pending corrections
+
+Linux component jobs 144784679338 (ARM64) and 144784678668 (x86-64) passed,
+including all eleven mandatory review tests, six setup tests, the native catalog
+GUI guard and both POSIX probe cleanup/stdin regressions. ARM64 repeated rootfs
+and native Lite run 47256407607 passed; repeated rootfs SHA-256 is`bbf9a5477439301c41b1719919c3c99e454f95044564b1be8b2de70cdbfb274a`.This does not qualify live package transactions.
+
+Native first-account jobs 144784679550/144784679037 now expose the genuine setup
+interface, so the previous black-screen/probe result did not establish a missing
+upstream service. The driver expected a `push button`, while GTK 4 reports `button`;
+the correction accepts both and still uses actual visible fields/buttons. No
+account is pre-created in that test and no password policy is weakened.
+
+Actual App Center jobs 144784679463/144784679092 failed metadata refresh with
+`pk-client-error-quark: Failed to obtain authentication. (303)` before installation.
+Failed original screenshots/logs are labeled in the evidence directory. The
+test launcher dropped UID but retained the root check service's cgroup. Upstream
+[Polkit 126 session lookup](https://raw.githubusercontent.com/polkit-org/polkit/126/src/polkitbackend/polkitbackendsessionmonitor-systemd.c)
+uses systemd session/cgroup ownership when finding the graphical agent. The
+pending disposable-test fix starts privileged-requesting GUI clients in a normal
+`systemd-run --user --scope`, matching the actual JR user-service launch context.
+This is a source-supported diagnosis to verify in CI, not a claimed authorization
+pass. Production policies, authentication agents and package-manager permissions
+are unchanged. Agent/PackageKit journals are now retained on failure.
+
+The real existing-account setup driver clears its own fixture's completion flag
+before running, so a stale completed record cannot mask an apply failure. Its
+native password authorization is driven externally, never mocked. Separate
+PackageKit GUI tests request cancellation only at an advertised safe stage,
+require an actual backend cancellation result before reporting cancellation,
+then retry and verify real catalog availability. A metadata-only manual refresh
+must complete without package installation. Finishing before a cancellable stage
+is explicitly skipped cancellation, not a cancellation pass. These tests are pending.
+
+The candidate-kernel workflow now has a `current_payload_only` input to avoid
+repeating the already-passed legacy full-size installer test. It rebuilds the
+unchanged candidate and version-matched compatibility library, then attempts the
+current complete ARM64 rootfs in both desktop modes, with the same positive and
+negative enforcement checks. Only the disposable VM filesystem gets the custom
+library/modules and test credentials. Direct kernel boot uses the candidate's
+built-in VirtIO/ext4 support; an unrelated Debian kernel's initramfs is not mixed
+into it. No kernel source/configuration or distributable archive is changed.
+This is a new unqualified test path, not proof of boot or physical readiness.
+
+The saved [measured observations](../hardware/build020-evidence/1ab98e0-47250152476/measured-comparison.json)
+retain the original group definitions and timings. Initial/post-switch Lite desktop
+group samples: 143,856–145,036 KiB, CPU 1.12–1.54% of one core in short TCG windows;
+display-server samples are separate. Earlier GNOME grouping omitted Mutter's
+X11 frame helper and some session components. Classification version 2 includes
+those components; the earlier 510–525 MiB group is a **partial GNOME subtotal**.
+Post-switch GNOME CPU samples also include ongoing startup and are not comparable
+steady-idle figures. Fresh complete-group/settled measurements remain required.
+
+Local catalog/lifecycle GUI regression tests: six passed. Python AST and installed
+Git Bash shell syntax checks pass. Linux/native tests for these new changes are
+pending. All 116 downloaded evidence files checked against their recorded hashes
+matched both workspace and Git index; `.gitattributes` preserves future downloads
+byte-for-byte. RC1 remains incomplete, physical binaries withheld, expenditure $0.
+
 ## Current verified checkpoint — source 1ab98e0
 
 The following supersedes the pending statuses in earlier entries below.

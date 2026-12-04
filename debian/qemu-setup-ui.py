@@ -4,7 +4,12 @@ import sys
 import tkinter as tk
 import time
 sys.path.insert(0,'/usr/share/jr-os-lite')
-from first_setup import SetupWizard, read_preferences
+from first_setup import SetupWizard, read_preferences, save_preferences
+
+# A disposable existing-account fixture can have a previously complete record.
+# Make the real backend prove completion again rather than accepting that record.
+values,_=read_preferences()
+save_preferences(values,complete=False)
 
 root=tk.Tk();wizard=SetupWizard(root);deadline=time.monotonic()+90
 def drive():
@@ -26,5 +31,8 @@ root.after(3000,drive);root.mainloop()
 values,complete=read_preferences()
 assert complete,'Real setup backend did not complete'
 assert values.browser=='later' and values.automatic_login is False and values.updates=='manual'
+assert values.performance=='maximum'
+import subprocess
+assert subprocess.check_output(['gsettings','get','org.gnome.desktop.interface','enable-animations'],text=True).strip()=='false'
 assert Path.home().joinpath('.config/autostart/jr-first-setup.desktop').is_file()
 print('JR_REAL_SETUP_UI_AND_PERSISTENCE_PASSED',flush=True)

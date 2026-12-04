@@ -2,6 +2,8 @@
 
 The four mandatory review fixes are published at f3c1617 and Linux regression suites pass on both architectures. At 1ab98e0, x86-64 repeated authenticated GNOME/Lite switching and lock tests pass; ARM64 greeter probing, native first-account setup and real App Center transactions remain unresolved. The actual full-size virtual installation passed with the preserved lightweight rootfs; the complete new GNOME payload is not yet qualified under the custom kernel. See the [current finalization record](docs/build020-finalization.md). **RC1 is incomplete; physical boot binaries remain withheld.**
 
+At a208068, fresh Linux component tests pass on ARM64 and x86-64; repeated ARM64 rootfs builds match byte-for-byte (SHA-256 `bbf9a5477439301c41b1719919c3c99e454f95044564b1be8b2de70cdbfb274a`) and native Lite boot passes. Native first-account setup now appears on both architectures; its GTK 4 driver correction and App Center user-scope authorization fix still need qualification. Original screenshots and measured observations retain source/job/checksum provenance. No physical hardware changes, Android stays off, expenditure $0.
+
 JR OS Lite is based on Debian 13 and targets the Lenovo Chromebook 100e Gen 5 MTK, Skywalker / Obiwan Rev 3 with MediaTek MT8189 ARM64. Build 020 adds genuine GNOME with compatible Yaru themes alongside the optimized Openbox JR Lite desktop. A graphical login/first-use selector and JR Settings remember the user's choice; switching requires logout. Full dual-session qualification is active, not complete. Chromebook boot, firmware acceptance and physical internal-storage isolation remain unverified; physical boot binaries are withheld.
 
 | Area | Status |

@@ -11,6 +11,7 @@ import time
 from qemu_probe import run as run_probe
 
 HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
+APP_HELPER=[*HELPER,'--user-scope']
 PACKAGE='gnome-calculator'
 def call(*args,check=True,**kwargs):
     result=run_probe([*HELPER,*args],timeout=30,input_data=kwargs.pop('input',None),**kwargs)
@@ -58,7 +59,32 @@ assert call('gsettings','get','org.gnome.software','download-updates').stdout.st
 call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
 log=Path('/tmp/jr-app-center-test.log').open('w')
 password=Path('/root/jr-ci-password').read_text().strip()
-launch=subprocess.Popen([*HELPER,'env','GSK_RENDERER=cairo','python3','-s','-E','-B',
+def native_task(script,label,*arguments):
+    path=Path('/tmp/jr-'+label+'.log')
+    with path.open('w') as output:
+        task=subprocess.Popen([*APP_HELPER,'python3','-B','/usr/bin/'+script,*arguments],
+                              stdout=output,stderr=output)
+        authorizations=0;deadline=time.monotonic()+240
+        try:
+            while task.poll() is None and time.monotonic()<deadline:
+                fields=[w for w in widgets() if w['password'] and w['enabled']]
+                if fields:
+                    click(fields[0]);call('xdotool','key','ctrl+a')
+                    call('xdotool','type','--clearmodifiers','--file','-',input=password)
+                    call('xdotool','key','Return');authorizations+=1
+                    assert authorizations<=3,'Native '+label+' authorization did not succeed'
+                    print('JR_NATIVE_AUTHORIZATION_DIALOG',label,flush=True)
+                time.sleep(2)
+            assert task.poll()==0,'Actual '+label+' did not finish'
+        finally:
+            output.flush()
+            print('JR_NATIVE_TASK_LOG',label,path.read_text()[-16000:],flush=True)
+# Qualify JR preferences on an existing passworded administrator independently
+# of the separate native first-account bootstrap. This cannot qualify creation.
+native_task('qemu-setup-ui.py','existing-account-setup')
+print('JR_EXISTING_ACCOUNT_SETUP_REAL_BACKEND_PASSED_NOT_ACCOUNT_CREATION',flush=True)
+native_task('qemu-refresh-ui.py','catalog-cancel-retry')
+launch=subprocess.Popen([*APP_HELPER,'env','GSK_RENDERER=cairo','python3','-s','-E','-B',
     '/usr/share/jr-os-lite/app_center.py'],stdout=log,stderr=log)
 closed_cleanly=False
 try:
@@ -102,7 +128,7 @@ try:
                 call('xdotool','key','Return');authorizations+=1
                 assert authorizations<=3,'Repeated authorization failure'
                 time.sleep(4);continue
-            buttons=[w for w in page if w['role']=='push button' and w['enabled']]
+            buttons=[w for w in page if w['role'] in ('push button','button') and w['enabled']]
             choices=[w for w in buttons if
                 (w['name'].replace('_','').strip().lower().startswith('uninstall') if removing else
                  w['name'].replace('_','').strip().lower()=='install')]
@@ -144,6 +170,9 @@ try:
     wait_for(lambda:subprocess.run(['pgrep','-x','packagekitd'],capture_output=True).returncode==1,
              'native PackageKit idle shutdown with no active transactions',seconds=45)
     print('JR_PACKAGEKIT_NATIVE_IDLE_SHUTDOWN_PASSED',flush=True)
+    native_task('qemu-refresh-ui.py','manual-metadata-refresh','--no-cancel')
+    assert critical()==before and not installed(),'Manual metadata refresh installed or changed protected packages'
+    print('JR_MANUAL_METADATA_REFRESH_COMPLETED_NO_PACKAGE_INSTALLATION',flush=True)
     print('JR_APP_CENTER_WINDOW_CLOSE_NO_RESIDENT_STORE_PASSED',flush=True)
     print('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',flush=True)
 finally:
@@ -153,3 +182,4 @@ finally:
     except subprocess.TimeoutExpired:pass
     log.close()
     print('JR_APP_CENTER_NATIVE_LOG',Path('/tmp/jr-app-center-test.log').read_text()[-16000:],flush=True)
+    subprocess.run(['journalctl','-b','-u','polkit','-u','packagekit','--no-pager'],check=False)
