@@ -135,7 +135,10 @@ systemctl --root="$root" mask "serial-getty@$serial.service"
 truncate -s 6G "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
-timeout 900 python3 -B /input/debian/capture-boot.py "$emulator" -machine "$machine" -cpu max -accel tcg -smp 2 -m 3072 \
+guest_timeout=900; capture_interval=2
+if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=1500; capture_interval=5; fi
+if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then guest_timeout=1200; capture_interval=3; fi
+timeout "$guest_timeout" env JR_CAPTURE_INTERVAL="$capture_interval" python3 -B /input/debian/capture-boot.py "$emulator" -machine "$machine" -cpu max -accel tcg -smp 2 -m 3072 \
     -vnc 127.0.0.1:0 -serial stdio -monitor none "${network[@]}" -no-reboot \
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \

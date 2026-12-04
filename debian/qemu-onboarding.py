@@ -25,7 +25,7 @@ def wait_for(probe,label,seconds=180):
         time.sleep(2)
     raise RuntimeError('Timed out: '+label) from last
 def widgets():
-    return json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py').stdout)
+    return json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--initial-setup',timeout=60).stdout)
 def click(widget):
     if widget['role'] in ('button','push button'):
         print('JR_NATIVE_BUTTON_ACTIVATE',widget['name'],flush=True)

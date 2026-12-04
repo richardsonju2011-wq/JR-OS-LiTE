@@ -124,7 +124,7 @@ try:
     # install state and its normal Uninstall action share the same object.
     call('gnome-software','--details='+APPLICATION)
     def transaction(removing):
-        clicked=False;authorizations=0;previous=None;end=time.monotonic()+360
+        clicked=False;authorizations=0;previous=None;end=time.monotonic()+240
         clicked_at=0;confirmation_checked=False;first_action_trail=None
         while time.monotonic()<end:
             if installed()!=removing:
@@ -167,7 +167,13 @@ try:
                 # Prefer the lower dialog action when two matching buttons show.
                 chosen=sorted(choices,key=lambda w:w['y'])[-1]
                 click(chosen)
-                if not clicked:first_action_trail=chosen['trail']
+                if not clicked:
+                    first_action_trail=chosen['trail']
+                    # Catalog refinement and native authorization precede the
+                    # real dependency transaction. Give that operation its own
+                    # finite budget instead of cancelling a progressing install
+                    # when the earlier details-page wait consumed most of it.
+                    end=time.monotonic()+600
                 if clicked:confirmation_checked=True
                 clicked=True;clicked_at=time.monotonic();time.sleep(3)
             elif not clicked:time.sleep(2)
@@ -211,7 +217,11 @@ try:
     print('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',flush=True)
 finally:
     # Official graceful Quit, never kill a package manager mid-transaction.
-    if not closed_cleanly:call('gnome-software','--quit',check=False)
+    if not closed_cleanly:
+        idle=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import packagekit_idle;print(packagekit_idle())",check=False)
+        if idle.returncode==0 and idle.stdout.strip()=='True':
+            call('gnome-software','--quit',check=False)
+        else:print('JR_TEST_STORE_NOT_QUIT_ACTIVE_OR_UNKNOWN_TRANSACTION',flush=True)
     try:launch.wait(timeout=20)
     except subprocess.TimeoutExpired:pass
     log.close()

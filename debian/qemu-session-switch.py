@@ -13,8 +13,9 @@ boot = Path('/proc/sys/kernel/random/boot_id').read_text()
 
 def call(*args, greeter=False, check=True, **kwargs):
     input_data=kwargs.pop('input',None)
+    timeout=kwargs.pop('timeout',20)
     result = run_probe([*HELPER, *(['--greeter'] if greeter else []), *args],
-                       timeout=20, input_data=input_data, **kwargs)
+                       timeout=timeout, input_data=input_data, **kwargs)
     if check and result.returncode:
         # Passwords are provided only over stdin, never command arguments.
         error = subprocess.CalledProcessError(result.returncode, args,
@@ -86,7 +87,7 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]*2:
     widgets = {}
     reported = set()
     def widget(kind):
-        result = call('python3', '-B', '/usr/bin/qemu-gdm-widget.py', kind, greeter=True, check=False)
+        result = call('python3', '-B', '/usr/bin/qemu-gdm-widget.py', kind, greeter=True, check=False, timeout=60)
         if result.returncode:
             reason = (result.returncode,(result.stderr+result.stdout)[:1800])
             if reason not in reported:

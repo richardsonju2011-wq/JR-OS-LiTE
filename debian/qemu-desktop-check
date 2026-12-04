@@ -23,11 +23,10 @@ diagnostics() {
 trap diagnostics EXIT
 switch_test() {
     if [ -e /etc/jr-test-switch ]; then
-        if ! python3 -B /usr/bin/qemu-session-switch.py > "$serial" 2>&1; then
-            journalctl -b -u gdm -u "user@$uid" --no-pager > "$serial"
-            systemctl poweroff
-            exit 1
-        fi
+        # Let the common failure trap record process state and both user
+        # journals before powering off. The former nested handler shut the VM
+        # down before those diagnostics could identify a stuck logout client.
+        python3 -B /usr/bin/qemu-session-switch.py > "$serial" 2>&1
     fi
 }
 app_center_test() {

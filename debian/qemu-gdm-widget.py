@@ -27,10 +27,12 @@ print('JR_TEST_A11Y_BUS_ENABLED',json.dumps({'before':before,'after':after}),fil
 if after is not True:raise RuntimeError('Native accessibility bus did not enable its bridge')
 address=bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',
               None,GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
+print('JR_TEST_A11Y_ADDRESS_RETURNED',address.unpack()[0],file=sys.stderr,flush=True)
 # Use this actual session's returned bus, rather than letting libatspi select
 # an inherited address or an X11 root property from another session.
 os.environ['AT_SPI_BUS_ADDRESS']=address.unpack()[0]
 Atspi.init()
+print('JR_TEST_ATSPI_INITIALIZED',file=sys.stderr,flush=True)
 Atspi.set_timeout(1000,5000)
 queue = [Atspi.get_desktop(0)]
 observed = []
@@ -40,6 +42,8 @@ for unused in range(3000):
     item = queue.pop(0)
     try:
         name = item.get_name()
+        if item.get_role()==Atspi.Role.APPLICATION:
+            print('JR_TEST_ATSPI_APPLICATION',name,file=sys.stderr,flush=True)
         # GSD and portal applications can expose slow unrelated trees. The
         # genuine GDM controls belong to the observed gnome-shell application.
         if item.get_role()==Atspi.Role.APPLICATION and name!='gnome-shell':

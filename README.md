@@ -15,6 +15,7 @@ JR OS Lite is based on Debian 13 and targets the Lenovo Chromebook 100e Gen 5 MT
 | Build 001 preview | Separate HTML preview of the Try and Install screens |
 
 See [Build 020 implementation and qualification](docs/build020-dual-desktop.md),
+[genuine interface screenshots and their test scope](docs/build020-screenshots.md),
 [verified Lite captures and measurements](hardware/build020-evidence/lite-verification.json)
 and [project memory](PROJECT_MEMORY.md). A successful generic-kernel virtual
 desktop is not evidence of Chromebook compatibility.
