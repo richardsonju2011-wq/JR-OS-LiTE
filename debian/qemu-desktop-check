@@ -9,11 +9,19 @@ user_command() { python3 -B /usr/bin/qemu-user-command.py "$@"; }
 ready_time() {
     python3 -c 'import json,time; from pathlib import Path; p=Path("/run/user/'"$uid"'/jr-desktop-start.json"); print("JR_SESSION_READY_TIME",json.loads(p.read_text())["mode"],time.monotonic()-json.loads(p.read_text())["monotonic"]) if p.is_file() else print("JR_SESSION_READY_TIME_UNAVAILABLE legacy direct session fixture")' > "$serial"
 }
+plymouth_diagnostics() {
+    if [ -f /run/jr-plymouth-debug.log ]; then
+        printf '\nJR_CANDIDATE_PLYMOUTH_DEBUG_BEGIN\n' > "$serial"
+        tail -c 64000 /run/jr-plymouth-debug.log > "$serial"
+        printf '\nJR_CANDIDATE_PLYMOUTH_DEBUG_END\n' > "$serial"
+    fi
+}
 diagnostics() {
     status=$?
     if [ "$status" -ne 0 ]; then
         printf 'JR_QEMU_CHECK_FAILED status=%s\n' "$status" > "$serial"
-        ps -eo pid,ppid,user,stat,wchan:28,args > "$serial"
+        plymouth_diagnostics
+        ps -ww -eo pid,ppid,user,stat,wchan:28,args > "$serial"
         journalctl -b -u gdm -u "user@$uid" --no-pager > "$serial"
         greeter_uid=$(id -u Debian-gdm)
         journalctl -b "_UID=$greeter_uid" --no-pager > "$serial"
@@ -51,9 +59,12 @@ while [ "$i" -lt 90 ]; do
                 fi
                 user_command wmctrl -m > "$serial"
                 user_command gnome-extensions list --enabled > "$serial" || :
-                user_command gnome-control-center > /tmp/jr-settings-test.log 2>&1 &
+                # Match a real desktop-launched application's user-manager
+                # scope, rather than retaining the root observer's cgroup.
+                user_command --user-scope gnome-control-center > /tmp/jr-settings-test.log 2>&1 &
                 sleep 10
                 switch_test
+                plymouth_diagnostics
                 printf '\nJR_GNOME_SESSION_READY\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
                 systemctl poweroff
                 exit
@@ -70,6 +81,7 @@ while [ "$i" -lt 90 ]; do
             timeout 45 python3 -B /usr/bin/measure-session.py > "$serial"
             app_center_test
             switch_test
+            plymouth_diagnostics
             printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
             systemctl poweroff
             exit

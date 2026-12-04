@@ -68,6 +68,26 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]*2:
         'org.freedesktop.DBus.Properties.Get','org.freedesktop.Accounts.User','Session'],text=True)
     assert 'jr-os-lite' in current,'GDM primary saved Session was not updated'
     previous = 'lite' if mode == 'gnome' else 'gnome'
+    if previous=='gnome':
+        # Read-only identification of the actual ClientN mentioned by a stuck
+        # GNOME logout. No client is unregistered or forcibly terminated.
+        try:
+            clients=call('python3','-c', '''
+import json,gi
+from gi.repository import Gio,GLib
+bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
+def query(path,interface,method):
+    return bus.call_sync('org.gnome.SessionManager',path,interface,method,None,None,Gio.DBusCallFlags.NONE,1000,None).unpack()[0]
+paths=query('/org/gnome/SessionManager','org.gnome.SessionManager','GetClients')
+records=[]
+for path in paths[:32]:
+    try:records.append({'path':path,'app_id':query(path,'org.gnome.SessionManager.Client','GetAppId')})
+    except GLib.Error as error:records.append({'path':path,'error':str(error)})
+print(json.dumps(records))
+''',timeout=60)
+            print('JR_LOGOUT_REGISTERED_CLIENTS',clients.stdout.strip(),flush=True)
+        except (OSError,subprocess.SubprocessError) as error:
+            print('JR_LOGOUT_CLIENT_SNAPSHOT_UNAVAILABLE',type(error).__name__,flush=True)
     call(*(['gnome-session-quit', '--logout', '--no-prompt'] if previous == 'gnome' else ['openbox', '--exit']))
     wait_for(lambda: not process('openbox') and not process('gnome-shell'), 'previous desktop exit')
     wait_for(lambda: call('xdotool', 'getdisplaygeometry', greeter=True).returncode == 0, 'real GDM greeter')

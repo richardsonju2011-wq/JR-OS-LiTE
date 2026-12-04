@@ -37,6 +37,11 @@ if [ -n "${JR_TEST_KERNEL_DIR:-}" ]; then
     # This candidate has built-in VirtIO/ext4 root support. Do not introduce
     # an unrelated Debian kernel's initramfs/module ABI into its boot test.
     boot_initrd=()
+    # Diagnostic fixture only. The exact startup command and security policy
+    # stay intact; retain Plymouth's own reason for its observed exit 69.
+    install -d "$root/etc/systemd/system/plymouth-start.service.d"
+    printf '[Service]\nExecStart=\nExecStart=/usr/sbin/plymouthd --debug --debug-file=/run/jr-plymouth-debug.log --mode=boot --pid-file=/run/plymouth/pid --attach-to-session\n' \
+        > "$root/etc/systemd/system/plymouth-start.service.d/jr-diagnostic.conf"
 fi
 mkdir -p "$root/usr/lib/modules"
 if [ -z "${JR_TEST_KERNEL_DIR:-}" ]; then
@@ -137,6 +142,7 @@ mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
 guest_timeout=900; capture_interval=2
 reboot_policy=(-no-reboot)
+if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then guest_timeout=1500; capture_interval=4; fi
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=1500; capture_interval=5; fi
 if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then guest_timeout=1200; capture_interval=3; reboot_policy=(); fi
 timeout "$guest_timeout" env JR_CAPTURE_INTERVAL="$capture_interval" python3 -B /input/debian/capture-boot.py "$emulator" -machine "$machine" -cpu max -accel tcg -smp 2 -m 3072 \

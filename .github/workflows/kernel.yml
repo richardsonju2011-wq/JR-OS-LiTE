@@ -8,6 +8,10 @@ on:
         description: 'Skip already-passed legacy-rootfs installer/compose tests; test current complete desktop payload'
         type: boolean
         default: false
+      skip_current_installer:
+        description: 'Boot/security diagnostics only; skip already-qualified complete-payload installation'
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: read
@@ -86,6 +90,7 @@ jobs:
               "$BASE" bash /input/debian/test-qemu.sh
           done
       - name: Qualify actual full-size installation of the complete current payload
+        if: inputs.skip_current_installer != true
         run: |
           mkdir "$RUNNER_TEMP/current-installer-frames"
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
