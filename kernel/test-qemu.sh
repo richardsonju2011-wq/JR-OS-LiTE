@@ -27,6 +27,9 @@ autologin-session=jr-os-lite
 autologin-user-timeout=0
 EOF
 install -m 0755 /input/debian/qemu-desktop-check qemu-root/usr/bin/
+# Desktop observer dependencies belong in this disposable test filesystem too.
+# No kernel source/configuration or preserved rootfs archive is changed.
+install -m 0644 /input/debian/qemu-user-command.py /input/debian/measure-session.py qemu-root/usr/bin/
 install -m 0755 /input/kernel/qemu-security-check qemu-root/usr/bin/
 install -m 0755 /out/jr-mount-probe qemu-root/usr/bin/
 install -m 0755 /out/jr-test-mount-compat qemu-root/usr/bin/

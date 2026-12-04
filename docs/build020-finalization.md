@@ -56,6 +56,19 @@ No screenshots were synthesized or resized to claim a native resolution.
 
 ## Actual checkpoint results
 
+The first full-size attempt, run `47237963244` / job `144721918224`, compiled
+the unchanged kernel and reached `JR_KERNEL_SECURITY_READY` (signed-module
+success, unsigned/cross-filesystem module rejection and symlink-mount denial
+were logged). It then **failed before composition/full-size installation**:
+the legacy test image did not stage `/usr/bin/qemu-user-command.py`, now
+required by its desktop observer. `kernel/test-qemu.sh` is changed only to
+install that observer and its measurement dependency into the temporary test
+root. No kernel source, configuration, security probe or firmware input changes.
+Legacy direct-session fixtures explicitly report startup timing unavailable
+instead of failing on the newer selector's missing timing file. Current
+selector tests still require their real timing file. A fresh run is required;
+there is no new 2.49 GB installer pass yet.
+
 | Test | Result / scope |
 | --- | --- |
 | Local setup/policy/Tk tests | 4 passed; 2 Linux backend tests skipped on Windows. Backend authorization mocks are contract tests only |

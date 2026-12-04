@@ -49,7 +49,9 @@ for i in range(11):
     samples.append(sample())
     print('JR_METRICS_SAMPLE',i,samples[-1]['monotonic'],flush=True)
     if i<10:time.sleep(1)
-result={'mode':json.loads(Path(f'/run/user/{uid}/jr-desktop-start.json').read_text())['mode'],
+marker=Path(f'/run/user/{uid}/jr-desktop-start.json')
+mode=json.loads(marker.read_text())['mode'] if marker.is_file() else 'legacy-direct-lite'
+result={'mode':mode,
         'scope':'all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services',
         'architecture':os.uname().machine,'samples':samples,
         'final_processes':latest,

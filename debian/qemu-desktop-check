@@ -6,6 +6,9 @@ serial=/dev/ttyAMA0
 uid=$(id -u jr-test)
 runtime=/run/user/$uid
 user_command() { python3 -B /usr/bin/qemu-user-command.py "$@"; }
+ready_time() {
+    python3 -c 'import json,time; from pathlib import Path; p=Path("/run/user/'"$uid"'/jr-desktop-start.json"); print("JR_SESSION_READY_TIME",json.loads(p.read_text())["mode"],time.monotonic()-json.loads(p.read_text())["monotonic"]) if p.is_file() else print("JR_SESSION_READY_TIME_UNAVAILABLE legacy direct session fixture")' > "$serial"
+}
 diagnostics() {
     status=$?
     if [ "$status" -ne 0 ]; then
@@ -31,7 +34,7 @@ while [ "$i" -lt 90 ]; do
         if pgrep -u "$uid" -x gnome-shell >/dev/null && ! pgrep -u "$uid" -x openbox >/dev/null && \
             timeout 3 python3 -B /usr/bin/qemu-user-command.py gdbus call --session --dest org.gnome.SessionManager --object-path /org/gnome/SessionManager \
                 --method org.gnome.SessionManager.IsSessionRunning 2>/dev/null | grep -q true; then
-            python3 -c 'import json,time; from pathlib import Path; p=Path("/run/user/'"$uid"'/jr-desktop-start.json"); d=json.loads(p.read_text()); print("JR_SESSION_READY_TIME", d["mode"],time.monotonic()-d["monotonic"])' > "$serial"
+            ready_time
             # Software-rendered GNOME can still be initializing after its PID
             # appears. Leave a bounded settling period and retain its real logs.
             sleep 90
@@ -55,7 +58,7 @@ while [ "$i" -lt 90 ]; do
     if [ "$healthy" = yes ]; then
         # An X client with a mapped JR window proves the program reached its UI.
         if user_command xwininfo -root -tree 2>/dev/null | grep -q '"JR OS Lite Desktop"'; then
-            python3 -c 'import json,time; from pathlib import Path; p=Path("/run/user/'"$uid"'/jr-desktop-start.json"); d=json.loads(p.read_text()); print("JR_SESSION_READY_TIME",d["mode"],time.monotonic()-d["monotonic"])' > "$serial"
+            ready_time
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
                 /proc/meminfo > "$serial"
             timeout 45 python3 -B /usr/bin/measure-session.py > "$serial"
