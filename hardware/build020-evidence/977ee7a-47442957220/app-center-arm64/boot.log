@@ -1,0 +1,794 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000] Linux version 6.12.118+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.118-1 (2026-11-20)
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xff9fabc0-0xff9fe2ff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] cma: Reserved 64 MiB at 0x00000000f8600000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 34 pages/cpu s101528 r8192 d29544 u139264
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Address authentication (IMP DEF algorithm)
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: 52-bit Virtual Addressing (LPA2)
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/vda rw console=tty0 console=ttyAMA0 splash plymouth.ignore-serial-consoles 
+[    0.000000] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 786432
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 3MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 4MB
+[    0.000000] software IO TLB: mapped [mem 0x00000000f7c00000-0x00000000f8000000] (4MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 50765 entries in 200 pages
+[    0.000000] ftrace: allocated 200 pages with 3 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=2.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000038] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.010986] Console: colour dummy device 80x25
+[    0.012417] printk: legacy console [tty0] enabled
+[    0.017594] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=4000000)
+[    0.017998] pid_max: default: 32768 minimum: 301
+[    0.019665] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
+[    0.021055] landlock: Up and running.
+[    0.021102] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.024075] AppArmor: AppArmor initialized
+[    0.024472] TOMOYO Linux initialized
+[    0.027175] LSM support for eBPF active
+[    0.030138] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.030320] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.064663] rcu: Hierarchical SRCU implementation.
+[    0.064767] rcu: 	Max phase no-delay instances is 1000.
+[    0.066418] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.071864] EFI services will not be available.
+[    0.074254] smp: Bringing up secondary CPUs ...
+[    0.078347] Detected PIPT I-cache on CPU1
+[    0.080682] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.083921] smp: Brought up 1 node, 2 CPUs
+[    0.084029] SMP: Total of 2 processors activated.
+[    0.084071] CPU: All CPU(s) started at EL1
+[    0.084253] CPU features: detected: Branch Target Identification
+[    0.084308] CPU features: detected: 32-bit EL0 Support
+[    0.084337] CPU features: detected: 32-bit EL1 Support
+[    0.084363] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.084398] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.084440] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.084506] CPU features: detected: Common not Private translations
+[    0.084534] CPU features: detected: CRC32 instructions
+[    0.084558] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.084589] CPU features: detected: Data cache clean to Point of Persistence
+[    0.084617] CPU features: detected: Data independent timing control (DIT)
+[    0.084644] CPU features: detected: E0PD
+[    0.084668] CPU features: detected: Enhanced Counter Virtualization
+[    0.084694] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.084723] CPU features: detected: Enhanced Privileged Access Never
+[    0.084749] CPU features: detected: Enhanced Virtualization Traps
+[    0.084776] CPU features: detected: Fine Grained Traps
+[    0.084843] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.084927] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.084977] CPU features: detected: 52-bit Virtual Addressing for KVM (LPA2)
+[    0.085005] CPU features: detected: LSE atomic instructions
+[    0.085030] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.085059] CPU features: detected: Privileged Access Never
+[    0.085083] CPU features: detected: RAS Extension Support
+[    0.085108] CPU features: detected: Random Number Generator
+[    0.085133] CPU features: detected: Speculation barrier (SB)
+[    0.085158] CPU features: detected: Stage-2 Force Write-Back
+[    0.085183] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.085214] CPU features: detected: TLB range maintenance instructions
+[    0.085241] CPU features: detected: WFx with timeout
+[    0.085286] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.085314] CPU features: detected: Scalable Vector Extension
+[    0.091988] alternatives: applying system-wide alternatives
+[    0.106408] CPU features: detected: Hardware dirty bit management on CPU0-1
+[    0.107079] SVE: maximum available vector length 256 bytes per vector
+[    0.107169] SVE: default vector length 64 bytes per vector
+[    0.144448] node 0 deferred pages initialised in 16ms
+[    0.145121] Memory: 2920824K/3145728K available (15808K kernel code, 3822K rwdata, 13996K rodata, 3136K init, 938K bss, 156060K reserved, 65536K cma-reserved)
+[    0.157387] devtmpfs: initialized
+[    0.177849] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.180650] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.180727] 0 pages in range for non-PLT usage
+[    0.180768] 514800 pages in range for PLT usage
+[    0.183213] pinctrl core: initialized pinctrl subsystem
+[    0.190875] DMI not present or invalid.
+[    0.206494] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.215616] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.216684] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.217780] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.218069] audit: initializing netlink subsys (disabled)
+[    0.219626] audit: type=2000 audit(0.196:1): state=initialized audit_enabled=0 res=1
+[    0.226656] thermal_sys: Registered thermal governor 'fair_share'
+[    0.226706] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.226765] thermal_sys: Registered thermal governor 'step_wise'
+[    0.226794] thermal_sys: Registered thermal governor 'user_space'
+[    0.226826] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.227220] cpuidle: using governor ladder
+[    0.227413] cpuidle: using governor menu
+[    0.228418] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.228960] ASID allocator initialised with 65536 entries
+[    0.232080] Serial: AMBA PL011 UART driver
+[    0.265837] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.266896] printk: legacy console [ttyAMA0] enabled
+[    0.298929] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.299198] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.299314] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.299415] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.299513] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.299613] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.299710] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.299814] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.316414] ACPI: Interpreter disabled.
+[    0.322376] iommu: Default domain type: Translated
+[    0.322608] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.327331] pps_core: LinuxPPS API ver. 1 registered
+[    0.327489] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.327687] PTP clock support registered
+[    0.327983] EDAC MC: Ver: 3.0.0
+[    0.329942] scmi_core: SCMI protocol bus registered
+[    0.342288] NetLabel: Initializing
+[    0.342444] NetLabel:  domain hash size = 128
+[    0.342654] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.343362] NetLabel:  unlabeled traffic allowed by default
+[    0.344279] vgaarb: loaded
+[    0.348441] clocksource: Switched to clocksource arch_sys_counter
+[    0.380750] VFS: Disk quotas dquot_6.6.0
+[    0.381060] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.385911] AppArmor: AppArmor Filesystem Enabled
+[    0.386450] pnp: PnP ACPI: disabled
+[    0.405452] NET: Registered PF_INET protocol family
+[    0.406704] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.488299] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.488679] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.488971] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.489762] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.490213] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.491536] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    0.491980] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.492417] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.493619] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.494005] NET: Registered PF_XDP protocol family
+[    0.494202] PCI: CLS 0 bytes, default 64
+[    0.495390] kvm [1]: HYP mode not available
+[    0.498186] Trying to unpack rootfs image as initramfs...
+[    0.498985] Initialise system trusted keyrings
+[    0.500843] Key type blacklist registered
+[    0.505122] workingset: timestamp_bits=42 max_order=20 bucket_order=0
+[    0.505433] zbud: loaded
+[    0.506971] fuse: init (API version 7.41)
+[    0.509466] integrity: Platform Keyring initialized
+[    0.509778] integrity: Machine keyring initialized
+[    0.591377] Key type asymmetric registered
+[    0.591631] Asymmetric key parser 'x509' registered
+[    1.357252] Freeing initrd memory: 49132K
+[    1.446336] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    1.447256] io scheduler mq-deadline registered
+[    1.468926] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    1.470481] ledtrig-cpu: registered to indicate activity on CPUs
+[    1.471264] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    1.472544] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    1.473133] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    1.473592] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    1.473770] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    1.474253] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    1.474731] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    1.475965] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    1.476483] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.476635] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    1.476787] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    1.476916] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    1.477990] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    1.480886] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    1.481207] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[    1.481343] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.481492] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.482060] pci 0000:00:02.0: [1af4:1050] type 00 class 0x038000 conventional PCI endpoint
+[    1.482224] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.482348] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.482860] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    1.483014] pci 0000:00:03.0: BAR 0 [io  0x0000-0x007f]
+[    1.483118] pci 0000:00:03.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.483233] pci 0000:00:03.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.485434] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    1.485763] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    1.485942] pci 0000:00:03.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+[    1.486097] pci 0000:00:01.0: BAR 1 [mem 0x10000000-0x10000fff]: assigned
+[    1.486225] pci 0000:00:02.0: BAR 1 [mem 0x10001000-0x10001fff]: assigned
+[    1.486340] pci 0000:00:03.0: BAR 1 [mem 0x10002000-0x10002fff]: assigned
+[    1.486460] pci 0000:00:03.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    1.486583] pci 0000:00:01.0: BAR 0 [io  0x1080-0x109f]: assigned
+[    1.486857] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    1.486971] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    1.487082] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    1.508757] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    1.511424] virtio-pci 0000:00:02.0: enabling device (0000 -> 0002)
+[    1.513071] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[    1.516729] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.522817] Serial: AMBA driver
+[    1.523767] msm_serial: driver initialized
+[    1.524162] SuperH (H)SCI(F) driver initialized
+[    1.531097] mousedev: PS/2 mouse device common for all mice
+[    1.535494] rtc-pl031 9010000.pl031: registered as rtc0
+[    1.536138] rtc-pl031 9010000.pl031: setting system clock to 2026-12-04T23:03:34 UTC (1796425414)
+[    1.547206] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    1.551428] NET: Registered PF_INET6 protocol family
+[    1.594232] Segment Routing with IPv6
+[    1.594675] In-situ OAM (IOAM) with IPv6
+[    1.595115] mip6: Mobile IPv6
+[    1.595351] NET: Registered PF_PACKET protocol family
+[    1.596033] mpls_gso: MPLS GSO support
+[    1.618824] registered taskstats version 1
+[    1.621215] Loading compiled-in X.509 certificates
+[    1.724969] Loaded X.509 cert 'Build time autogenerated kernel key: dda5f6e92c6f67cb89fde1ca2c5227ba3fab8e72'
+[    1.749093] Demotion targets for Node 0: null
+[    1.750431] Key type .fscrypt registered
+[    1.750568] Key type fscrypt-provisioning registered
+[    1.924957] Key type encrypted registered
+[    1.925188] AppArmor: AppArmor sha256 policy hashing enabled
+[    1.925781] ima: No TPM chip found, activating TPM-bypass!
+[    1.925925] ima: Allocated hash algorithm: sha256
+[    1.927131] ima: No architecture policies found
+[    1.927662] evm: Initialising EVM extended attributes:
+[    1.927760] evm: security.selinux
+[    1.927849] evm: security.SMACK64 (disabled)
+[    1.927929] evm: security.SMACK64EXEC (disabled)
+[    1.928013] evm: security.SMACK64TRANSMUTE (disabled)
+[    1.928500] evm: security.SMACK64MMAP (disabled)
+[    1.928617] evm: security.apparmor
+[    1.928702] evm: security.ima
+[    1.928848] evm: security.capability
+[    1.928969] evm: HMAC attrs: 0x1
+[    2.152927] clk: Disabling unused clocks
+[    2.153246] PM: genpd: Disabling unused power domains
+[    2.236819] Freeing unused kernel memory: 3136K
+[    2.452884] Checked W+X mappings: passed, no W+X pages found
+[    2.453371] Run /init as init process
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+[    4.195554] virtio_blk virtio2: 2/0/0 default/read/poll queues
+[    4.256459] virtio_blk virtio2: [vda] 12582912 512-byte logical blocks (6.44 GB/6.00 GiB)
+[    4.369698] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    4.589536] virtio_net virtio0 enp0s1: renamed from eth0
+[    4.722702] [drm] pci: virtio-gpu-pci detected at 0000:00:02.0
+[    4.723408] [drm] features: -virgl +edid -resource_blob -host_visible
+[    4.723431] [drm] features: -context_init
+[    4.725118] [drm] number of scanouts: 1
+[    4.725253] [drm] number of cap sets: 0
+[    4.733728] [drm] Initialized virtio_gpu 0.1.0 for 0000:00:02.0 on minor 0
+[    4.775250] Console: switching to colour frame buffer device 240x67
+[    4.790323] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... [    5.753571] EXT4-fs (vda): mounted filesystem f68d76dd-4ef7-4775-932b-4f6f8abf48a3 r/w with ordered data mode. Quota mode: none.
+[    6.223975] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[    6.448813] systemd[1]: Inserted module 'autofs4'
+[    6.599380] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    6.599969] systemd[1]: Detected virtualization qemu.
+[    6.600748] systemd[1]: Detected architecture arm64.
+[    6.609408] systemd[1]: No hostname configured, using default hostname.
+[    6.610562] systemd[1]: Hostname set to <localhost>.
+[    6.621723] systemd[1]: Initializing machine ID from random generator.
+[    6.757650] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[    7.938762] systemd[1]: Queued start job for default target graphical.target.
+[    8.034201] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    8.042600] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    8.047379] systemd[1]: Created slice user.slice - User and Session Slice.
+[    8.049846] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    8.055300] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[    8.056881] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[    8.057923] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    8.058819] systemd[1]: Reached target slices.target - Slice Units.
+[    8.059703] systemd[1]: Reached target swap.target - Swaps.
+[    8.072404] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    8.074903] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    8.077508] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    8.079572] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    8.081146] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    8.081636] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    8.083002] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    8.085015] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    8.106659] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    8.124985] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    8.145965] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[    8.177284] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    8.217832] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    8.269515] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[    8.339660] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    8.397963] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    8.451796] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    8.507065] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    8.535517] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    8.541488] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    8.641100] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    8.702395] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    8.705013] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    8.726091] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    8.733663] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    8.753652] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    8.797391] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    8.941188] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    8.975561] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    8.998534] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[    9.003597] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    9.014839] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    9.026202] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[    9.041066] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    9.056263] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    9.064362] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[    9.074722] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    9.089585] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[    9.104604] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    9.112875] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    9.117116] systemd-journald[252]: Collecting audit messages is disabled.
+[    9.119892] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    9.123507] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    9.132038] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    9.139992] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    9.154195] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    9.181236] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    9.210391] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    9.217833] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    9.225083] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    9.258049] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    9.353922] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    9.457879] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    9.464814] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    9.484523] systemd[1]: Started systemd-journald.service - Journal Service.
+[   10.175281] systemd-journald[252]: Received client request to flush runtime journal.
+JR_SESSION_READY_TIME lite 15.360923361000001
+JR_QEMU MemTotal:        3041936 kB
+JR_QEMU MemAvailable:    2774544 kB
+JR_METRICS_BEGIN
+JR_METRICS_SAMPLE 0 44.654874238
+JR_METRICS_SAMPLE 1 45.81560774
+JR_METRICS_SAMPLE 2 46.940452642
+JR_METRICS_SAMPLE 3 48.103052758
+JR_METRICS_SAMPLE 4 49.256622928
+JR_METRICS_SAMPLE 5 50.446305644
+JR_METRICS_SAMPLE 6 51.606337326
+JR_METRICS_SAMPLE 7 52.71870712
+JR_METRICS_SAMPLE 8 53.894087717
+JR_METRICS_SAMPLE 9 55.054978364
+JR_METRICS_SAMPLE 10 56.183263567
+JR_USER_METRICS {"mode": "lite", "classification_version": 2, "scope": "all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services", "architecture": "aarch64", "samples": [{"monotonic": 44.654874238, "rss_kib_sum": 312784, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141728, "processes": 5, "cpu_seconds": 14.22}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.9}, "other_user_services_and_apps": {"rss_kib_sum": 71744, "processes": 11, "cpu_seconds": 3.26}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2766812, "cpu_seconds": 20.38}, {"monotonic": 45.81560774, "rss_kib_sum": 312784, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 141728, "processes": 5, "cpu_seconds": 14.22}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.9}, "other_user_services_and_apps": {"rss_kib_sum": 71744, "processes": 11, "cpu_seconds": 3.26}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2766820, "cpu_seconds": 20.38}, {"monotonic": 46.940452642, "rss_kib_sum": 313252, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142184, "processes": 5, "cpu_seconds": 14.27}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.91}, "other_user_services_and_apps": {"rss_kib_sum": 71756, "processes": 11, "cpu_seconds": 3.28}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2763752, "cpu_seconds": 20.46}, {"monotonic": 48.103052758, "rss_kib_sum": 313376, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142180, "processes": 5, "cpu_seconds": 14.29}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.92}, "other_user_services_and_apps": {"rss_kib_sum": 71884, "processes": 11, "cpu_seconds": 3.28}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2763744, "cpu_seconds": 20.49}, {"monotonic": 49.256622928, "rss_kib_sum": 313376, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142180, "processes": 5, "cpu_seconds": 14.3}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.92}, "other_user_services_and_apps": {"rss_kib_sum": 71884, "processes": 11, "cpu_seconds": 3.28}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2766188, "cpu_seconds": 20.5}, {"monotonic": 50.446305644, "rss_kib_sum": 313376, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142180, "processes": 5, "cpu_seconds": 14.31}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.92}, "other_user_services_and_apps": {"rss_kib_sum": 71884, "processes": 11, "cpu_seconds": 3.28}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2768292, "cpu_seconds": 20.51}, {"monotonic": 51.606337326, "rss_kib_sum": 313376, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142180, "processes": 5, "cpu_seconds": 14.33}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.92}, "other_user_services_and_apps": {"rss_kib_sum": 71884, "processes": 11, "cpu_seconds": 3.28}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2769008, "cpu_seconds": 20.53}, {"monotonic": 52.71870712, "rss_kib_sum": 313376, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142180, "processes": 5, "cpu_seconds": 14.37}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.94}, "other_user_services_and_apps": {"rss_kib_sum": 71884, "processes": 11, "cpu_seconds": 3.3}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2769008, "cpu_seconds": 20.61}, {"monotonic": 53.894087717, "rss_kib_sum": 313376, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142180, "processes": 5, "cpu_seconds": 14.38}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.94}, "other_user_services_and_apps": {"rss_kib_sum": 71884, "processes": 11, "cpu_seconds": 3.3}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2769016, "cpu_seconds": 20.62}, {"monotonic": 55.054978364, "rss_kib_sum": 313376, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142180, "processes": 5, "cpu_seconds": 14.39}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.94}, "other_user_services_and_apps": {"rss_kib_sum": 71884, "processes": 11, "cpu_seconds": 3.3}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2769016, "cpu_seconds": 20.63}, {"monotonic": 56.183263567, "rss_kib_sum": 313376, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 142180, "processes": 5, "cpu_seconds": 14.4}, "display_server": {"rss_kib_sum": 99312, "processes": 1, "cpu_seconds": 2.94}, "other_user_services_and_apps": {"rss_kib_sum": 71884, "processes": 11, "cpu_seconds": 3.3}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2769016, "cpu_seconds": 20.64}], "final_processes": [{"pid": 454, "name": "systemd", "rss_kib": 12128, "group": "other_user_services_and_apps"}, {"pid": 457, "name": "(sd-pam)", "rss_kib": 3844, "group": "other_user_services_and_apps"}, {"pid": 477, "name": "dbus-daemon", "rss_kib": 3948, "group": "other_user_services_and_apps"}, {"pid": 480, "name": "pipewire", "rss_kib": 6388, "group": "other_user_services_and_apps"}, {"pid": 481, "name": "pipewire", "rss_kib": 4572, "group": "other_user_services_and_apps"}, {"pid": 482, "name": "pulseaudio", "rss_kib": 7384, "group": "other_user_services_and_apps"}, {"pid": 484, "name": "gnome-keyring-d", "rss_kib": 9216, "group": "other_user_services_and_apps"}, {"pid": 490, "name": "gdm-x-session", "rss_kib": 6036, "group": "other_user_services_and_apps"}, {"pid": 494, "name": "Xorg", "rss_kib": 99312, "group": "display_server"}, {"pid": 512, "name": "jr-lite-session", "rss_kib": 1548, "group": "desktop"}, {"pid": 552, "name": "openbox", "rss_kib": 18308, "group": "desktop"}, {"pid": 553, "name": "lxpolkit", "rss_kib": 68972, "group": "desktop"}, {"pid": 554, "name": "xss-lock", "rss_kib": 5956, "group": "desktop"}, {"pid": 576, "name": "python3", "rss_kib": 47396, "group": "desktop"}, {"pid": 585, "name": "at-spi-bus-laun", "rss_kib": 7316, "group": "other_user_services_and_apps"}, {"pid": 592, "name": "dbus-daemon", "rss_kib": 3788, "group": "other_user_services_and_apps"}, {"pid": 598, "name": "at-spi2-registr", "rss_kib": 7264, "group": "other_user_services_and_apps"}], "rss_kib_max": 313376, "cpu_percent_one_core": 2.2553020424628096, "groups": {"desktop": {"rss_kib_max": 142184, "cpu_percent_one_core": 1.561362952474241}, "display_server": {"rss_kib_max": 99312, "cpu_percent_one_core": 0.3469695449942766}, "other_user_services_and_apps": {"rss_kib_max": 71884, "cpu_percent_one_core": 0.3469695449942766}}, "memory_notice": "RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.", "effective_enable_animations": "false"}
+JR_NATIVE_AUTHORIZATION_DIALOG existing-account-setup
+JR_NATIVE_TASK_LOG existing-account-setup JR_SETUP_REAL_UI_PAGE 0 
+JR_SETUP_REAL_UI_PAGE 1 
+JR_SETUP_REAL_UI_PAGE 2 
+JR_SETUP_REAL_UI_PAGE 3 
+JR_SETUP_REAL_UI_PAGE 4 
+JR_SETUP_REAL_UI_PAGE 5 
+JR_REAL_SETUP_UI_AND_PERSISTENCE_PASSED
+
+JR_EXISTING_ACCOUNT_SETUP_REAL_BACKEND_PASSED_NOT_ACCOUNT_CREATION
+JR_NATIVE_TASK_LOG catalog-cancel-retry JR_CATALOG_ACTUAL_CANCEL_REQUESTED
+JR_CATALOG_REFRESH_RESULT cancelled None
+JR_CATALOG_BACKEND_CANCELLATION_ACKNOWLEDGED
+JR_CATALOG_REAL_RETRY_STARTED
+JR_CATALOG_ACTUAL_CANCEL_RETRY_REFRESH_PASSED
+JR_CATALOG_ACTUAL_REFRESH_PASSED_NO_PACKAGE_INSTALLATION
+
+JR_APP_CENTER_NATIVE_WINDOW_VISIBLE
+JR_APP_CENTER_SEARCH_QUERY GNOME Calculator
+JR_APP_CENTER_SEARCH_PASSED seconds=181.532453941
+JR_APP_CENTER_ACTUAL_WIDGETS [["Go back", "button"], ["Minimize", "button"], ["Maximize", "button"], ["Close", "button"]]
+JR_APP_CENTER_ACTUAL_WIDGETS [["Go back", "button"], ["Version History", "button"], ["Minimize", "button"], ["Maximize", "button"], ["Close", "button"], ["1.0\u00a0MB Download Size Needs no additional system downloads", "button"], ["Privileged Reviewed by OS distributor", "button"], ["Adaptive Works on phones, tablets and desktops", "button"], ["All Age Rating Contains no age-inappropriate content", "button"], ["Show More", "button"], ["Get Involved", "button"], ["Install", "button"], ["JR OS Lite", "button"], ["Project Website", "list item"], ["Donate", "list item"], ["Contribute Translations", "list item"], ["Report an Issue", "list item"], ["Help", "list item"], ["JR OS Lite", "toggle button"], ["Next Screenshot", "button"]]
+JR_APP_CENTER_TRANSACTION_PASSED install password_dialogs=1
+JR_APP_CENTER_IDLE_LOCK_WRONG_PASSWORD_DENIED
+JR_APP_CENTER_IDLE_LOCK_PASSWORD_ACCEPTED
+JR_APP_CENTER_ACTUAL_WIDGETS [["Go back", "button"], ["Minimize", "button"], ["Maximize", "button"], ["Close", "button"]]
+JR_ACCESSIBILITY_PROBE_RETRY_AFTER_TIMEOUT
+JR_APP_CENTER_ACTUAL_WIDGETS []
+JR_APP_CENTER_ACTUAL_WIDGETS [["Go back", "button"], ["Version History", "button"], ["Minimize", "button"], ["Maximize", "button"], ["Close", "button"], ["7.9\u00a0MB Installed Size Cache and data usage unknown", "button"], ["Privileged Reviewed by OS distributor", "button"], ["Desktop Only Works on desktops and laptops", "button"], ["All Age Rating Contains no age-inappropriate content", "button"], ["Show More", "button"], ["Get Involved", "button"], ["Open", "button"], ["Uninstall", "button"], ["JR OS Lite", "button"], ["Project Website", "list item"], ["Donate", "list item"], ["Contribute Translations", "list item"], ["Report an Issue", "list item"], ["Help", "list item"], ["JR OS Lite", "toggle button"], ["Next Screenshot", "button"]]
+JR_APP_CENTER_ACTUAL_WIDGETS [["Cancel", "button"], ["Uninstall", "button"], ["Go back", "button"], ["Version History", "button"], ["Minimize", "button"], ["Maximize", "button"], ["Close", "button"], ["7.9\u00a0MB Installed Size Cache and data usage unknown", "button"], ["Privileged Reviewed by OS distributor", "button"], ["Desktop Only Works on desktops and laptops", "button"], ["All Age Rating Contains no age-inappropriate content", "button"], ["Show More", "button"], ["Get Involved", "button"], ["Open", "button"], ["Uninstall", "button"], ["JR OS Lite", "button"], ["Project Website", "list item"], ["Donate", "list item"], ["Contribute Translations", "list item"], ["Report an Issue", "list item"], ["Help", "list item"], ["JR OS Lite", "toggle button"], ["Next Screenshot", "button"]]
+JR_APP_CENTER_TRANSACTION_PASSED remove password_dialogs=1
+JR_APP_CENTER_MANUAL_UPDATES_UI_VISIBLE_NOT_A_COMPLETED_UPDATE
+JR_APP_CENTER_MEASUREMENTS {"scope": "native Software plus JR supervisor and its X11 observer; excludes PackageKit system daemon and desktop", "samples": [{"monotonic": 1213.683403418, "processes": [{"pid": 1030, "name": "python3", "rss_kib": 26892, "cpu_seconds": 2.66}, {"pid": 1075, "name": "xprop", "rss_kib": 2336, "cpu_seconds": 0.01}, {"pid": 1076, "name": "gnome-software", "rss_kib": 237616, "cpu_seconds": 599.0}], "rss_kib_sum": 266844, "cpu_seconds": 601.67}, {"monotonic": 1219.182371211, "processes": [{"pid": 1030, "name": "python3", "rss_kib": 26892, "cpu_seconds": 2.66}, {"pid": 1075, "name": "xprop", "rss_kib": 2336, "cpu_seconds": 0.01}, {"pid": 1076, "name": "gnome-software", "rss_kib": 282884, "cpu_seconds": 606.11}], "rss_kib_sum": 312112, "cpu_seconds": 608.78}], "cpu_percent_one_core": 129.29699295658318}
+JR_APP_CENTER_STOPPED_MEASUREMENTS {"monotonic": 1233.825816079, "processes": [], "rss_kib_sum": 0, "cpu_seconds": 0}
+JR_PACKAGEKIT_NATIVE_IDLE_SHUTDOWN_PASSED
+JR_NATIVE_TASK_LOG manual-metadata-refresh JR_CATALOG_ACTUAL_REFRESH_PASSED_NO_PACKAGE_INSTALLATION
+
+JR_MANUAL_METADATA_REFRESH_COMPLETED_NO_PACKAGE_INSTALLATION
+JR_APP_CENTER_WINDOW_CLOSE_NO_RESIDENT_STORE_PASSED
+JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED
+JR_APP_CENTER_NATIVE_LOG 23:06:55:037 Gs  Only 0 apps for curated list, hiding
+23:07:03:091 Gs  Only 0 apps for recent list, hiding
+23:07:19:131 Gs  failed to get featured apps: no apps to show
+23:11:05:918 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-1_orig.png' failed with status code '404': Not Found
+23:11:05:919 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-2_624x548@1.png' failed with status code '404': Not Found
+23:11:05:920 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-3_624x548@1.png' failed with status code '404': Not Found
+23:11:05:925 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-4_624x612@1.png' failed with status code '404': Not Found
+23:11:05:926 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-5_624x612@1.png' failed with status code '404': Not Found
+23:16:49:595 GsPluginPackageKit no mapping for commit
+23:19:22:744 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-1_orig.png' failed with status code '404': Not Found
+23:19:22:746 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-2_624x548@1.png' failed with status code '404': Not Found
+23:19:22:746 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-3_624x548@1.png' failed with status code '404': Not Found
+23:19:22:747 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-4_624x612@1.png' failed with status code '404': Not Found
+23:19:22:748 Gs  Screenshot download 'https://appstream.debian.org/media/trixie/org/gnome/Calculator.desktop/2c7748d0f9c71743999d78432f404d73/screenshots/image-5_624x612@1.png' failed with status code '404': Not Found
+23:22:58:137 GsPluginPackageKit no mapping for commit
+
+Dec 04 23:03:47 localhost systemd[1]: Starting polkit.service - Authorization Manager...
+Dec 04 23:03:48 localhost polkitd[362]: Started polkitd version 126
+Dec 04 23:03:48 localhost polkitd[362]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 04 23:03:48 localhost polkitd[362]: Loading rules from directory /run/polkit-1/rules.d
+Dec 04 23:03:48 localhost polkitd[362]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 04 23:03:48 localhost polkitd[362]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 04 23:03:48 localhost polkitd[362]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 04 23:03:48 localhost polkitd[362]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 04 23:03:48 localhost polkitd[362]: Finished loading, compiling and executing 8 rules
+Dec 04 23:03:48 localhost systemd[1]: Started polkit.service - Authorization Manager.
+Dec 04 23:03:48 localhost polkitd[362]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 04 23:04:06 localhost.localdomain polkitd[362]: Registered Authentication Agent for unix-session:1 (system bus name :1.36 [lxpolkit], object path /org/freedesktop/PolicyKit1/AuthenticationAgent, locale C.UTF-8)
+Dec 04 23:05:04 localhost.localdomain polkitd[362]: Operator of unix-session:1 successfully authenticated as unix-user:jr-test to gain TEMPORARY authorization for action org.freedesktop.accounts.user-administration for system-bus-name::1.40 [gdbus call --system --interactive --dest org.freedesktop.Accounts --object-path /org/freedesktop/Accounts/User1000 --method org.freedesktop.Accounts.User.SetAutomaticLogin false] (owned by unix-user:jr-test)
+Dec 04 23:05:11 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 04 23:05:11 localhost.localdomain PackageKit[862]: daemon start
+Dec 04 23:05:12 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 04 23:05:12 localhost.localdomain PackageKit[862]: uid 1000 is trying to obtain org.freedesktop.packagekit.system-sources-refresh auth (only_trusted:0)
+Dec 04 23:05:12 localhost.localdomain PackageKit[862]: uid 1000 obtained auth for org.freedesktop.packagekit.system-sources-refresh
+Dec 04 23:05:12 localhost.localdomain PackageKit[862]: refresh-cache transaction /1_ddcaecba from uid 1000 finished with cancelled after 475ms
+Dec 04 23:05:13 localhost.localdomain PackageKit[862]: uid 1000 is trying to obtain org.freedesktop.packagekit.system-sources-refresh auth (only_trusted:0)
+Dec 04 23:05:13 localhost.localdomain PackageKit[862]: uid 1000 obtained auth for org.freedesktop.packagekit.system-sources-refresh
+Dec 04 23:05:45 localhost.localdomain PackageKit[862]: refresh-cache transaction /2_bbcecceb from uid 1000 finished with success after 31950ms
+Dec 04 23:06:02 localhost.localdomain PackageKit[862]: daemon quit
+Dec 04 23:06:03 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 04 23:06:03 localhost.localdomain systemd[1]: packagekit.service: Consumed 32.354s CPU time, 201.8M memory peak.
+Dec 04 23:06:18 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 04 23:06:18 localhost.localdomain PackageKit[1145]: daemon start
+Dec 04 23:06:18 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 04 23:06:38 localhost.localdomain PackageKit[1145]: daemon quit
+Dec 04 23:06:39 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 04 23:07:04 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 04 23:07:04 localhost.localdomain PackageKit[1349]: daemon start
+Dec 04 23:07:04 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 04 23:07:19 localhost.localdomain PackageKit[1349]: resolve transaction /3_dbccdbba from uid 1000 finished with success after 13747ms
+Dec 04 23:07:37 localhost.localdomain PackageKit[1349]: resolve transaction /4_dabddbda from uid 1000 finished with success after 18717ms
+Dec 04 23:07:53 localhost.localdomain PackageKit[1349]: resolve transaction /5_deaeedca from uid 1000 finished with success after 15303ms
+Dec 04 23:08:07 localhost.localdomain PackageKit[1349]: resolve transaction /6_caceebdc from uid 1000 finished with success after 14225ms
+Dec 04 23:08:22 localhost.localdomain PackageKit[1349]: resolve transaction /7_baacbdde from uid 1000 finished with success after 14634ms
+Dec 04 23:08:37 localhost.localdomain PackageKit[1349]: resolve transaction /8_ceabeaea from uid 1000 finished with success after 15439ms
+Dec 04 23:08:52 localhost.localdomain PackageKit[1349]: resolve transaction /9_eeaeeaee from uid 1000 finished with success after 14603ms
+Dec 04 23:09:07 localhost.localdomain PackageKit[1349]: resolve transaction /10_edccceed from uid 1000 finished with success after 15363ms
+Dec 04 23:09:24 localhost.localdomain PackageKit[1349]: resolve transaction /11_abacebdb from uid 1000 finished with success after 16400ms
+Dec 04 23:09:40 localhost.localdomain PackageKit[1349]: resolve transaction /12_ebcceaed from uid 1000 finished with success after 16005ms
+Dec 04 23:09:54 localhost.localdomain PackageKit[1349]: resolve transaction /13_baeecdac from uid 1000 finished with success after 14553ms
+Dec 04 23:10:13 localhost.localdomain PackageKit[1349]: get-updates transaction /15_aacbbccd from uid 1000 finished with success after 19034ms
+Dec 04 23:10:32 localhost.localdomain PackageKit[1349]: get-updates transaction /16_cbddebbe from uid 1000 finished with success after 18752ms
+Dec 04 23:10:46 localhost.localdomain PackageKit[1349]: resolve transaction /17_cdbaecaa from uid 1000 finished with success after 13539ms
+Dec 04 23:11:03 localhost.localdomain PackageKit[1349]: get-details transaction /18_beaeeede from uid 1000 finished with success after 16618ms
+Dec 04 23:11:17 localhost.localdomain PackageKit[1349]: resolve transaction /19_bedcbaca from uid 1000 finished with success after 14827ms
+Dec 04 23:11:25 localhost.localdomain PackageKit[1349]: uid 1000 is trying to obtain org.freedesktop.packagekit.package-install auth (only_trusted:1)
+Dec 04 23:11:32 localhost.localdomain PackageKit[1349]: get-details transaction /20_dbbccddd from uid 1000 finished with success after 14554ms
+Dec 04 23:11:54 localhost.localdomain polkitd[362]: Operator of unix-session:1 successfully authenticated as unix-user:jr-test to gain TEMPORARY authorization for action org.freedesktop.packagekit.package-install for system-bus-name::1.50 [/usr/bin/gnome-software --mode=overview] (owned by unix-user:jr-test)
+Dec 04 23:11:54 localhost.localdomain PackageKit[1349]: new install-packages transaction /23_bdeabded scheduled from uid 1000
+Dec 04 23:11:54 localhost.localdomain PackageKit[1349]: uid 1000 obtained auth for org.freedesktop.packagekit.package-install
+Dec 04 23:11:56 localhost.localdomain PackageKit[1349]: get-updates transaction /21_bddebbdd from uid 1000 finished with success after 23668ms
+Dec 04 23:12:18 localhost.localdomain PackageKit[1349]: resolve transaction /22_beaeaedb from uid 1000 finished with success after 21740ms
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libfftw3-double3;3.3.10-2+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package liblqr-1-0;0.4.2-2.1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libraw23t64;0.21.4-2+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package imagemagick-7-common;8:7.1.1.43+dfsg1-1+deb13u14;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmagickcore-7.q16-10;8:7.1.1.43+dfsg1-1+deb13u14;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmagickwand-7.q16-10;8:7.1.1.43+dfsg1-1+deb13u14;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libuchardet0;0.0.8-1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package groff-base;1.23.0-9;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package bsdextrautils;2.41.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpipeline1;1.5.8-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package man-db;2.13.1-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package sgml-data;2.0.11+nmu1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package docbook-xml;4.5-13;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package fonts-dejavu-extra;2.37-8;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package fonts-dejavu;2.37-8;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package ghostscript;10.05.1~dfsg-1+deb13u3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgtksourceview-5-common;5.16.0-1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgtksourceview-5-0;5.16.0-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package gnome-calculator;1:48.1-2+b1;arm64;+manual:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package gstreamer1.0-gl;1.26.2-1+deb13u2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libunibreak6;6.1-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libass9;1:0.17.3-1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libchromaprint1;1.5.1-7;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdvdread8t64;6.1.3-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdvdnav4;6.1.1-3+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgme0;0.6.3-7+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenmpt0t64;0.7.13-1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package librabbitmq4;0.15.0-1+deb13u2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libcjson1;1.7.18-3.1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmbedcrypto16;3.6.6-0.1~deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package librist4;0.2.11+dfsg-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsrt1.5-gnutls;1.5.4-1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libssh-4;0.11.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libnorm1t64;1.5.9+dfsg-3.1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpgm-5.3-0t64;5.3.128~dfsg-2.1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsodium23;1.0.18-1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libzmq5;4.3.5-1+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libavformat61;7:7.1.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libbs2b0;3.1.0+dfsg-8+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libflite1;2.2-7;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libplacebo349;7.349.0-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libblas3;3.12.1-6;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgfortran5;14.2.0-19;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package liblapack3;3.12.1-6;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsphinxbase3t64;0.8+5prealpha+1-21+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpocketsphinx3;0.8+5prealpha+1-15+b4;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpostproc58;7:7.1.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package librubberband2;3.3.0+dfsg-2+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libswscale8;7:7.1.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libvidstab1.1;1.1.0-2+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libzimg2;3.0.5+ds1-1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libavfilter10;7:7.1.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package gstreamer1.0-libav;1.26.2-1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgssdp-1.6-0;1.6.4-1~deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgupnp-1.6-0;1.6.8-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgupnp-igd-1.6-0;1.6.0-4+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libnice10;0.1.22-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgstreamer-plugins-bad1.0-0;1.26.2-3+deb13u3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libavtp0;0.2.0-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdc1394-25;2.2.6-5;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdca0;0.0.7-2+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libfaad2;2.11.2-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libinstpatch-1.0-2;1.1.6-1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsdl2-2.0-0;2.32.4+dfsg-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package timgm6mb-soundfont;1.3-5;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libfluidsynth3;2.4.4+dfsg-1+deb13u3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libimath-3-1-29t64;3.1.12-1+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libyajl2;2.1.0-5+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libraptor2-0;2.0.16-6;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package liblrdf0;0.6.1-4+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libltc11;1.3.2-1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmjpegutils-2.1-0t64;1:2.1.0+debian-8.1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmodplug1;1:0.8.9.0-3+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmpcdec6;2:0.1~r495-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmpeg2encpp-2.1-0t64;1:2.1.0+debian-8.1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmplex2-2.1-0t64;1:2.1.0+debian-8.1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libneon27t64;0.34.2-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libcpuinfo0;0.0~git20250327.39ea79a-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdnnl3.6;3.7.2+ds-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libprotobuf32t64;3.21.12-11+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libonnx1t64;1.17.0-3+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpthreadpool0;0.0~git20240616.560c60d-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libre2-11;20240702-3+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libxnnpack0.20241108;0.0~git20241108.4ea82e5-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libonnxruntime1.21;1.21.0+dfsg-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenal-data;1:1.24.2-1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenal1;1:1.24.2-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenexr-3-1-30;3.2.12-1~deb13u2;arm64;+auto:debian-stable-security-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenh264-8;2.6.0+dfsg-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenni2-0;2.2.0.33+dfsg-18+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libqrencode4;4.1.1-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsoundtouch1;2.4.0+ds-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libspandsp2t64;0.0.6+dfsg-2.2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsrtp2-1;2.7.0-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libvo-aacenc0;0.1.3-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libvo-amrwbenc0;0.1.3-2+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libwildmidi2;0.4.3-1+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libzbar0t64;0.23.93-8;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libzxing3;2.3.0-4;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package gstreamer1.0-plugins-bad;1.26.2-3+deb13u3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdjvulibre-text;3.5.28-2.2;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdjvulibre21;3.5.28-2.2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libjavascriptcoregtk-4.1-0;2.54.3-1~deb13u1;arm64;+auto:debian-stable-security-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libjxr0t64;1.2~git20170615.f752187-5.3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libjxr-tools;1.2~git20170615.f752187-5.3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libwmflite-0.2-7;0.2.13-1.1+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmagickcore-7.q16-10-extra;8:7.1.1.43+dfsg1-1+deb13u14;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libwebkit2gtk-4.1-0;2.54.3-1~deb13u1;arm64;+auto:debian-stable-security-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libyelp0;42.2-4+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package lsb-release;12.1-1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package pocketsphinx-en-us;0.8+5prealpha+1-15;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package python3-distro;1.9.0-1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package yelp-xsl;42.1-4;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package yelp;42.2-4+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgme0;0.6.3-7+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libchromaprint1;1.5.1-7;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package gstreamer1.0-gl;1.26.2-1+deb13u2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpipeline1;1.5.8-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdvdread8t64;6.1.3-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmodplug1;1:0.8.9.0-3+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libnorm1t64;1.5.9+dfsg-3.1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libvo-amrwbenc0;0.1.3-2+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libre2-11;20240702-3+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libprotobuf32t64;3.21.12-11+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package librabbitmq4;0.15.0-1+deb13u2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libneon27t64;0.34.2-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsodium23;1.0.18-1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenni2-0;2.2.0.33+dfsg-18+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package bsdextrautils;2.41.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libwmflite-0.2-7;0.2.13-1.1+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgtksourceview-5-common;5.16.0-1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdnnl3.6;3.7.2+ds-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libqrencode4;4.1.1-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package imagemagick-7-common;8:7.1.1.43+dfsg1-1+deb13u14;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsrtp2-1;2.7.0-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libyajl2;2.1.0-5+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libzbar0t64;0.23.93-8;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package ghostscript;10.05.1~dfsg-1+deb13u3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libcjson1;1.7.18-3.1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmpcdec6;2:0.1~r495-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmjpegutils-2.1-0t64;1:2.1.0+debian-8.1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpthreadpool0;0.0~git20240616.560c60d-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpostproc58;7:7.1.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libvo-aacenc0;0.1.3-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgssdp-1.6-0;1.6.4-1~deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpgm-5.3-0t64;5.3.128~dfsg-2.1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libswscale8;7:7.1.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libblas3;3.12.1-6;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsoundtouch1;2.4.0+ds-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libjavascriptcoregtk-4.1-0;2.54.3-1~deb13u1;arm64;+auto:debian-stable-security-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libjxr0t64;1.2~git20170615.f752187-5.3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libzxing3;2.3.0-4;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libfaad2;2.11.2-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libplacebo349;7.349.0-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdc1394-25;2.2.6-5;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libimath-3-1-29t64;3.1.12-1+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenh264-8;2.6.0+dfsg-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package pocketsphinx-en-us;0.8+5prealpha+1-15;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libfftw3-double3;3.3.10-2+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libssh-4;0.11.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgfortran5;14.2.0-19;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libraw23t64;0.21.4-2+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libcpuinfo0;0.0~git20250327.39ea79a-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libltc11;1.3.2-1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package librubberband2;3.3.0+dfsg-2+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libavtp0;0.2.0-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libspandsp2t64;0.0.6+dfsg-2.2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libxnnpack0.20241108;0.0~git20241108.4ea82e5-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package fonts-dejavu-extra;2.37-8;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libvidstab1.1;1.1.0-2+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsrt1.5-gnutls;1.5.4-1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libflite1;2.2-7;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package liblqr-1-0;0.4.2-2.1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libwildmidi2;0.4.3-1+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libbs2b0;3.1.0+dfsg-8+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libuchardet0;0.0.8-1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdca0;0.0.7-2+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libzimg2;3.0.5+ds1-1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenal-data;1:1.24.2-1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libonnx1t64;1.17.0-3+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package sgml-data;2.0.11+nmu1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libunibreak6;6.1-3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmbedcrypto16;3.6.6-0.1~deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdjvulibre-text;3.5.28-2.2;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmpeg2encpp-2.1-0t64;1:2.1.0+debian-8.1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package lsb-release;12.1-1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsdl2-2.0-0;2.32.4+dfsg-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package timgm6mb-soundfont;1.3-5;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmplex2-2.1-0t64;1:2.1.0+debian-8.1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libinstpatch-1.0-2;1.1.6-1+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenmpt0t64;0.7.13-1+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package yelp-xsl;42.1-4;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libfluidsynth3;2.4.4+dfsg-1+deb13u3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdvdnav4;6.1.1-3+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package fonts-dejavu;2.37-8;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libwebkit2gtk-4.1-0;2.54.3-1~deb13u1;arm64;+auto:debian-stable-security-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package liblapack3;3.12.1-6;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgtksourceview-5-0;5.16.0-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libzmq5;4.3.5-1+b3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libjxr-tools;1.2~git20170615.f752187-5.3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package python3-distro;1.9.0-1;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libraptor2-0;2.0.16-6;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libdjvulibre21;3.5.28-2.2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgupnp-1.6-0;1.6.8-2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libyelp0;42.2-4+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenal1;1:1.24.2-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libonnxruntime1.21;1.21.0+dfsg-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package librist4;0.2.11+dfsg-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libsphinxbase3t64;0.8+5prealpha+1-21+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libass9;1:0.17.3-1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libopenexr-3-1-30;3.2.12-1~deb13u2;arm64;+auto:debian-stable-security-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgupnp-igd-1.6-0;1.6.0-4+b1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmagickcore-7.q16-10;8:7.1.1.43+dfsg1-1+deb13u14;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package groff-base;1.23.0-9;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package gnome-calculator;1:48.1-2+b1;arm64;+manual:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmagickwand-7.q16-10;8:7.1.1.43+dfsg1-1+deb13u14;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package liblrdf0;0.6.1-4+b2;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package man-db;2.13.1-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libavformat61;7:7.1.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libpocketsphinx3;0.8+5prealpha+1-15+b4;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libnice10;0.1.22-1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libavfilter10;7:7.1.5-0+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package gstreamer1.0-libav;1.26.2-1+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libmagickcore-7.q16-10-extra;8:7.1.1.43+dfsg1-1+deb13u14;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package yelp;42.2-4+deb13u1;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libgstreamer-plugins-bad1.0-0;1.26.2-3+deb13u3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package gstreamer1.0-plugins-bad;1.26.2-3+deb13u3;arm64;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package libglib2.0-0t64;2.84.4-3~deb13u5;arm64;auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: in /23_bdeabded for install-packages package docbook-xml;4.5-13;all;+auto:debian-stable-main was installing for uid 1000
+Dec 04 23:17:26 localhost.localdomain PackageKit[1349]: install-packages transaction /23_bdeabded from uid 1000 finished with success after 308397ms
+Dec 04 23:17:46 localhost.localdomain PackageKit[1349]: get-updates transaction /14_aaacabea from uid 1000 finished with success after 19614ms
+Dec 04 23:18:04 localhost.localdomain PackageKit[1349]: daemon quit
+Dec 04 23:18:05 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 04 23:18:05 localhost.localdomain systemd[1]: packagekit.service: Consumed 7min 23.337s CPU time, 693.9M memory peak.
+Dec 04 23:18:41 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 04 23:18:41 localhost.localdomain PackageKit[4404]: daemon start
+Dec 04 23:18:42 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 04 23:19:00 localhost.localdomain PackageKit[4404]: get-updates transaction /24_cceccdde from uid 1000 finished with success after 17809ms
+Dec 04 23:19:20 localhost.localdomain PackageKit[4404]: resolve transaction /25_abdaeadc from uid 1000 finished with success after 19970ms
+Dec 04 23:19:36 localhost.localdomain PackageKit[4404]: get-updates transaction /26_bddbcdcb from uid 1000 finished with success after 15925ms
+Dec 04 23:19:52 localhost.localdomain PackageKit[4404]: get-updates transaction /27_dabaaaee from uid 1000 finished with success after 16246ms
+Dec 04 23:20:09 localhost.localdomain PackageKit[4404]: get-updates transaction /28_bcceccbd from uid 1000 finished with success after 16715ms
+Dec 04 23:20:26 localhost.localdomain PackageKit[4404]: daemon quit
+Dec 04 23:20:27 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 04 23:20:27 localhost.localdomain systemd[1]: packagekit.service: Consumed 1min 9.680s CPU time, 63.3M memory peak.
+Dec 04 23:22:15 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 04 23:22:15 localhost.localdomain PackageKit[4784]: daemon start
+Dec 04 23:22:16 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 04 23:22:16 localhost.localdomain PackageKit[4784]: uid 1000 is trying to obtain org.freedesktop.packagekit.package-remove auth (only_trusted:0)
+Dec 04 23:22:30 localhost.localdomain polkitd[362]: Operator of unix-session:1 successfully authenticated as unix-user:jr-test to gain ONE-SHOT authorization for action org.freedesktop.packagekit.package-remove for system-bus-name::1.50 [/usr/bin/gnome-software --mode=overview] (owned by unix-user:jr-test)
+Dec 04 23:22:30 localhost.localdomain PackageKit[4784]: new remove-packages transaction /29_acbadcce scheduled from uid 1000
+Dec 04 23:22:30 localhost.localdomain PackageKit[4784]: uid 1000 obtained auth for org.freedesktop.packagekit.package-remove
+Dec 04 23:22:58 localhost.localdomain PackageKit[4784]: in /29_acbadcce for remove-packages package gnome-calculator;1:48.1-2+b1;arm64;manual:debian-stable-main was removing for uid 1000
+Dec 04 23:22:58 localhost.localdomain PackageKit[4784]: in /29_acbadcce for remove-packages package libgtksourceview-5-0;5.16.0-1;arm64;auto:debian-stable-main was removing for uid 1000
+Dec 04 23:22:58 localhost.localdomain PackageKit[4784]: in /29_acbadcce for remove-packages package libgtksourceview-5-common;5.16.0-1;all;auto:debian-stable-main was removing for uid 1000
+Dec 04 23:22:58 localhost.localdomain PackageKit[4784]: in /29_acbadcce for remove-packages package libglib2.0-0t64;2.84.4-3~deb13u5;arm64;auto:debian-stable-main was installing for uid 1000
+Dec 04 23:22:58 localhost.localdomain PackageKit[4784]: remove-packages transaction /29_acbadcce from uid 1000 finished with success after 28369ms
+Dec 04 23:23:10 localhost.localdomain PackageKit[4784]: resolve transaction /30_dbbbbecb from uid 1000 finished with success after 11516ms
+Dec 04 23:23:42 localhost.localdomain PackageKit[4784]: get-updates transaction /31_cadcdcec from uid 1000 finished with success after 20491ms
+Dec 04 23:24:15 localhost.localdomain PackageKit[4784]: daemon quit
+Dec 04 23:24:16 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 04 23:24:16 localhost.localdomain systemd[1]: packagekit.service: Consumed 44.828s CPU time, 84M memory peak.
+Dec 04 23:24:22 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 04 23:24:22 localhost.localdomain PackageKit[5170]: daemon start
+Dec 04 23:24:22 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 04 23:24:22 localhost.localdomain PackageKit[5170]: uid 1000 is trying to obtain org.freedesktop.packagekit.system-sources-refresh auth (only_trusted:0)
+Dec 04 23:24:22 localhost.localdomain PackageKit[5170]: uid 1000 obtained auth for org.freedesktop.packagekit.system-sources-refresh
+Dec 04 23:24:56 localhost.localdomain PackageKit[5170]: refresh-cache transaction /32_ecabdacb from uid 1000 finished with success after 33009ms
+Dec 04 23:25:12 localhost.localdomain PackageKit[5170]: daemon quit
+Dec 04 23:25:13 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 04 23:25:13 localhost.localdomain systemd[1]: packagekit.service: Consumed 32.407s CPU time, 203.6M memory peak.
+
+JR_DEBIAN_DESKTOP_READY
+[ 1304.225506] systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 1304.235611] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[ 1304.272945] systemd-journald[252]: Received SIGTERM from PID 1 (systemd-shutdow).
+[ 1304.335209] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[ 1304.357623] systemd-shutdown[1]: Process 5419 (plymouthd-fd-es) has been marked to be excluded from killing. It is running from the root file system, and thus likely to block re-mounting of the root file system to read-only. Please consider moving it into an initrd file system instead.
+[ 1304.361180] systemd-shutdown[1]: Unmounting file systems.
+[ 1304.368321] (sd-umount)[5420]: Unmounting '/run/credentials/systemd-journald.service'.
+[ 1304.375728] (sd-remount)[5421]: Remounting '/' read-only with options ''.
+[ 1304.473195] EXT4-fs (vda): re-mounted f68d76dd-4ef7-4775-932b-4f6f8abf48a3 ro.
+[ 1304.531299] systemd-shutdown[1]: All filesystems unmounted.
+[ 1304.531514] systemd-shutdown[1]: Deactivating swaps.
+[ 1304.531957] systemd-shutdown[1]: All swaps deactivated.
+[ 1304.532261] systemd-shutdown[1]: Detaching loop devices.
+[ 1304.554602] systemd-shutdown[1]: All loop devices detached.
+[ 1304.554826] systemd-shutdown[1]: Stopping MD devices.
+[ 1304.555674] systemd-shutdown[1]: All MD devices stopped.
+[ 1304.555794] systemd-shutdown[1]: Detaching DM devices.
+[ 1304.556637] systemd-shutdown[1]: All DM devices detached.
+[ 1304.556788] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[ 1304.560592] systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 1304.565234] systemd-shutdown[1]: Powering off.
+[ 1304.569725] reboot: Power down

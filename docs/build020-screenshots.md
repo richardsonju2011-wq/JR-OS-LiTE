@@ -34,3 +34,7 @@ boot binary or target-hardware compatibility is established by these captures.
 | [Real ARM64 GNOME authenticated lock after switching](../hardware/build020-evidence/696eb5e-47395975668/experimental-atspi-gnome-arm64/frames/boot-180.png) | 1920x1080, matching userspace-daemon experiment. Four authenticated transitions and Escape/wrong-password rejection/correct unlock passed; production builder integration is a separate pending qualification. |
 
 | [Visible actual full-size installer integrity check](../hardware/build020-evidence/f91b46a-47397116688/current-payload-installer-reports/current-installer-frames/installer-live/boot-198.png) | 1280x800 ARM64 candidate-kernel QEMU. Actual 2.49 GB installation/cancellation/retry, native lock recovery, SHA verification, copied-disk boot/reboot/security/fsck passed. Predates the accessibility/Cairo rootfs integration. |
+
+## Integrated native account qualification at 977ee7a
+
+[Actual ARM64 password setup, 1920×1080](../hardware/build020-evidence/977ee7a-47442956808/first-account-arm64/boot-080.png). Both ARM64 and x86 native account/setup/reboot/password/persistence jobs passed in run 47442956808; original images and logs are retained for both. This is a real upstream native screen with the deployed Cairo renderer, not a mockup. Optional autologin/browser variants remain separate acceptance gates.
