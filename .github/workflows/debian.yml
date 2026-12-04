@@ -28,7 +28,7 @@ permissions:
 jobs:
   qemu:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 16
+    timeout-minutes: 25
     env:
       BASE: docker.io/library/debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
     steps:
@@ -58,11 +58,12 @@ jobs:
           if cmp -s "$RUNNER_TEMP/jr-debian/SHA256SUMS" "$RUNNER_TEMP/jr-debian-repeat/SHA256SUMS"; then
             echo "The repeated rootfs matched byte for byte."
           else
-            echo "::warning::Package inputs matched, but rootfs bytes differed."
+            echo "::error::Package inputs matched, but rootfs bytes differed."
             cat "$RUNNER_TEMP/jr-debian-repeat/SHA256SUMS"
             python3 -B scripts/compare_rootfs.py \
               "$RUNNER_TEMP/jr-debian/jr-os-lite-arm64.tar.gz" \
               "$RUNNER_TEMP/jr-debian-repeat/jr-os-lite-arm64.tar.gz"
+            exit 1
           fi
       - name: Boot Debian and verify its graphical session under QEMU TCG
         run: |
