@@ -1,0 +1,30 @@
+"""Drive real Tk buttons and the real Linux setup backend, without mocks."""
+from pathlib import Path
+import sys
+import tkinter as tk
+import time
+sys.path.insert(0,'/usr/share/jr-os-lite')
+from first_setup import SetupWizard, read_preferences
+
+root=tk.Tk();wizard=SetupWizard(root);deadline=time.monotonic()+90
+def drive():
+    if time.monotonic()>deadline:
+        print('JR_SETUP_UI_TIMEOUT',wizard.status.get(),flush=True);root.destroy();return
+    # Invoke the actual success dialog's OK button; never replace its function.
+    try:
+        if root.tk.call('winfo','exists','.__tk__messagebox.ok'):
+            root.tk.call('.__tk__messagebox.ok','invoke');return
+    except tk.TclError:pass
+    if wizard.busy:
+        root.after(100,drive);return
+    print('JR_SETUP_REAL_UI_PAGE',wizard.index,wizard.status.get(),flush=True)
+    if wizard.index==5 and wizard.status.get().startswith('Setup incomplete:'):
+        root.destroy();return
+    wizard.next.invoke()
+    root.after(3000 if wizard.index<5 else 100,drive)
+root.after(3000,drive);root.mainloop()
+values,complete=read_preferences()
+assert complete,'Real setup backend did not complete'
+assert values.browser=='later' and values.automatic_login is False and values.updates=='manual'
+assert Path.home().joinpath('.config/autostart/jr-first-setup.desktop').is_file()
+print('JR_REAL_SETUP_UI_AND_PERSISTENCE_PASSED',flush=True)

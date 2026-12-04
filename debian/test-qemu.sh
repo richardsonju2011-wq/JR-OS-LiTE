@@ -24,6 +24,11 @@ kernel=$(ls -1 /boot/vmlinuz-* | sort -V | tail -1)
 version=${kernel#/boot/vmlinuz-}
 mkdir -p "$root/usr/lib/modules"
 cp -a "/lib/modules/$version" "$root/usr/lib/modules/"
+# Random credentials belong only to this disposable virtual disk, never to the
+# distributable rootfs, reports or uploaded artifacts.
+python3 -c 'import secrets; print(secrets.token_hex(16))' > "$root/root/jr-ci-password"
+chmod 600 "$root/root/jr-ci-password"
+if [ "${JR_TEST_FIRST_USER:-0}" != 1 ]; then
 # This temporary, isolated VM login is excluded from the distributable rootfs.
 chroot "$root" useradd -m jr-test
 # Desktop-cycle tests represent an existing account. The separate onboarding
@@ -37,11 +42,7 @@ printf '%s\n' "${JR_TEST_MODE:-lite}" > "$root/etc/jr-test-mode"
 printf 'jr-test:*\n' | chroot "$root" chpasswd -e
 # Random throwaway password exists only in this disposable VM, never the rootfs
 # archive. It exercises normal PAM password login after the first autologin.
-python3 -c 'import secrets; print(secrets.token_hex(16))' > "$root/root/jr-ci-password"
-chmod 600 "$root/root/jr-ci-password"
 printf 'jr-test:%s\n' "$(cat "$root/root/jr-ci-password")" | chroot "$root" chpasswd
-cp /usr/bin/xdotool "$root/usr/bin/"
-find /usr/lib -name 'libxdo.so*' -exec cp -a --parents '{}' "$root" \;
 cat > "$root/etc/gdm3/daemon.conf" <<EOF
 [daemon]
 WaylandEnable=false
@@ -52,14 +53,40 @@ EOF
 install -d "$root/var/lib/AccountsService/users"
 printf '[User]\nSession=jr-%s\nXSession=jr-%s\nSystemAccount=false\n' \
     "${JR_TEST_MODE:-lite}" "${JR_TEST_MODE:-lite}" > "$root/var/lib/AccountsService/users/jr-test"
+else
+    # No pre-created human account or authentication bypass. Native GIS must
+    # provision its administrator and authenticate through GDM itself.
+    printf '[daemon]\nWaylandEnable=false\nRemoteLoginEnable=false\n' > "$root/etc/gdm3/daemon.conf"
+fi
+cp /usr/bin/xdotool "$root/usr/bin/"
+find /usr/lib -name 'libxdo.so*' -exec cp -a --parents '{}' "$root" \;
 install -m 0755 /input/debian/qemu-desktop-check "$root/usr/bin/"
 install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-user-command.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-session-switch.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-gdm-widget.py "$root/usr/bin/"
+for component in qemu-accessible-widgets qemu-onboarding qemu-setup-ui; do
+    install -m 0644 "/input/debian/$component.py" "$root/usr/bin/"
+done
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
+if [ "${JR_TEST_SWITCH:-0}" = 1 ] || [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
+    # The shipped GDM profile locks toolkit-accessibility=false. Enable the
+    # supported bridge only in this disposable automation fixture, retaining
+    # every packaged profile fragment/lock and all PAM/authentication settings.
+    # The distributable rootfs archive and production greeter are unchanged.
+    cp -a "$root/usr/share/gdm/dconf" "$root/root/jr-gdm-probe-profile"
+    printf '[org/gnome/desktop/interface]\ntoolkit-accessibility=true\n' > "$root/root/jr-gdm-probe-profile/99-jr-accessibility-test"
+    chroot "$root" dconf compile /usr/share/gdm/greeter-dconf-defaults /root/jr-gdm-probe-profile
+fi
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
+network=(-nic none)
+if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
+    install -d "$root/etc/systemd/system/qemu-desktop-check.service.d"
+    printf '[Service]\nExecStart=\nExecStart=/usr/bin/python3 -B /usr/bin/qemu-onboarding.py\nStandardOutput=tty\nStandardError=tty\nTTYPath=/dev/%s\n' "$serial" > "$root/etc/systemd/system/qemu-desktop-check.service.d/onboarding.conf"
+    network=(-nic user,model=virtio-net-pci)
+    printf 'nameserver 10.0.2.3\n' > "$root/etc/resolv.conf"
+fi
 # The test service owns the emulated serial output. A concurrent agetty can
 # vhangup/reset that same TTY and signal probes while they write their samples.
 # This fixture-only mask leaves the archived rootfs and its consoles unchanged.
@@ -68,7 +95,7 @@ truncate -s 6G "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
 timeout 900 python3 -B /input/debian/capture-boot.py "$emulator" -machine "$machine" -cpu max -accel tcg -smp 2 -m 3072 \
-    -vnc 127.0.0.1:0 -serial stdio -monitor none -nic none -no-reboot \
+    -vnc 127.0.0.1:0 -serial stdio -monitor none "${network[@]}" -no-reboot \
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" -initrd "/boot/initrd.img-$version" \
@@ -76,7 +103,13 @@ timeout 900 python3 -B /input/debian/capture-boot.py "$emulator" -machine "$mach
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0
-tr -d '\r' < "$work/boot.log" | grep -Fx JR_DEBIAN_DESKTOP_READY
+if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
+    tr -d '\r' < "$work/boot.log" | grep -Fx JR_FIRST_ACCOUNT_AND_SETUP_PASSED
+    e2fsck -fn "$work/root.ext4"
+    debugfs -R 'cat /home/jr-test/.config/jr-os-lite/setup.json' "$work/root.ext4" 2>/dev/null | python3 -c 'import json,sys; assert json.load(sys.stdin)["complete"] is True; print("JR_SETUP_ON_DISK_AFTER_SHUTDOWN_PASSED")'
+else
+    tr -d '\r' < "$work/boot.log" | grep -Fx JR_DEBIAN_DESKTOP_READY
+fi
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then
     tr -d '\r' < "$work/boot.log" | grep -Fx JR_SESSION_SWITCHES_PASSED
 fi

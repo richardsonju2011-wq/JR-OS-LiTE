@@ -77,6 +77,14 @@ until their runtime job completes. Measurement now separates desktop processes,
 display server and other user processes, with whole-system available RAM
 reported independently; it does not recast whole-user RSS as desktop memory.
 
+Runtime jobs `144732476497`/`144732476572`/`144732476281` at `0d9d71d`
+then established that the greeter value is **false, writable=false**. The
+disposable cycle/first-account fixtures now compile all packaged GDM dconf
+fragments and locks plus an accessibility=true override before boot. Production
+profiles/rootfs archives are unchanged. This enables widget inspection only;
+PAM, password checks, lock rules and session authentication are not bypassed.
+The actual read-only policy assertion and real-widget/PAM checks remain required.
+
 ## Acceptance gates still open
 
 Lite lock integration now uses Debian `xss-lock` plus `i3lock --nofork` with
@@ -129,6 +137,25 @@ production security and target peripherals remain separate hardware gates.
 Physical boot binaries remain withheld. Total expenditure: $0.
 
 ## Reproduction
+
+The manual `onboarding020.yml` workflow now attempts genuine first-account
+provisioning on both architectures with no pre-created human user and no
+automatic-login fixture. AT-SPI locates real GNOME Initial Setup fields and
+buttons; the disposable password is passed through stdin only. It must produce
+a password-hashed administrator, authenticate through GDM, reach the official
+JR chooser and autostart the JR wizard. A separate real Tk-button driver uses
+the actual Linux preferences backend without mocks; clean shutdown, read-only
+fsck and saved on-disk completion are required. This new test is **pending**,
+not proof of account provisioning, reboot persistence or package transactions.
+Its temporary VM has ordinary NAT networking, no forwarded host ports; this
+does not modify the Chromebook or the ThinkPad's network settings.
+
+The upstream existing-user onboarding systemd unit is also masked in the image
+because hiding its XDG entry alone does not suppress GNOME's systemd launch.
+Its source explicitly conflicts with the separate native first-account session;
+that session and standard account/password policies are retained. Debian sudo
+is packaged so a natively provisioned administrator can use normal terminal APT
+with password authentication. No passwordless sudo or custom PAM rule is added.
 
 Use the checked-in workflows `validate.yml`, `gnome020.yml`, `desktop019.yml`,
 `debian.yml` and unchanged `kernel.yml` on authorized free GitHub Linux runners.

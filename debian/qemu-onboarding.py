@@ -1,0 +1,95 @@
+"""Disposable VM: create its first account through the real upstream GIS UI."""
+import json
+from pathlib import Path
+import pwd
+import subprocess
+import time
+
+HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
+def call(*args,initial=True,check=True,**kwargs):
+    timeout=kwargs.pop('timeout',25)
+    result=subprocess.run([*HELPER,*(['--initial-setup'] if initial else []),*args],
+        capture_output=True,text=True,timeout=timeout,check=False,**kwargs)
+    if check and result.returncode:
+        raise RuntimeError('Probe failed: '+result.stderr[-1600:])
+    return result
+def wait_for(probe,label,seconds=180):
+    end=time.monotonic()+seconds;last=None
+    while time.monotonic()<end:
+        try:
+            value=probe()
+            if value:return value
+        except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as error:last=error
+        time.sleep(2)
+    raise RuntimeError('Timed out: '+label) from last
+def widgets():
+    return json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py').stdout)
+def click(widget):
+    call('xdotool','mousemove',str(widget['x']),str(widget['y']),'click','1')
+def enter(widget,text):
+    click(widget);call('xdotool','key','ctrl+a')
+    call('xdotool','type','--clearmodifiers','--file','-',input=text)
+def exists():
+    try:pwd.getpwnam('jr-test');return True
+    except KeyError:return False
+
+try:
+    assert not exists(),'First-account test was pre-provisioned'
+    page=wait_for(widgets,'native GNOME Initial Setup visible accessibility tree')
+    print('JR_FIRST_ACCOUNT_NATIVE_UI_VISIBLE',flush=True)
+    password=Path('/root/jr-ci-password').read_text().strip()
+    account_entered=password_entered=False
+    end=time.monotonic()+240
+    previous=None
+    while time.monotonic()<end:
+        page=wait_for(widgets,'next native provisioning page',seconds=30)
+        fingerprint=[(w['name'],w['role']) for w in page if w['name']][:55]
+        if fingerprint!=previous:
+            print('JR_FIRST_ACCOUNT_PAGE',json.dumps(fingerprint),flush=True);previous=fingerprint
+        labels={w['name'].replace('_','').strip().lower() for w in page}
+        fields=sorted([w for w in page if w['editable']],key=lambda w:(w['y'],w['x']))
+        secrets=sorted([w for w in fields if w['password']],key=lambda w:(w['y'],w['x']))
+        if len(secrets)>=2 and not password_entered:
+            enter(secrets[0],password);enter(secrets[1],password)
+            password_entered=True;time.sleep(2);continue
+        if 'about you' in labels and not account_entered:
+            fields=[w for w in fields if not w['password']]
+            assert len(fields)>=2,'Account fields not exposed through real accessibility'
+            enter(fields[0],'JR Qualification');enter(fields[1],'jr-test')
+            account_entered=True;time.sleep(2);continue
+        buttons=[w for w in page if w['role']=='push button' and w['enabled']]
+        start=next((w for w in buttons if 'start using' in w['name'].replace('_','').lower()),None)
+        if start:
+            assert account_entered and password_entered,'Account/password pages were not completed'
+            time.sleep(3);click(start);break
+        next_button=next((w for w in buttons if w['name'].replace('_','').strip().lower() in ('next','start setup')),None)
+        if next_button:time.sleep(3);click(next_button)
+        else:time.sleep(2)
+    else:raise RuntimeError('Native account provisioning did not finish')
+    wait_for(exists,'new human account')
+    state=subprocess.check_output(['passwd','-S','jr-test'],text=True).split()
+    assert state[1]=='P','Native account did not receive a password hash'
+    groups=subprocess.check_output(['id','-nG','jr-test'],text=True).split()
+    assert 'sudo' in groups,'Native first account is not an administrator'
+    def selector():
+        result=call('xdotool','search','--name','^JR desktop mode$',initial=False,check=False)
+        return result.stdout.splitlines()[0] if result.returncode==0 else None
+    window=wait_for(selector,'official first-login JR mode selector')
+    call('xdotool','windowfocus','--sync',window,'key','Return',initial=False)
+    wait_for(lambda: 'JR OS Lite Desktop' in call('xwininfo','-root','-tree',initial=False).stdout,
+             'native JR Lite desktop after first-account password verification')
+    print('JR_NATIVE_FIRST_ACCOUNT_PASSWORD_LOGIN_PASSED',flush=True)
+    # The deployed wizard must actually appear, not just exist on disk.
+    def wizard():
+        result=call('xdotool','search','--name','^Welcome to JR OS Lite$',initial=False,check=False)
+        return result.stdout.splitlines()[0] if result.returncode==0 else None
+    window=wait_for(wizard,'JR first-time setup autostart')
+    time.sleep(4)
+    call('xdotool','windowclose',window,initial=False)
+    call('python3','-B','/usr/bin/qemu-setup-ui.py',initial=False,timeout=120)
+    print('JR_FIRST_ACCOUNT_AND_SETUP_PASSED',flush=True)
+except Exception:
+    subprocess.run(['journalctl','-b','-u','gdm','--no-pager'],check=False)
+    raise
+finally:
+    subprocess.run(['systemctl','poweroff'],check=False)

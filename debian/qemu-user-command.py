@@ -9,6 +9,9 @@ username = 'jr-test'
 if arguments[:1] == ['--greeter']:
     username = 'Debian-gdm'
     arguments.pop(0)
+elif arguments[:1] == ['--initial-setup']:
+    username = 'gnome-initial-setup'
+    arguments.pop(0)
 user = pwd.getpwnam(username)
 environment = {'DBUS_SESSION_BUS_ADDRESS': f'unix:path=/run/user/{user.pw_uid}/bus',
                'XDG_RUNTIME_DIR': f'/run/user/{user.pw_uid}'}

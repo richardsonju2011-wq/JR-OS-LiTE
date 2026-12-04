@@ -66,9 +66,9 @@ for mode in [('gnome' if initial == 'lite' else 'lite'), initial]:
     wait_for(lambda: 'GNOME Shell' in call('wmctrl', '-m', greeter=True).stdout,
              'GDM compositor window-manager readiness')
     # GDM deliberately locks this key in its system dconf profile. The old
-    # probe failed by writing an administrator-owned greeter preference, even
-    # when its effective value already enabled accessibility. Verify the real
-    # profile instead of replacing it or weakening any GDM policy.
+    # probe failed by writing an administrator-owned greeter preference. The
+    # disposable fixture now configures accessibility before boot. Verify that
+    # effective profile without a runtime write or authentication-policy change.
     accessibility = call('gsettings', 'get', 'org.gnome.desktop.interface',
                          'toolkit-accessibility', greeter=True).stdout.strip()
     writable = call('gsettings', 'writable', 'org.gnome.desktop.interface',

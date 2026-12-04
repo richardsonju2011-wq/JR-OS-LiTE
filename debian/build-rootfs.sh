@@ -73,6 +73,10 @@ for entry in /etc/xdg/autostart/*.desktop; do
         printf '[Desktop Entry]\nType=Application\nHidden=true\n' > "$entry"
     fi
 done
+# This specific upstream unit runs only --existing-user (and explicitly
+# conflicts with the separate first-account initial-setup session). JR owns
+# existing-user preferences; native first-account creation stays available.
+systemctl --global mask gnome-initial-setup-first-login.service
 python3 -B /input/scripts/package_policy.py --configure-rootfs
 python3 -B /input/debian/test-package-policy.py
 # Brand the Debian base without changing its ABI/repository identity. Preserve
