@@ -5,6 +5,7 @@ import gi
 import sys
 import subprocess
 import time
+from collections import deque
 gi.require_version('Atspi','2.0')
 from gi.repository import Atspi, Gio, GLib
 
@@ -52,10 +53,10 @@ if len(sys.argv)>1 and not (controls_only or passwords_only or store_only or set
             else:raise RuntimeError('Native keyboard traversal could not focus the target')
     print(json.dumps({'action':sys.argv[1],'name':record['name'],'role':record['role']}))
     sys.exit(0)
-queue=[(desktop,[])];widgets=[]
+queue=deque([(desktop,[])]);widgets=[]
 for unused in range(3000):
     if not queue:break
-    item,trail=queue.pop(0)
+    item,trail=queue.popleft()
     try:
         if passwords_only and item.get_role()==Atspi.Role.APPLICATION and item.get_name() not in ('lxpolkit','gnome-shell'):
             continue
@@ -65,6 +66,13 @@ for unused in range(3000):
             continue
         states=item.get_state_set()
         role_name=item.get_role_name()
+        if (store_only and item.get_role() not in (Atspi.Role.APPLICATION,Atspi.Role.DESKTOP_FRAME)
+                and not states.contains(Atspi.StateType.SHOWING)):
+            # GtkStack keeps hidden catalog/details pages in its tree. Reading
+            # those descendants can exceed the ARM probe bound while the
+            # current search page is already visible. Act only on the mapped
+            # store UI, retaining desktop/application roots for traversal.
+            continue
         keep=(not (controls_only or passwords_only) or role_name in ('button','push button','password text','text',
               'entry','check box','toggle button','radio button','combo box','list item'))
         if keep and states.contains(Atspi.StateType.SHOWING):
