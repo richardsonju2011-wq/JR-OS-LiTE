@@ -42,6 +42,7 @@ def store_resources():
             'rss_kib_sum':sum(r['rss_kib'] for r in records),
             'cpu_seconds':sum(r['cpu_seconds'] for r in records)}
 def widgets(controls=False,passwords=False,find_name=None):
+    ensure_unlocked()
     try:
         result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
                     *(['--passwords'] if passwords else ['--store-find='+find_name] if find_name is not None else ['--store-controls'] if controls else ['--store']),check=False,timeout=60)
@@ -69,6 +70,23 @@ assert call('gsettings','get','org.gnome.software','download-updates').stdout.st
 call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
 log=Path('/tmp/jr-app-center-test.log').open('w')
 password=Path('/root/jr-ci-password').read_text().strip()
+
+def lite_locked():
+    return call('pgrep','-u',call('id','-u').stdout.strip(),'-x','i3lock',check=False).returncode==0
+
+def ensure_unlocked():
+    # Long real dependency transactions can outlast the normal idle timeout.
+    # An accessible Polkit entry beneath i3lock is not a usable input target.
+    # Authenticate normally; never kill the locker or change its policy.
+    if not lite_locked():return
+    call('xdotool','key','Escape')
+    call('xdotool','type','--delay','80','--clearmodifiers','--file','-',input=password)
+    call('xdotool','key','Return')
+    wait_for(lambda:not lite_locked(),'password-authenticated idle lock recovery',seconds=45)
+    # Wake display power for actual captures, without changing timeout policy.
+    call('xset','dpms','force','on',check=False)
+    assert 'JR OS Lite Desktop' in call('xwininfo','-root','-tree').stdout
+    print('JR_APP_CENTER_IDLE_LOCK_PASSWORD_ACCEPTED',flush=True)
 def native_task(script,label,*arguments):
     path=Path('/tmp/jr-'+label+'.log')
     with path.open('w') as output:
@@ -186,6 +204,18 @@ try:
                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     wait_for(lambda:'Calculator' in call('xwininfo','-root','-tree').stdout,'installed calculator window',seconds=45)
     call('xdotool','search','--class','gnome-calculator','windowclose',check=False)
+    # Regress the observed removal failure: native accessibility can still
+    # expose the authorization dialog underneath an authenticated lock.
+    context=json.loads(call('--describe').stdout)
+    session=context['environment']['XDG_SESSION_ID']
+    call('loginctl','lock-session',session)
+    wait_for(lite_locked,'actual lock before removal')
+    call('xdotool','key','Escape')
+    call('xdotool','type','--delay','80','--clearmodifiers','--file','-',input='invalid-'+password)
+    call('xdotool','key','Return');time.sleep(5)
+    assert lite_locked(),'Incorrect password removed the native lock'
+    print('JR_APP_CENTER_IDLE_LOCK_WRONG_PASSWORD_DENIED',flush=True)
+    ensure_unlocked()
     call('gnome-software','--details='+APPLICATION)
     transaction(True)
     assert critical()==before,'App transaction changed protected core package versions'
