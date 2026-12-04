@@ -129,9 +129,24 @@ GNOME Software 48.3 source audit (official upstream tar SHA-256
 `126971e8bc000ddc200178c8fac8f7114eed42de4a4e2012ba06b3ffe707e23a`)
 confirms `download-updates=false` does not eliminate its resident metadata
 monitor after opening the app. Automatic downloads/installation are disabled,
-but strict manual-only checking and window-close background cleanup remain
-open performance/behavior issues. They are not waived by the existing schema
-or autostart tests. No setting hides manual updates to make a test pass.
+and the complete `check_updates()` trace confirms manual mode returns before
+network metadata refresh, while still querying cached update availability.
+The remaining performance issue was the resident monitor after window close.
+JR now supervises the X11 store lifecycle using window events, waits for two
+explicit empty PackageKit transaction lists, then sends upstream's graceful
+Quit. A minimized window remains open; daemon-state failure never authorizes
+quit. The wrapper does not kill the package manager or an active transaction.
+Three unit contracts passed locally; natural close/zero-resident-store behavior
+still requires the VM test and is not waived by those mocks. Wayland cleanup
+and non-JR direct D-Bus activation remain outside this qualified X11 path.
+No setting hides manual updates to make a test pass.
+
+The duplicate upstream Software menu entry is hidden through a preserved
+package diversion, and its optional external GNOME search provider is diverted
+so searching installed applications does not start the store in the background.
+JR App Center remains the normal store entry. Upstream Debian binaries,
+PackageKit authorization and APT repositories are unchanged; no store fork is
+compiled or substituted.
 
 Actual GNOME logs also showed Dash to Dock could not import Dbusmenu; the
 small official `gir1.2-dbusmenu-glib-0.4` dependency is now explicit. GNOME's

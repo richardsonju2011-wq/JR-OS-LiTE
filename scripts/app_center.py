@@ -5,6 +5,7 @@ import subprocess
 import tkinter as tk
 from tkinter import messagebox
 from package_policy import verify_installed_policy
+from app_center_lifecycle import supervise
 
 BROWSERS = {'firefox': ('firefox-esr', 'firefox-esr.desktop'),
             'chromium': ('chromium', 'chromium.desktop')}
@@ -21,7 +22,7 @@ def launch(mode='overview', browser=None):
     arguments = ['/usr/bin/gnome-software', '--mode='+mode]
     if browser:
         arguments = ['/usr/bin/gnome-software', '--details-pkg='+BROWSERS[browser][0]]
-    os.execv(arguments[0], arguments)
+    return supervise(arguments)
 
 
 def main():

@@ -40,6 +40,7 @@ call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','tr
 log=Path('/tmp/jr-app-center-test.log').open('w')
 launch=subprocess.Popen([*HELPER,'env','GSK_RENDERER=cairo','python3','-s','-E','-B',
     '/usr/share/jr-os-lite/app_center.py'],stdout=log,stderr=log)
+closed_cleanly=False
 try:
     wait_for(lambda: any('software' in w['name'].lower() for w in widgets()),'actual App Center window')
     print('JR_APP_CENTER_NATIVE_WINDOW_VISIBLE',flush=True)
@@ -93,10 +94,20 @@ try:
     time.sleep(5)
     assert any('update' in w['name'].lower() for w in widgets()),'Manual updates interface missing'
     print('JR_APP_CENTER_MANUAL_UPDATES_UI_VISIBLE_NOT_A_COMPLETED_UPDATE',flush=True)
+    windows=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import store_windows;print('\\n'.join(store_windows()))").stdout.splitlines()
+    assert windows,'No actual store window to close'
+    for identity in windows:call('xdotool','windowactivate','--sync',identity,'key','alt+F4')
+    wait_for(lambda: launch.poll() is not None,'App Center lifecycle supervisor exit',seconds=60)
+    assert launch.returncode==0,'App Center supervisor failed'
+    uid=call('id','-u').stdout.strip()
+    wait_for(lambda:call('pgrep','-u',uid,'-x','gnome-software',check=False).returncode==1,
+             'no resident Software process after ordinary window close',seconds=30)
+    closed_cleanly=True
+    print('JR_APP_CENTER_WINDOW_CLOSE_NO_RESIDENT_STORE_PASSED',flush=True)
     print('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',flush=True)
 finally:
     # Official graceful Quit, never kill a package manager mid-transaction.
-    call('gnome-software','--quit',check=False)
+    if not closed_cleanly:call('gnome-software','--quit',check=False)
     try:launch.wait(timeout=20)
     except subprocess.TimeoutExpired:pass
     log.close()

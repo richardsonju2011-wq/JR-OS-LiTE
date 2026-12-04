@@ -14,7 +14,7 @@ def label(directory=None):
         digest.update((directory/name).read_bytes().replace(b'\r\n', b'\n'))
     # Older preserved qualification images stage only the core modules. Mark
     # their missing capabilities explicitly rather than breaking their boot.
-    for name in ('first_setup.py','app_center.py','package_policy.py'):
+    for name in ('first_setup.py','app_center.py','app_center_lifecycle.py','package_policy.py'):
         digest.update(name.encode('ascii')+b'\0')
         path=directory/name
         digest.update(path.read_bytes().replace(b'\r\n',b'\n') if path.is_file() else b'not-installed')

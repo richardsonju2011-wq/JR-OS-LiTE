@@ -28,7 +28,7 @@ if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
 fi
 
 install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions
-for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell desktop_mode package_policy app_center first_setup; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell desktop_mode package_policy app_center app_center_lifecycle first_setup; do
     install -m 0644 "/input/scripts/$component.py" /usr/share/jr-os-lite/
 done
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
@@ -56,6 +56,20 @@ install -m 0644 /input/debian/jr-android.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-settings.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-welcome.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-app-center.desktop /usr/share/applications/
+# Use JR's guarded entry instead of an alternate launcher that can leave a
+# background Software monitor. Installed-application search remains native.
+if [ -f /usr/share/applications/org.gnome.Software.desktop ]; then
+    install -d /usr/share/jr-os-lite/upstream-applications
+    dpkg-divert --local --rename --divert /usr/share/jr-os-lite/upstream-applications/org.gnome.Software.desktop --add /usr/share/applications/org.gnome.Software.desktop
+    printf '[Desktop Entry]\nType=Application\nName=Software\nNoDisplay=true\nExec=/usr/bin/gnome-software\nIcon=org.gnome.Software\n' > /usr/share/applications/org.gnome.Software.desktop
+fi
+for provider in /usr/share/gnome-shell/search-providers/*.ini; do
+    [ -f "$provider" ] || continue
+    if grep -q '^DesktopId=org.gnome.Software.desktop$' "$provider"; then
+        install -d /usr/share/jr-os-lite/upstream-search-providers
+        dpkg-divert --local --rename --divert "/usr/share/jr-os-lite/upstream-search-providers/$(basename "$provider")" --add "$provider"
+    fi
+done
 install -m 0644 /input/debian/jr-setup-settings.desktop /usr/share/applications/
 install -m 0644 /input/debian/jr-first-setup.desktop /etc/xdg/autostart/
 install -d /usr/share/jr-os-lite/setup-previews
