@@ -13,6 +13,7 @@ from qemu_probe import run as run_probe
 HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
 APP_HELPER=[*HELPER,'--user-scope']
 PACKAGE='gnome-calculator'
+APPLICATION='org.gnome.Calculator.desktop'
 def call(*args,check=True,**kwargs):
     result=run_probe([*HELPER,*args],timeout=kwargs.pop('timeout',30),input_data=kwargs.pop('input',None),**kwargs)
     if check and result.returncode:raise RuntimeError(result.stderr[-2000:])
@@ -43,7 +44,7 @@ def store_resources():
 def widgets(controls=False,passwords=False):
     try:
         result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
-                    *(['--passwords'] if passwords else ['--controls'] if controls else []),check=False,timeout=60)
+                    *(['--passwords'] if passwords else ['--store-controls'] if controls else ['--store']),check=False,timeout=60)
     except subprocess.TimeoutExpired:
         # The caller's overall deadline still applies, and run_probe has
         # already terminated this timed-out probe's descendants.
@@ -118,12 +119,20 @@ try:
     print('JR_APP_CENTER_SEARCH_PASSED',flush=True)
     # Navigate the real existing window using the documented upstream CLI.
     # This does not execute a package transaction or bypass authorization.
-    call('gnome-software','--details-pkg='+PACKAGE)
+    # The package-only route creates a fresh anonymous GsApp in upstream
+    # details_pkg_activated(). Follow the real catalog identity instead so
+    # install state and its normal Uninstall action share the same object.
+    call('gnome-software','--details='+APPLICATION)
     def transaction(removing):
         clicked=False;authorizations=0;previous=None;end=time.monotonic()+360
         clicked_at=0;confirmation_checked=False;first_action_trail=None
         while time.monotonic()<end:
             if installed()!=removing:
+                # dpkg may report installed before PackageKit has finished
+                # configuring dependencies. Never navigate away on that alone.
+                idle=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import packagekit_idle;print(packagekit_idle())")
+                if idle.stdout.strip()!='True':
+                    time.sleep(2);continue
                 print('JR_APP_CENTER_TRANSACTION_PASSED',
                       'remove' if removing else 'install','password_dialogs='+str(authorizations),flush=True)
                 return
@@ -170,7 +179,7 @@ try:
                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     wait_for(lambda:'Calculator' in call('xwininfo','-root','-tree').stdout,'installed calculator window',seconds=45)
     call('xdotool','search','--class','gnome-calculator','windowclose',check=False)
-    call('gnome-software','--details-pkg='+PACKAGE)
+    call('gnome-software','--details='+APPLICATION)
     transaction(True)
     assert critical()==before,'App transaction changed protected core package versions'
     call('python3','-B','/usr/share/jr-os-lite/package_policy.py')

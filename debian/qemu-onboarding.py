@@ -72,11 +72,20 @@ try:
             password_entered=True;time.sleep(2);continue
         if 'about you' in labels and not account_entered:
             fields=[w for w in fields if not w['password']]
-            assert len(fields)>=2,'Account fields not exposed through real accessibility'
             full=next((w for w in fields if w['name']=='Full Name' or w['parent_name']=='Full Name'),None)
-            username=next((w for w in fields if w['name']=='Username' or w['parent_name']=='Username'),None)
-            assert full is not None and username is not None and full['trail']!=username['trail'], 'Native account labels do not identify distinct editable fields'
-            enter(full,'JR Qualification');enter(username,'jr-test')
+            assert full is not None,'Native Full Name entry is not accessible'
+            enter(full,'JR Qualification');time.sleep(2)
+            # GIS uses an editable GtkComboBoxText for Username. Resolve its
+            # actual nested entry after the name has populated its choices;
+            # the combo itself need not carry EDITABLE/FOCUSABLE states.
+            page=widgets()
+            combo=next((w for w in page if w['name']=='Username' and w['role']=='combo box'),None)
+            fields=[w for w in page if w['editable'] and w['focusable'] and not w['password']]
+            username=next((w for w in fields if w['name']=='Username' or w['parent_name']=='Username' or
+                (combo is not None and len(w['trail'])>len(combo['trail']) and
+                 w['trail'][:len(combo['trail'])]==combo['trail'])),None)
+            assert username is not None and full['trail']!=username['trail'], 'Native Username combo has no distinct editable child'
+            enter(username,'jr-test')
             account_entered=True;time.sleep(2);continue
         buttons=[w for w in page if w['role'] in ('push button','button') and w['enabled']]
         start=next((w for w in buttons if 'start using' in w['name'].replace('_','').lower()),None)
