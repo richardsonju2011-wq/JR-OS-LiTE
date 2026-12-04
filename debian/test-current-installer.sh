@@ -4,7 +4,7 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive SOURCE_DATE_EPOCH=1796083200
 apt-get update
 apt-get install -y --no-install-recommends qemu-system-arm e2fsprogs python3 systemd \
-    cgpt vboot-kernel-utils device-tree-compiler u-boot-tools lz4 python3-pil
+    cgpt vboot-kernel-utils device-tree-compiler u-boot-tools lz4 python3-pil xdotool
 cd /out
 (cd /current-rootfs && sha256sum -c SHA256SUMS)
 mkdir current-installer
@@ -53,6 +53,8 @@ for script in qualification-vm.py qualification-gui.py installed-vm-check.py qem
     install -m 0755 "/input/kernel/$script" live-root/usr/bin/
 done
 install -m 0644 /input/debian/qemu-user-command.py live-root/usr/bin/
+cp /usr/bin/xdotool live-root/usr/bin/
+find /usr/lib -name 'libxdo.so*' -exec cp -a --parents '{}' live-root \;
 install -m 0755 /out/jr-mount-probe /out/jr-test-mount-compat live-root/usr/bin/
 install -d live-root/usr/lib/jr-kernel-tests
 install -m 0644 /out/jr-probe-signed.ko live-root/usr/lib/jr-kernel-tests/signed.ko

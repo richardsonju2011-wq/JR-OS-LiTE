@@ -55,7 +55,9 @@ def exercise(destination, expected_status, *, output_root=None, cancel=False):
             poll()
         except BaseException as error:
             errors.append(str(error)); root.quit()
-    root.after(0, start)
+    # Preserve the real visible review screen for at least one original
+    # five-second QEMU framebuffer capture before native widget automation.
+    root.after(7000, start)
     timer = root.after(360000, root.quit)
     try:
         # Inject only the real window handle for UI automation. No filesystem,

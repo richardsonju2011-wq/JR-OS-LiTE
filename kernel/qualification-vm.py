@@ -65,6 +65,31 @@ def persist(name,data):
         json.dump(data,stream,indent=2); stream.write('\n'); stream.flush(); os.fsync(stream.fileno())
     os.sync()
 
+def unlock_for_visible_installer():
+    def locked():
+        return subprocess.run(['pgrep','-u',str(uid),'-x','i3lock'],capture_output=True).returncode==0
+    if not locked():
+        return
+    # Stability sampling can legitimately cross the normal idle-lock timeout.
+    # Do not drive widgets hidden underneath it, kill it or disable its policy.
+    secret=Path('/root/jr-ci-password').read_text().strip()
+    def keys(*args, text=None):
+        subprocess.run(['python3','-B','/usr/bin/qemu-user-command.py','xdotool',*args],
+                       input=text,text=True,capture_output=True,check=True,timeout=40)
+    keys('key','Escape')
+    keys('type','--delay','80','--clearmodifiers','--file','-',text='invalid-'+secret)
+    keys('key','Return');time.sleep(5)
+    assert locked(), 'Wrong password removed the installer fixture native lock'
+    keys('key','Escape')
+    keys('type','--delay','80','--clearmodifiers','--file','-',text=secret)
+    keys('key','Return')
+    end=time.monotonic()+45
+    while locked() and time.monotonic()<end:
+        time.sleep(1)
+    assert not locked(), 'Native lock did not accept the disposable password'
+    command(['xset','dpms','force','on'],user=True)
+    print('JR_INSTALLER_NATIVE_LOCK_WRONG_DENIED_CORRECT_ACCEPTED',flush=True)
+
 try:
     desktop_ready()
     subprocess.run(['/usr/bin/qemu-security-check','--controls-only'],check=True,timeout=60)
@@ -87,7 +112,11 @@ try:
         assert time.monotonic()-start >= 600
         duration=time.monotonic()-start
         assert len({s['pid'] for s in samples}) == 1, 'Unplanned desktop restart during stability window'
-        subprocess.run(['runuser','-u','jr-test','--','python3','/usr/bin/qualification-gui.py'],
+        unlock_for_visible_installer()
+        gui_command=(['python3','-B','/usr/bin/qemu-user-command.py']
+                     if Path('/usr/bin/qemu-user-command.py').is_file()
+                     else ['runuser','-u','jr-test','--'])
+        subprocess.run([*gui_command,'python3','/usr/bin/qualification-gui.py'],
                        env=user_env,check=True,timeout=420)
         installer=json.loads(Path('/home/jr-test/installer-result.json').read_text())
         persist('first-boot.json',{'boot_id':boot_id,'desktop_restarts':restarts,

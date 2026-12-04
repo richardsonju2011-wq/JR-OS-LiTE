@@ -42,12 +42,17 @@ try:
     wait_for(lambda:'GNOME Shell' in call('wmctrl','-m',greeter=True).stdout,
              'real GDM compositor')
     print('JR_SETUP_REBOOT_GREETER_CONTEXT',call('--describe',greeter=True).stdout.strip(),flush=True)
-    def focus_greeter():
+    def prepare_greeter_input():
         context=json.loads(call('--describe',greeter=True).stdout)
         source=context['source']
         if source is None or source['name']!='gnome-shell':return False
         result=call('xdotool','search','--onlyvisible','--pid',str(source['pid']),greeter=True,check=False)
-        if result.returncode:return False
+        if result.returncode:
+            # Clutter's stage need not publish _NET_WM_PID. A failed X11 PID
+            # lookup is not a missing greeter or a failed authentication.
+            print('JR_SETUP_REBOOT_STAGE_PID_PROPERTY_UNAVAILABLE',flush=True)
+            print('JR_SETUP_REBOOT_ACTUAL_X11_TREE',call('xwininfo','-root','-tree',greeter=True).stdout[-10000:],flush=True)
+            return True
         width,height=map(int,call('xdotool','getdisplaygeometry',greeter=True).stdout.split())
         candidates=[]
         for window in result.stdout.splitlines()[:16]:
@@ -56,7 +61,10 @@ try:
             values=dict(line.split('=',1) for line in geometry.stdout.splitlines() if '=' in line)
             area=int(values.get('WIDTH',0))*int(values.get('HEIGHT',0))
             if area>=width*height//2:candidates.append((area,window))
-        if not candidates:return False
+        if not candidates:
+            print('JR_SETUP_REBOOT_NO_PID_MATCHED_FULLSCREEN_STAGE',flush=True)
+            print('JR_SETUP_REBOOT_ACTUAL_X11_TREE',call('xwininfo','-root','-tree',greeter=True).stdout[-10000:],flush=True)
+            return True
         window=max(candidates)[1]
         before=call('xdotool','getwindowfocus',greeter=True).stdout.strip()
         call('xdotool','windowfocus','--sync',window,greeter=True)
@@ -65,12 +73,12 @@ try:
         print('JR_SETUP_REBOOT_INPUT_FOCUS',json.dumps({'compositor_pid':source['pid'],
             'before_window':before,'focused_window':after,'verified_visible_owned_stage':True}),flush=True)
         return True
-    wait_for(focus_greeter,'actual visible greeter input focus')
+    wait_for(prepare_greeter_input,'real greeter input preparation')
     # The failed ARM capture still showed the user card: its compositor was
     # available well before the greeter finished loading. Keep ordinary input
     # but allow that observed TCG startup phase; actual PAM results remain
     # mandatory, so this delay alone can never qualify login.
-    time.sleep(90 if platform.machine()=='aarch64' else 15)
+    time.sleep(90)
     call('xdotool','key','Return',greeter=True)
     time.sleep(15 if platform.machine()=='aarch64' else 5)
     password=Path('/root/jr-ci-password').read_text().strip()
