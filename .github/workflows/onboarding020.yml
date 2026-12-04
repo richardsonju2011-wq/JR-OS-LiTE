@@ -2,7 +2,7 @@ name: Qualify native JR first-account provisioning
 on:
   push:
     branches: [build-020]
-    paths: ['.github/workflows/onboarding020.yml', 'debian/qemu-onboarding.py', 'debian/qemu-onboarding-resume.py', 'debian/qemu-setup-ui.py', 'debian/qemu-accessible-widgets.py', 'debian/qemu-gdm-widget.py', 'debian/qemu-user-command.py', 'debian/qemu_probe.py', 'debian/test-qemu.sh', 'debian/packages.txt', 'debian/build-rootfs.sh', 'debian/prepare-rootfs-builder.sh', 'debian/rootfs-builder.Dockerfile', 'debian/install-atspi-compat.py', 'debian/build-atspi-experiment.sh', 'debian/atspi-session-registration.patch', 'debian/test-atspi-registration.py', 'scripts/package_policy.py', 'scripts/first_setup.py']
+    paths: ['.github/workflows/onboarding020.yml', 'debian/qemu-onboarding.py', 'debian/qemu-onboarding-resume.py', 'debian/qemu-setup-ui.py', 'debian/qemu-accessible-widgets.py', 'debian/qemu-gdm-widget.py', 'debian/qemu-user-command.py', 'debian/qemu_probe.py', 'debian/test-qemu.sh', 'debian/packages.txt', 'debian/build-rootfs.sh', 'debian/prepare-rootfs-builder.sh', 'debian/rootfs-builder.Dockerfile', 'debian/install-atspi-compat.py', 'debian/configure-initial-setup.py', 'debian/build-atspi-experiment.sh', 'debian/atspi-session-registration.patch', 'debian/test-atspi-registration.py', 'scripts/package_policy.py', 'scripts/first_setup.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,3 +37,4 @@ jobs:
           path: |
             ${{ runner.temp }}/frames/*.png
             ${{ runner.temp }}/frames/boot.log
+            ${{ runner.temp }}/frames/first-account-renderer.txt

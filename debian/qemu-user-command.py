@@ -22,6 +22,11 @@ source=None
 def priority(process):
     try:
         name=(process/'comm').read_text().strip()
+        if (username=='gnome-initial-setup' and name=='gnome-initial-s'
+                and (process/'cmdline').read_bytes().split(b'\0')[0]==b'/usr/libexec/gnome-initial-setup'):
+            # GTK4's actual native setup application owns the tree being
+            # inspected; do not prefer a possibly different compositor bus.
+            return -1
         if name=='python3':
             args=(process/'cmdline').read_bytes().split(b'\0')
             return 3 if b'/usr/share/jr-os-lite/shell.py' in args else 9
@@ -40,14 +45,15 @@ for process in sorted(Path('/proc').iterdir(), key=priority):
         values = dict(item.split(b'=', 1) for item in (process/'environ').read_bytes().split(b'\0') if b'=' in item)
         if b'DISPLAY' not in values or b'XAUTHORITY' not in values:
             continue
-        source={'pid':int(process.name),'name':(process/'comm').read_text().strip()}
+        source={'pid':int(process.name),'name':(process/'comm').read_text().strip(),
+                'executable':(process/'cmdline').read_bytes().split(b'\0')[0].decode(errors='replace')}
         # GDM's greeter can use a private session bus, unlike the user's
         # systemd bus. Use the compositor's actual credentials for both.
         for key in ('DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS', 'XDG_RUNTIME_DIR', 'XDG_SESSION_ID',
                     'AT_SPI_BUS_ADDRESS', 'DCONF_PROFILE', 'XDG_CURRENT_DESKTOP',
                     'XDG_SESSION_DESKTOP', 'XDG_SESSION_TYPE', 'XDG_SESSION_CLASS',
                     'XDG_DATA_DIRS', 'XDG_CONFIG_HOME',
-                    'XDG_CONFIG_DIRS', 'GSETTINGS_SCHEMA_DIR', 'LANG', 'LC_ALL'):
+                    'XDG_CONFIG_DIRS', 'GSETTINGS_SCHEMA_DIR', 'GSK_RENDERER', 'LANG', 'LC_ALL'):
             if key.encode() in values:
                 environment[key] = values[key.encode()].decode()
         break

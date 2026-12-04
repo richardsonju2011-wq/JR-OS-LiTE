@@ -90,6 +90,31 @@ def unlock_for_visible_installer():
     command(['xset','dpms','force','on'],user=True)
     print('JR_INSTALLER_NATIVE_LOCK_WRONG_DENIED_CORRECT_ACCEPTED',flush=True)
 
+def capture_real_try_install():
+    if not Path('/usr/bin/qemu-user-command.py').is_file():
+        return  # Historical lightweight fixture has no Build 020 shell.
+    width,height=map(int,command(['xdotool','getdisplaygeometry'],user=True).split())
+    # Native button position from the actual fixed-left JR taskbar layout.
+    # Require the real product window afterward; a click alone is not a pass.
+    if width<1280 or height<768:
+        raise RuntimeError('Unexpected virtual desktop layout for Try/Install capture')
+    command(['xdotool','mousemove','325',str(height-20),'click','1'],user=True)
+    end=time.monotonic()+30
+    windows=[]
+    while time.monotonic()<end:
+        try:
+            windows=command(['xdotool','search','--onlyvisible','--name','^Welcome to JR OS Lite$'],user=True).splitlines()
+            if windows:break
+        except subprocess.SubprocessError:
+            pass
+        time.sleep(1)
+    if not windows:raise RuntimeError('Actual Try/Install screen did not open')
+    if android_processes():raise RuntimeError('Unexpected Android runtime during Try/Install')
+    print('JR_REAL_TRY_INSTALL_WINDOW_VISIBLE',width,height,flush=True)
+    time.sleep(7)  # Original five-second framebuffer capture, no pixel editing.
+    command(['xdotool','windowclose',windows[0]],user=True)
+    desktop_ready()
+
 try:
     desktop_ready()
     subprocess.run(['/usr/bin/qemu-security-check','--controls-only'],check=True,timeout=60)
@@ -113,6 +138,7 @@ try:
         duration=time.monotonic()-start
         assert len({s['pid'] for s in samples}) == 1, 'Unplanned desktop restart during stability window'
         unlock_for_visible_installer()
+        capture_real_try_install()
         gui_command=(['python3','-B','/usr/bin/qemu-user-command.py']
                      if Path('/usr/bin/qemu-user-command.py').is_file()
                      else ['runuser','-u','jr-test','--'])

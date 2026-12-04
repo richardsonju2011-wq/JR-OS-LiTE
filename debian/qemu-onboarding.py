@@ -31,8 +31,20 @@ def wait_for(probe,label,seconds=180):
         except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as error:last=error
         time.sleep(2)
     raise RuntimeError('Timed out: '+label) from last
+last_bridge_diagnostic=None
+last_application_context=None
 def widgets():
-    return json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--initial-setup',timeout=60).stdout)
+    global last_bridge_diagnostic,last_application_context
+    context=json.loads(call('--describe').stdout)
+    if (context.get('source') or {}).get('executable')!='/usr/libexec/gnome-initial-setup':return []
+    if context!=last_application_context:
+        print('JR_NATIVE_SETUP_APPLICATION_CONTEXT',json.dumps(context),flush=True)
+        last_application_context=context
+    result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--initial-setup',timeout=60)
+    bridge='\n'.join(line for line in result.stderr.splitlines() if line.startswith('JR_INITIAL_SETUP_A11Y_BRIDGE'))
+    if bridge and bridge!=last_bridge_diagnostic:
+        print(bridge,flush=True);last_bridge_diagnostic=bridge
+    return json.loads(result.stdout)
 def click(widget):
     if widget['role'] in ('button','push button'):
         print('JR_NATIVE_BUTTON_ACTIVATE',widget['name'],flush=True)

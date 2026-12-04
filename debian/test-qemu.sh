@@ -134,6 +134,16 @@ if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then
     printf 'nameserver 10.0.2.3\n' > "$root/etc/resolv.conf"
 fi
 if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
+    # Require the actual deployed CPU-rendered native account launcher. Do not
+    # replace it in the test disk or synthesize successful account creation.
+    python3 - "$root/usr/share/applications/gnome-initial-setup.desktop" <<'PY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1]);text=p.read_text()
+if text.count('Exec=env GSK_RENDERER=cairo /usr/libexec/gnome-initial-setup\n')!=1:
+    raise RuntimeError('Deployed native software-rendering setup launcher missing')
+PY
+    printf 'Native GIS GTK4 client renderer: cairo, actual deployed launcher; GNOME/Mutter defaults preserved\n' > /evidence/first-account-renderer.txt
     install -d "$root/etc/systemd/system/qemu-desktop-check.service.d"
     printf '[Service]\nExecStart=\nExecStart=/usr/bin/python3 -B /usr/bin/qemu-onboarding.py\nStandardOutput=tty\nStandardError=tty\nTTYPath=/dev/%s\n' "$serial" > "$root/etc/systemd/system/qemu-desktop-check.service.d/onboarding.conf"
     # Direct-kernel QEMU boot needs no PXE option ROM. Debian's minimal ARM
@@ -150,9 +160,9 @@ truncate -s 6G "$work/root.ext4"
 mkfs.ext4 -q -F -d "$root" "$work/root.ext4"
 set +e
 guest_timeout=900; capture_interval=2
-# The direct-kernel virtual connector can report no modes before Xorg starts.
-# The candidate-only mode hint below tests early QEMU Virtual-1 availability;
-# it changes neither the kernel/config nor the physical FIT command line.
+# Candidate Plymouth diagnostics stream to this disposable serial console.
+# The ineffective virtual mode hint was removed; no physical FIT arguments
+# or kernel security policy are changed by this fixture.
 reboot_policy=(-no-reboot)
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then guest_timeout=1500; capture_interval=4; fi
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=1500; capture_interval=5; fi
@@ -162,7 +172,7 @@ timeout "$guest_timeout" env JR_CAPTURE_INTERVAL="$capture_interval" python3 -B 
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$work/root.ext4,format=raw,if=virtio" \
     -kernel "$kernel" "${boot_initrd[@]}" \
-    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles ${JR_TEST_KERNEL_DIR:+plymouth.debug=stream:/dev/$serial video=Virtual-1:1920x1080@60e}" | tee "$work/boot.log" /evidence/boot.log
+    -append "root=/dev/vda rw console=tty0 console=$serial splash plymouth.ignore-serial-consoles ${JR_TEST_KERNEL_DIR:+plymouth.debug=stream:/dev/$serial}" | tee "$work/boot.log" /evidence/boot.log
 rc=${PIPESTATUS[0]}
 set -e
 test "$rc" -eq 0

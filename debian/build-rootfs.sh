@@ -103,6 +103,7 @@ done
 # conflicts with the separate first-account initial-setup session). JR owns
 # existing-user preferences; native first-account creation stays available.
 systemctl --global mask gnome-initial-setup-first-login.service
+python3 -B /input/debian/configure-initial-setup.py
 python3 -B /input/scripts/package_policy.py --configure-rootfs
 python3 -B /input/debian/test-package-policy.py
 python3 -B /input/debian/configure-packagekit.py

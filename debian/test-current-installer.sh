@@ -82,7 +82,7 @@ mkfs.ext4 -q -F -d live-root live-root.ext4
 timeout 2100 env JR_CAPTURE_SUBDIR=installer-live JR_CAPTURE_INTERVAL=5 \
     python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 3072 \
     -vnc 127.0.0.1:0 \
-    -display none -serial stdio -monitor none -nic none -device virtio-gpu-pci \
+    -display none -serial stdio -monitor none -nic none -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$PWD/live-root.ext4,format=raw,if=virtio" \
     -kernel /out/kernel-build/arch/arm64/boot/Image \
     -append 'root=/dev/vda rw console=ttyAMA0 systemd.journald.forward_to_console=1' > live-boot.log 2>&1
@@ -99,7 +99,7 @@ root_uuid=$(cgpt show -i 3 -u installed-from-gui.img | tr 'A-F' 'a-f')
 timeout 600 env JR_CAPTURE_SUBDIR=installer-copied JR_CAPTURE_INTERVAL=5 \
     python3 -B /input/debian/capture-boot.py qemu-system-aarch64 -machine virt -cpu max -accel tcg -smp 2 -m 3072 \
     -vnc 127.0.0.1:0 \
-    -display none -serial stdio -monitor none -nic none -device virtio-gpu-pci \
+    -display none -serial stdio -monitor none -nic none -device virtio-gpu-pci,xres=1920,yres=1080 \
     -drive "file=$PWD/installed-from-gui.img,format=raw,if=virtio" \
     -kernel /out/kernel-build/arch/arm64/boot/Image \
     -append "root=PARTUUID=$root_uuid rw console=ttyAMA0 systemd.journald.forward_to_console=1" > installed-boot.log 2>&1

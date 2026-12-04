@@ -23,3 +23,5 @@ Rootfs assembly validates the daemon/patch hashes, ELF architecture and exact in
 APT holds/pins protect the systemd and accessibility compatibility families. App Center also verifies the installed daemon hash. Ordinary APT remains available, with critical updates requiring compatibility review. These RC1 restrictions are not production security/update qualification.
 
 The isolated experiment's four actual ARM64/x86-64 GNOME/Lite switching and authenticated-lock trials passed at `696eb5e`. The prepared-builder integration requires its own fresh rootfs, account, store, switching and candidate-kernel/installer results; those passes must not be inferred from the experiment. No physical boot binary is produced or released by these commands. Android remains off.
+
+The candidate now configures only the native 2D first-account wizard to Cairo, retaining its original desktop launcher through a diversion. GNOME/Mutter and ordinary application renderer defaults remain unchanged. This path is pending native runtime qualification and does not qualify target GPU support. GTK documents the supported renderer at https://docs.gtk.org/gtk4/running.html .
