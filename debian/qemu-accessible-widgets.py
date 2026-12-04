@@ -14,7 +14,8 @@ Atspi.init()
 Atspi.set_timeout(1000,5000)
 desktop=Atspi.get_desktop(0)
 controls_only=sys.argv[1:]==['--controls']
-if len(sys.argv)>1 and not controls_only:
+passwords_only=sys.argv[1:]==['--passwords']
+if len(sys.argv)>1 and not (controls_only or passwords_only):
     if sys.argv[1] not in ('--activate','--focus'):raise ValueError('Unsupported native UI action')
     record=json.loads(sys.stdin.read(16385));trail=record['trail']
     if not isinstance(trail,list) or len(trail)>80 or not all(type(i) is int and 0<=i<10000 for i in trail):
@@ -52,9 +53,11 @@ for unused in range(3000):
     if not queue:break
     item,trail=queue.pop(0)
     try:
+        if passwords_only and item.get_role()==Atspi.Role.APPLICATION and item.get_name() not in ('lxpolkit','gnome-shell'):
+            continue
         states=item.get_state_set()
         role_name=item.get_role_name()
-        keep=(not controls_only or role_name in ('button','push button','password text','text',
+        keep=(not (controls_only or passwords_only) or role_name in ('button','push button','password text','text',
               'entry','check box','toggle button','radio button','combo box','list item'))
         if keep and states.contains(Atspi.StateType.SHOWING):
             component=item.get_component_iface()

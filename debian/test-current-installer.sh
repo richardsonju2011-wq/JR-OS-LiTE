@@ -13,6 +13,8 @@ ln -s /out/kernel-build kernel-build
 # Reuse the reviewed overlay/isolation/signing inputs; these research keys do
 # not establish firmware acceptance. Nothing in this directory is released.
 dtb=kernel-build/arch/arm64/boot/dts/mediatek
+mkdir overlay-build
+cp "$dtb/mt8189-skywalker-obiwan-kb.dtbo" "$dtb/mt8189-skywalker-obiwan-rt5682s-rt1019p.dtbo" overlay-build/
 fdtoverlay -i "$dtb/mt8189-skywalker-obiwan.dtb" -o merged.dtb \
     "$dtb/mt8189-skywalker-obiwan-kb.dtbo" "$dtb/mt8189-skywalker-obiwan-rt5682s-rt1019p.dtbo"
 python3 -B /input/scripts/isolate_dtb.py merged.dtb isolated.dtb > isolation.json

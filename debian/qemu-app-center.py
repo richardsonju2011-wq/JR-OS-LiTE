@@ -40,10 +40,10 @@ def store_resources():
     return {'monotonic':time.monotonic(),'processes':records,
             'rss_kib_sum':sum(r['rss_kib'] for r in records),
             'cpu_seconds':sum(r['cpu_seconds'] for r in records)}
-def widgets(controls=False):
+def widgets(controls=False,passwords=False):
     try:
         result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
-                    *(['--controls'] if controls else []),check=False,timeout=60)
+                    *(['--passwords'] if passwords else ['--controls'] if controls else []),check=False,timeout=60)
     except subprocess.TimeoutExpired:
         # The caller's overall deadline still applies, and run_probe has
         # already terminated this timed-out probe's descendants.
@@ -76,7 +76,7 @@ def native_task(script,label,*arguments):
         authorizations=0;deadline=time.monotonic()+240
         try:
             while task.poll() is None and time.monotonic()<deadline:
-                fields=[w for w in widgets(controls=True) if w['password'] and w['enabled']]
+                fields=[w for w in widgets(passwords=True) if w['password'] and w['enabled']]
                 if fields:
                     click(fields[0]);call('xdotool','key','ctrl+a')
                     call('xdotool','type','--clearmodifiers','--file','-',input=password)
@@ -100,7 +100,7 @@ try:
     initial_authorizations=0
     def initial_store_window():
         global initial_authorizations
-        page=widgets()
+        page=widgets(passwords=True)
         secrets=[w for w in page if w['password'] and w['enabled']]
         if secrets:
             click(secrets[0]);call('xdotool','key','ctrl+a')
@@ -120,12 +120,22 @@ try:
     # This does not execute a package transaction or bypass authorization.
     call('gnome-software','--details-pkg='+PACKAGE)
     def transaction(removing):
-        clicked=False;authorizations=0;previous=None;end=time.monotonic()+240
+        clicked=False;authorizations=0;previous=None;end=time.monotonic()+360
+        clicked_at=0;confirmation_checked=False;first_action_trail=None
         while time.monotonic()<end:
             if installed()!=removing:
                 print('JR_APP_CENTER_TRANSACTION_PASSED',
                       'remove' if removing else 'install','password_dialogs='+str(authorizations),flush=True)
                 return
+            secrets=[w for w in widgets(passwords=True) if w['password'] and w['enabled']]
+            if secrets:
+                click(secrets[0]);call('xdotool','key','ctrl+a')
+                call('xdotool','type','--clearmodifiers','--file','-',input=password)
+                call('xdotool','key','Return');authorizations+=1
+                assert authorizations<=3,'Repeated authorization failure'
+                time.sleep(4);continue
+            if clicked and (not removing or confirmation_checked or time.monotonic()-clicked_at<10):
+                time.sleep(2);continue
             page=widgets(controls=True)
             labels=[(w['name'],w['role']) for w in page if w['name']][:60]
             if labels!=previous:
@@ -141,10 +151,16 @@ try:
             choices=[w for w in buttons if
                 (w['name'].replace('_','').strip().lower().startswith('uninstall') if removing else
                  w['name'].replace('_','').strip().lower()=='install')]
+            if clicked:
+                choices=[w for w in choices if w['trail']!=first_action_trail]
             if choices:
                 # Confirmation dialogs normally follow the main details page.
                 # Prefer the lower dialog action when two matching buttons show.
-                click(sorted(choices,key=lambda w:w['y'])[-1]);clicked=True;time.sleep(3)
+                chosen=sorted(choices,key=lambda w:w['y'])[-1]
+                click(chosen)
+                if not clicked:first_action_trail=chosen['trail']
+                if clicked:confirmation_checked=True
+                clicked=True;clicked_at=time.monotonic();time.sleep(3)
             elif not clicked:time.sleep(2)
             else:time.sleep(2)
         raise RuntimeError('Store transaction did not complete through its real UI')
