@@ -66,7 +66,7 @@ install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-user-command.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-session-switch.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-gdm-widget.py "$root/usr/bin/"
-for component in qemu-accessible-widgets qemu-onboarding qemu-setup-ui qemu-app-center; do
+for component in qemu-accessible-widgets qemu-onboarding qemu-setup-ui qemu-app-center qemu_probe; do
     install -m 0644 "/input/debian/$component.py" "$root/usr/bin/"
 done
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi

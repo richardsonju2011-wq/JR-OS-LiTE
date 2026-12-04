@@ -8,6 +8,71 @@ The owner revoked prior AGENTS instructions. The current finalization request
 governs scope. No kernel, firmware or Android runtime code is changed. Android
 remains disabled at startup. No physical disks or Chromebook settings are touched.
 
+## Current verified checkpoint — source 1ab98e0
+
+The following supersedes the pending statuses in earlier entries below.
+
+* Secure-kernel/installer job 144763516456, run 47250152914: **passed**. The
+  unchanged ARM64 kernel boots, ordinary mounts and signed modules work, while
+  unsigned modules, other-filesystem module loading and symlink mounts are rejected.
+  Offline overlays, disabled UFS 112b0000.ufshci, FIT verification and GPT checks pass.
+* Actual GUI copy: **2,485,125,120 bytes**, cancellation/cleanup/retry, speed/ETA,
+  maximum sampled installer RSS 45,036 KiB, matching SHA-256
+  `1e04004d0ba7a77b9e76457a0ac51f1b2b6045302f28d526706638ee2f405f14`.
+  The copied disk boots its native desktop, survives five desktop restarts and
+  a real reboot with security replay; live/installed shutdown and read-only
+  filesystem checks pass. Live bounded stability sample: 622.65 seconds.
+  **Scope: preserved lightweight rootfs with current JR core, not the new complete
+  GNOME payload, physical firmware acceptance or production security.**
+* Actual x86-64 GNOME job 144763510145 and Lite job 144763509629, run 47250152476:
+  **passed** four normal password-authenticated GDM transitions per VM, remembered
+  selector, shared home, no reboot and exclusive active window manager. Both modes
+  reject Escape and wrong passwords while locked and accept the correct password.
+  No PAM or lock protection is relaxed. GDM's real read-only accessibility profile
+  and AccountsService Session/SessionType fields fixed earlier probe/fixture errors.
+* ARM64 session jobs in that matrix **failed**; a stalled greeter accessibility
+  probe is not evidence of successful session switching. Native first-account and
+  App Center runs also **failed**, before account creation/package transactions.
+* Components run 47250152399: **passed ARM64 and x86-64**, including the mandatory
+  four-fix regressions. Rootfs/native Lite run 47250152482: **passed**.
+* Existing unchanged x86-64 Android baseline/compact real JR-shell tests at 6edf870,
+  jobs 144744429516/144744429899: **passed**. ARM host probe is not an Android boot.
+
+Original checksum-verified report artifacts and selected unmodified PNGs are in
+`hardware/build020-evidence/1ab98e0-*`; each provenance file records its job/run,
+source commit and archive/file SHA-256. Earlier failed screenshots remain failure
+evidence. Actual QEMU x86 screenshots can be 1280×800; native Xvfb tests at 1366×768
+and 1920×1080 are separately labeled component tests. Images are not resized to
+claim unsupported native modes.
+
+Current VM RSS is separated into desktop, display server and other user services;
+whole-system available RAM is separate, Android is off. Lite core is about 67 MiB,
+but lxpolkit and xss-lock bring the desktop group to about 139–141 MiB. GNOME desktop
+group samples are about 510–523 MiB, with display-server/other services excluded.
+These are summed RSS (shared pages counted more than once), bounded TCG samples,
+not physical-device or long-duration measurements. The complete Lite <100 MiB
+target is **not met**; standard authentication is preserved.
+
+New changes pending runtime qualification initialize missing repository metadata
+through a user-requested, interactive native PackageKit refresh. The JR dialog
+shows real progress and permits cancellation only when the backend allows it;
+refreshing installs no applications/updates. No catalog is fabricated, no repository
+is added and no refresh starts at boot. PackageKit's native idle timeout is set to
+15 seconds; its upstream active-transaction guard remains in force. The store exits
+only after its last window closes and explicit PackageKit idle confirmation.
+
+Disposable UI probes now kill their own timed-out process group, select the actual
+compositor's UID/display/private bus and drop privileges using setpriv rather than
+creating extra runuser PAM sessions. These are test helpers, not authentication
+bypasses. New Linux regressions verify stdin-only input and descendant cleanup.
+The new catalog backend, idle exit and improved probes must still pass actual CI.
+
+Remaining RC1 gates: ARM64 complete switching/locking; native first-account setup
+and reboot persistence; real App Center install/remove/manual refresh/cancellation;
+complete new payload custom-kernel/installer qualification; requested complete
+screenshot set and comparable current performance. Existing physical/production
+gates remain open. Build 020 RC1 is **incomplete**, total expenditure **$0**.
+
 ## Implemented source, pending runtime qualification
 
 Lite audio/window status probes now run in one bounded worker instead of

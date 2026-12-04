@@ -11,6 +11,7 @@ bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
 bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',
               None,GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
 Atspi.init()
+Atspi.set_timeout(1000,5000)
 queue = [Atspi.get_desktop(0)]
 observed = []
 for unused in range(3000):

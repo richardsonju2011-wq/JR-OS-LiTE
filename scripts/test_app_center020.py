@@ -1,10 +1,20 @@
 """Store lifecycle unit contracts; actual package transactions require VM CI."""
 import subprocess
 import unittest
+import os
+import tkinter as tk
 from unittest.mock import patch
 import app_center_lifecycle as lifecycle
+import repository_refresh as refresh
 
 class LifecycleTests(unittest.TestCase):
+    def test_missing_or_installed_only_catalog_requires_refresh(self):
+        for output,expected in [('Candidate: (none)\n',False),
+                ('Candidate: 1.0\n 100 /var/lib/dpkg/status\n',False),
+                ('Candidate: 1.0\n 500 http://deb.debian.org/debian trixie/main Packages\n',True)]:
+            with patch.object(refresh.subprocess,'run',return_value=subprocess.CompletedProcess([],0,stdout=output)):
+                self.assertEqual(refresh.catalog_available(),expected)
+
     def test_quit_requires_explicit_empty_packagekit_transaction_array(self):
         for output in ('(@ao [],)','([],)', '( [], )', '( [objectpath "/123"], )',
                        '(["unexpected"],)', 'garbled', ''):
@@ -27,5 +37,20 @@ class LifecycleTests(unittest.TestCase):
         with patch.object(lifecycle.subprocess,'run',side_effect=lambda *args,**kwargs:
                  subprocess.CompletedProcess(args,0,stdout=next(values))):
             self.assertEqual(lifecycle.store_windows(),['0x2','0x3'])
+
+@unittest.skipUnless(os.environ.get('JR_TEST_GUI')=='1','native Tk opt-in')
+class RefreshGuiTests(unittest.TestCase):
+    def test_cancel_obeys_actual_backend_allow_cancel_flag(self):
+        from unittest.mock import Mock
+        root=tk.Tk()
+        try:
+            dialog=refresh.RepositoryRefresh(root)
+            # No event loop / backend is started: test the real GUI guard only.
+            token=Mock();dialog.cancellable=token;dialog.running=True
+            dialog.allow_cancel=False;dialog.close();token.cancel.assert_not_called()
+            self.assertIn('cannot safely cancel',dialog.status.get())
+            dialog.allow_cancel=True;dialog.close();token.cancel.assert_called_once()
+            self.assertIn('Cancellation requested',dialog.status.get())
+        finally:root.destroy()
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import time
+from qemu_probe import run as run_probe
 
 HELPER = ['python3', '-B', '/usr/bin/qemu-user-command.py']
 uid = int(subprocess.check_output(['id', '-u', 'jr-test']))
@@ -11,8 +12,9 @@ home = Path('/home/jr-test')
 boot = Path('/proc/sys/kernel/random/boot_id').read_text()
 
 def call(*args, greeter=False, check=True, **kwargs):
-    result = subprocess.run([*HELPER, *(['--greeter'] if greeter else []), *args],
-                            check=False, text=True, capture_output=True, timeout=20, **kwargs)
+    input_data=kwargs.pop('input',None)
+    result = run_probe([*HELPER, *(['--greeter'] if greeter else []), *args],
+                       timeout=20, input_data=input_data, **kwargs)
     if check and result.returncode:
         # Passwords are provided only over stdin, never command arguments.
         error = subprocess.CalledProcessError(result.returncode, args,
@@ -157,19 +159,21 @@ if initial == 'gnome':
     time.sleep(3)
     assert locked(), 'Unauthenticated Escape unlocked session'
     print('JR_GNOME_LOCK_ACTIVE_UNAUTHENTICATED_ESCAPE_DENIED', flush=True)
-    call('xdotool', 'key', 'Return')
-    def password_prompt():
-        return call('python3', '-B', '/usr/bin/qemu-gdm-widget.py', 'password', check=False).returncode == 0
-    wait_for(password_prompt, 'actual locked-session password prompt', seconds=30)
+    width,height=map(int,call('xdotool','getdisplaygeometry').stdout.split())
+    call('xdotool','mousemove',str(width//2),str(height//2),'click','1')
+    time.sleep(3)
+    def pam_rejections():
+        text=subprocess.check_output(['journalctl','-b','-u','gdm','--no-pager','-o','cat'],text=True)
+        return text.count('pam_unix(gdm-password:auth): authentication failure')
+    rejected_before=pam_rejections()
     # Both password values travel through stdin only, never logs or argv.
-    call('xdotool', 'type', '--clearmodifiers', '--file', '-', input='invalid-'+password)
+    call('xdotool', 'type', '--delay','80','--clearmodifiers', '--file', '-', input='invalid-'+password)
     call('xdotool', 'key', 'Return')
-    time.sleep(4)
+    wait_for(lambda:pam_rejections()>rejected_before,'actual PAM wrong-password rejection',seconds=40)
     assert locked(), 'Incorrect password unlocked the session'
     print('JR_GNOME_LOCK_WRONG_PASSWORD_DENIED', flush=True)
-    wait_for(password_prompt, 'password prompt after rejection', seconds=30)
     call('xdotool', 'key', 'ctrl+a')
-    call('xdotool', 'type', '--clearmodifiers', '--file', '-', input=password)
+    call('xdotool', 'type', '--delay','80','--clearmodifiers', '--file', '-', input=password)
     call('xdotool', 'key', 'Return')
     wait_for(lambda: not locked(), 'authenticated GNOME unlock', seconds=30)
     assert ready('gnome'), 'Desktop not ready after authenticated unlock'

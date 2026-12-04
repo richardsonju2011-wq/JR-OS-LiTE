@@ -4,14 +4,16 @@ Root orchestration only reads package state. Installation/removal must happen
 through the normal user's actual store window and its unchanged Polkit policy.
 """
 import json
+import os
 from pathlib import Path
 import subprocess
 import time
+from qemu_probe import run as run_probe
 
 HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
 PACKAGE='gnome-calculator'
 def call(*args,check=True,**kwargs):
-    result=subprocess.run([*HELPER,*args],text=True,capture_output=True,timeout=30,check=False,**kwargs)
+    result=run_probe([*HELPER,*args],timeout=30,input_data=kwargs.pop('input',None),**kwargs)
     if check and result.returncode:raise RuntimeError(result.stderr[-2000:])
     return result
 def installed():
@@ -20,6 +22,23 @@ def installed():
 def critical():
     return subprocess.check_output(['dpkg-query','-W','-f=${binary:Package} ${Version}\n',
         'systemd','libsystemd-shared','libsystemd0','udev','libudev1'],text=True)
+def store_resources():
+    owner=int(call('id','-u').stdout);records=[]
+    for directory in Path('/proc').glob('[0-9]*'):
+        try:
+            status=dict(line.split(':',1) for line in (directory/'status').read_text().splitlines())
+            if int(status['Uid'].split()[0])!=owner:continue
+            name=status['Name'].strip();args=(directory/'cmdline').read_bytes().split(b'\0')
+            if not (name=='gnome-software' or any(a.endswith(b'/app_center.py') for a in args)
+                    or (name=='xprop' and b'-spy' in args)):continue
+            fields=(directory/'stat').read_text().rsplit(')',1)[1].split()
+            records.append({'pid':int(directory.name),'name':name,
+                'rss_kib':int(status.get('VmRSS','0 kB').split()[0]),
+                'cpu_seconds':(int(fields[11])+int(fields[12]))/os.sysconf('SC_CLK_TCK')})
+        except (OSError,KeyError,ValueError):continue
+    return {'monotonic':time.monotonic(),'processes':records,
+            'rss_kib_sum':sum(r['rss_kib'] for r in records),
+            'cpu_seconds':sum(r['cpu_seconds'] for r in records)}
 def widgets():
     result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',check=False)
     return json.loads(result.stdout) if result.returncode==0 else []
@@ -38,11 +57,26 @@ call('python3','-B','/usr/share/jr-os-lite/package_policy.py')
 assert call('gsettings','get','org.gnome.software','download-updates').stdout.strip()=='false'
 call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
 log=Path('/tmp/jr-app-center-test.log').open('w')
+password=Path('/root/jr-ci-password').read_text().strip()
 launch=subprocess.Popen([*HELPER,'env','GSK_RENDERER=cairo','python3','-s','-E','-B',
     '/usr/share/jr-os-lite/app_center.py'],stdout=log,stderr=log)
 closed_cleanly=False
 try:
-    wait_for(lambda: any('software' in w['name'].lower() for w in widgets()),'actual App Center window')
+    initial_authorizations=0
+    def initial_store_window():
+        global initial_authorizations
+        page=widgets()
+        secrets=[w for w in page if w['password'] and w['enabled']]
+        if secrets:
+            click(secrets[0]);call('xdotool','key','ctrl+a')
+            call('xdotool','type','--clearmodifiers','--file','-',input=password)
+            call('xdotool','key','Return');initial_authorizations+=1
+            assert initial_authorizations<=3,'Catalog authorization did not succeed'
+            print('JR_APP_CENTER_NATIVE_CATALOG_AUTHORIZATION_DIALOG',flush=True)
+            time.sleep(4)
+        result=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import store_windows;print('\\n'.join(store_windows()))")
+        return bool(result.stdout.strip())
+    wait_for(initial_store_window,'actual App Center window after native catalog refresh',seconds=240)
     print('JR_APP_CENTER_NATIVE_WINDOW_VISIBLE',flush=True)
     call('gnome-software','--search=Calculator')
     wait_for(lambda:any(w['name']=='Calculator' for w in widgets()),'real application search result')
@@ -50,7 +84,6 @@ try:
     # Navigate the real existing window using the documented upstream CLI.
     # This does not execute a package transaction or bypass authorization.
     call('gnome-software','--details-pkg='+PACKAGE)
-    password=Path('/root/jr-ci-password').read_text().strip()
     def transaction(removing):
         clicked=False;authorizations=0;previous=None;end=time.monotonic()+240
         while time.monotonic()<end:
@@ -94,6 +127,9 @@ try:
     time.sleep(5)
     assert any('update' in w['name'].lower() for w in widgets()),'Manual updates interface missing'
     print('JR_APP_CENTER_MANUAL_UPDATES_UI_VISIBLE_NOT_A_COMPLETED_UPDATE',flush=True)
+    first=store_resources();time.sleep(5);second=store_resources()
+    print('JR_APP_CENTER_MEASUREMENTS',json.dumps({'scope':'native Software plus JR supervisor and its X11 observer; excludes PackageKit system daemon and desktop',
+        'samples':[first,second],'cpu_percent_one_core':100*(second['cpu_seconds']-first['cpu_seconds'])/(second['monotonic']-first['monotonic'])}),flush=True)
     windows=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import store_windows;print('\\n'.join(store_windows()))").stdout.splitlines()
     assert windows,'No actual store window to close'
     for identity in windows:call('xdotool','windowactivate','--sync',identity,'key','alt+F4')
@@ -103,6 +139,11 @@ try:
     wait_for(lambda:call('pgrep','-u',uid,'-x','gnome-software',check=False).returncode==1,
              'no resident Software process after ordinary window close',seconds=30)
     closed_cleanly=True
+    stopped=store_resources();assert not stopped['processes'],'Store/supervisor/observer still resident'
+    print('JR_APP_CENTER_STOPPED_MEASUREMENTS',json.dumps(stopped),flush=True)
+    wait_for(lambda:subprocess.run(['pgrep','-x','packagekitd'],capture_output=True).returncode==1,
+             'native PackageKit idle shutdown with no active transactions',seconds=45)
+    print('JR_PACKAGEKIT_NATIVE_IDLE_SHUTDOWN_PASSED',flush=True)
     print('JR_APP_CENTER_WINDOW_CLOSE_NO_RESIDENT_STORE_PASSED',flush=True)
     print('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',flush=True)
 finally:

@@ -164,7 +164,7 @@ class SetupWizard:
         self.next.configure(text='Apply reviewed preferences' if index==5 else 'Next')
         if index==0:
             self.text('Your desktop, your choice. Both JR desktops share your files, applications and Android controls.')
-            self.text('Your account was provisioned using GNOME Initial Setup and AccountsService. This wizard never asks for or stores your password. Administrative changes use the normal system authorization dialog.')
+            self.text('Keep your account password private. This wizard never asks for or stores it. Login-policy changes use the normal system authentication dialog.')
             self.text('Android stays off until requested. Physical Chromebook qualification is pending; this RC1 does not authorize a hardware trial.')
         elif index==1:
             self.text('Lite is recommended for low-memory devices. Changing an active desktop requires logout, not a reboot.')

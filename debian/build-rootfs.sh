@@ -28,7 +28,7 @@ if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
 fi
 
 install -d /usr/share/jr-os-lite /usr/lib/systemd/user /usr/share/xsessions
-for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell desktop_mode package_policy app_center app_center_lifecycle first_setup; do
+for component in desktop installer inspect_image android_runtime android_emulator android_apps build_metadata shell desktop_mode package_policy app_center app_center_lifecycle repository_refresh first_setup; do
     install -m 0644 "/input/scripts/$component.py" /usr/share/jr-os-lite/
 done
 install -m 0755 /input/debian/jr-debian-session /usr/bin/jr-debian-session
@@ -93,6 +93,7 @@ done
 systemctl --global mask gnome-initial-setup-first-login.service
 python3 -B /input/scripts/package_policy.py --configure-rootfs
 python3 -B /input/debian/test-package-policy.py
+python3 -B /input/debian/configure-packagekit.py
 # Brand the Debian base without changing its ABI/repository identity. Preserve
 # upstream metadata through a diversion so base-files updates retain JR branding.
 dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release

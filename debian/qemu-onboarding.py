@@ -5,12 +5,13 @@ import pwd
 import subprocess
 import time
 import traceback
+from qemu_probe import run as run_probe
 
 HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
 def call(*args,initial=True,check=True,**kwargs):
     timeout=kwargs.pop('timeout',25)
-    result=subprocess.run([*HELPER,*(['--initial-setup'] if initial else []),*args],
-        capture_output=True,text=True,timeout=timeout,check=False,**kwargs)
+    result=run_probe([*HELPER,*(['--initial-setup'] if initial else []),*args],
+        timeout=timeout,input_data=kwargs.pop('input',None),**kwargs)
     if check and result.returncode:
         raise RuntimeError('Probe failed: '+result.stderr[-1600:])
     return result
@@ -99,6 +100,11 @@ except Exception:
     print('JR_FIRST_ACCOUNT_FAILED',flush=True)
     initial_uid=pwd.getpwnam('gnome-initial-setup').pw_uid
     subprocess.run(['journalctl','-b','-u','gdm','-u',f'user@{initial_uid}','--no-pager'],check=False)
+    subprocess.run(['ps','-eo','pid,ppid,user,stat,args'],check=False)
+    for logfile in (Path('/run/gnome-initial-setup/.cache/gdm/session.log'),
+                    Path('/run/gnome-initial-setup/.xsession-errors')):
+        if logfile.is_file():print('JR_NATIVE_SETUP_LOG',str(logfile),logfile.read_text(errors='replace')[-24000:],flush=True)
+    print('JR_NATIVE_SETUP_PROBE_CONTEXT',call('--describe',check=False).stdout,flush=True)
     raise
 finally:
     subprocess.run(['systemctl','poweroff'],check=False)
