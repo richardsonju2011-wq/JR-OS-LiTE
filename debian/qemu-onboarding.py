@@ -63,6 +63,13 @@ try:
         labels={w['name'].replace('_','').strip().lower() for w in page}
         fields=sorted([w for w in page if w['editable'] and w['focusable']],key=lambda w:(w['y'],w['x']))
         secrets=sorted([w for w in fields if w['password']],key=lambda w:(w['y'],w['x']))
+        # GTK 4 GtkPasswordEntry uses TEXT_BOX, not the old PASSWORD_TEXT
+        # role. GIS's actual AdwPasswordEntryRow labels identify the two
+        # masked fields; never inspect their text or activate Show Password.
+        native_password=next((w for w in fields if w['name']=='Password'),None)
+        native_confirm=next((w for w in fields if w['name']=='Confirm Password'),None)
+        if native_password is not None and native_confirm is not None:
+            secrets=[native_password,native_confirm]
         if 'time zone' in labels and not timezone_entered and fields:
             enter(fields[0],'New York');time.sleep(3)
             call('xdotool','key','Down','Return')
