@@ -84,7 +84,10 @@ network=(-nic none)
 if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
     install -d "$root/etc/systemd/system/qemu-desktop-check.service.d"
     printf '[Service]\nExecStart=\nExecStart=/usr/bin/python3 -B /usr/bin/qemu-onboarding.py\nStandardOutput=tty\nStandardError=tty\nTTYPath=/dev/%s\n' "$serial" > "$root/etc/systemd/system/qemu-desktop-check.service.d/onboarding.conf"
-    network=(-nic user,model=virtio-net-pci)
+    # Direct-kernel QEMU boot needs no PXE option ROM. Debian's minimal ARM
+    # emulator package does not ship efi-virtio.rom; do not add firmware merely
+    # for an unused virtual-network boot path.
+    network=(-netdev user,id=jr-net -device virtio-net-pci,netdev=jr-net,romfile=)
     printf 'nameserver 10.0.2.3\n' > "$root/etc/resolv.conf"
 fi
 # The test service owns the emulated serial output. A concurrent agetty can
