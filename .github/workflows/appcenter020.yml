@@ -1,0 +1,38 @@
+name: Qualify actual JR App Center package transactions
+on:
+  push:
+    branches: [build-020]
+    paths: ['.github/workflows/appcenter020.yml', 'debian/qemu-app-center.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  appcenter:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build image and exercise store as normal passworded administrator
+        run: |
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z '${{ matrix.base }}' bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_APP_CENTER=1 '${{ matrix.base }}' bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-center-${{ matrix.arch }}-actual-captures
+          path: |
+            ${{ runner.temp }}/frames/*.png
+            ${{ runner.temp }}/frames/boot.log

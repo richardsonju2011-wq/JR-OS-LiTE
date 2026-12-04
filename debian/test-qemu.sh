@@ -31,6 +31,7 @@ chmod 600 "$root/root/jr-ci-password"
 if [ "${JR_TEST_FIRST_USER:-0}" != 1 ]; then
 # This temporary, isolated VM login is excluded from the distributable rootfs.
 chroot "$root" useradd -m jr-test
+if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then chroot "$root" usermod -aG sudo jr-test; fi
 # Desktop-cycle tests represent an existing account. The separate onboarding
 # suite must qualify first-account creation and the full setup wizard.
 install -d "$root/home/jr-test/.config/jr-os-lite"
@@ -65,10 +66,11 @@ install -m 0644 /input/debian/measure-session.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-user-command.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-session-switch.py "$root/usr/bin/"
 install -m 0644 /input/debian/qemu-gdm-widget.py "$root/usr/bin/"
-for component in qemu-accessible-widgets qemu-onboarding qemu-setup-ui; do
+for component in qemu-accessible-widgets qemu-onboarding qemu-setup-ui qemu-app-center; do
     install -m 0644 "/input/debian/$component.py" "$root/usr/bin/"
 done
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
+if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then touch "$root/etc/jr-test-app-center"; fi
 if [ "${JR_TEST_SWITCH:-0}" = 1 ] || [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
     # The shipped GDM profile locks toolkit-accessibility=false. Enable the
     # supported bridge only in this disposable automation fixture, retaining
@@ -82,6 +84,10 @@ fi
 install -m 0644 /input/debian/qemu-desktop-check.service "$root/etc/systemd/system/"
 systemctl --root="$root" enable qemu-desktop-check.service
 network=(-nic none)
+if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then
+    network=(-netdev user,id=jr-net -device virtio-net-pci,netdev=jr-net,romfile=)
+    printf 'nameserver 10.0.2.3\n' > "$root/etc/resolv.conf"
+fi
 if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then
     install -d "$root/etc/systemd/system/qemu-desktop-check.service.d"
     printf '[Service]\nExecStart=\nExecStart=/usr/bin/python3 -B /usr/bin/qemu-onboarding.py\nStandardOutput=tty\nStandardError=tty\nTTYPath=/dev/%s\n' "$serial" > "$root/etc/systemd/system/qemu-desktop-check.service.d/onboarding.conf"
@@ -116,4 +122,8 @@ else
 fi
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then
     tr -d '\r' < "$work/boot.log" | grep -Fx JR_SESSION_SWITCHES_PASSED
+fi
+if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then
+    tr -d '\r' < "$work/boot.log" | grep -Fx JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED
+    e2fsck -fn "$work/root.ext4"
 fi

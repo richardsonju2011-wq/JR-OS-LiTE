@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import pwd
+import subprocess
 import time
 
 print('JR_METRICS_BEGIN', flush=True)
@@ -13,7 +14,8 @@ latest=[]
 
 def category(name,command):
     if name in ('Xorg','Xwayland'):return 'display_server'
-    if (name in ('openbox','gnome-shell','gnome-session-b','jr-lite-session','jr-gnome-session')
+    if (name in ('openbox','gnome-shell','gnome-shell-cal','gnome-session-b','jr-lite-session',
+                 'jr-gnome-session','lxpolkit','xss-lock','i3lock')
             or '/gsd-' in command or any('/'+module+'.py' in command for module in
                ('shell','desktop','desktop_mode','first_setup'))):return 'desktop'
     return 'other_user_services_and_apps'
@@ -62,4 +64,7 @@ result['groups']={group:{
     'cpu_percent_one_core':100*(samples[-1]['groups'][group]['cpu_seconds']-samples[0]['groups'][group]['cpu_seconds'])/(samples[-1]['monotonic']-samples[0]['monotonic'])}
     for group in samples[0]['groups']}
 result['memory_notice']='RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.'
+preference=subprocess.run(['python3','-B','/usr/bin/qemu-user-command.py','gsettings','get',
+                          'org.gnome.desktop.interface','enable-animations'],capture_output=True,text=True,timeout=15)
+result['effective_enable_animations']=preference.stdout.strip() if preference.returncode==0 else 'unavailable'
 print('JR_USER_METRICS '+json.dumps(result),flush=True)

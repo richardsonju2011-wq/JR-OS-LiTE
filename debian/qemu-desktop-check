@@ -28,6 +28,11 @@ switch_test() {
         fi
     fi
 }
+app_center_test() {
+    if [ -e /etc/jr-test-app-center ]; then
+        python3 -B /usr/bin/qemu-app-center.py > "$serial" 2>&1
+    fi
+}
 i=0
 while [ "$i" -lt 90 ]; do
     if [ "$(cat /etc/jr-test-mode 2>/dev/null || echo lite)" = gnome ]; then
@@ -62,6 +67,7 @@ while [ "$i" -lt 90 ]; do
             awk '/^MemTotal:|^MemAvailable:/{ print "JR_QEMU " $0 }' \
                 /proc/meminfo > "$serial"
             timeout 45 python3 -B /usr/bin/measure-session.py > "$serial"
+            app_center_test
             switch_test
             printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
             systemctl poweroff

@@ -117,6 +117,29 @@ GNOME lock test requires `disable-lock-screen=false` without changing it.
 
 ## Acceptance gates still open
 
+The dedicated `appcenter020.yml` test now attempts search, real Calculator
+installation/launch/removal and manual-updates UI in a disposable passworded
+administrator's Lite session. The root probe only reads package state; actual
+transactions and any password prompt use the normal user's native GNOME
+Software/Polkit windows. Core versions/holds must remain unchanged. There is
+no passed package-transaction result yet. Browser/store refresh and safe
+cancellation still need separate qualification.
+
+GNOME Software 48.3 source audit (official upstream tar SHA-256
+`126971e8bc000ddc200178c8fac8f7114eed42de4a4e2012ba06b3ffe707e23a`)
+confirms `download-updates=false` does not eliminate its resident metadata
+monitor after opening the app. Automatic downloads/installation are disabled,
+but strict manual-only checking and window-close background cleanup remain
+open performance/behavior issues. They are not waived by the existing schema
+or autostart tests. No setting hides manual updates to make a test pass.
+
+Actual GNOME logs also showed Dash to Dock could not import Dbusmenu; the
+small official `gir1.2-dbusmenu-glib-0.4` dependency is now explicit. GNOME's
+first-run appearance default disables animations for maximum performance;
+the wizard can enable them for balanced appearance. Measurements report the
+effective animation preference rather than assuming a saved JSON profile
+was applied. Desktop grouping includes Lite's lock/authorization agents.
+
 Lite lock integration now uses Debian `xss-lock` plus `i3lock --nofork` with
 standard PAM and logind pre-suspend delay inhibition, scoped to the Lite
 session. It retains normal password checks and does not use debug/password
