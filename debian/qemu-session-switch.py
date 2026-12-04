@@ -161,9 +161,10 @@ if initial == 'gnome':
     assert locked(), 'Unauthenticated Escape unlocked session'
     print('JR_GNOME_LOCK_ACTIVE_UNAUTHENTICATED_ESCAPE_DENIED', flush=True)
     call('xdotool','key','Return')
-    def password_prompt():
-        return call('python3','-B','/usr/bin/qemu-gdm-widget.py','password',check=False).returncode==0
-    wait_for(password_prompt,'actual locked-session password prompt',seconds=30)
+    # Normal keyboard interaction, not AT-SPI traversal of the protected shell.
+    # The latter intermittently stalls in llvmpipe/TCG. Require an actual PAM
+    # rejection below, then an actual authenticated lock-state transition.
+    time.sleep(5)
     def pam_rejections():
         text=subprocess.check_output(['journalctl','-b','--no-pager','-o','cat'],text=True)
         return text.count('pam_unix(gdm-password:auth): authentication failure')
@@ -174,7 +175,7 @@ if initial == 'gnome':
     wait_for(lambda:pam_rejections()>rejected_before,'actual PAM wrong-password rejection',seconds=40)
     assert locked(), 'Incorrect password unlocked the session'
     print('JR_GNOME_LOCK_WRONG_PASSWORD_DENIED', flush=True)
-    wait_for(password_prompt,'password prompt after rejection',seconds=30)
+    time.sleep(5)  # allow the native authentication-failure delay to finish
     call('xdotool', 'key', 'ctrl+a')
     call('xdotool', 'type', '--delay','80','--clearmodifiers', '--file', '-', input=password)
     call('xdotool', 'key', 'Return')

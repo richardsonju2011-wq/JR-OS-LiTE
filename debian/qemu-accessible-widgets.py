@@ -21,7 +21,14 @@ for unused in range(3000):
                 bounds=component.get_extents(Atspi.CoordType.SCREEN)
                 if bounds.width>0 and bounds.height>0:
                     widgets.append({'name':item.get_name()[:160],'role':item.get_role_name(),
-                        'enabled':states.contains(Atspi.StateType.ENABLED),
+                        # GTK 4.18 exports SENSITIVE for actionable widgets and
+                        # does not export the older ENABLED bit at all. GTK 3
+                        # and Clutter can still provide ENABLED. Disabled GTK 4
+                        # widgets lack SENSITIVE; this never activates them.
+                        'enabled':(states.contains(Atspi.StateType.ENABLED) or
+                                   states.contains(Atspi.StateType.SENSITIVE)),
+                        'native_enabled':states.contains(Atspi.StateType.ENABLED),
+                        'sensitive':states.contains(Atspi.StateType.SENSITIVE),
                         'editable':states.contains(Atspi.StateType.EDITABLE),
                         'password':item.get_role()==Atspi.Role.PASSWORD_TEXT,
                         'x':bounds.x+bounds.width//2,'y':bounds.y+bounds.height//2})

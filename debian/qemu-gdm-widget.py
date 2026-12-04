@@ -8,6 +8,22 @@ from gi.repository import Atspi, Gio, GLib
 # Fail descriptively if the real upstream accessibility service is absent,
 # rather than letting libatspi abort the probe process repeatedly.
 bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+# A launched AT-SPI bus can still advertise IsEnabled=false, leaving Clutter's
+# bridge disconnected even though GTK clients registered. Use the documented
+# accessibility toggle only in this disposable UI-test process/session. No
+# authentication, locking or production greeter profile is changed.
+def a11y_enabled():
+    return bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.freedesktop.DBus.Properties',
+        'Get',GLib.Variant('(ss)',('org.a11y.Status','IsEnabled')),
+        GLib.VariantType.new('(v)'),Gio.DBusCallFlags.NONE,10000,None).unpack()[0]
+before=a11y_enabled()
+if not before:
+    bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.freedesktop.DBus.Properties',
+        'Set',GLib.Variant('(ssv)',('org.a11y.Status','IsEnabled',GLib.Variant('b',True))),
+        None,Gio.DBusCallFlags.NONE,10000,None)
+after=a11y_enabled()
+print('JR_TEST_A11Y_BUS_ENABLED',json.dumps({'before':before,'after':after}),file=sys.stderr)
+if after is not True:raise RuntimeError('Native accessibility bus did not enable its bridge')
 bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',
               None,GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
 Atspi.init()

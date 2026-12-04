@@ -27,6 +27,8 @@ def wait_for(probe,label,seconds=180):
 def widgets():
     return json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py').stdout)
 def click(widget):
+    if widget['role'] in ('button','push button'):
+        print('JR_NATIVE_BUTTON_CLICK',widget['name'],widget['x'],widget['y'],flush=True)
     call('xdotool','mousemove',str(widget['x']),str(widget['y']),'click','1')
 def enter(widget,text):
     click(widget);call('xdotool','key','ctrl+a')
@@ -50,7 +52,7 @@ try:
     previous=None
     while time.monotonic()<end:
         page=wait_for(widgets,'next native provisioning page',seconds=30)
-        fingerprint=[(w['name'],w['role']) for w in page if w['name']][:55]
+        fingerprint=[(w['name'],w['role'],w['enabled']) for w in page if w['name']][:55]
         if fingerprint!=previous:
             print('JR_FIRST_ACCOUNT_PAGE',json.dumps(fingerprint),flush=True);previous=fingerprint
         labels={w['name'].replace('_','').strip().lower() for w in page}

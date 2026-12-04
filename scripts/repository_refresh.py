@@ -1,5 +1,6 @@
 """User-requested signed Debian catalog refresh through native PackageKit."""
 import os
+from pathlib import Path
 from queue import Empty, SimpleQueue
 import re
 import subprocess
@@ -8,9 +9,16 @@ import tkinter as tk
 from tkinter import ttk
 
 
+def catalog_metadata_present(directory=Path('/var/lib/apt/lists')):
+    # Cheap launch-path hint only, not package/integrity qualification. Actual
+    # candidate validation runs in the refresh worker after PackageKit finishes.
+    return any(path.is_file() and path.stat().st_size>0 for path in directory.glob('*_Packages*')
+               if path.name.endswith(('_Packages','_Packages.lz4','_Packages.gz','_Packages.xz')))
+
+
 def catalog_available():
     result=subprocess.run(['apt-cache','policy','gnome-calculator'],capture_output=True,
-        text=True,timeout=8,env=dict(os.environ,LC_ALL='C'))
+        text=True,timeout=60,env=dict(os.environ,LC_ALL='C'))
     return (result.returncode==0 and 'Candidate: (none)' not in result.stdout
             and re.search(r'^\s+\d+\s+(?:https?://|file:)',result.stdout,re.M) is not None)
 

@@ -6,7 +6,7 @@ import tkinter as tk
 from tkinter import messagebox
 from package_policy import verify_installed_policy
 from app_center_lifecycle import supervise
-from repository_refresh import catalog_available, refresh_catalog
+from repository_refresh import catalog_metadata_present, refresh_catalog
 
 BROWSERS = {'firefox': ('firefox-esr', 'firefox-esr.desktop'),
             'chromium': ('chromium', 'chromium.desktop')}
@@ -16,7 +16,7 @@ def launch(mode='overview', browser=None, refresh=False):
     if os.name != 'posix':
         raise RuntimeError('JR App Center requires the installed Linux image')
     verify_installed_policy()
-    if refresh or not catalog_available():
+    if refresh or not catalog_metadata_present():
         if not refresh_catalog():return 0
     # No privileged commands, repositories or unattended transactions are added.
     # PackageKit/Polkit handle authorization and safe transaction cancellation.

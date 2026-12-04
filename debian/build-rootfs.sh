@@ -22,6 +22,10 @@ if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
 fi
 apt-get -o Acquire::Retries=2 update
 xargs -r apt-get install -y --no-install-recommends < /input/debian/packages.txt
+# The minimal base did not carry HTTPS trust roots. Install Debian's reviewed
+# CA bundle; never bypass TLS verification for store screenshots or downloads.
+test -s /etc/ssl/certs/ca-certificates.crt
+printf 'JR_TRUSTED_CA_CERTIFICATES %s\n' "$(grep -c 'BEGIN CERTIFICATE' /etc/ssl/certs/ca-certificates.crt)"
 if [ -n "${JR_DEBIAN_SNAPSHOT:-}" ]; then
     mv /tmp/jr-debian.sources /etc/apt/sources.list.d/debian.sources
     rm /etc/apt/sources.list

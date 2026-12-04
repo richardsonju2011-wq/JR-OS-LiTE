@@ -3,11 +3,23 @@ import subprocess
 import unittest
 import os
 import tkinter as tk
+from pathlib import Path
+import tempfile
 from unittest.mock import patch
 import app_center_lifecycle as lifecycle
 import repository_refresh as refresh
 
 class LifecycleTests(unittest.TestCase):
+    def test_launch_hint_needs_nonempty_package_metadata_not_delta_or_lock(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)
+            self.assertFalse(refresh.catalog_metadata_present(path))
+            (path/'repo_Packages.diff_Index').write_text('delta')
+            (path/'lock').write_text('not metadata')
+            (path/'repo_Packages.lz4').touch()
+            self.assertFalse(refresh.catalog_metadata_present(path))
+            (path/'repo_Packages.lz4').write_bytes(b'actual-list-placeholder-for-path-contract')
+            self.assertTrue(refresh.catalog_metadata_present(path))
     def test_missing_or_installed_only_catalog_requires_refresh(self):
         for output,expected in [('Candidate: (none)\n',False),
                 ('Candidate: 1.0\n 100 /var/lib/dpkg/status\n',False),

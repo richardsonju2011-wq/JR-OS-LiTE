@@ -8,12 +8,65 @@ The owner revoked prior AGENTS instructions. The current finalization request
 governs scope. No kernel, firmware or Android runtime code is changed. Android
 remains disabled at startup. No physical disks or Chromebook settings are touched.
 
+## Current live results — source 2ab70fa
+
+* Both Linux component jobs passed: 144792428497 ARM64 / 144792427912 x86-64.
+  Repeated ARM64 rootfs/native Lite job 144792428124 also passed.
+* ARM64 Lite-initial job **144792428509 passed** four actual password-authenticated
+  GDM GNOME/Lite transitions, remembered selection/shared home/no reboot, exclusive
+  window managers, Escape/wrong-password rejection and correct-password Lite unlock.
+  x86-64 Lite-initial job **144792428175 passed** the same cycle. This demonstrates
+  both native desktop modes on ARM64; it does not qualify GNOME locking or hardware.
+* Both App Center jobs reached all six genuine JR setup pages and completed the
+  real preferences backend with native authorization, saved settings and animation
+  readback. This qualifies existing-account setup, **not first-account creation or
+  reboot persistence**. Native first-account jobs still failed on the Welcome page.
+* Actual PackageKit cancellation was requested only when allowed, acknowledged by
+  the backend, and retried on both architectures. x86-64 **144792429709** completed
+  the retry/real catalog refresh and genuine Calculator search/details. ARM64
+  **144792430115** completed cancellation/retry but its real `apt-cache` candidate
+  verification exceeded the eight-second bound; no completed refresh is claimed.
+  Neither job qualified actual installation/removal.
+* Native Software logs exposed **zero trusted CA certificates** and rejected HTTPS
+  screenshot downloads. Debian `ca-certificates` is now an explicit rootfs package,
+  and the builder requires a nonempty bundle. **TLS verification is retained**;
+  no arbitrary certificate, untrusted repository or insecure request is added.
+* The launch-path catalog hint now checks only nonempty APT Packages metadata;
+  this is explicitly not integrity/package qualification. Expensive real candidate
+  verification remains in the worker after native refresh, bounded at 60 seconds
+  for observed ARM64 TCG latency. Seven local catalog/lifecycle tests pass.
+* The native-account driver now accounts for GTK 4's actual actionability model:
+  [GTK 4.18.6 state collection](https://raw.githubusercontent.com/GNOME/gtk/4.18.6/gtk/a11y/gtkatspicontext.c)
+  exports SENSITIVE and omits ENABLED. The probe accepts SENSITIVE/ENABLED and both
+  button role names; disabled widgets remain non-actionable. This is test-helper
+  compatibility, not an account-policy relaxation. Live retest is pending.
+* GNOME-initial x86 job 144792428473 completed all four real mode transitions and
+  retained its lock on Escape, then failed while traversing the locked shell's
+  accessibility tree. Keyboard Return/input plus actual PAM wrong-password logs
+  and the authenticated screen-state transition now replace that fragile traversal.
+  No Unlock API, password policy or lock setting is changed. Retest is pending.
+* The fixture also checks/enables the normal documented
+  [AT-SPI IsEnabled property](https://raw.githubusercontent.com/GNOME/at-spi2-core/2.56.2/bus/at-spi-bus-launcher.c)
+  before greeter probing, recording before/after states. A running accessibility
+  bus is not itself proof that Clutter's bridge is enabled. This affects only
+  disposable test sessions, retaining production greeter profiles and authentication.
+* Current-payload candidate-kernel job **144792609038 is pending**. Its result must
+  be reviewed separately from the already-passed real 2.49 GB legacy-rootfs install.
+
+ARM64 original cycle screenshots/logs with version-2 measurement groups are under
+`hardware/build020-evidence/2ab70fa-47258687666/actual-lite-arm64`.
+The four mandatory review fixes remain intact. No kernel/config/overlay/Android
+source changes, physical operations, boot-binary releases or purchases. **RC1 is
+incomplete; $0 spent.**
+
 ## Follow-up qualification — a208068 and pending corrections
 
 Linux component jobs 144784679338 (ARM64) and 144784678668 (x86-64) passed,
 including all eleven mandatory review tests, six setup tests, the native catalog
 GUI guard and both POSIX probe cleanup/stdin regressions. ARM64 repeated rootfs
-and native Lite run 47256407607 passed; repeated rootfs SHA-256 is`bbf9a5477439301c41b1719919c3c99e454f95044564b1be8b2de70cdbfb274a`.This does not qualify live package transactions.
+and native Lite run 47256407607 passed; repeated rootfs SHA-256 is
+`bbf9a5477439301c41b1719919c3c99e454f95044564b1be8b2de70cdbfb274a`.
+This does not qualify live package transactions.
 
 Native first-account jobs 144784679550/144784679037 now expose the genuine setup
 interface, so the previous black-screen/probe result did not establish a missing
