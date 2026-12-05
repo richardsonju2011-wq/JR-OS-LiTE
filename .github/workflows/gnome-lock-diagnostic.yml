@@ -1,0 +1,37 @@
+name: Diagnose ARM64 GNOME secure keyboard grab
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lock-diagnostic:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 50
+    env:
+      BASE: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the unchanged rootfs and instrument a disposable controller copy
+        run: |
+          set -euo pipefail
+          builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames" "$RUNNER_TEMP/fixture"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=arm64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
+          test "$(cut -d ' ' -f 1 "$RUNNER_TEMP/rootfs/SHA256SUMS")" = efedfdf5f5e612c4f0291fc39d1045c223cfc326fa515321b9c67d14adf8ead8
+          cp -a debian/. "$RUNNER_TEMP/fixture/"
+          python3 -B .github/diagnostics/prepare-lock-trial.py debian/qemu-session-switch.py "$RUNNER_TEMP/fixture/qemu-session-switch.py" "$RUNNER_TEMP/diagnostic"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/fixture:/input/debian:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=gnome -e JR_TEST_SWITCH=1 "$BASE" bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gnome-grab-diagnostic-arm64-actual-reports
+          path: |
+            ${{ runner.temp }}/frames/*.png
+            ${{ runner.temp }}/frames/boot.log
+            ${{ runner.temp }}/diagnostic/fixture.patch
+            ${{ runner.temp }}/diagnostic/fixture-provenance.json
+            ${{ runner.temp }}/rootfs/SHA256SUMS
+            ${{ runner.temp }}/rootfs/rootfs-manifest.jsonl

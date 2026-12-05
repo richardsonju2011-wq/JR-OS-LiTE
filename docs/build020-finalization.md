@@ -1,4 +1,8 @@
-# Build 020 RC1 finalization â€” active, incomplete
+# Build 020 RC1 finalization — active, incomplete
+
+Latest repeat at `00e9acd`: both Linux component suites (145588654755 ARM / 145588655025 x86) and strict repeated ARM64 rootfs/native Lite boot (145588655294) passed. Both rootfs manifests match the qualified `8e3f303` payload exactly. Native x86 GNOME/Lite and ARM Lite jobs passed; ARM GNOME job 145588655194 completed all four authenticated transitions but **failed** its Lock request before password trials. Original 1920×1080 boot-327.png shows GNOME's actual Unable to lock / Lock was blocked by an app notification. The returned GIO Code24 timeout originates behind the client; the explicit client timeout alone is insufficient. This repeat is not a reliable ARM GNOME locking pass and does not erase the earlier four-way pass.
+
+Matching upstream GNOME 48.7 ScreenShield code reports that warning when its modal keyboard grab fails. The actual grab owner is not identified yet. A manual-only ARM64 diagnostic workflow instruments a separate exact copy of the existing qualification controller, captures Xorg grab ownership/process/window evidence on the original failure and re-raises it. It never releases grabs, kills clients, retries to turn failure into success or changes authentication/locking policy. The unchanged rootfs archive must match `efedfdf5f5e612c4f0291fc39d1045c223cfc326fa515321b9c67d14adf8ead8` before testing. Local instrumentation smoke and generated Python syntax passed; actual diagnostic runtime remains pending. Original source/controller and kernel/Android/overlays are unchanged. RC1 incomplete; physical binaries withheld; Android off; no physical changes, Build 021 or expenditure ($0).
 
 Latest verified checkpoint: source `8e3f303` passed both Linux component suites, all four actual authenticated desktop-switch/lock jobs, both native first-account/reboot jobs, both native App Center install/launch/remove jobs, and all four optional automatic-login/reboot/negative-positive lock jobs. Original logs, unchanged PNGs and SHA-256 provenance are preserved under `hardware/build020-evidence/8e3f303-*`. Manual metadata refresh is not a completed package upgrade; browser-install choices remain separately unqualified.
 
@@ -99,7 +103,7 @@ RC1 is **incomplete**. Latest complete qualification source: `8e3f303`. Older en
 | Reproducibility | Strict repeated ARM64 archive bytes and 49,296-entry manifests match, followed by native Lite boot/shutdown; job 145475851215/run 47457888676. Report permission regression fixed. Generic rootfs fixture does not run offline fsck. Earlier cross-run variance remains unexplained. |
 | Candidate kernel / security | Both actual ARM64 GNOME/Lite candidate-kernel boots and retained positive/negative controls passed in job 145476424324. No kernel source/config changes. Firmware/FIT execution is not tested by direct-kernel QEMU. |
 | Accounts / setup / persistence | ARM64 145475851161 and x86 145475850795 passed native account/password provisioning, JR setup, actual reboot, wrong-password denial/correct GDM login, remembered exclusive Lite, preference/shared-file hashes and shutdown/fsck; run 47457888609. Browser-install variants unqualified. |
-| Desktop switching / locking | All four actual jobs passed run 47457888571: GNOME-initial x86 145475850309 / ARM 145475850899; Lite-initial ARM 145475850798 / x86 145475850917. Four authenticated transitions each, shared files, exclusive desktops, remembered choice, native Escape/wrong-password denial/correct unlock and natural shutdown. This fixture does not run offline fsck. |
+| Desktop switching / locking | All four jobs passed at `8e3f303`. Repeat `00e9acd`, run 47492645279: x86 GNOME 145588654968 / Lite 145588655117 and ARM Lite 145588655218 passed; ARM GNOME 145588655194 completed four transitions but failed Lock with the actual keyboard-grab warning before negative/positive password trials. **ARM GNOME locking reliability remains open.** Timeout increase alone is not a fix; targeted diagnostics pending. This fixture does not run offline fsck. |
 | Optional automatic login | All four architecture/mode jobs passed run 47457888585, including real setup/native authorization, actual reboot, exclusive remembered desktop, retained password and real negative/positive screen-lock authentication, shutdown/fsck. This optional behavior is explicit, not a weakened lock policy. |
 | App Center | ARM64 145475850574 and x86 145475851035 passed actual native password-authorized Calculator install/launch/remove, negative/positive idle-lock controls, unchanged protected-package versions, manual metadata refresh, zero stopped store processes/RSS/CPU, native PackageKit idle exit and shutdown/fsck; run 47457888615. Precise search coverage; earlier broad-query slowness remains. No completed package-upgrade pass inferred. |
 | Performance | Same immutable archive per architecture and matched kernel/stack comparisons passed run 47457888658. Optimized initial desktop RSS 91,216 KiB x86 / 88,440 ARM; after authorization 110,152 / 107,688 KiB. After-use <100 MiB target **not met**. See [scoped measurements](build020-performance.md). |
@@ -107,9 +111,9 @@ RC1 is **incomplete**. Latest complete qualification source: `8e3f303`. Older en
 | Android | Existing x86 functionality/evidence preserved, runtime code unchanged and startup disabled. ARM framework/SurfaceFlinger/crosvm/KVM/Mali unresolved; no new Android boot pass claimed. |
 | Physical / production | Binaries withheld. Offline keyboard/audio/SKU/FW_CONFIG/UFS/FIT/GPT checks do not prove physical isolation, firmware acceptance or peripheral functionality. No physical settings/storage/firmware changes; $0 spent. |
 
-Test-only ScreenSaver deadline correction awaits its own native run. Build 021 has not started and requires owner approval. Remaining RC1 work includes after-use Lite memory, early splash, browser/update variants and security/update qualification. Virtual software completion and physical/Stable qualification are separate.
+The test-only ScreenSaver deadline correction passed three repeated jobs but did not resolve the ARM GNOME keyboard-grab failure. Build 021 has not started and requires owner approval. Remaining RC1 work includes after-use Lite memory, early splash, browser/update variants and security/update qualification. Virtual software completion and physical/Stable qualification are separate.
 
-## Historical live results â€” source 2ab70fa
+## Historical live results — source 2ab70fa
 
 * Both Linux component jobs passed: 144792428497 ARM64 / 144792427912 x86-64.
   Repeated ARM64 rootfs/native Lite job 144792428124 also passed.
@@ -160,7 +164,7 @@ The four mandatory review fixes remain intact. No kernel/config/overlay/Android
 source changes, physical operations, boot-binary releases or purchases. **RC1 is
 incomplete; $0 spent.**
 
-## Follow-up qualification â€” a208068 and pending corrections
+## Follow-up qualification — a208068 and pending corrections
 
 Linux component jobs 144784679338 (ARM64) and 144784678668 (x86-64) passed,
 including all eleven mandatory review tests, six setup tests, the native catalog
@@ -208,10 +212,10 @@ This is a new unqualified test path, not proof of boot or physical readiness.
 
 The saved [measured observations](../hardware/build020-evidence/1ab98e0-47250152476/measured-comparison.json)
 retain the original group definitions and timings. Initial/post-switch Lite desktop
-group samples: 143,856â€“145,036 KiB, CPU 1.12â€“1.54% of one core in short TCG windows;
+group samples: 143,856–145,036 KiB, CPU 1.12–1.54% of one core in short TCG windows;
 display-server samples are separate. Earlier GNOME grouping omitted Mutter's
 X11 frame helper and some session components. Classification version 2 includes
-those components; the earlier 510â€“525 MiB group is a **partial GNOME subtotal**.
+those components; the earlier 510–525 MiB group is a **partial GNOME subtotal**.
 Post-switch GNOME CPU samples also include ongoing startup and are not comparable
 steady-idle figures. Fresh complete-group/settled measurements remain required.
 
@@ -221,7 +225,7 @@ pending. All 116 downloaded evidence files checked against their recorded hashes
 matched both workspace and Git index; `.gitattributes` preserves future downloads
 byte-for-byte. RC1 remains incomplete, physical binaries withheld, expenditure $0.
 
-## Historical verified checkpoint â€” source 1ab98e0
+## Historical verified checkpoint — source 1ab98e0
 
 The following supersedes the pending statuses in earlier entries below.
 
@@ -254,14 +258,14 @@ The following supersedes the pending statuses in earlier entries below.
 Original checksum-verified report artifacts and selected unmodified PNGs are in
 `hardware/build020-evidence/1ab98e0-*`; each provenance file records its job/run,
 source commit and archive/file SHA-256. Earlier failed screenshots remain failure
-evidence. Actual QEMU x86 screenshots can be 1280Ã—800; native Xvfb tests at 1366Ã—768
-and 1920Ã—1080 are separately labeled component tests. Images are not resized to
+evidence. Actual QEMU x86 screenshots can be 1280×800; native Xvfb tests at 1366×768
+and 1920×1080 are separately labeled component tests. Images are not resized to
 claim unsupported native modes.
 
 Current VM RSS is separated into desktop, display server and other user services;
 whole-system available RAM is separate, Android is off. Lite core is about 67 MiB,
-but lxpolkit and xss-lock bring the desktop group to about 139â€“141 MiB. GNOME desktop
-group samples are about 510â€“523 MiB, with display-server/other services excluded.
+but lxpolkit and xss-lock bring the desktop group to about 139–141 MiB. GNOME desktop
+group samples are about 510–523 MiB, with display-server/other services excluded.
 These are summed RSS (shared pages counted more than once), bounded TCG samples,
 not physical-device or long-duration measurements. The complete Lite <100 MiB
 target is **not met**; standard authentication is preserved.
@@ -474,10 +478,10 @@ App Center and the new Lite lock agent:
 
 | Native X11 test | Shell + Openbox max RSS | Shell CPU, one core | Sample |
 | --- | ---: | ---: | ---: |
-| ARM64 1366Ã—768 | 63,948 KiB | 0.304% | 6.59 s |
-| ARM64 1920Ã—1080 | 63,920 KiB | 0.152% | 6.58 s |
-| x86-64 1366Ã—768 | 66,280 KiB | 0.598% | 6.69 s |
-| x86-64 1920Ã—1080 | 66,248 KiB | 0.748% | 6.69 s |
+| ARM64 1366×768 | 63,948 KiB | 0.304% | 6.59 s |
+| ARM64 1920×1080 | 63,920 KiB | 0.152% | 6.58 s |
+| x86-64 1366×768 | 66,280 KiB | 0.598% | 6.69 s |
+| x86-64 1920×1080 | 66,248 KiB | 0.748% | 6.69 s |
 
 These short samples are not extended stability or a new GNOME comparison.
 Display-server/system/Android memory is excluded from these RSS values.
@@ -497,8 +501,8 @@ ARM64 and the current complete-image jobs are still pending at this checkpoint.
    image boot, clean shutdown/reboot and read-only filesystem verification.
    Preserved legacy-rootfs success alone does not qualify the new GNOME payload.
 5. Collect current separate desktop/display-server/system/Android measurements
-   and genuine requested captures. Historical Lite 63,904â€“66,304 KiB desktop RSS
-   and 0.60â€“0.76% shell CPU are not new-payload performance measurements. No
+   and genuine requested captures. Historical Lite 63,904–66,304 KiB desktop RSS
+   and 0.60–0.76% shell CPU are not new-payload performance measurements. No
    comparable fully qualified current GNOME result is available yet.
 6. Recheck existing x86-64 Android without runtime edits. ARM64 Android framework,
    SurfaceFlinger, crosvm/KVM and MT8189 Mali remain unresolved.
