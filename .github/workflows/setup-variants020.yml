@@ -1,0 +1,43 @@
+name: Qualify optional login through native JR setup
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020]
+    paths: ['.github/workflows/setup-variants020.yml', 'debian/qemu-setup-variant.py', 'debian/qemu-setup-ui.py', 'debian/qemu-user-command.py', 'scripts/first_setup.py']
+permissions:
+  contents: read
+jobs:
+  optional-login:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [lite, gnome]
+        arch: [amd64, arm64]
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native setup, real automatic-login reboot and password-protected lock
+        run: |
+          set -euo pipefail
+          builder=$(bash debian/prepare-rootfs-builder.sh '${{ matrix.base }}')
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=${{ matrix.mode }} -e JR_TEST_SETUP_VARIANT=1 '${{ matrix.base }}' bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optional-login-${{ matrix.mode }}-${{ matrix.arch }}-actual-evidence
+          path: |
+            ${{ runner.temp }}/frames/*.png
+            ${{ runner.temp }}/frames/boot.log

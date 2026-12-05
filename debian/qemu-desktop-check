@@ -29,6 +29,16 @@ diagnostics() {
     fi
 }
 trap diagnostics EXIT
+if [ -e /etc/jr-test-setup-variant ]; then
+    python3 -B /usr/bin/qemu-setup-variant.py > "$serial" 2>&1
+    if [ -e /run/jr-setup-variant-reboot ]; then
+        systemctl reboot
+    else
+        printf '\nJR_DEBIAN_DESKTOP_READY\n' > "$serial"
+        systemctl poweroff
+    fi
+    exit 0
+fi
 switch_test() {
     if [ -e /etc/jr-test-switch ]; then
         # Let the common failure trap record process state and both user
