@@ -50,24 +50,42 @@ def setup(automatic):
         if automatic:args.append('--enable-automatic-login')
         task=subprocess.Popen(args,stdout=output,stderr=output)
         end=time.monotonic()+240
-        while task.poll() is None and time.monotonic()<end:
-            page=json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--passwords').stdout)
-            fields=[w for w in page if w['password'] and w['enabled']]
-            if fields:
-                call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--focus',input=json.dumps(fields[0]))
-                call('xdotool','key','ctrl+a')
-                call('xdotool','type','--clearmodifiers','--file','-',input=password)
-                call('xdotool','key','Return');dialogs+=1
-                if dialogs>3:raise RuntimeError('Native setup authorization did not complete')
-                time.sleep(4)
-            time.sleep(2)
-        print('JR_OPTIONAL_SETUP_NATIVE_LOG',automatic,path.read_text()[-12000:],flush=True)
+        try:
+            while task.poll() is None and time.monotonic()<end:
+                if 'JR_SETUP_REAL_UI_PAGE 5' not in path.read_text():
+                    time.sleep(1)
+                    continue
+                try:
+                    page=json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--passwords',timeout=60).stdout)
+                except subprocess.TimeoutExpired:
+                    print('JR_OPTIONAL_AUTH_READ_ONLY_PROBE_TIMEOUT_RETRY',flush=True)
+                    continue
+                fields=[w for w in page if w['password'] and w['enabled']]
+                if fields:
+                    call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--focus',input=json.dumps(fields[0]))
+                    call('xdotool','key','ctrl+a')
+                    call('xdotool','type','--clearmodifiers','--file','-',input=password)
+                    call('xdotool','key','Return');dialogs+=1
+                    if dialogs>3:raise RuntimeError('Native setup authorization did not complete')
+                    time.sleep(4)
+                time.sleep(2)
+        finally:
+            output.flush()
+            print('JR_OPTIONAL_SETUP_NATIVE_LOG',automatic,path.read_text()[-12000:],flush=True)
         if task.poll()!=0:raise RuntimeError('Actual optional setup did not complete')
     if '<'+str(automatic).lower()+'>' not in property_value('AutomaticLogin'):
         raise RuntimeError('Native AccountsService login policy readback disagrees')
     return dialogs
 
 wait_for(ready,'actual selected desktop')
+if mode=='gnome':
+    # Match the existing native GNOME fixture's finite TCG settling interval.
+    # SessionManager readiness alone precedes completion of Shell startup.
+    time.sleep(90)
+    wait_for(ready,'GNOME after startup settling')
+# Beginning a real user flow generates input; reset normal idle accounting
+# without changing a timeout, inhibiting locking or attempting an unlock.
+call('xdotool','key','Shift_L')
 boot_id=Path('/proc/sys/kernel/random/boot_id').read_text()
 home=Path('/home/jr-test')
 if not state_path.exists():
@@ -104,10 +122,10 @@ else:
     else:
         if call('gsettings','get','org.gnome.desktop.lockdown','disable-lock-screen').stdout.strip()!='false':
             raise RuntimeError('GNOME screen locking is disabled')
-        call('gdbus','call','--session','--dest','org.gnome.ScreenSaver','--object-path','/org/gnome/ScreenSaver',
+        call('gdbus','call','--timeout','50','--session','--dest','org.gnome.ScreenSaver','--object-path','/org/gnome/ScreenSaver',
              '--method','org.gnome.ScreenSaver.Lock',timeout=60)
         def locked():
-            return 'true' in call('gdbus','call','--session','--dest','org.gnome.ScreenSaver',
+            return 'true' in call('gdbus','call','--timeout','50','--session','--dest','org.gnome.ScreenSaver',
                 '--object-path','/org/gnome/ScreenSaver','--method','org.gnome.ScreenSaver.GetActive',timeout=60).stdout
     wait_for(locked,'native screen lock',seconds=60)
     call('xdotool','key','Escape');time.sleep(3)

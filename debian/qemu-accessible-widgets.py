@@ -118,6 +118,11 @@ for unused in range(3000):
                         'password':item.get_role()==Atspi.Role.PASSWORD_TEXT,
                         'parent_name':item.get_parent().get_name()[:160] if states.contains(Atspi.StateType.EDITABLE) and item.get_role()!=Atspi.Role.PASSWORD_TEXT and item.get_parent() is not None else '',
                         'x':bounds.x+bounds.width//2,'y':bounds.y+bounds.height//2})
+                    if passwords_only and widgets[-1]['password'] and widgets[-1]['enabled']:
+                        # Callers use the first real visible password field;
+                        # do not traverse unrelated GNOME shell nodes afterward.
+                        widgets=[widgets[-1]]
+                        break
                     if find_name is not None and widgets[-1]['name']==find_name:
                         widgets=[widgets[-1]]
                         break

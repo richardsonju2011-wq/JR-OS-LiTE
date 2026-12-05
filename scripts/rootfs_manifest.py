@@ -14,6 +14,9 @@ def write_manifest(archive, destination):
         digest=hashlib.file_digest(source,'sha256').hexdigest()
     descriptor,temporary=tempfile.mkstemp(prefix='.rootfs-manifest-',dir=destination.parent)
     try:
+        # Reports contain digests/metadata, not contents. The uploader runs
+        # as the host runner user rather than this build container's root.
+        os.chmod(temporary,0o644)
         with os.fdopen(descriptor,'w',encoding='utf-8',newline='\n') as output:
             output.write(json.dumps({'schema':1,'archive_sha256':digest,
                 'notice':'Report only; regular-file digests and archive metadata, no extraction or file contents.'},sort_keys=True)+'\n')

@@ -32,6 +32,9 @@ def drive():
     if wizard.busy:
         root.after(100,drive);return
     print('JR_SETUP_REAL_UI_PAGE',wizard.index,wizard.status.get(),flush=True)
+    if wizard.index==3 and options.enable_automatic_login:
+        assert any('anyone with physical access' in child.cget('text') for child in wizard.body.winfo_children() if child.winfo_class()=='TLabel'),'Automatic-login warning was not drawn'
+        print('JR_OPTIONAL_AUTOLOGIN_SECURITY_WARNING_VISIBLE',flush=True)
     if wizard.index==5 and wizard.status.get().startswith('Setup incomplete:'):
         root.destroy();return
     wizard.next.invoke()

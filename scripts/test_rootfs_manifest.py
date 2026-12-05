@@ -2,6 +2,8 @@
 import hashlib
 import io
 import json
+import os
+import stat
 from pathlib import Path
 import tarfile
 import tempfile
@@ -33,6 +35,14 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(hard['linkname'],'file');self.assertNotIn('sha256',hard)
             self.assertEqual(symbol['linkname'],'/not/a/local/input');self.assertNotIn('sha256',symbol)
             self.assertFalse((root/'file').exists());self.assertFalse((root/'symbol').exists())
+
+    @unittest.skipUnless(os.name=='posix','POSIX container-to-host report permissions')
+    def test_report_is_readable_by_the_host_uploader(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);archive=root/'root.tar.gz';report=root/'report.jsonl'
+            self.archive(archive,[('file',b'public report metadata',tarfile.REGTYPE)])
+            write_manifest(archive,report)
+            self.assertEqual(stat.S_IMODE(report.stat().st_mode),0o644)
 
     def test_content_difference_is_visible_and_repeat_is_identical(self):
         with tempfile.TemporaryDirectory() as folder:
