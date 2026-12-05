@@ -56,6 +56,9 @@ mkdir -p "$root/usr/lib/modules"
 if [ -z "${JR_TEST_KERNEL_DIR:-}" ]; then
     cp -a "/lib/modules/$version" "$root/usr/lib/modules/"
 fi
+# Report the actual emulator package and selected kernel for controlled comparisons.
+dpkg-query -W -f='${binary:Package}\t${Version}\n' "$emulator_package" "$kernel_package" 'linux-image-[0-9]*' > /evidence/test-stack-versions.tsv
+sha256sum "$kernel" > /evidence/test-kernel-SHA256SUMS
 # Random credentials belong only to this disposable virtual disk, never to the
 # distributable rootfs, reports or uploaded artifacts.
 python3 -c 'import secrets; print(secrets.token_hex(16))' > "$root/root/jr-ci-password"
@@ -105,15 +108,15 @@ if [ "${JR_TEST_SETUP_VARIANT:-0}" = 1 ]; then touch "$root/etc/jr-test-setup-va
 if [ -n "${JR_TEST_AUTH_AGENT_PROFILE:-}" ]; then
     case "$JR_TEST_AUTH_AGENT_PROFILE" in baseline|software) ;; *) exit 1 ;; esac
     printf '%s\n' "$JR_TEST_AUTH_AGENT_PROFILE" > "$root/etc/jr-test-auth-agent"
-    if [ "$JR_TEST_AUTH_AGENT_PROFILE" = software ]; then
-        python3 - "$root/usr/bin/jr-lite-session" <<'PY'
+    python3 - "$root/usr/bin/jr-lite-session" "$JR_TEST_AUTH_AGENT_PROFILE" <<'PYPROFILE'
 from pathlib import Path
 import sys
-p=Path(sys.argv[1]);text=p.read_text();old='    lxpolkit &\n'
-if text.count(old)!=1:raise RuntimeError('Unexpected actual Lite agent launcher')
-p.write_text(text.replace(old,'    GDK_GL=disable lxpolkit &\n'))
-PY
-    fi
+p=Path(sys.argv[1]);text=p.read_text()
+stock='    lxpolkit &\n';software='    GDK_GL=disable lxpolkit &\n'
+if text.count(stock)+text.count(software)!=1:raise RuntimeError('Unexpected actual Lite agent launcher')
+# Explicit stock baseline exists only in the disposable comparison disk.
+p.write_text(text.replace(software,stock) if sys.argv[2]=='baseline' else text.replace(stock,software))
+PYPROFILE
 fi
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
 if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then touch "$root/etc/jr-test-app-center"; fi

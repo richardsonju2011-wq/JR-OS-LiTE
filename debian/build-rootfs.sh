@@ -148,3 +148,6 @@ tar -C / --one-file-system --sort=name --numeric-owner --format=gnu \
     --exclude='./var/cache/ldconfig/*' --exclude='./var/cache/fontconfig/*' \
     -cf - . | gzip -n -1 > "/out/$archive"
 (cd /out && sha256sum "$archive" packages.tsv package-source.txt > SHA256SUMS)
+
+# Report-only streaming metadata permits cross-run diagnosis without releasing images.
+python3 -B /input/scripts/rootfs_manifest.py "/out/$archive" /out/rootfs-manifest.jsonl

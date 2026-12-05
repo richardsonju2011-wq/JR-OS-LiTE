@@ -7,7 +7,8 @@ auth_agent=
 setup_pid=
 locker_pid=
 if command -v lxpolkit >/dev/null 2>&1; then
-    lxpolkit &
+    # Native password agent is two-dimensional; keep GL available to applications.
+    GDK_GL=disable lxpolkit &
     auth_agent=$!
 fi
 if command -v xss-lock >/dev/null 2>&1 && command -v i3lock >/dev/null 2>&1; then

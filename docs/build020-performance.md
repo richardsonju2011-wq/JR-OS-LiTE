@@ -35,3 +35,18 @@ The complete Lite group remains above 100 MiB. The isolated agent-renderer exper
 Integrated App Center source 977ee7a passed both architecture workflows. Busy native-store samples were 229,684–338,404 KiB RSS on x86 (127.80% of one core across 5.689 s) and 266,844–312,112 KiB on ARM64 (129.30% across 5.499 s). These short busy windows are not idle benchmarks and exclude PackageKit/desktop/system services. Both stopped-store snapshots had zero processes, RSS and CPU; PackageKit exited natively after its idle interval. Original logs: hardware/build020-evidence/977ee7a-47442957220.
 
 The initial two-attempt native authorization experiment at 1bf0c50 failed on both architectures: both real setup operations reported a request timeout. No memory result is accepted. The pending product fix uses gdbus `--timeout 90` for interactive AccountsService changes, inside the existing 120-second subprocess bound; it changes no PAM/Polkit policy. The actual delayed wrong/correct-password regression is mandatory before accepting either agent profile. GLib documents the [gdbus tool timeout in seconds and its default argument](https://github.com/GNOME/glib/blob/2.84.4/gio/gdbus-tool.c); the precise effect of this fix remains subject to runtime tests.
+
+## Preliminary agent observations and control correction
+
+At baa04cb, both actual x86 delayed-authentication profiles passed: baseline agent RSS 87,392 KiB; per-agent GDK_GL=disable RSS 34,484 KiB. The software profile desktop group was 91,132 KiB initially and 110,700 KiB after authentication, still above 100 MiB after use. However, the independently built rootfs archive hashes differ despite matching package/source inventories. These observations are not a fully controlled causal attribution, ARM qualification or production adoption. The tightened experiment builds one archive per architecture, uses it read-only for both profiles, checks its hash after each VM, and requires identical emulator/kernel package reports and actual kernel hash. New paired results remain pending. File-level report manifests diagnose cross-run archive variance without releasing OS images.
+
+## Matching-image agent qualification at 19bb8b2
+
+All four actual native delayed wrong-password/error-dialog/correct-password tests passed in run 47451323292, including unchanged agent PID and read-only fsck. The independently built archive hashes match per architecture; full package/source checksums, raw process groups and PSS/maps are preserved in [derived data and original evidence](../hardware/build020-evidence/19bb8b2-47451323292/derived-matching-image-comparison.json).
+
+| Architecture | Agent RSS baseline → software (KiB) | Whole desktop initial baseline → software (KiB) | Whole desktop after authentication baseline → software (KiB) |
+| --- | --- | --- | --- |
+| x86-64 | 87,284 → 34,368 | 144,140 → 90,712 | 163,472 → 110,660 |
+| ARM64 | 86,828 → 33,976 | 141,804 → 88,716 | 160,036 → 107,492 |
+
+The optimization is adopted only for Lite's native authorization agent. It avoids that agent's GL/LLVM mappings and leaves desktop/application graphics defaults and authentication policy intact. Default-image integration remains pending. The full after-use desktop remains approximately 105–108 MiB; do not claim the complete below-100-MiB target. These short QEMU windows establish neither hardware performance nor a CPU/startup improvement. The tightened future workflow pairs both profiles on one immutable archive/runner and checks the actual emulator/kernel stack too. Earlier differing cross-run archives remain an open reproducibility issue and are not erased by this later matching pair.

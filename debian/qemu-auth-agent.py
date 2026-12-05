@@ -23,6 +23,8 @@ pid=int(call('pgrep','-u',uid,'-x','lxpolkit').stdout.strip())
 environment=dict(item.split(b'=',1) for item in Path(f'/proc/{pid}/environ').read_bytes().split(b'\0') if b'=' in item)
 if profile=='software' and environment.get(b'GDK_GL')!=b'disable':
     raise RuntimeError('Requested agent-only renderer profile was not applied')
+if profile=='baseline' and environment.get(b'GDK_GL')==b'disable':
+    raise RuntimeError('Stock baseline unexpectedly retained the production renderer override')
 print('JR_AUTH_AGENT_PROFILE',profile,'pid='+str(pid),'GDK_GL='+environment.get(b'GDK_GL',b'default').decode(),flush=True)
 password=Path('/root/jr-ci-password').read_text().strip()
 before=failures();wrong=False;correct=False;acknowledged=False;prompt_time=None

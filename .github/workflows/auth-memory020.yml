@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [build-020]
-    paths: ['.github/workflows/auth-memory020.yml', 'debian/qemu-auth-agent.py', 'debian/qemu-setup-ui.py', 'debian/qemu-accessible-widgets.py', 'debian/qemu-user-command.py', 'scripts/first_setup.py']
+    paths: ['.github/workflows/auth-memory020.yml', 'debian/qemu-auth-agent.py', 'debian/qemu-setup-ui.py', 'debian/qemu-accessible-widgets.py', 'debian/qemu-user-command.py', 'scripts/first_setup.py', 'debian/build-rootfs.sh', 'debian/test-qemu.sh', 'scripts/rootfs_manifest.py']
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,6 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        profile: [baseline, software]
         arch: [arm64, amd64]
         include:
           - runner: ubuntu-24.04-arm
@@ -22,25 +21,49 @@ jobs:
             arch: amd64
             base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       BASE: ${{ matrix.base }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build identical rootfs and test actual native authorization
+      - name: Compare both actual profiles from one immutable rootfs
         run: |
           set -euo pipefail
           builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
-          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
+          mkdir "$RUNNER_TEMP/rootfs"
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=lite -e JR_TEST_AUTH_AGENT_PROFILE=${{ matrix.profile }} "$BASE" bash /input/debian/test-qemu.sh
+          status=0
+          for profile in baseline software; do
+            mkdir "$RUNNER_TEMP/frames-$profile"
+            if ! docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames-$profile:/evidence" -e JR_TEST_MODE=lite -e JR_TEST_AUTH_AGENT_PROFILE="$profile" "$BASE" bash /input/debian/test-qemu.sh; then
+              status=1
+            fi
+            (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
+          done
+          cmp "$RUNNER_TEMP/frames-baseline/test-stack-versions.tsv" "$RUNNER_TEMP/frames-software/test-stack-versions.tsv"
+          cmp "$RUNNER_TEMP/frames-baseline/test-kernel-SHA256SUMS" "$RUNNER_TEMP/frames-software/test-kernel-SHA256SUMS"
+          exit "$status"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: auth-memory-${{ matrix.profile }}-${{ matrix.arch }}-actual-reports
+          name: auth-memory-baseline-${{ matrix.arch }}-actual-reports
           path: |
-            ${{ runner.temp }}/frames/*.png
-            ${{ runner.temp }}/frames/boot.log
+            ${{ runner.temp }}/frames-baseline/*.png
+            ${{ runner.temp }}/frames-baseline/boot.log
+            ${{ runner.temp }}/frames-baseline/test-stack-versions.tsv
+            ${{ runner.temp }}/frames-baseline/test-kernel-SHA256SUMS
             ${{ runner.temp }}/rootfs/SHA256SUMS
+            ${{ runner.temp }}/rootfs/rootfs-manifest.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auth-memory-software-${{ matrix.arch }}-actual-reports
+          path: |
+            ${{ runner.temp }}/frames-software/*.png
+            ${{ runner.temp }}/frames-software/boot.log
+            ${{ runner.temp }}/frames-software/test-stack-versions.tsv
+            ${{ runner.temp }}/frames-software/test-kernel-SHA256SUMS
+            ${{ runner.temp }}/rootfs/SHA256SUMS
+            ${{ runner.temp }}/rootfs/rootfs-manifest.jsonl
