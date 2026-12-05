@@ -23,7 +23,7 @@ jobs:
           mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames" "$RUNNER_TEMP/fixture"
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=arm64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
-          test "$(cut -d ' ' -f 1 "$RUNNER_TEMP/rootfs/SHA256SUMS")" = efedfdf5f5e612c4f0291fc39d1045c223cfc326fa515321b9c67d14adf8ead8
+          printf '%s  %s\n' efedfdf5f5e612c4f0291fc39d1045c223cfc326fa515321b9c67d14adf8ead8 "$RUNNER_TEMP/rootfs/jr-os-lite-arm64.tar.gz" | sha256sum -c -
           cp -a debian/. "$RUNNER_TEMP/fixture/"
           python3 -B .github/diagnostics/prepare-lock-trial.py debian/qemu-session-switch.py "$RUNNER_TEMP/fixture/qemu-session-switch.py" "$RUNNER_TEMP/diagnostic"
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/fixture:/input/debian:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=gnome -e JR_TEST_SWITCH=1 "$BASE" bash /input/debian/test-qemu.sh
