@@ -1,6 +1,6 @@
 # Build 020 GNOME secure-lock diagnostic
 
-This manual-only trial is not a production change or a qualification shortcut.
+This targeted ARM64 trial is not a production change or a qualification shortcut.
 At source `00e9acd`, ARM64 job 145588655194 completed four actual authenticated
 desktop transitions but failed `org.gnome.ScreenSaver.Lock`. Its original
 `boot-327.png` shows GNOME reporting that an app blocked locking. No password
@@ -30,8 +30,14 @@ diagnostic key is an ordinary virtual input event after the failure; it cannot
 retroactively qualify that failure. If no owner remains at capture time,
 transient grab/timestamp races remain hypotheses rather than proven causes.
 
-The manual workflow builds the unchanged ARM64 archive, requires its existing
+The workflow builds the unchanged ARM64 archive, requires its existing
 qualified SHA-256, then runs the original four-transition test in disposable
 QEMU storage with the instrumented controller. It publishes reports/captures
 only. Physical firmware, storage, kernel source/configuration, overlays,
 Android runtime and production authentication components remain untouched.
+
+GitHub returned HTTP 404 when dispatching the newly introduced manual workflow
+on the feature branch. Its scoped `build-020` push trigger now runs only when
+the workflow or instrumentation code changes. No main-branch modification or
+repository permission change is needed; other OS tests are not restarted by
+this diagnostic trigger.
