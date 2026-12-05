@@ -74,8 +74,8 @@ def browser_installed(browser,applications=Path('/usr/share/applications')):
     return browser=='later' or (applications/BROWSERS[browser][1]).is_file()
 
 
-def command(arguments):
-    result=subprocess.run(arguments,capture_output=True,text=True,timeout=120)
+def command(arguments,*,timeout=120):
+    result=subprocess.run(arguments,capture_output=True,text=True,timeout=timeout)
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or f'{arguments[0]} exited {result.returncode}')
     return result.stdout.strip()
@@ -112,9 +112,11 @@ def apply_preferences(values,home=None):
         if not match:raise RuntimeError('Cannot verify current automatic-login policy')
         desired='true' if values.automatic_login else 'false'
         if match[1]!=desired:
-            command(['gdbus','call','--system','--interactive','--timeout','90','--dest','org.freedesktop.Accounts',
+            # Native password entry/retry needs a human-length finite request.
+            # Keep the child deadline shorter than its outer process bound.
+            command(['gdbus','call','--system','--interactive','--timeout','120','--dest','org.freedesktop.Accounts',
                 '--object-path',f'/org/freedesktop/Accounts/User{os.getuid()}',
-                '--method','org.freedesktop.Accounts.User.SetAutomaticLogin',desired])
+                '--method','org.freedesktop.Accounts.User.SetAutomaticLogin',desired],timeout=150)
         if f'<{desired}>' not in account_property('AutomaticLogin'):
             raise RuntimeError('Login change was not applied; authorization may have been cancelled')
         applied.append('authenticated login policy')

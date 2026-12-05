@@ -66,7 +66,9 @@ class BackendContractTests(unittest.TestCase):
                 records=[call.args[0] for call in command.call_args_list]
                 auth=next(args for args in records if 'org.freedesktop.Accounts.User.SetAutomaticLogin' in args)
                 self.assertIn('--interactive',auth)
-                self.assertEqual(auth[auth.index('--timeout')+1],'90')
+                self.assertEqual(auth[auth.index('--timeout')+1],'120')
+                request=next(call for call in command.call_args_list if call.args[0] is auth)
+                self.assertEqual(request.kwargs['timeout'],150)
                 self.assertEqual(auth[-1],'true')
                 self.assertEqual(setup.read_preferences(home),(values,authorized))
                 self.assertEqual((home/'.config/autostart/jr-first-setup.desktop').exists(),authorized)
