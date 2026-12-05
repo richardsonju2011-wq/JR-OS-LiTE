@@ -32,7 +32,10 @@ class ProbeTests(unittest.TestCase):
                 try:
                     if (child / 'stat').read_text().rsplit(')', 1)[1].split()[0] == 'Z':
                         break
-                except FileNotFoundError:
+                except (FileNotFoundError, ProcessLookupError):
+                    # A task may be reaped between opening /proc/PID/stat and
+                    # reading it: procfs can return ESRCH as well as ENOENT.
+                    # Neither means a live descendant survived cleanup.
                     break
                 time.sleep(.05)
             else:
