@@ -1,5 +1,14 @@
 # Build 020 measured desktop comparison
 
+Latest same-runner / same-immutable-archive comparison: `8e3f303`, run 47457888658. Both profiles passed actual delayed negative/positive native PAM authorization and fsck on both architectures. Archive checksums, selected kernel and test stack match within each architecture. Original records and derived groups: `hardware/build020-evidence/8e3f303-47457888658/derived-paired-metrics.json`.
+
+| Lite desktop group (KiB RSS) | x86 baseline | x86 agent-only software | ARM baseline | ARM agent-only software |
+| --- | ---: | ---: | ---: | ---: |
+| Initial | 144,480 | 91,216 | 142,028 | 88,440 |
+| After actual authorization | 163,244 | 110,152 | 160,280 | 107,688 |
+
+The full desktop group includes launcher/session, Openbox, native authorization and locking agents. Xorg, external apps and other user/system services are separately classified in the original JSON; RSS sums count shared pages repeatedly. Android is off. Post-authorization optimized desktop CPU over the short measurement windows: x86 1.53%, ARM 2.91% of one core; these are QEMU observations, not steady-idle or hardware benchmarks, and no CPU/startup improvement is asserted. The below-100-MiB after-use target remains unmet. Earlier cross-run archive variance remains unresolved despite current identical repeated archives.
+
 Observed source: `8a9210d`; ARM64 job 145051379223 and x86-64 job 145051379276. Both selected runs passed their full switching/locking tests: the ARM64 run qualified Lite locking, while the x86-64 run qualified GNOME locking. ARM64 GNOME locking remains a separate open gate. These are Debian generic-kernel QEMU TCG sessions with two virtual CPUs and 3072 MiB RAM, not Chromebook measurements. The candidate-kernel and installer evidence is separate.
 
 The table uses only the short windows after warm session transitions. GNOME was still busy during those windows; they are **not idle benchmarks**. Each window lasted about 12-16 seconds. CPU is a percentage of one core and can exceed 100% with multiple threads. RSS sums count shared pages repeatedly and are not PSS or whole-system memory.
@@ -25,14 +34,14 @@ All four actual session jobs passed in run 47443449785. Measurements below combi
 
 | Architecture | Mode | Desktop peak RSS per window (MiB) | Xorg peak RSS (MiB) | Desktop CPU (% of one core) | Session launch to readiness |
 | --- | --- | --- | --- | --- | --- |
-| aarch64 | lite | 138.5–138.9 | 94.4–97.7 | 1.39–2.91% | 10.05–20.29 s |
-| aarch64 | gnome | 616.5–708.8 | 86.2–99.7 | 0.92–105.26% | 18.32–37.58 s |
-| x86_64 | lite | 141.2–141.5 | 99.4–104.2 | 1.55–1.79% | 7.75–8.00 s |
-| x86_64 | gnome | 686.2–707.3 | 98.5–109.9 | 0.56–114.64% | 13.06–15.05 s |
+| aarch64 | lite | 138.5â€“138.9 | 94.4â€“97.7 | 1.39â€“2.91% | 10.05â€“20.29 s |
+| aarch64 | gnome | 616.5â€“708.8 | 86.2â€“99.7 | 0.92â€“105.26% | 18.32â€“37.58 s |
+| x86_64 | lite | 141.2â€“141.5 | 99.4â€“104.2 | 1.55â€“1.79% | 7.75â€“8.00 s |
+| x86_64 | gnome | 686.2â€“707.3 | 98.5â€“109.9 | 0.56â€“114.64% | 13.06â€“15.05 s |
 
 The complete Lite group remains above 100 MiB. The isolated agent-renderer experiment has not produced an accepted memory improvement. Whole authenticated transitions also include greeter/authentication/probe time and are available separately in the data; they must not be presented as desktop startup alone.
 
-Integrated App Center source 977ee7a passed both architecture workflows. Busy native-store samples were 229,684–338,404 KiB RSS on x86 (127.80% of one core across 5.689 s) and 266,844–312,112 KiB on ARM64 (129.30% across 5.499 s). These short busy windows are not idle benchmarks and exclude PackageKit/desktop/system services. Both stopped-store snapshots had zero processes, RSS and CPU; PackageKit exited natively after its idle interval. Original logs: hardware/build020-evidence/977ee7a-47442957220.
+Integrated App Center source 977ee7a passed both architecture workflows. Busy native-store samples were 229,684â€“338,404 KiB RSS on x86 (127.80% of one core across 5.689 s) and 266,844â€“312,112 KiB on ARM64 (129.30% across 5.499 s). These short busy windows are not idle benchmarks and exclude PackageKit/desktop/system services. Both stopped-store snapshots had zero processes, RSS and CPU; PackageKit exited natively after its idle interval. Original logs: hardware/build020-evidence/977ee7a-47442957220.
 
 The initial two-attempt native authorization experiment at 1bf0c50 failed on both architectures: both real setup operations reported a request timeout. No memory result is accepted. The pending product fix uses gdbus `--timeout 90` for interactive AccountsService changes, inside the existing 120-second subprocess bound; it changes no PAM/Polkit policy. The actual delayed wrong/correct-password regression is mandatory before accepting either agent profile. GLib documents the [gdbus tool timeout in seconds and its default argument](https://github.com/GNOME/glib/blob/2.84.4/gio/gdbus-tool.c); the precise effect of this fix remains subject to runtime tests.
 
@@ -44,9 +53,9 @@ At baa04cb, both actual x86 delayed-authentication profiles passed: baseline age
 
 All four actual native delayed wrong-password/error-dialog/correct-password tests passed in run 47451323292, including unchanged agent PID and read-only fsck. The independently built archive hashes match per architecture; full package/source checksums, raw process groups and PSS/maps are preserved in [derived data and original evidence](../hardware/build020-evidence/19bb8b2-47451323292/derived-matching-image-comparison.json).
 
-| Architecture | Agent RSS baseline → software (KiB) | Whole desktop initial baseline → software (KiB) | Whole desktop after authentication baseline → software (KiB) |
+| Architecture | Agent RSS baseline â†’ software (KiB) | Whole desktop initial baseline â†’ software (KiB) | Whole desktop after authentication baseline â†’ software (KiB) |
 | --- | --- | --- | --- |
-| x86-64 | 87,284 → 34,368 | 144,140 → 90,712 | 163,472 → 110,660 |
-| ARM64 | 86,828 → 33,976 | 141,804 → 88,716 | 160,036 → 107,492 |
+| x86-64 | 87,284 â†’ 34,368 | 144,140 â†’ 90,712 | 163,472 â†’ 110,660 |
+| ARM64 | 86,828 â†’ 33,976 | 141,804 â†’ 88,716 | 160,036 â†’ 107,492 |
 
-The optimization is adopted only for Lite's native authorization agent. It avoids that agent's GL/LLVM mappings and leaves desktop/application graphics defaults and authentication policy intact. Default-image integration remains pending. The full after-use desktop remains approximately 105–108 MiB; do not claim the complete below-100-MiB target. These short QEMU windows establish neither hardware performance nor a CPU/startup improvement. The tightened future workflow pairs both profiles on one immutable archive/runner and checks the actual emulator/kernel stack too. Earlier differing cross-run archives remain an open reproducibility issue and are not erased by this later matching pair.
+The optimization is adopted only for Lite's native authorization agent. It avoids that agent's GL/LLVM mappings and leaves desktop/application graphics defaults and authentication policy intact. Default-image integration remains pending. The full after-use desktop remains approximately 105â€“108 MiB; do not claim the complete below-100-MiB target. These short QEMU windows establish neither hardware performance nor a CPU/startup improvement. The tightened future workflow pairs both profiles on one immutable archive/runner and checks the actual emulator/kernel stack too. Earlier differing cross-run archives remain an open reproducibility issue and are not erased by this later matching pair.
