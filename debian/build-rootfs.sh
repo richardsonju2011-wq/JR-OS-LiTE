@@ -128,6 +128,10 @@ install -d /usr/share/themes/JR/openbox-3
 install -m 0644 /input/debian/openbox-theme/themerc /usr/share/themes/JR/openbox-3/
 python3 -B /input/debian/configure-openbox.py
 passwd -l root
+# Freeze only the seven locked package-created service-account dates. This
+# build-only tool preserves the qualified credential/policy bytes and does not
+# export SOURCE_DATE_EPOCH into package scripts or runtime account creation.
+python3 -B /input/debian/normalize-build-account-dates.py --root /
 : > /etc/machine-id
 ln -sfn /etc/machine-id /var/lib/dbus/machine-id
 apt-get clean
