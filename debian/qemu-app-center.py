@@ -197,7 +197,7 @@ try:
                     # real dependency transaction. Give that operation its own
                     # finite budget instead of cancelling a progressing install
                     # when the earlier details-page wait consumed most of it.
-                    end=time.monotonic()+600
+                    end=time.monotonic()+900
                 if clicked:confirmation_checked=True
                 clicked=True;clicked_at=time.monotonic();time.sleep(3)
             elif not clicked:time.sleep(2)

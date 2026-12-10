@@ -264,3 +264,9 @@ Build 012: compile pinned public MediaTek reference with reviewed JR changes; de
 ## Deferred JR Connect integration
 
 JR Connect is a separately developed native iOS management application. Future integration should support authenticated pairing, encrypted communication, hardware telemetry, remote desktop and on-demand Android management through explicit user authorization. Build 020 release qualification remains the priority; no JR Connect service or Build 021 work is started here.
+
+
+Current continuation: see docs/build020-local-checkpoint.md for b80f76a completed CI, two ARM failures, local fail-closed one-query package guard and finite transaction test deadlines. Local guard tests: three passed, one Linux-only skip; these changes have no new Linux/runtime pass yet. Approval-service publication remains blocked; preserve all local work, do not bypass review or repeat completed builds. RC1 incomplete; Android off; physical binaries withheld; $0 spent.
+
+
+Publication retry: authorized Git fetch and final Bash syntax check succeeded; origin/build-020 has no commits beyond the local baseline. Package-policy tests passed three tests with one Linux-only skip. The earlier approval-service interruption is historical; normal publication is being retried without bypass or force-push. New Linux/runtime results remain pending. RC1 incomplete; $0 spent.

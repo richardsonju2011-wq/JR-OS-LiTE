@@ -50,15 +50,37 @@ def configure_rootfs():
                   'These RC1 holds are not production security qualification.'}, indent=2)+'\n')
 
 
+PACKAGE_STATE_FORMAT='${Package}\t${Version}\t${db:Status-Want}\t${db:Status-Eflag}\t${db:Status-Status}\n'
+
+
+def verify_protected_rows(output,versions):
+    seen=set()
+    for line in output.splitlines():
+        fields=line.split('\t')
+        if len(fields)!=5:
+            raise RuntimeError('JR compatibility guard received invalid package state')
+        name,version,wanted,error,state=fields
+        if (name not in versions or name in seen or version!=versions[name]
+                or wanted!='hold' or error!='ok' or state!='installed'):
+            raise RuntimeError('JR compatibility guard needs repair; protected package state differs')
+        seen.add(name)
+    if seen!=set(versions):
+        raise RuntimeError('JR compatibility guard needs repair; protected package state is incomplete')
+
+
 def verify_installed_policy():
     data = json.loads(POLICY.read_text())
     versions = data['protected_versions']
     render_preferences(versions)
-    held = set(subprocess.check_output(['apt-mark', 'showhold'], text=True).splitlines())
-    for name, expected in versions.items():
-        actual = subprocess.check_output(['dpkg-query', '-W', '-f=${Version}', name], text=True)
-        if actual != expected or name not in held:
-            raise RuntimeError(f'JR compatibility guard needs repair for {name}; App Center is unavailable')
+    # dpkg is authoritative for both installed version and hold selection.
+    # One read-only query avoids loading the entire APT cache plus starting a
+    # separate process for each protected package on every setup/store launch.
+    try:
+        output=subprocess.check_output(['dpkg-query','-W','-f='+PACKAGE_STATE_FORMAT,
+            *sorted(versions)],text=True,timeout=30)
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired) as error:
+        raise RuntimeError('JR compatibility guard could not verify protected package state') from error
+    verify_protected_rows(output,versions)
     for path, expected in data.get('userspace_overrides', {}).items():
         if (path != '/usr/libexec/at-spi2-registryd' or not re.fullmatch(r'[0-9a-f]{64}', expected)
                 or hashlib.sha256(Path(path).read_bytes()).hexdigest() != expected):

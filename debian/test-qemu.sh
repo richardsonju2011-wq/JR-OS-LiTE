@@ -182,7 +182,7 @@ guest_timeout=900; capture_interval=2
 # or kernel security policy are changed by this fixture.
 reboot_policy=(-no-reboot)
 if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then guest_timeout=1800; capture_interval=4; fi
-if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=1500; capture_interval=5; fi
+if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=2700; capture_interval=5; fi
 if [ -n "${JR_TEST_AUTH_AGENT_PROFILE:-}" ]; then guest_timeout=600; capture_interval=3; fi
 if [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then guest_timeout=1200; capture_interval=3; reboot_policy=(); fi
 if [ "${JR_TEST_SETUP_VARIANT:-0}" = 1 ]; then guest_timeout=1500; capture_interval=3; reboot_policy=(); fi
