@@ -1,0 +1,49 @@
+--- original-identity-trial-qemu-app-center.py
++++ catalog-diagnostic-qemu-app-center.py
+@@ -12,6 +12,13 @@
+ 
+ HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
+ APP_HELPER=[*HELPER,'--user-scope']
++def native_log_tail(path):
++    try:
++        with path.open('rb') as stream:
++            stream.seek(0,2);size=stream.tell();stream.seek(max(0,size-65536))
++            return stream.read(65536).decode('utf-8',errors='replace')
++    except OSError as error:return 'Native log unavailable: '+type(error).__name__
++
+ PACKAGE='firefox-esr'
+ APPLICATION='firefox-esr.desktop'
+ # Browser entry qualification; catalog search is covered separately.
+@@ -133,7 +140,24 @@
+         return bool(result.stdout.strip())
+     wait_for(initial_store_window,'actual App Center window after native catalog refresh',seconds=240)
+     print('JR_APP_CENTER_NATIVE_WINDOW_VISIBLE',flush=True)
+-    wait_for(lambda:any('firefox' in w['name'].lower() for w in widgets(find_name='Firefox ESR')),'actual selected Firefox package details',seconds=240)
++    try:
++        wait_for(lambda:any('firefox' in w['name'].lower() for w in widgets(find_name='Firefox ESR')),'actual selected Firefox package details',seconds=240)
++    except RuntimeError:
++        print('JR_BROWSER_ORIGINAL_DETAILS_FAILURE_CATALOG_DIAGNOSTICS_NOT_A_PASS',flush=True)
++        # Query only after the original failure, so a pool load cannot warm the
++        # initial request into a false pass. Never retry the details action here.
++        for command in [('apt-cache','policy','firefox-esr'),
++                        ('appstreamcli','get','firefox-esr.desktop'),
++                        ('appstreamcli','get','org.gnome.Calculator.desktop'),
++                        ('appstreamcli','search','Firefox')]:
++            try:
++                result=call(*command,check=False,timeout=90)
++                print('JR_BROWSER_CATALOG_READBACK',command,'returncode='+str(result.returncode),
++                      result.stdout[-16000:],result.stderr[-3000:],flush=True)
++            except (OSError,subprocess.SubprocessError) as diagnostic_error:
++                print('JR_BROWSER_CATALOG_READBACK_UNAVAILABLE',command,type(diagnostic_error).__name__,flush=True)
++        raise
++
+     print('JR_FIREFOX_EXISTING_BROWSER_STORE_ENTRY_VISIBLE',flush=True)
+     def transaction(removing):
+         clicked=False;authorizations=0;previous=None;end=time.monotonic()+240
+@@ -259,5 +283,5 @@
+     try:launch.wait(timeout=20)
+     except subprocess.TimeoutExpired:pass
+     log.close()
+-    print('JR_APP_CENTER_NATIVE_LOG',Path('/tmp/jr-app-center-test.log').read_text()[-16000:],flush=True)
++    print('JR_APP_CENTER_NATIVE_LOG',native_log_tail(Path('/tmp/jr-app-center-test.log')),flush=True)
+     subprocess.run(['journalctl','-b','-u','polkit','-u','packagekit','--no-pager'],check=False)

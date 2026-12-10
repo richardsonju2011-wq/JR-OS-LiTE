@@ -1,5 +1,7 @@
 # Build 020 measured desktop comparison
 
+Actual same-archive paired notification-binding boots passed both architectures at `d86f1b1`, run 48612706724 (x86 149389099457 / ARM 149389098644), including unchanged 30-second delayed wrong-password/native-modal/correct-password PAM, same native agent PID, real shell D-Bus notification delivery, natural shutdown and fsck. Archive, selected kernel and package/emulator stack match between profiles. Full post-authorization Lite RSS changed from 110,248 to 102,588 KiB on x86, and 107,304 to 99,916 on ARM. The x86 below-100-MiB target is still missed by 188 KiB; these are short VM observations, not steady-idle/hardware guarantees. Original captures/maps/reports and derived comparisons are preserved. Production adoption is deferred to a combined payload qualification, avoiding redundant image rebuilds. See `hardware/build020-evidence/d86f1b1-48612706724/derived-paired-binding-metrics.json`.
+
 Fresh actual four-way switching measurements (`f6873c7`, run 48559294430), across five short windows per starting-mode job:
 
 | Architecture / desktop | Desktop RSS, MiB | Display-server RSS, MiB | Desktop CPU, % of one core |

@@ -1,0 +1,22 @@
+--- qualified-native-auth
++++ binding-native-auth
+@@ -89,4 +89,19 @@
+ rollup=Path(f'/proc/{pid}/smaps_rollup').read_text()
+ print('JR_AUTH_AGENT_READ_ONLY_MEMORY',json.dumps({'profile':profile,'pid':pid,'libraries':libraries,
+       'smaps_rollup':rollup,'scope':'Actual agent after native negative/positive authorization; not whole-system RAM or hardware performance.'}),flush=True)
++shells=[]
++for directory in Path('/proc').glob('[0-9]*'):
++    try:
++        status=dict(line.split(':',1) for line in (directory/'status').read_text().splitlines())
++        if int(status['Uid'].split()[0])!=int(uid):continue
++        command=(directory/'cmdline').read_bytes().split(b'\0')
++        if b'/usr/share/jr-os-lite/desktop.py' in command and b'--shell' in command:shells.append(directory)
++    except (FileNotFoundError,ProcessLookupError):continue
++assert len(shells)==1,'Expected one actual JR shell process'
++shell=shells[0]
++libraries=sorted({line.split()[-1] for line in (shell/'maps').read_text().splitlines() if len(line.split())>=6 and '.so' in line.split()[-1]})
++assert any('/gi/' in name for name in libraries)==True,'Unexpected actual notification binding'
++call('python3','-B','-c',"import dbus;b=dbus.SessionBus();o=b.get_object('org.freedesktop.Notifications','/org/freedesktop/Notifications');i=dbus.Interface(o,'org.freedesktop.Notifications');n=i.Notify('JR qualification',0,'','Native notification binding','Actual session D-Bus delivery',dbus.Array([],signature='s'),dbus.Dictionary({},signature='sv'),3000);assert int(n)>0;print('delivered')")
++assert shell.exists(),'Shell exited after actual notification delivery'
++print('JR_SHELL_NATIVE_BINDING_NOTIFICATION_PASSED',json.dumps({'pid':int(shell.name),'profile':'baseline','libraries':libraries}),flush=True)
+ print('JR_AUTH_AGENT_EXPERIMENT_COMPLETED native PAM controls passed; memory target not asserted',flush=True)
