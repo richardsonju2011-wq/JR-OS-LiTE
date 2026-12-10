@@ -1,0 +1,36 @@
+--- qualified-authorization-fixture
++++ read-only-page-accounting-fixture
+@@ -26,6 +26,27 @@
+ if profile=='baseline' and environment.get(b'GDK_GL')==b'disable':
+     raise RuntimeError('Stock baseline unexpectedly retained the production renderer override')
+ print('JR_AUTH_AGENT_PROFILE',profile,'pid='+str(pid),'GDK_GL='+environment.get(b'GDK_GL',b'default').decode(),flush=True)
++def agent_resident_pages():
++    # smaps exposes accounting and mapping names, never process memory contents.
++    # Aggregate away addresses; this is a disposable account, not owner data.
++    import re
++    result={};current=None
++    for line in Path(f'/proc/{pid}/smaps').read_text().splitlines():
++        if re.match(r'^[0-9a-f]+-[0-9a-f]+ ',line):
++            fields=line.split(None,5)
++            current=fields[5].strip() if len(fields)==6 else '[anonymous]'
++            result.setdefault(current,{'Rss':0,'Pss':0,'Private_Dirty':0,'Shared_Clean':0})
++        elif current is not None:
++            key,separator,value=line.partition(':')
++            if separator and key in result[current]:
++                fields=value.split()
++                if len(fields)!=2 or fields[1]!='kB' or not fields[0].isdigit():
++                    raise ValueError('Unexpected smaps accounting units')
++                result[current][key]+=int(fields[0])
++    if not result:raise ValueError('No native agent memory mappings read')
++    return result
++
++print('JR_AGENT_RESIDENT_PAGES_BEFORE_AUTH',json.dumps(agent_resident_pages()),flush=True)
+ password=Path('/root/jr-ci-password').read_text().strip()
+ before=failures();wrong=False;correct=False;acknowledged=False;prompt_time=None
+ log=Path('/tmp/jr-auth-agent-setup.log')
+@@ -89,4 +110,5 @@
+ rollup=Path(f'/proc/{pid}/smaps_rollup').read_text()
+ print('JR_AUTH_AGENT_READ_ONLY_MEMORY',json.dumps({'profile':profile,'pid':pid,'libraries':libraries,
+       'smaps_rollup':rollup,'scope':'Actual agent after native negative/positive authorization; not whole-system RAM or hardware performance.'}),flush=True)
++print('JR_AGENT_RESIDENT_PAGES_AFTER_AUTH',json.dumps(agent_resident_pages()),flush=True)
+ print('JR_AUTH_AGENT_EXPERIMENT_COMPLETED native PAM controls passed; memory target not asserted',flush=True)
