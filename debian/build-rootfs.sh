@@ -135,16 +135,25 @@ python3 -B /input/debian/normalize-build-account-dates.py --root /
 : > /etc/machine-id
 ln -sfn /etc/machine-id /var/lib/dbus/machine-id
 apt-get clean
+# Restore the normal binary metadata cache only after package construction.
+# Keep source-cache disabling and cleanup hooks unchanged; no cache is baked in.
+install -m 0644 /input/debian/zz-jr-metadata-cache /etc/apt/apt.conf.d/
+apt-config shell CACHE Dir::Cache::pkgcache | grep -Fx "CACHE='/var/cache/apt/pkgcache.bin'"
 
 dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' |
     sort > /out/packages.tsv
 printf '%s\n' "${JR_DEBIAN_SNAPSHOT:-signed-stable-mirror}" > /out/package-source.txt
+# Verify the exact image-layer policies before omitting them from the runtime.
+# Keep the disposable builder policy intact while restoring normal dpkg fsync
+# and package-driven service actions in the installed OS.
+python3 -B /input/scripts/build_runtime_policy.py --root / --report /out/runtime-policy-review.json
 # POSIX archive preserves numeric owners, permissions and links. Omit container
 # mounts and transient package state. Keep directory entries needed by Linux.
 tar -C / --one-file-system --sort=name --numeric-owner --format=gnu \
     --mtime="@${SOURCE_DATE_EPOCH:-1796083200}" \
     --exclude='./out' --exclude='./input' --exclude='./.dockerenv' \
     --exclude='./opt/jr-build-atspi' \
+    --exclude='./etc/dpkg/dpkg.cfg.d/docker-apt-speedup' --exclude='./usr/sbin/policy-rc.d' \
     --exclude='./dev/*' --exclude='./proc/*' --exclude='./sys/*' --exclude='./run/*' \
     --exclude='./tmp/*' --exclude='./var/tmp/*' --exclude='./var/log/*' \
     --exclude='./var/lib/apt/lists/*' --exclude='./var/cache/apt/*' \

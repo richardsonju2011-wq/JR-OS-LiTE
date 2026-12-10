@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 import sys
 
-source, destination, reports = map(Path, sys.argv[1:])
+source, destination, reports = map(Path, sys.argv[1:4])
+mode = sys.argv[4] if len(sys.argv)==5 else 'identity-trial'
+if len(sys.argv) not in (4,5) or mode not in ('identity-trial','installed'):
+    raise ValueError('Unknown browser qualification mode')
 reports.mkdir(parents=True, exist_ok=False)
 records = {}
 for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
@@ -67,6 +70,36 @@ for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
         fromfile='qualified-'+name,tofile='firefox-trial-'+name)),encoding='utf-8',newline='\n')
     records[name] = {'original_sha256':hashlib.sha256(original).hexdigest(),
                      'trial_sha256':hashlib.sha256(target.read_bytes()).hexdigest()}
+# Installed mode qualifies the actual product: verify source identity without
+# replacing any App Center or package/cache policy in the guest image.
+if mode=='installed':
+    controller=destination/'qemu-app-center.py';before=controller.read_bytes();text=before.decode('utf-8')
+    forced="[*APP_HELPER,'env','GSK_RENDERER=cairo','python3'"
+    if text.count(forced)!=1:raise ValueError('Review the existing store renderer fixture')
+    # Exercise the deployed session's actual renderer environment. Earlier
+    # experiments explicitly qualified the software-rendering Cairo path.
+    updated=text.replace(forced,"[*APP_HELPER,'python3'")
+    ast.parse(updated);controller.write_text(updated,encoding='utf-8',newline='\n')
+    records['qemu-app-center.py']['before_default_renderer_sha256']=hashlib.sha256(before).hexdigest()
+    records['qemu-app-center.py']['trial_sha256']=hashlib.sha256(controller.read_bytes()).hexdigest()
+    (reports/'default-renderer.patch').write_text(''.join(difflib.unified_diff(text.splitlines(True),updated.splitlines(True),fromfile='software-renderer-browser-fixture',tofile='actual-session-renderer-fixture')),encoding='utf-8',newline='\n')
+    product=source.parent/'scripts/app_center.py';original=product.read_bytes()
+    if original.decode('utf-8').count("'--details='+BROWSERS[browser][1]")!=1:
+        raise ValueError('Installed browser identity implementation changed; review it')
+    product_sha=hashlib.sha256(original).hexdigest()
+    target=destination/'test-qemu.sh';original=(source/'test-qemu.sh').read_bytes()
+    if target.read_bytes()!=original:raise ValueError('Requires unchanged installed-product fixture')
+    text=original.decode('utf-8').replace('\r\n','\n')
+    needle='tar -xzf "/out/jr-os-lite-$arch.tar.gz" -C "$root"\n'
+    if text.count(needle)!=1:raise ValueError('Extraction changed')
+    check=('test "$(sha256sum "$root/usr/share/jr-os-lite/app_center.py" | cut -d \' \' -f1)" = "'+product_sha+'"\n'
+           'sha256sum "$root/usr/share/jr-os-lite/app_center.py" > /evidence/app-center-installed-SHA256SUMS\n')
+    updated=text.replace(needle,needle+check);target.write_text(updated,encoding='utf-8',newline='\n')
+    records['test-qemu.sh']={'original_sha256':hashlib.sha256(original).hexdigest(),'trial_sha256':hashlib.sha256(target.read_bytes()).hexdigest()}
+    (reports/'test-qemu.sh.patch').write_text(''.join(difflib.unified_diff(text.splitlines(True),updated.splitlines(True),fromfile='ordinary-fixture',tofile='installed-browser-verification')),encoding='utf-8',newline='\n')
+    (reports/'fixture-provenance.json').write_text(json.dumps({'fixtures':records,'actual_installed_app_center_sha256':product_sha,'scope':'Actual installed Firefox entry using the deployed session renderer environment (no fixture-forced Cairo), native setup/default preferences, normal-user browser window and removal; original PAM/locking/protected-package/cleanup/fsck assertions retained. No App Center/cache/kernel/Android overlay or production policy changes in this VM fixture. Reboot persistence, Chromium and actual package upgrades are separate gates.'},indent=2)+'\n',encoding='utf-8',newline='\n')
+    raise SystemExit(0)
+
 # Propose only a browser-entry identity fix in the disposable disk. The base
 # archive remains frozen and every original byte is checked before replacement.
 product_source = source.parent/'scripts/app_center.py'

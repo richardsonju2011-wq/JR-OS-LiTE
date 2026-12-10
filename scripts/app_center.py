@@ -24,7 +24,7 @@ def launch(mode='overview', browser=None, refresh=False):
         subprocess.run(['gsettings','set','org.gnome.software','download-updates','false'],check=True)
     arguments = ['/usr/bin/gnome-software', '--mode='+mode]
     if browser:
-        arguments = ['/usr/bin/gnome-software', '--details-pkg='+BROWSERS[browser][0]]
+        arguments = ['/usr/bin/gnome-software', '--details='+BROWSERS[browser][1]]
     return supervise(arguments)
 
 
