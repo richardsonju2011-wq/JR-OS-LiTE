@@ -1,0 +1,23 @@
+{
+  "notice": "Public pinned Debian ARM64 OCI base configuration, streamed without executing or extracting the image. Each selected file exactly matches the qualified JR rootfs manifest hash. Not a runtime or performance test.",
+  "manifest": "sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b",
+  "layer": "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+  "layer_bytes": 30198034,
+  "files": [
+    {
+      "path": "etc/apt/apt.conf.d/docker-clean",
+      "sha256": "484f60f8d215bf22008b5fe7dd8484350d7abd44655ea79accee79ce11976c81",
+      "content": "# Since for most Docker users, package installs happen in \"docker build\" steps,\n# they essentially become individual layers due to the way Docker handles\n# layering, especially using CoW filesystems.  What this means for us is that\n# the caches that APT keeps end up just wasting space in those layers, making\n# our layers unnecessarily large (especially since we'll normally never use\n# these caches again and will instead just \"docker build\" again and make a brand\n# new image).\n\n# Ideally, these would just be invoking \"apt-get clean\", but in our testing,\n# that ended up being cyclic and we got stuck on APT's lock, so we get this fun\n# creation that's essentially just \"apt-get clean\".\nDPkg::Post-Invoke { \"rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true\"; };\nAPT::Update::Post-Invoke { \"rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true\"; };\n\nDir::Cache::pkgcache \"\";\nDir::Cache::srcpkgcache \"\";\n\n# Note that we do realize this isn't the ideal way to do this, and are always\n# open to better suggestions (https://github.com/debuerreotype/debuerreotype/issues).\n"
+    },
+    {
+      "path": "etc/dpkg/dpkg.cfg.d/docker-apt-speedup",
+      "sha256": "ab3af717d57cbbea36555833dc1ae031fa46750b879199ec579ee00be9aa0124",
+      "content": "# For most Docker users, package installs happen during \"docker build\", which\n# doesn't survive power loss and gets restarted clean afterwards anyhow, so\n# this minor tweak gives us a nice speedup (much nicer on spinning disks,\n# obviously).\n\nforce-unsafe-io\n"
+    },
+    {
+      "path": "usr/sbin/policy-rc.d",
+      "sha256": "21a8dca0d6a52cbac52cb7a86178d973616ffb42ea08747e6ff311659ab095e1",
+      "content": "#!/bin/sh\n\n# For most Docker users, \"apt-get install\" only happens during \"docker build\",\n# where starting services doesn't work and often fails in humorous ways. This\n# prevents those failures by stopping the services from attempting to start.\n\nexit 101\n"
+    }
+  ]
+}

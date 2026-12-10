@@ -10,9 +10,10 @@ if text.count(needle)!=1:raise ValueError('Original extraction changed')
 # The exact pinned container policy is checked before a late cache-only override.
 # Signed indexes, repository policy, hooks and all authentication stay unchanged.
 addition=('test "$(sha256sum "$root/etc/apt/apt.conf.d/docker-clean" | cut -d \' \' -f1)" = "484f60f8d215bf22008b5fe7dd8484350d7abd44655ea79accee79ce11976c81"\n'
-          'printf \'Dir::Cache::pkgcache "/var/cache/apt/pkgcache.bin";\\n\' > "$root/etc/apt/apt.conf.d/99jr-metadata-cache-trial"\n'
-          'chmod 0644 "$root/etc/apt/apt.conf.d/99jr-metadata-cache-trial"\n'
-          'sha256sum "$root/etc/apt/apt.conf.d/99jr-metadata-cache-trial" > /evidence/apt-cache-overlay-SHA256SUMS\n')
+          'printf \'Dir::Cache::pkgcache "/var/cache/apt/pkgcache.bin";\\n\' > "$root/etc/apt/apt.conf.d/zz-jr-metadata-cache-trial"\n'
+          'chmod 0644 "$root/etc/apt/apt.conf.d/zz-jr-metadata-cache-trial"\n'
+          'sha256sum "$root/etc/apt/apt.conf.d/zz-jr-metadata-cache-trial" > /evidence/apt-cache-overlay-SHA256SUMS\n'
+          'chroot "$root" apt-config shell CACHE Dir::Cache::pkgcache | grep -Fx "CACHE=\'/var/cache/apt/pkgcache.bin\'"\n')
 audit="""python3 - "$root" <<'JRCACHEAUDIT'
 from pathlib import Path
 import hashlib,json,sys
