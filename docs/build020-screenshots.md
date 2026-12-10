@@ -1,5 +1,11 @@
 # Build 020 actual interface captures
 
+Current successful qualification captures, unmodified original PNGs:
+
+* [Actual ARM64 GNOME desktop, 1920×1080](../hardware/build020-evidence/f6873c7-48559294430/actual-gnome-arm64/boot-360.png), from the passing four-way session/screen-lock run 48559294430. This is a QEMU desktop, not physical hardware evidence.
+* [Actual installed Firefox ESR details, 1280×800](../hardware/build020-evidence/f6873c7-48559294528/browser-firefox-amd64/frames/boot-120.png), from the complete passing x86 canonical-ID overlay trial. The same run launched and removed Firefox; ARM failed separately. Production browser source is not yet changed. Upstream missing preview images remain visible as drawn.
+
+
 [Actual ARM64 notification-binding trial, 1920×1080](../hardware/build020-evidence/2ab50ef-48542142107/shell-context-arm64/ctypes-1920x1080/notifications.png): native Linux/Xvfb component test with real D-Bus delivery, not a full OS boot or adopted candidate. Baseline/trial source hashes, RAM reports and library maps are preserved on both architectures.
 
 Latest actual integrated-image originals (`8e3f303`, job 145476424324), 1920×1080, unaltered PNG bytes verified against artifact provenance:
