@@ -1,5 +1,16 @@
 # Build 020 measured desktop comparison
 
+Fresh actual four-way switching measurements (`f6873c7`, run 48559294430), across five short windows per starting-mode job:
+
+| Architecture / desktop | Desktop RSS, MiB | Display-server RSS, MiB | Desktop CPU, % of one core |
+| --- | ---: | ---: | ---: |
+| x86_64 / gnome | 685.2–712.6 | 99.5–106.7 | 0.5–4.0 |
+| x86_64 / lite | 88.7–89.2 | 96.8–103.6 | 1.5–1.7 |
+| aarch64 / gnome | 699.4–713.3 | 94.9–100.7 | 0.0–4.1 |
+| aarch64 / lite | 86.4–86.5 | 94.5–100.7 | 2.3–3.0 |
+
+RSS sums count shared pages repeatedly. External user applications/services and whole-system MemAvailable are recorded separately in the original/derived JSON. Android is off. These are short TCG VM observations, not steady idle or hardware measurements; no cross-run improvement is inferred. Session login uses GDM, so these Lite values do not include the later growth caused by an in-session native Polkit authorization prompt; the after-use target remains open. Zero rounded CPU values in sparse short samples do not imply absence of background work. Current Shell layout-complete readiness differs from older protocol-only transition timing; do not compare them as startup-speed improvements. Full data: `hardware/build020-evidence/f6873c7-48559294430/derived-session-metrics.json`.
+
 Read-only native-agent page probes at `724d9ed` passed both actual delayed wrong/correct PAM/fsck trials (run 48560414038). After authorization, librsvg resident pages increased by 4,504 KiB on x86 and 4,096 KiB on ARM; libxml2 increased by 960 and 908 KiB. GTK, text rendering and heap pages also grew. This identifies a profiling lead, not avoidable overhead or a tested optimization. Per-file original accounting and derived deltas are preserved in `hardware/build020-evidence/724d9ed-48560414038/derived-resident-page-deltas.json`. A separate paired full-OS notification-binding trial is pending; no production adoption or additional memory saving is claimed.
 
 Fresh same-archive repeat at `29a4f0d`, run 48547436030, passed native delayed negative/positive authorization and fsck on both architectures. Initial optimized full Lite desktop RSS: x86 90,904 KiB / ARM 88,460 KiB; after authorization: x86 109,968 / ARM 107,176 KiB. The below-100-MiB after-use target remains unmet. Both architectures reproduce their corresponding `8e3f303` archive hashes; selected kernel and package/emulator stack match between the two profiles in this run. Original groups, short CPU samples and derived assertions: `hardware/build020-evidence/29a4f0d-48547436030/derived-paired-metrics.json`. These are QEMU observations, not physical or steady-idle benchmarks; cross-run CPU/startup improvement is not inferred.

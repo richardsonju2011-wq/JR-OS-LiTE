@@ -1,5 +1,7 @@
 # Build 020 actual interface captures
 
+[Download the current screenshot-only ZIP](screenshots/build020-dec10-verified.zip) · [SHA-256](screenshots/build020-dec10-verified.zip.sha256). Four unchanged PNGs, per-image provenance and scope; no boot images.
+
 Current successful qualification captures, unmodified original PNGs:
 
 * [Actual ARM64 GNOME desktop, 1920×1080](../hardware/build020-evidence/f6873c7-48559294430/actual-gnome-arm64/boot-360.png), from the passing four-way session/screen-lock run 48559294430. This is a QEMU desktop, not physical hardware evidence.
