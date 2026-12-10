@@ -1,0 +1,29 @@
+{
+  "notice": "Read-only contents of frozen container-origin configuration. No policy is executed or changed by this audit.",
+  "records": [
+    {
+      "file": "etc/apt/apt.conf.d/docker-clean",
+      "sha256": "484f60f8d215bf22008b5fe7dd8484350d7abd44655ea79accee79ce11976c81",
+      "active_lines": [
+        "DPkg::Post-Invoke { \"rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true\"; };",
+        "APT::Update::Post-Invoke { \"rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true\"; };",
+        "Dir::Cache::pkgcache \"\";",
+        "Dir::Cache::srcpkgcache \"\";"
+      ]
+    },
+    {
+      "file": "etc/dpkg/dpkg.cfg.d/docker-apt-speedup",
+      "sha256": "ab3af717d57cbbea36555833dc1ae031fa46750b879199ec579ee00be9aa0124",
+      "active_lines": [
+        "force-unsafe-io"
+      ]
+    },
+    {
+      "file": "usr/sbin/policy-rc.d",
+      "sha256": "21a8dca0d6a52cbac52cb7a86178d973616ffb42ea08747e6ff311659ab095e1",
+      "active_lines": [
+        "exit 101"
+      ]
+    }
+  ]
+}

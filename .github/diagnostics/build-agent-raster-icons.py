@@ -33,7 +33,7 @@ records=[];missing=[];owners=set()
 for name in names:
     for size in sizes:
         info=theme.lookup_icon(name,size,Gtk.IconLookupFlags.FORCE_SIZE)
-        explicit_password=info is None and name in ('dialog-password','gtk-dialog-authentication')
+        explicit_password=name in ('dialog-password','gtk-dialog-authentication')
         if explicit_password:
             source=Path('/usr/share/evolution-data-server/icons/hicolor/256x256/status/dialog-password.png')
             data=source.read_bytes()
@@ -51,7 +51,7 @@ for name in names:
         matches=subprocess.check_output(['dpkg-query','-S',str(source)],text=True).splitlines()
         packages={line.split(': ',1)[0] for line in matches if ': ' in line}
         if not packages or not packages <= {'adwaita-icon-theme','adwaita-icon-theme-legacy','hicolor-icon-theme','yaru-theme-icon','evolution-data-server-common'}:
-            raise ValueError('Review icon package license before deriving assets')
+            raise ValueError('Review icon package license before deriving assets: '+repr(sorted(packages)))
         owners.update(packages)
         data=source.read_bytes()
         if len(data)>2*1024*1024:raise ValueError('Unexpected icon size')
@@ -62,7 +62,9 @@ for name in names:
         records.append({'name':name,'size':size,'source':str(source),
             'source_sha256':hashlib.sha256(data).hexdigest(),
             'rendered_sha256':hashlib.sha256(output.read_bytes()).hexdigest()})
-if not {'system-users','dialog-error','avatar-default','dialog-password','gtk-dialog-authentication'} <= {r['name'] for r in records if r['size']==48}:raise ValueError('Required installed account/error/avatar icons missing')
+required={'system-users','dialog-error','avatar-default','dialog-password','gtk-dialog-authentication'}
+absent=required-{r['name'] for r in records if r['size']==48}
+if absent:raise ValueError('Required rendered icons missing: '+','.join(sorted(absent)))
 directories=[str(size)+'x'+str(size)+'/status' for size in sizes]
 index='[Icon Theme]\nName=JR Lite native authorization raster trial\nComment=Derived installed Yaru and password icons; experimental, agent only\nInherits=Adwaita,hicolor\nDirectories='+','.join(directories)+'\n'
 for size,directory in zip(sizes,directories):

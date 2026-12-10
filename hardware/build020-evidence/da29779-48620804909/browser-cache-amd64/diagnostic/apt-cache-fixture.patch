@@ -1,0 +1,24 @@
+--- canonical-browser-fixture
++++ metadata-cache-browser-fixture
+@@ -20,6 +20,21 @@
+ root=$work/root
+ mkdir "$root"
+ tar -xzf "/out/jr-os-lite-$arch.tar.gz" -C "$root"
++python3 - "$root" <<'JRCACHEAUDIT'
++from pathlib import Path
++import hashlib,json,sys
++root=Path(sys.argv[1]);records=[]
++for name in ('etc/apt/apt.conf.d/docker-clean','etc/dpkg/dpkg.cfg.d/docker-apt-speedup','usr/sbin/policy-rc.d'):
++    p=root/name;data=p.read_bytes()
++    if len(data)>8192:raise ValueError('Unexpected container policy size')
++    lines=[line.strip() for line in data.decode('utf-8').splitlines() if line.strip() and not line.lstrip().startswith('#')]
++    records.append({'file':name,'sha256':hashlib.sha256(data).hexdigest(),'active_lines':lines})
++Path('/evidence/apt-container-policy-audit.json').write_text(json.dumps({'notice':'Read-only contents of frozen container-origin configuration. No policy is executed or changed by this audit.','records':records},indent=2)+'\n')
++JRCACHEAUDIT
++test "$(sha256sum "$root/etc/apt/apt.conf.d/docker-clean" | cut -d ' ' -f1)" = "484f60f8d215bf22008b5fe7dd8484350d7abd44655ea79accee79ce11976c81"
++printf 'Dir::Cache::pkgcache "/var/cache/apt/pkgcache.bin";\n' > "$root/etc/apt/apt.conf.d/99jr-metadata-cache-trial"
++chmod 0644 "$root/etc/apt/apt.conf.d/99jr-metadata-cache-trial"
++sha256sum "$root/etc/apt/apt.conf.d/99jr-metadata-cache-trial" > /evidence/apt-cache-overlay-SHA256SUMS
+ # Explicit one-line App Center identity experiment, disposable disk only.
+ test "$(sha256sum "$root/usr/share/jr-os-lite/app_center.py" | cut -d ' ' -f1)" = "e4de01f6e63fc79ac1b7ddb96e67747f5e86f416aad460373b2696c0aa9edff1"
+ sha256sum "$root/usr/share/jr-os-lite/app_center.py" /input/debian/app-center-browser-trial.py > /evidence/app-center-overlay-SHA256SUMS

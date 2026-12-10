@@ -1,0 +1,11 @@
+--- lean-binding-fixture
++++ native-raster-fixture
+@@ -121,6 +121,8 @@
+ p.write_text(text.replace(software,stock) if sys.argv[2]=='baseline' else text.replace(stock,software))
+ PYPROFILE
+ fi
++JR_DISPOSABLE_ICON_TRIAL=1 python3 -B /input/debian/build-agent-raster-icons.py "$root"
++cp "$root/usr/share/icons/JR-Lite-Auth-Raster/derived-assets.json" /evidence/derived-assets.json
+ if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then touch "$root/etc/jr-test-switch"; fi
+ if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then touch "$root/etc/jr-test-app-center"; fi
+ if [ "${JR_TEST_SWITCH:-0}" = 1 ] || [ "${JR_TEST_FIRST_USER:-0}" = 1 ]; then

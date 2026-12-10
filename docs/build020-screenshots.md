@@ -1,5 +1,7 @@
 # Build 020 actual interface captures
 
+[Actual ARM64 Firefox window, 1920×1080](../hardware/build020-evidence/9e218c4-48621868883/browser-cache-arm64/frames/boot-203.png), from the first complete ARM browser trial pass. Normal-user launch, no sandbox-disable flags; this is a QEMU development-image trial, not target-hardware or deployed combined-payload qualification.
+
 [Download the current screenshot-only ZIP](screenshots/build020-dec10-verified.zip) · [SHA-256](screenshots/build020-dec10-verified.zip.sha256). Four unchanged PNGs, per-image provenance and scope; no boot images.
 
 Current successful qualification captures, unmodified original PNGs:

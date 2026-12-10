@@ -1,0 +1,13 @@
+--- original-fixture
++++ disposable-browser-identity-fixture
+@@ -20,6 +20,10 @@
+ root=$work/root
+ mkdir "$root"
+ tar -xzf "/out/jr-os-lite-$arch.tar.gz" -C "$root"
++# Explicit one-line App Center identity experiment, disposable disk only.
++test "$(sha256sum "$root/usr/share/jr-os-lite/app_center.py" | cut -d ' ' -f1)" = "e4de01f6e63fc79ac1b7ddb96e67747f5e86f416aad460373b2696c0aa9edff1"
++sha256sum "$root/usr/share/jr-os-lite/app_center.py" /input/debian/app-center-browser-trial.py > /evidence/app-center-overlay-SHA256SUMS
++install -m 0644 /input/debian/app-center-browser-trial.py "$root/usr/share/jr-os-lite/app_center.py"
+ if [ -n "${JR_TEST_ATSPI_DIR:-}" ]; then
+     # Explicit experiment only: preserve the rootfs archive and all kernel,
+     # authentication and accessibility settings. Replace this exact matching

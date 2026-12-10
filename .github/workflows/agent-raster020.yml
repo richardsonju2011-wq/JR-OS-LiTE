@@ -42,7 +42,7 @@ jobs:
           esac
           printf '%s  %s\n' "$expected" "$RUNNER_TEMP/rootfs/jr-os-lite-${{ matrix.arch }}.tar.gz" | sha256sum -c -
           status=0
-          for profile in baseline raster; do
+          for profile in raster baseline; do
             mkdir "$RUNNER_TEMP/frames-$profile" "$RUNNER_TEMP/fixture-$profile"
             cp -a debian/. "$RUNNER_TEMP/fixture-$profile/"
             python3 -B .github/diagnostics/prepare-agent-raster-trial.py debian "$RUNNER_TEMP/fixture-$profile" "$RUNNER_TEMP/diagnostic-$profile" "$profile"
