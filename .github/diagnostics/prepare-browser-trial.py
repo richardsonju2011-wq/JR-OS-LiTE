@@ -31,8 +31,6 @@ for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
             "APPLICATION='org.gnome.Calculator.desktop'": "APPLICATION='firefox-esr.desktop'",
             "'/usr/share/jr-os-lite/app_center.py'],stdout=log,stderr=log)":
                 "'/usr/share/jr-os-lite/app_center.py','--browser','firefox'],stdout=log,stderr=log)",
-            "call('gnome-software','--details='+APPLICATION)":
-                "call('gnome-software','--details-pkg='+PACKAGE)",
         }
         start = updated.index('    search_started=time.monotonic()')
         end = updated.index('    def transaction(removing):', start)
@@ -69,5 +67,37 @@ for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
         fromfile='qualified-'+name,tofile='firefox-trial-'+name)),encoding='utf-8',newline='\n')
     records[name] = {'original_sha256':hashlib.sha256(original).hexdigest(),
                      'trial_sha256':hashlib.sha256(target.read_bytes()).hexdigest()}
+# Propose only a browser-entry identity fix in the disposable disk. The base
+# archive remains frozen and every original byte is checked before replacement.
+product_source = source.parent/'scripts/app_center.py'
+original = product_source.read_bytes()
+text = original.decode('utf-8').replace('\r\n', '\n')
+needle = "'--details-pkg='+BROWSERS[browser][0]"
+if text.count(needle)!=1:raise ValueError('Browser entry source changed; review again')
+updated = text.replace(needle,"'--details='+BROWSERS[browser][1]")
+ast.parse(updated)
+trial = destination/'app-center-browser-trial.py'
+trial.write_text(updated,encoding='utf-8',newline='\n')
+(records_key, original_sha) = ('app_center.py',hashlib.sha256(original).hexdigest())
+records[records_key] = {'original_sha256':original_sha,
+                       'trial_sha256':hashlib.sha256(trial.read_bytes()).hexdigest()}
+(reports/'app_center.py.patch').write_text(''.join(difflib.unified_diff(text.splitlines(True),updated.splitlines(True),
+    fromfile='product-app-center',tofile='disposable-browser-identity-trial')),encoding='utf-8',newline='\n')
+target = destination/'test-qemu.sh'
+original = (source/'test-qemu.sh').read_bytes()
+if target.read_bytes()!=original:raise ValueError('Requires unchanged test-qemu.sh fixture')
+text = original.decode('utf-8').replace('\r\n','\n')
+needle = 'tar -xzf "/out/jr-os-lite-$arch.tar.gz" -C "$root"\n'
+if text.count(needle)!=1:raise ValueError('Original extraction step changed')
+overlay = ('# Explicit one-line App Center identity experiment, disposable disk only.\n'
+           'test "$(sha256sum "$root/usr/share/jr-os-lite/app_center.py" | cut -d \' \' -f1)" = "'+original_sha+'"\n'
+           'sha256sum "$root/usr/share/jr-os-lite/app_center.py" /input/debian/app-center-browser-trial.py > /evidence/app-center-overlay-SHA256SUMS\n'
+           'install -m 0644 /input/debian/app-center-browser-trial.py "$root/usr/share/jr-os-lite/app_center.py"\n')
+updated = text.replace(needle,needle+overlay)
+target.write_text(updated,encoding='utf-8',newline='\n')
+records['test-qemu.sh'] = {'original_sha256':hashlib.sha256(original).hexdigest(),
+                          'trial_sha256':hashlib.sha256(target.read_bytes()).hexdigest()}
+(reports/'test-qemu.sh.patch').write_text(''.join(difflib.unified_diff(text.splitlines(True),updated.splitlines(True),
+    fromfile='original-fixture',tofile='disposable-browser-identity-fixture')),encoding='utf-8',newline='\n')
 (reports/'fixture-provenance.json').write_text(json.dumps({'fixtures':records,
-    'scope':'Actual Firefox browser-entry installation, real JR setup selection/default preferences, browser launch and removal in disposable QEMU. Original PAM/locking/protected-package/cleanup/fsck controls retained. No production or Android changes. Browser reboot persistence and actual package upgrades are not covered.'},indent=2)+'\n',encoding='utf-8',newline='\n')
+    'scope':'Actual Firefox browser-entry installation, real JR setup selection/default preferences, browser launch and removal in disposable QEMU. Original PAM/locking/protected-package/cleanup/fsck controls retained. One explicit pre-boot App Center browser identity overlay; base archive remains unchanged. No production or Android changes. Browser reboot persistence and actual package upgrades are not covered.'},indent=2)+'\n',encoding='utf-8',newline='\n')

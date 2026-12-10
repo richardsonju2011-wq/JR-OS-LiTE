@@ -71,43 +71,8 @@ replacement = """    print('JR_GNOME_LOCK_PRE_REQUEST_CONTEXT',call('--describe'
 if text.count(needle) != 1:
     raise ValueError('The qualified lock call changed; review instrumentation again')
 updated = text.replace(needle, replacement)
-# IsSessionRunning precedes GNOME's actual layout startup-complete signal.
-# The preserved failure requested Lock before that signal for the same shell PID.
-# Wait on its documented structured event, not a blind delay or a Lock retry.
-startup_probe = '''_reported_started = set()
-
-def gnome_startup_complete():
-    result = subprocess.run(['pgrep','-u',str(uid),'-x','gnome-shell'],
-                            capture_output=True,text=True,check=False,timeout=10)
-    pids = result.stdout.split()
-    if result.returncode or len(pids)!=1 or not pids[0].isdigit(): return False
-    pid=pids[0]
-    fields=Path('/proc',pid,'stat').read_text().rsplit(')',1)[1].split()
-    start_us=int(fields[19])*1000000//os.sysconf('SC_CLK_TCK')
-    message_id='f3ea493c22934e26811cd62abe8e203a'
-    result=subprocess.run(['journalctl','-b','_PID='+pid,'_UID='+str(uid),
-                           'MESSAGE_ID='+message_id,'--no-pager','-n','1','-o','json'],
-                          capture_output=True,text=True,check=True,timeout=10)
-    records=[json.loads(line) for line in result.stdout.splitlines() if line.strip()]
-    matched=any(record.get('_PID')==pid and record.get('_UID')==str(uid)
-                and record.get('MESSAGE_ID')==message_id
-                and int(record.get('__MONOTONIC_TIMESTAMP','-1'))>=start_us
-                for record in records)
-    if matched and pid not in _reported_started:
-        print('JR_GNOME_CURRENT_PID_LAYOUT_STARTUP_COMPLETE',pid,
-              'uid='+str(uid),'start_us='+str(start_us),flush=True)
-        _reported_started.add(pid)
-    return matched
-
-'''
-ready_needle='def ready(mode):\n'
-if updated.count(ready_needle)!=1:
-    raise ValueError('The qualification readiness function changed')
-updated=updated.replace(ready_needle,startup_probe+ready_needle)
-ready_needle="    return process('gnome-shell') and not process('openbox') and 'true' in call("
-if updated.count(ready_needle)!=1:
-    raise ValueError('The original GNOME readiness predicate changed')
-updated=updated.replace(ready_needle,"    return gnome_startup_complete() and process('gnome-shell') and not process('openbox') and 'true' in call(")
+# The normal controller now retains the qualified current-PID startup barrier.
+# Add only the failure diagnostics; never duplicate or weaken readiness checks.
 ast.parse(updated)
 reports.mkdir(parents=True, exist_ok=False)
 destination.write_text(updated, encoding='utf-8', newline='\n')
@@ -118,5 +83,5 @@ destination.write_text(updated, encoding='utf-8', newline='\n')
 (reports/'fixture-provenance.json').write_text(json.dumps({
     'original_sha256':hashlib.sha256(original).hexdigest(),
     'diagnostic_sha256':hashlib.sha256(destination.read_bytes()).hexdigest(),
-    'scope':'Read-only current-shell-PID structured startup-complete barrier and Xorg/process diagnostics. Original Lock and negative/positive password assertions retained; no Lock retries, forced grab release, authentication or production changes.'
+    'scope':'Qualified normal-controller current-shell-PID startup barrier retained, plus read-only Xorg/process failure diagnostics. Original Lock and negative/positive password assertions retained; no Lock retries, forced grab release, authentication or production changes.'
 },indent=2)+'\n',encoding='utf-8',newline='\n')

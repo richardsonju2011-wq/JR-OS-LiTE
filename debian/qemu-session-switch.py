@@ -40,10 +40,35 @@ def wait_for(probe, description, seconds=150):
 def process(name):
     return subprocess.run(['pgrep', '-u', str(uid), '-x', name], capture_output=True).returncode == 0
 
+_reported_started = set()
+
+def gnome_startup_complete():
+    result = subprocess.run(['pgrep','-u',str(uid),'-x','gnome-shell'],
+                            capture_output=True,text=True,check=False,timeout=10)
+    pids = result.stdout.split()
+    if result.returncode or len(pids)!=1 or not pids[0].isdigit(): return False
+    pid=pids[0]
+    fields=Path('/proc',pid,'stat').read_text().rsplit(')',1)[1].split()
+    start_us=int(fields[19])*1000000//os.sysconf('SC_CLK_TCK')
+    message_id='f3ea493c22934e26811cd62abe8e203a'
+    result=subprocess.run(['journalctl','-b','_PID='+pid,'_UID='+str(uid),
+                           'MESSAGE_ID='+message_id,'--no-pager','-n','1','-o','json'],
+                          capture_output=True,text=True,check=True,timeout=10)
+    records=[json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+    matched=any(record.get('_PID')==pid and record.get('_UID')==str(uid)
+                and record.get('MESSAGE_ID')==message_id
+                and int(record.get('__MONOTONIC_TIMESTAMP','-1'))>=start_us
+                for record in records)
+    if matched and pid not in _reported_started:
+        print('JR_GNOME_CURRENT_PID_LAYOUT_STARTUP_COMPLETE',pid,
+              'uid='+str(uid),'start_us='+str(start_us),flush=True)
+        _reported_started.add(pid)
+    return matched
+
 def ready(mode):
     if mode == 'lite':
         return process('openbox') and not process('gnome-shell') and 'JR OS Lite Desktop' in call('xwininfo', '-root', '-tree').stdout
-    return process('gnome-shell') and not process('openbox') and 'true' in call(
+    return gnome_startup_complete() and process('gnome-shell') and not process('openbox') and 'true' in call(
         'gdbus', 'call', '--session', '--dest', 'org.gnome.SessionManager',
         '--object-path', '/org/gnome/SessionManager', '--method',
         'org.gnome.SessionManager.IsSessionRunning').stdout
