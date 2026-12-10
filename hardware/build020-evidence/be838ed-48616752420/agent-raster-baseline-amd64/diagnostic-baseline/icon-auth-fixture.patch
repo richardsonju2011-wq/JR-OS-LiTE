@@ -1,0 +1,11 @@
+--- qualified-lean-auth
++++ icon-profile-auth
+@@ -104,4 +104,8 @@
+ call('python3','-B','-c',"import dbus;b=dbus.SessionBus();o=b.get_object('org.freedesktop.Notifications','/org/freedesktop/Notifications');i=dbus.Interface(o,'org.freedesktop.Notifications');n=i.Notify('JR qualification',0,'','Native notification binding','Actual session D-Bus delivery',dbus.Array([],signature='s'),dbus.Dictionary({},signature='sv'),3000);assert int(n)>0;print('delivered')")
+ assert shell.exists(),'Shell exited after actual notification delivery'
+ print('JR_SHELL_NATIVE_BINDING_NOTIFICATION_PASSED',json.dumps({'pid':int(shell.name),'profile':'ctypes','libraries':libraries}),flush=True)
++environment=dict(item.split(b'=',1) for item in Path(f'/proc/{pid}/environ').read_bytes().split(b'\0') if b'=' in item)
++config=environment.get(b'XDG_CONFIG_DIRS',b'').decode()
++assert config.startswith('/usr/share/jr-lite-agent-config:')==False,'Agent-only theme environment mismatch'
++print('JR_NATIVE_AGENT_ICON_PROFILE','baseline','same_agent_pid='+str(pid),flush=True)
+ print('JR_AUTH_AGENT_EXPERIMENT_COMPLETED native PAM controls passed; memory target not asserted',flush=True)

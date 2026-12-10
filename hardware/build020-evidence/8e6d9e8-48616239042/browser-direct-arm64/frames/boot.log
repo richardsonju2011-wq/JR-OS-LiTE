@@ -1,0 +1,1488 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000] Linux version 6.12.121+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.121-1 (2026-12-06)
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xff9fabc0-0xff9fe2ff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] cma: Reserved 64 MiB at 0x00000000f8600000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 34 pages/cpu s101592 r8192 d29480 u139264
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Address authentication (IMP DEF algorithm)
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: 52-bit Virtual Addressing (LPA2)
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/vda rw console=tty0 console=ttyAMA0 splash plymouth.ignore-serial-consoles 
+[    0.000000] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 786432
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 3MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 4MB
+[    0.000000] software IO TLB: mapped [mem 0x00000000f7c00000-0x00000000f8000000] (4MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 50814 entries in 200 pages
+[    0.000000] ftrace: allocated 200 pages with 3 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=2.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000046] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.014605] Console: colour dummy device 80x25
+[    0.016596] printk: legacy console [tty0] enabled
+[    0.023379] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=4000000)
+[    0.023912] pid_max: default: 32768 minimum: 301
+[    0.026476] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
+[    0.028602] landlock: Up and running.
+[    0.028691] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.033085] AppArmor: AppArmor initialized
+[    0.033789] TOMOYO Linux initialized
+[    0.038238] LSM support for eBPF active
+[    0.041906] VFS: Disk quotas dquot_6.6.0
+[    0.042147] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.043244] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.043416] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.095760] rcu: Hierarchical SRCU implementation.
+[    0.095908] rcu: 	Max phase no-delay instances is 1000.
+[    0.097754] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.105526] EFI services will not be available.
+[    0.107701] smp: Bringing up secondary CPUs ...
+[    0.115489] Detected PIPT I-cache on CPU1
+[    0.118468] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.122751] smp: Brought up 1 node, 2 CPUs
+[    0.122917] SMP: Total of 2 processors activated.
+[    0.122981] CPU: All CPU(s) started at EL1
+[    0.123226] CPU features: detected: Branch Target Identification
+[    0.123317] CPU features: detected: 32-bit EL0 Support
+[    0.123361] CPU features: detected: 32-bit EL1 Support
+[    0.123400] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.123449] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.123508] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.123597] CPU features: detected: Common not Private translations
+[    0.123638] CPU features: detected: CRC32 instructions
+[    0.123674] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.123719] CPU features: detected: Data cache clean to Point of Persistence
+[    0.123762] CPU features: detected: Data independent timing control (DIT)
+[    0.123803] CPU features: detected: E0PD
+[    0.123836] CPU features: detected: Enhanced Counter Virtualization
+[    0.123876] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.123918] CPU features: detected: Enhanced Privileged Access Never
+[    0.123957] CPU features: detected: Enhanced Virtualization Traps
+[    0.123997] CPU features: detected: Fine Grained Traps
+[    0.124078] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.124216] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.124294] CPU features: detected: 52-bit Virtual Addressing for KVM (LPA2)
+[    0.124337] CPU features: detected: LSE atomic instructions
+[    0.124375] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.124417] CPU features: detected: Privileged Access Never
+[    0.124454] CPU features: detected: RAS Extension Support
+[    0.124491] CPU features: detected: Random Number Generator
+[    0.124528] CPU features: detected: Speculation barrier (SB)
+[    0.124566] CPU features: detected: Stage-2 Force Write-Back
+[    0.124604] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.124649] CPU features: detected: TLB range maintenance instructions
+[    0.124690] CPU features: detected: WFx with timeout
+[    0.124752] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.124794] CPU features: detected: Scalable Vector Extension
+[    0.134656] alternatives: applying system-wide alternatives
+[    0.152273] CPU features: detected: Hardware dirty bit management on CPU0-1
+[    0.153155] SVE: maximum available vector length 256 bytes per vector
+[    0.153285] SVE: default vector length 64 bytes per vector
+[    0.200916] node 0 deferred pages initialised in 20ms
+[    0.202151] Memory: 2920812K/3145728K available (15808K kernel code, 3822K rwdata, 14000K rodata, 3136K init, 938K bss, 156100K reserved, 65536K cma-reserved)
+[    0.220251] devtmpfs: initialized
+[    0.251045] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.254680] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.254925] 0 pages in range for non-PLT usage
+[    0.254982] 514800 pages in range for PLT usage
+[    0.258566] pinctrl core: initialized pinctrl subsystem
+[    0.270174] DMI not present or invalid.
+[    0.291940] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.305016] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.306610] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.308578] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.308943] audit: initializing netlink subsys (disabled)
+[    0.311381] audit: type=2000 audit(0.276:1): state=initialized audit_enabled=0 res=1
+[    0.320485] thermal_sys: Registered thermal governor 'fair_share'
+[    0.320571] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.320649] thermal_sys: Registered thermal governor 'step_wise'
+[    0.320693] thermal_sys: Registered thermal governor 'user_space'
+[    0.320733] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.321362] cpuidle: using governor ladder
+[    0.321835] cpuidle: using governor menu
+[    0.323221] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.324140] ASID allocator initialised with 65536 entries
+[    0.329151] Serial: AMBA PL011 UART driver
+[    0.388327] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.390184] printk: legacy console [ttyAMA0] enabled
+[    0.435891] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.436224] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.436400] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.436556] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.436703] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.436962] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.437144] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.437312] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.454373] ACPI: Interpreter disabled.
+[    0.460980] iommu: Default domain type: Translated
+[    0.461277] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.468412] pps_core: LinuxPPS API ver. 1 registered
+[    0.468662] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.468984] PTP clock support registered
+[    0.469438] EDAC MC: Ver: 3.0.0
+[    0.471946] scmi_core: SCMI protocol bus registered
+[    0.487978] NetLabel: Initializing
+[    0.488214] NetLabel:  domain hash size = 128
+[    0.488370] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.489605] NetLabel:  unlabeled traffic allowed by default
+[    0.491325] vgaarb: loaded
+[    0.498507] clocksource: Switched to clocksource arch_sys_counter
+[    0.511511] AppArmor: AppArmor Filesystem Enabled
+[    0.512329] pnp: PnP ACPI: disabled
+[    0.560757] NET: Registered PF_INET protocol family
+[    0.562961] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.691356] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.691937] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.692409] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.693563] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.694496] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.696395] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    0.697047] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.697549] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.699505] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.700135] NET: Registered PF_XDP protocol family
+[    0.700493] PCI: CLS 0 bytes, default 64
+[    0.702388] kvm [1]: HYP mode not available
+[    0.705929] Trying to unpack rootfs image as initramfs...
+[    0.708050] Initialise system trusted keyrings
+[    0.710797] Key type blacklist registered
+[    0.713074] workingset: timestamp_bits=42 max_order=20 bucket_order=0
+[    0.713726] zbud: loaded
+[    0.716298] fuse: init (API version 7.41)
+[    0.720037] integrity: Platform Keyring initialized
+[    0.720530] integrity: Machine keyring initialized
+[    0.857532] Key type asymmetric registered
+[    0.857927] Asymmetric key parser 'x509' registered
+[    2.067241] Freeing initrd memory: 49172K
+[    2.211622] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    2.213190] io scheduler mq-deadline registered
+[    2.250580] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    2.253276] ledtrig-cpu: registered to indicate activity on CPUs
+[    2.254871] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    2.256859] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    2.257703] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    2.258605] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    2.258943] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    2.259690] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    2.260453] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    2.262520] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    2.263045] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    2.263337] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    2.263562] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    2.263761] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    2.265230] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    2.269447] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    2.269934] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[    2.270400] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.270666] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.271691] pci 0000:00:02.0: [1af4:1050] type 00 class 0x038000 conventional PCI endpoint
+[    2.272003] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.272232] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.273188] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    2.273475] pci 0000:00:03.0: BAR 0 [io  0x0000-0x007f]
+[    2.273634] pci 0000:00:03.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.273824] pci 0000:00:03.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.277193] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    2.277703] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    2.278002] pci 0000:00:03.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+[    2.278650] pci 0000:00:01.0: BAR 1 [mem 0x10000000-0x10000fff]: assigned
+[    2.278911] pci 0000:00:02.0: BAR 1 [mem 0x10001000-0x10001fff]: assigned
+[    2.279135] pci 0000:00:03.0: BAR 1 [mem 0x10002000-0x10002fff]: assigned
+[    2.279371] pci 0000:00:03.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    2.279581] pci 0000:00:01.0: BAR 0 [io  0x1080-0x109f]: assigned
+[    2.280015] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    2.280299] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    2.280486] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    2.320243] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    2.324499] virtio-pci 0000:00:02.0: enabling device (0000 -> 0002)
+[    2.327204] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[    2.333571] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.345464] Serial: AMBA driver
+[    2.347529] msm_serial: driver initialized
+[    2.348197] SuperH (H)SCI(F) driver initialized
+[    2.360783] mousedev: PS/2 mouse device common for all mice
+[    2.368325] rtc-pl031 9010000.pl031: registered as rtc0
+[    2.369178] rtc-pl031 9010000.pl031: setting system clock to 2026-12-10T18:31:03 UTC (1796927463)
+[    2.388614] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    2.395807] NET: Registered PF_INET6 protocol family
+[    2.473469] Segment Routing with IPv6
+[    2.474332] In-situ OAM (IOAM) with IPv6
+[    2.475073] mip6: Mobile IPv6
+[    2.475518] NET: Registered PF_PACKET protocol family
+[    2.476744] mpls_gso: MPLS GSO support
+[    2.515318] registered taskstats version 1
+[    2.518783] Loading compiled-in X.509 certificates
+[    2.659502] Loaded X.509 cert 'Build time autogenerated kernel key: 1541ff68f7a6924d3fd0c52752e8a60eef952244'
+[    2.699314] Demotion targets for Node 0: null
+[    2.701441] Key type .fscrypt registered
+[    2.701669] Key type fscrypt-provisioning registered
+[    3.033206] Key type encrypted registered
+[    3.033566] AppArmor: AppArmor sha256 policy hashing enabled
+[    3.034884] ima: No TPM chip found, activating TPM-bypass!
+[    3.035183] ima: Allocated hash algorithm: sha256
+[    3.036847] ima: No architecture policies found
+[    3.037784] evm: Initialising EVM extended attributes:
+[    3.037990] evm: security.selinux
+[    3.038493] evm: security.SMACK64 (disabled)
+[    3.038647] evm: security.SMACK64EXEC (disabled)
+[    3.038784] evm: security.SMACK64TRANSMUTE (disabled)
+[    3.038925] evm: security.SMACK64MMAP (disabled)
+[    3.039047] evm: security.apparmor
+[    3.039166] evm: security.ima
+[    3.039263] evm: security.capability
+[    3.039380] evm: HMAC attrs: 0x1
+[    3.426848] clk: Disabling unused clocks
+[    3.427336] PM: genpd: Disabling unused power domains
+[    3.531544] Freeing unused kernel memory: 3136K
+[    3.880312] Checked W+X mappings: passed, no W+X pages found
+[    3.884643] Run /init as init process
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+[    7.386706] virtio_blk virtio2: 2/0/0 default/read/poll queues
+[    7.509782] virtio_blk virtio2: [vda] 12582912 512-byte logical blocks (6.44 GB/6.00 GiB)
+[    7.977634] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    8.302948] [drm] pci: virtio-gpu-pci detected at 0000:00:02.0
+[    8.303965] [drm] features: -virgl +edid -resource_blob -host_visible
+[    8.304018] [drm] features: -context_init
+[    8.316268] [drm] number of scanouts: 1
+[    8.316535] [drm] number of cap sets: 0
+[    8.346979] [drm] Initialized virtio_gpu 0.1.0 for 0000:00:02.0 on minor 0
+[    8.434757] Console: switching to colour frame buffer device 240x67
+[    8.460286] virtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    8.589505] virtio_net virtio0 enp0s1: renamed from eth0
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... [   10.267095] EXT4-fs (vda): mounted filesystem 175eb79f-e85e-40ce-8ea6-b7d7aadd04aa r/w with ordered data mode. Quota mode: none.
+[   11.202608] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[   11.609933] systemd[1]: Inserted module 'autofs4'
+[   11.867307] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[   11.868210] systemd[1]: Detected virtualization qemu.
+[   11.868637] systemd[1]: Detected architecture arm64.
+[   11.885254] systemd[1]: No hostname configured, using default hostname.
+[   11.887821] systemd[1]: Hostname set to <localhost>.
+[   11.895961] systemd[1]: Initializing machine ID from random generator.
+[   12.096160] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[   14.328947] systemd[1]: Queued start job for default target graphical.target.
+[   14.497173] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[   14.513671] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[   14.523733] systemd[1]: Created slice user.slice - User and Session Slice.
+[   14.528383] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[   14.537820] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[   14.540693] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[   14.544021] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[   14.546260] systemd[1]: Reached target slices.target - Slice Units.
+[   14.548375] systemd[1]: Reached target swap.target - Swaps.
+[   14.568949] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[   14.573685] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[   14.579023] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[   14.583632] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[   14.586405] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[   14.587323] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   14.589970] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[   14.594084] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[   14.632600] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[   14.673755] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[   14.739257] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[   14.815297] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   14.888286] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[   14.984219] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[   15.100659] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[   15.213716] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[   15.313609] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   15.393437] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[   15.489874] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[   15.505052] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   15.681051] systemd[1]: Starting systemd-journald.service - Journal Service...
+[   15.793477] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[   15.804217] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[   15.875815] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[   15.880684] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   15.950013] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[   16.030832] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[   16.343785] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[   16.365243] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[   16.401086] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[   16.416947] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[   16.432276] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[   16.441012] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[   16.479668] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[   16.523318] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[   16.537416] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[   16.576606] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   16.592653] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   16.621604] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[   16.635880] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   16.662861] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   16.668908] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[   16.687391] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   16.707497] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   16.733336] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   16.850871] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[   16.919779] systemd-journald[253]: Collecting audit messages is disabled.
+[   16.964411] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[   16.997345] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[   17.024065] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[   17.169688] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   17.349426] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[   17.541390] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[   17.579554] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   17.818009] systemd[1]: Started systemd-journald.service - Journal Service.
+[   19.239780] systemd-journald[253]: Received client request to flush runtime journal.
+JR_SESSION_READY_TIME lite 35.87063709
+JR_QEMU MemTotal:        3041936 kB
+JR_QEMU MemAvailable:    2791776 kB
+JR_METRICS_BEGIN
+JR_METRICS_SAMPLE 0 95.914996632
+JR_METRICS_SAMPLE 1 97.202224382
+JR_METRICS_SAMPLE 2 98.497365848
+JR_METRICS_SAMPLE 3 99.717699733
+JR_METRICS_SAMPLE 4 100.990250928
+JR_METRICS_SAMPLE 5 102.264838568
+JR_METRICS_SAMPLE 6 103.475108032
+JR_METRICS_SAMPLE 7 104.690012814
+JR_METRICS_SAMPLE 8 105.925695508
+JR_METRICS_SAMPLE 9 107.139830136
+JR_METRICS_SAMPLE 10 108.39596446
+JR_USER_METRICS {"mode": "lite", "classification_version": 2, "scope": "all processes owned by isolated jr-test user; sum RSS, not PSS; excludes system services", "architecture": "aarch64", "samples": [{"monotonic": 95.914996632, "rss_kib_sum": 259972, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88848, "processes": 5, "cpu_seconds": 27.6}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.5}, "other_user_services_and_apps": {"rss_kib_sum": 71844, "processes": 11, "cpu_seconds": 6.85}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2790168, "cpu_seconds": 40.95}, {"monotonic": 97.202224382, "rss_kib_sum": 259972, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88848, "processes": 5, "cpu_seconds": 27.62}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.5}, "other_user_services_and_apps": {"rss_kib_sum": 71844, "processes": 11, "cpu_seconds": 6.85}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2790168, "cpu_seconds": 40.97}, {"monotonic": 98.497365848, "rss_kib_sum": 259972, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88848, "processes": 5, "cpu_seconds": 27.64}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.5}, "other_user_services_and_apps": {"rss_kib_sum": 71844, "processes": 11, "cpu_seconds": 6.85}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2789960, "cpu_seconds": 40.99}, {"monotonic": 99.717699733, "rss_kib_sum": 259984, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88848, "processes": 5, "cpu_seconds": 27.74}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.55}, "other_user_services_and_apps": {"rss_kib_sum": 71856, "processes": 11, "cpu_seconds": 6.9}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2789936, "cpu_seconds": 41.19}, {"monotonic": 100.990250928, "rss_kib_sum": 259984, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88848, "processes": 5, "cpu_seconds": 27.76}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.55}, "other_user_services_and_apps": {"rss_kib_sum": 71856, "processes": 11, "cpu_seconds": 6.9}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2789936, "cpu_seconds": 41.21}, {"monotonic": 102.264838568, "rss_kib_sum": 259984, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88848, "processes": 5, "cpu_seconds": 27.77}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.55}, "other_user_services_and_apps": {"rss_kib_sum": 71856, "processes": 11, "cpu_seconds": 6.9}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2789936, "cpu_seconds": 41.22}, {"monotonic": 103.475108032, "rss_kib_sum": 260004, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88868, "processes": 5, "cpu_seconds": 27.79}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.55}, "other_user_services_and_apps": {"rss_kib_sum": 71856, "processes": 11, "cpu_seconds": 6.9}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2785636, "cpu_seconds": 41.24}, {"monotonic": 104.690012814, "rss_kib_sum": 260004, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88868, "processes": 5, "cpu_seconds": 27.88}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.59}, "other_user_services_and_apps": {"rss_kib_sum": 71856, "processes": 11, "cpu_seconds": 6.94}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2785636, "cpu_seconds": 41.41}, {"monotonic": 105.925695508, "rss_kib_sum": 260004, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88868, "processes": 5, "cpu_seconds": 27.9}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.59}, "other_user_services_and_apps": {"rss_kib_sum": 71856, "processes": 11, "cpu_seconds": 6.94}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2785636, "cpu_seconds": 41.43}, {"monotonic": 107.139830136, "rss_kib_sum": 260004, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88868, "processes": 5, "cpu_seconds": 27.91}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.59}, "other_user_services_and_apps": {"rss_kib_sum": 71856, "processes": 11, "cpu_seconds": 6.94}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2785636, "cpu_seconds": 41.44}, {"monotonic": 108.39596446, "rss_kib_sum": 260004, "processes": 17, "groups": {"desktop": {"rss_kib_sum": 88868, "processes": 5, "cpu_seconds": 27.93}, "display_server": {"rss_kib_sum": 99280, "processes": 1, "cpu_seconds": 6.59}, "other_user_services_and_apps": {"rss_kib_sum": 71856, "processes": 11, "cpu_seconds": 6.94}}, "whole_system_memtotal_kib": 3041936, "whole_system_memavailable_kib": 2785636, "cpu_seconds": 41.46}], "final_processes": [{"pid": 436, "name": "systemd", "rss_kib": 12224, "group": "other_user_services_and_apps"}, {"pid": 446, "name": "(sd-pam)", "rss_kib": 3844, "group": "other_user_services_and_apps"}, {"pid": 476, "name": "dbus-daemon", "rss_kib": 3948, "group": "other_user_services_and_apps"}, {"pid": 479, "name": "pipewire", "rss_kib": 6384, "group": "other_user_services_and_apps"}, {"pid": 481, "name": "pipewire", "rss_kib": 4564, "group": "other_user_services_and_apps"}, {"pid": 482, "name": "pulseaudio", "rss_kib": 7376, "group": "other_user_services_and_apps"}, {"pid": 486, "name": "gnome-keyring-d", "rss_kib": 9204, "group": "other_user_services_and_apps"}, {"pid": 492, "name": "gdm-x-session", "rss_kib": 5988, "group": "other_user_services_and_apps"}, {"pid": 496, "name": "Xorg", "rss_kib": 99280, "group": "display_server"}, {"pid": 514, "name": "jr-lite-session", "rss_kib": 1540, "group": "desktop"}, {"pid": 556, "name": "openbox", "rss_kib": 18356, "group": "desktop"}, {"pid": 557, "name": "lxpolkit", "rss_kib": 15628, "group": "desktop"}, {"pid": 558, "name": "xss-lock", "rss_kib": 5956, "group": "desktop"}, {"pid": 576, "name": "at-spi-bus-laun", "rss_kib": 7292, "group": "other_user_services_and_apps"}, {"pid": 586, "name": "dbus-daemon", "rss_kib": 3788, "group": "other_user_services_and_apps"}, {"pid": 593, "name": "python3", "rss_kib": 47388, "group": "desktop"}, {"pid": 595, "name": "at-spi2-registr", "rss_kib": 7244, "group": "other_user_services_and_apps"}], "rss_kib_max": 260004, "cpu_percent_one_core": 4.086221573745714, "groups": {"desktop": {"rss_kib_max": 88868, "cpu_percent_one_core": 2.6440257241883995}, "display_server": {"rss_kib_max": 99280, "cpu_percent_one_core": 0.7210979247786571}, "other_user_services_and_apps": {"rss_kib_max": 71856, "cpu_percent_one_core": 0.7210979247786642}}, "memory_notice": "RSS sums include shared pages repeatedly; desktop excludes display server, external applications and other user/system services. Whole-system available RAM is a separate /proc/meminfo observation, not a desktop RSS total.", "effective_enable_animations": "false"}
+JR_NATIVE_AUTHORIZATION_DIALOG existing-account-setup
+JR_NATIVE_TASK_LOG existing-account-setup JR_SETUP_REAL_UI_PAGE 0 
+JR_SETUP_REAL_UI_PAGE 1 
+JR_SETUP_REAL_UI_PAGE 2 
+JR_SETUP_REAL_UI_PAGE 3 
+JR_SETUP_REAL_UI_PAGE 4 
+JR_SETUP_REAL_UI_PAGE 5 
+JR_REAL_SETUP_UI_AND_PERSISTENCE_PASSED
+
+JR_EXISTING_ACCOUNT_SETUP_REAL_BACKEND_PASSED_NOT_ACCOUNT_CREATION
+JR_NATIVE_TASK_LOG catalog-cancel-retry JR_CATALOG_ACTUAL_CANCEL_REQUESTED
+JR_CATALOG_REFRESH_RESULT cancelled None
+JR_CATALOG_BACKEND_CANCELLATION_ACKNOWLEDGED
+JR_CATALOG_REAL_RETRY_STARTED
+JR_CATALOG_ACTUAL_CANCEL_RETRY_REFRESH_PASSED
+JR_CATALOG_ACTUAL_REFRESH_PASSED_NO_PACKAGE_INSTALLATION
+
+JR_APP_CENTER_NATIVE_WINDOW_VISIBLE
+JR_BROWSER_ORIGINAL_DETAILS_FAILURE_CATALOG_DIAGNOSTICS_NOT_A_PASS
+JR_BROWSER_CATALOG_READBACK ('apt-cache', 'policy', 'firefox-esr') returncode=0 firefox-esr:
+  Installed: (none)
+  Candidate: 153.9.0esr-1~deb13u1
+  Version table:
+     153.9.0esr-1~deb13u1 500
+        500 http://deb.debian.org/debian-security trixie-security/main arm64 Packages
+     153.5.1esr-1~deb13u1 500
+        500 http://deb.debian.org/debian trixie/main arm64 Packages
+ 
+JR_BROWSER_CATALOG_READBACK ('appstreamcli', 'get', 'firefox-esr.desktop') returncode=0 Identifier: firefox-esr.desktop [desktop-application]
+Name: Firefox ESR
+Summary: Browse the World Wide Web
+Package: firefox-esr
+Icon: firefox-esr_firefox-esr.png
+ 
+JR_BROWSER_CATALOG_READBACK ('appstreamcli', 'get', 'org.gnome.Calculator.desktop') returncode=0 Identifier: org.gnome.Calculator.desktop [desktop-application]
+Name: Calculator
+Summary: Perform arithmetic, scientific or financial calculations
+Package: gnome-calculator
+Homepage: https://apps.gnome.org/Calculator
+Icon: gnome-calculator_org.gnome.Calculator.png
+ 
+JR_BROWSER_CATALOG_READBACK ('appstreamcli', 'search', 'Firefox') returncode=0 Identifier: org.postmarketos.mobile_config_firefox [addon]
+Name: Mobile Config for Firefox
+Summary: Mobile and privacy friendly configuration for Firefox (distro-independent)
+Package: firefox-esr-mobile-config
+Homepage: https://gitlab.postmarketos.org/postmarketOS/mobile-config-firefox
+---
+Identifier: firefox-esr.desktop [desktop-application]
+Name: Firefox ESR
+Summary: Browse the World Wide Web
+Package: firefox-esr
+Icon: firefox-esr_firefox-esr.png
+---
+Identifier: activityfirefox.desktop [desktop-application]
+Name: Activity-aware Firefox
+Summary: Keeps a separate Firefox Profile per each Activity
+Package: activity-aware-firefox
+Icon: activity-aware-firefox_firefox.png
+---
+Identifier: com.github.user_none.kdocker [desktop-application]
+Name: KDocker
+Summary: Run command and dock window
+Package: kdocker
+Homepage: https://github.com/user-none/KDocker
+Icon: kdocker_kdocker.png
+---
+Identifier: bleachbit-root.desktop [desktop-application]
+Name: BleachBit (as root)
+Summary: Free space and maintain privacy
+Package: bleachbit
+Icon: bleachbit_bleachbit.png
+---
+Identifier: org.gnome.Shell.Extensions.GSConnect [desktop-application]
+Name: GSConnect
+Summary: KDE Connect implementation for GNOME
+Package: gnome-shell-extension-gsconnect
+Homepage: https://github.com/GSConnect/gnome-shell-extension-gsconnect/
+Icon: gnome-shell-extension-gsconnect_org.gnome.Shell.Extensions.GSConnect.png
+---
+Identifier: uget-gtk.desktop [desktop-application]
+Name: uGet
+Summary: Download multiple URLs and apply it to one of setting/queue.
+Package: uget
+Icon: uget_uget-icon.png
+---
+Identifier: org.bleachbit.BleachBit [desktop-application]
+Name: BleachBit
+Summary: Free space and maintain privacy
+Package: bleachbit
+Icon: bleachbit_bleachbit.png
+---
+Identifier: com.github.persepolisdm.persepolis [desktop-application]
+Name: Persepolis Download Manager
+Summary: Download manager
+Package: persepolis
+Homepage: https://persepolisdm.github.io/
+Icon: persepolis_com.github.persepolisdm.persepolis.png
+ 
+JR_TEST_STORE_NOT_QUIT_ACTIVE_OR_UNKNOWN_TRANSACTION
+JR_APP_CENTER_NATIVE_LOG Plugin.Fwupd.metainfo.xml to be application/xml
+18:37:05:488 XbSilo detected content type of org.gnome.Nautilus.metainfo.xml to be application/xml
+18:37:05:511 XbSilo detected content type of org.gphoto.libgphoto2.metainfo.xml to be application/xml
+18:37:05:515 XbSilo detected content type of org.freedesktop.colord.metainfo.xml to be application/xml
+18:37:05:518 XbSilo detected content type of org.gnome.Settings.appdata.xml to be application/xml
+18:37:05:531 XbSilo detected content type of org.freedesktop.packagekit.metainfo.xml to be application/xml
+18:37:05:534 XbSilo detected content type of de.urwpp.URWCoreFontSetLevel2.metainfo.xml to be application/xml
+18:37:05:541 XbSilo detected content type of org.pulseaudio.pavucontrol.metainfo.xml to be application/xml
+18:37:05:547 XbSilo detected content type of org.freedesktop.appstream.cli.metainfo.xml to be application/xml
+18:37:05:564 XbSilo detected content type of org.gnome.Software.Plugin.Epiphany.metainfo.xml to be application/xml
+18:37:05:570 XbSilo detected content type of nm-connection-editor.appdata.xml to be application/xml
+18:37:05:580 XbSilo detected content type of org.gnome.Software.desktop to be application/x-desktop
+18:37:05:584 XbSilo detected content type of org.gnome.Nautilus.desktop to be application/x-desktop
+18:37:05:634 XbSilo detected content type of xdg-desktop-portal-gtk.desktop to be application/x-desktop
+18:37:05:641 XbSilo detected content type of org.freedesktop.Xwayland.desktop to be application/x-desktop
+18:37:05:644 XbSilo detected content type of jr-welcome.desktop to be application/x-desktop
+18:37:05:647 XbSilo detected content type of gnome-datetime-panel.desktop to be application/x-desktop
+18:37:05:693 XbSilo detected content type of org.gnome.Terminal.Preferences.desktop to be application/x-desktop
+18:37:05:726 XbSilo detected content type of gnome-online-accounts-panel.desktop to be application/x-desktop
+18:37:05:815 XbSilo detected content type of org.gnome.Terminal.desktop to be application/x-desktop
+18:37:05:848 XbSilo detected content type of gnome-search-panel.desktop to be application/x-desktop
+18:37:05:903 XbSilo detected content type of jr-app-center.desktop to be application/x-desktop
+18:37:05:907 XbSilo detected content type of gnome-applications-panel.desktop to be application/x-desktop
+18:37:05:982 XbSilo detected content type of gnome-printers-panel.desktop to be application/x-desktop
+18:37:06:040 XbSilo detected content type of gnome-about-panel.desktop to be application/x-desktop
+18:37:06:131 XbSilo detected content type of gnome-system-panel.desktop to be application/x-desktop
+18:37:06:245 XbSilo detected content type of gnome-sound-panel.desktop to be application/x-desktop
+18:37:06:316 XbSilo detected content type of gnome-multitasking-panel.desktop to be application/x-desktop
+18:37:06:364 XbSilo detected content type of gnome-background-panel.desktop to be application/x-desktop
+18:37:06:415 XbSilo detected content type of nm-connection-editor.desktop to be application/x-desktop
+18:37:06:431 XbSilo detected content type of arandr.desktop to be application/x-desktop
+18:37:06:435 XbSilo detected content type of gnome-mouse-panel.desktop to be application/x-desktop
+18:37:06:500 XbSilo detected content type of gnome-power-panel.desktop to be application/x-desktop
+18:37:06:573 XbSilo detected content type of nm-applet.desktop to be application/x-desktop
+18:37:06:594 XbSilo detected content type of gnome-sharing-panel.desktop to be application/x-desktop
+18:37:06:694 XbSilo detected content type of org.pulseaudio.pavucontrol.desktop to be application/x-desktop
+18:37:06:743 XbSilo detected content type of nautilus-autorun-software.desktop to be application/x-desktop
+18:37:06:768 XbSilo detected content type of gnome-notifications-panel.desktop to be application/x-desktop
+18:37:06:910 XbSilo detected content type of org.gnome.Shell.Extensions.desktop to be application/x-desktop
+18:37:06:928 XbSilo detected content type of openbox.desktop to be application/x-desktop
+18:37:06:933 XbSilo detected content type of xdg-desktop-portal-gnome.desktop to be application/x-desktop
+18:37:06:943 XbSilo detected content type of jr-settings.desktop to be application/x-desktop
+18:37:06:947 XbSilo detected content type of gnome-keyboard-panel.desktop to be application/x-desktop
+18:37:07:022 XbSilo detected content type of gcr-prompter.desktop to be application/x-desktop
+18:37:07:038 XbSilo detected content type of gcr-viewer.desktop to be application/x-desktop
+18:37:07:048 XbSilo detected content type of gnome-wwan-panel.desktop to be application/x-desktop
+18:37:07:088 XbSilo detected content type of pcmanfm.desktop to be application/x-desktop
+18:37:07:106 XbSilo detected content type of debian-xterm.desktop to be application/x-desktop
+18:37:07:111 XbSilo detected content type of gnome-display-panel.desktop to be application/x-desktop
+18:37:07:195 XbSilo detected content type of user-dirs-update-gtk.desktop to be application/x-desktop
+18:37:07:220 XbSilo detected content type of pcmanfm-desktop-pref.desktop to be application/x-desktop
+18:37:07:240 XbSilo detected content type of gnome-wellbeing-panel.desktop to be application/x-desktop
+18:37:07:287 XbSilo detected content type of gnome-initial-setup.desktop to be application/x-desktop
+18:37:07:301 XbSilo detected content type of python3.13.desktop to be application/x-desktop
+18:37:07:306 XbSilo detected content type of gnome-software-local-file-packagekit.desktop to be application/x-desktop
+18:37:07:326 XbSilo detected content type of gnome-network-panel.desktop to be application/x-desktop
+18:37:07:387 XbSilo detected content type of gnome-users-panel.desktop to be application/x-desktop
+18:37:07:459 XbSilo detected content type of debian-uxterm.desktop to be application/x-desktop
+18:37:07:465 XbSilo detected content type of gnome-privacy-panel.desktop to be application/x-desktop
+18:37:07:563 XbSilo detected content type of jr-android.desktop to be application/x-desktop
+18:37:07:568 XbSilo detected content type of org.gnome.Shell.desktop to be application/x-desktop
+18:37:07:592 XbSilo detected content type of gnome-universal-access-panel.desktop to be application/x-desktop
+18:37:07:732 XbSilo detected content type of gnome-color-panel.desktop to be application/x-desktop
+18:37:07:790 XbSilo detected content type of gnome-region-panel.desktop to be application/x-desktop
+18:37:07:837 XbSilo detected content type of org.gnome.OnlineAccounts.OAuth2.desktop to be application/x-desktop
+18:37:07:841 XbSilo detected content type of gnome-wifi-panel.desktop to be application/x-desktop
+18:37:07:899 XbSilo detected content type of org.gnome.Tecla.desktop to be application/x-desktop
+18:37:07:919 XbSilo detected content type of org.gnome.Settings.desktop to be application/x-desktop
+18:37:07:954 XbSilo detected content type of jr-setup-settings.desktop to be application/x-desktop
+18:37:07:960 XbSilo detected content type of gnome-bluetooth-panel.desktop to be application/x-desktop
+18:37:08:010 XbSilo detected content type of gnome-wacom-panel.desktop to be application/x-desktop
+18:37:15:936 Gs  [disabld]	0	->	dpkg
+18:37:15:937 Gs  [disabld]	0	->	dummy
+18:37:15:937 Gs  [enabled]	0	->	os-release
+18:37:15:940 Gs  [disabld]	0	->	repos
+18:37:15:941 Gs  [enabled]	1	->	appstream
+18:37:15:941 Gs  [disabld]	2	->	epiphany
+18:37:15:941 Gs  [enabled]	2	->	hardcoded-blocklist
+18:37:15:943 Gs  [disabld]	2	->	malcontent
+18:37:15:943 Gs  [enabled]	2	->	modalias
+18:37:15:944 Gs  [enabled]	2	->	packagekit
+18:37:15:944 Gs  [enabled]	3	->	generic-updates
+18:37:15:944 Gs  [enabled]	3	->	provenance
+18:37:15:944 Gs  [enabled]	4	->	icons
+18:37:15:944 Gs  [enabled]	4	->	provenance-license
+18:37:15:944 Gs  enabled plugins: os-release, appstream, hardcoded-blocklist, modalias, packagekit, generic-updates, provenance, icons, provenance-license
+18:37:15:945 Gs  disabled plugins: dpkg, dummy, repos, epiphany, malcontent
+18:37:17:663 Gs  Skipped refresh of the repositories due to 'download-updates' disabled
+18:37:19:719 Gs  trying to activate system/package/debian-trixie-main/firefox-esr.desktop/*: for details
+18:37:19:729 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to BE, 4
+18:37:19:772 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to BE, 4
+18:37:20:032 Gs  no refine flags set for transaction or app list is empty
+18:37:20:033 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 71471ms
+18:37:20:041 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:20:046 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:20:046 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:20:707 Gtk snapshot symbolic icon using mask
+18:37:20:718 Gtk snapshot symbolic icon using mask
+18:37:20:720 Gtk snapshot symbolic icon using mask
+18:37:20:723 Gtk snapshot symbolic icon using mask
+18:37:20:724 Gtk snapshot symbolic icon using mask
+18:37:20:726 Gtk snapshot symbolic icon using mask
+18:37:20:728 Gtk snapshot symbolic icon using mask
+18:37:20:730 Gtk snapshot symbolic icon using mask
+18:37:20:732 Gtk snapshot symbolic icon using mask
+18:37:20:734 Gtk snapshot symbolic icon using mask
+18:37:20:735 Gtk snapshot symbolic icon using mask
+18:37:20:737 Gtk snapshot symbolic icon using mask
+18:37:20:740 Gtk snapshot symbolic icon using mask
+18:37:20:743 Gtk snapshot symbolic icon using mask
+18:37:20:746 Gtk snapshot symbolic icon using mask
+18:37:20:748 Gtk snapshot symbolic icon using mask
+18:37:20:750 Gtk snapshot symbolic icon using mask
+18:37:20:751 Gtk snapshot symbolic icon using mask
+18:37:20:753 Gtk snapshot symbolic icon using mask
+18:37:20:755 Gtk snapshot symbolic icon using mask
+18:37:20:757 Gtk snapshot symbolic icon using mask
+18:37:20:759 Gtk snapshot symbolic icon using mask
+18:37:20:760 Gtk snapshot symbolic icon using mask
+18:37:20:762 Gtk snapshot symbolic icon using mask
+18:37:20:765 Gtk snapshot symbolic icon using mask
+18:37:20:787 Gtk snapshot symbolic icon using mask
+18:37:20:792 Gtk snapshot symbolic icon using mask
+18:37:20:799 Gtk snapshot symbolic icon using mask
+18:37:20:807 Gtk snapshot symbolic icon using mask
+18:37:20:813 Gtk snapshot symbolic icon using mask
+18:37:20:816 Gtk snapshot symbolic icon using mask
+18:37:20:819 Gtk snapshot symbolic icon using mask
+18:37:20:821 Gtk snapshot symbolic icon using mask
+18:37:23:019 Gs  getting historical updates for fresh session
+18:37:23:033 Gs  emitting global finished
+18:37:23:040 Gs  emitting global waiting
+18:37:23:040 Gs  emitting global finished
+18:37:30:106 Gs  running ListCategories job with dedupe-flags=7, elapsed time since creation 10370ms
+18:37:30:109 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to BE, 4
+18:37:30:122 Gs  overview page found category 'Create' which claims 684 apps
+18:37:30:131 Gs  overview page found category 'Work' which claims 424 apps
+18:37:30:144 Gs  overview page found category 'Play' which claims 932 apps
+18:37:30:152 Gs  overview page found category 'Socialize' which claims 162 apps
+18:37:30:159 Gs  overview page found category 'Learn' which claims 598 apps
+18:37:30:162 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to BE, 4
+18:37:30:167 Gs  overview page found category 'Develop' which claims 176 apps
+18:37:30:171 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:30:171 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:30:406 Gs  No apps to refine
+18:37:30:407 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 10672ms
+18:37:30:408 Gs  Only 0 apps for recent list, hiding
+18:37:30:420 Gs  No apps to refine
+18:37:30:426 Gs  no ->sort_func() set, using random!
+18:37:30:426 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 10695ms
+18:37:30:426 Gs  Only 0 apps for curated list, hiding
+18:37:30:428 Gs  plugin 'appstream' failed to list apps: Unsupported query
+18:37:30:429 Gs  No apps to refine
+18:37:30:434 Gs  no ->sort_func() set, using random!
+18:37:30:434 Gs  running ListApps job with dedupe-flags=7 with propagate-error=True, elapsed time since creation 7414ms
+18:37:30:434 Gs  no historical updates; withdrawing notification
+18:37:30:435 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:30:435 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:30:436 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:30:436 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:30:436 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:30:437 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:30:437 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:30:442 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:30:442 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:37:31:382 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:31:432 PackageKit role now resolve
+18:37:31:481 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:32:118 PackageKit role now resolve
+18:37:32:173 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:32:292 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:32:367 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:32:992 PackageKit role now resolve
+18:37:33:037 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:33:450 PackageKit notify::connected
+18:37:33:787 PackageKit role now resolve
+18:37:33:908 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:34:114 Gs  emitting global waiting
+18:37:34:239 PackageKit emit transaction-list-changed
+18:37:34:326 PackageKit emit transaction-list-changed
+18:37:34:371 PackageKit emit transaction-list-changed
+18:37:34:434 PackageKit emit transaction-list-changed
+18:37:34:472 Gs  emitting global setup
+18:37:34:772 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:34:819 Gs  emitting global finished
+18:37:37:160 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:38:338 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:38:342 PackageKit role now resolve
+18:37:38:573 Gs  emitting global waiting
+18:37:38:654 PackageKit emit transaction-list-changed
+18:37:40:314 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:40:702 PackageKit role now resolve
+18:37:40:719 Gs  emitting global finished
+18:37:40:938 Gs  emitting global waiting
+18:37:41:038 PackageKit emit transaction-list-changed
+18:37:41:286 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:41:431 Gs  emitting global finished
+18:37:43:685 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:44:655 Gs  Preventing app 'GSConnect' replace of desktop-id's launchable 'org.gnome.Shell.Extensions.GSConnect.desktop' with 'org.gnome.Shell.Extensions.GSConnect.Preferences.desktop'
+18:37:44:658 Gs  Preventing app 'GSConnect' replace of desktop-id's launchable 'org.gnome.Shell.Extensions.GSConnect.desktop' with 'org.gnome.Shell.Extensions.GSConnect.Preferences.desktop'
+18:37:45:080 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:45:123 PackageKit role now resolve
+18:37:45:358 Gs  emitting global waiting
+18:37:45:451 PackageKit emit transaction-list-changed
+18:37:47:761 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:48:224 PackageKit role now resolve
+18:37:48:241 Gs  emitting global finished
+18:37:48:485 Gs  emitting global waiting
+18:37:48:574 PackageKit emit transaction-list-changed
+18:37:49:821 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:50:472 Gs  emitting global finished
+18:37:52:126 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:53:341 Gs  Preventing app 'Merkuro' replace of desktop-id's launchable 'org.kde.merkuro.calendar.desktop' with 'org.kde.merkuro.contact.desktop'
+18:37:53:342 Gs  Preventing app 'Merkuro' replace of desktop-id's launchable 'org.kde.merkuro.calendar.desktop' with 'org.kde.merkuro.mail.desktop'
+18:37:53:344 Gs  Preventing app 'Merkuro' replace of desktop-id's launchable 'org.kde.merkuro.calendar.desktop' with 'org.kde.merkuro.contact.desktop'
+18:37:53:344 Gs  Preventing app 'Merkuro' replace of desktop-id's launchable 'org.kde.merkuro.calendar.desktop' with 'org.kde.merkuro.mail.desktop'
+18:37:55:659 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:56:449 PackageKit role now resolve
+18:37:56:691 Gs  emitting global waiting
+18:37:56:818 PackageKit emit transaction-list-changed
+18:37:59:360 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:37:59:822 PackageKit role now resolve
+18:37:59:834 Gs  emitting global finished
+18:38:00:063 Gs  emitting global waiting
+18:38:00:071 PackageKit role now resolve
+18:38:00:076 Gs  emitting global finished
+18:38:00:243 PackageKit emit transaction-list-changed
+18:38:00:294 Gs  emitting global waiting
+18:38:00:362 PackageKit emit transaction-list-changed
+18:38:09:806 Gs  emitting global querying
+18:38:10:087 PackageKit emit transaction-list-changed
+18:38:10:100 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:10:100 Gs  Downloading 1 icons for app fr.romainvigier.MetadataCleaner
+18:38:10:124 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 50076ms
+18:38:10:135 Gs  Looking for icon for org.gnome.World.Secrets, at size 128×1, with fallback (null)
+18:38:10:135 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/secrets_org.gnome.World.Secrets.png), width 48@1
+18:38:10:136 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/secrets_org.gnome.World.Secrets.png), width 64@1
+18:38:10:136 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/secrets_org.gnome.World.Secrets.png), width 128@1
+18:38:10:136 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/bcbdc8f1518eaea927e7d6d2d83026e3add782ca-secrets_org.gnome.World.Secrets.png), width 128@1
+18:38:10:143 Gs  	Considering icon of type GThemedIcon (org.gnome.World.Secrets), width 0@1
+18:38:10:147 Gs  No icon found
+18:38:10:147 Gs  Looking for icon for de.schmidhuberj.DieBahn, at size 128×1, with fallback (null)
+18:38:10:147 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/railway-gtk_de.schmidhuberj.DieBahn.png), width 48@1
+18:38:10:148 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/railway-gtk_de.schmidhuberj.DieBahn.png), width 64@1
+18:38:10:148 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/railway-gtk_de.schmidhuberj.DieBahn.png), width 128@1
+18:38:10:148 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/46ac9649bfa33e9541f5aac0780f0c65141dbefb-railway-gtk_de.schmidhuberj.DieBahn.png), width 128@1
+18:38:10:149 Gs  	Considering icon of type GThemedIcon (de.schmidhuberj.DieBahn), width 0@1
+18:38:10:150 Gs  No icon found
+18:38:10:150 Gs  Looking for icon for fr.romainvigier.MetadataCleaner, at size 128×1, with fallback (null)
+18:38:10:150 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/metadata-cleaner_fr.romainvigier.MetadataCleaner.png), width 48@1
+18:38:10:150 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/metadata-cleaner_fr.romainvigier.MetadataCleaner.png), width 64@1
+18:38:10:150 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/metadata-cleaner_fr.romainvigier.MetadataCleaner.png), width 128@1
+18:38:10:151 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/4ef5ac4a3a31af6fa2499fffb47a3325278a3b85-metadata-cleaner_fr.romainvigier.MetadataCleaner.png), width 128@1
+18:38:10:151 Gs  	Considering icon of type GThemedIcon (fr.romainvigier.MetadataCleaner), width 0@1
+18:38:10:151 Gs  No icon found
+18:38:10:152 Gs  Looking for icon for com.belmoussaoui.Obfuscate, at size 128×1, with fallback (null)
+18:38:10:152 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/obfuscate_com.belmoussaoui.Obfuscate.png), width 48@1
+18:38:10:152 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/obfuscate_com.belmoussaoui.Obfuscate.png), width 64@1
+18:38:10:152 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/obfuscate_com.belmoussaoui.Obfuscate.png), width 128@1
+18:38:10:153 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/18469838a54b0f4e9a2ad9e80fa86541189640f6-obfuscate_com.belmoussaoui.Obfuscate.png), width 128@1
+18:38:10:158 Gs  	Considering icon of type GThemedIcon (com.belmoussaoui.Obfuscate), width 0@1
+18:38:10:158 Gs  No icon found
+18:38:10:159 Gs  Looking for icon for com.github.hugolabe.Wike, at size 128×1, with fallback (null)
+18:38:10:159 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/wike_com.github.hugolabe.Wike.png), width 48@1
+18:38:10:159 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/wike_com.github.hugolabe.Wike.png), width 64@1
+18:38:10:160 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/wike_com.github.hugolabe.Wike.png), width 128@1
+18:38:10:160 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/ebe7358d416eb2c8194c8262039f0afa5000220a-wike_com.github.hugolabe.Wike.png), width 128@1
+18:38:10:161 Gs  	Considering icon of type GThemedIcon (com.github.hugolabe.Wike), width 0@1
+18:38:10:161 Gs  No icon found
+18:38:10:166 Gs  Looking for icon for org.gnome.gitlab.YaLTeR.VideoTrimmer, at size 128×1, with fallback (null)
+18:38:10:166 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/gnome-video-trimmer_org.gnome.gitlab.YaLTeR.VideoTrimmer.png), width 48@1
+18:38:10:166 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/gnome-video-trimmer_org.gnome.gitlab.YaLTeR.VideoTrimmer.png), width 64@1
+18:38:10:167 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/gnome-video-trimmer_org.gnome.gitlab.YaLTeR.VideoTrimmer.png), width 128@1
+18:38:10:167 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/28e374e94a711603f975d418b7794bf2fbf5a377-gnome-video-trimmer_org.gnome.gitlab.YaLTeR.VideoTrimmer.png), width 128@1
+18:38:10:168 Gs  	Considering icon of type GThemedIcon (org.gnome.gitlab.YaLTeR.VideoTrimmer), width 0@1
+18:38:10:168 Gs  No icon found
+18:38:10:168 Gs  Looking for icon for com.rafaelmardojai.Blanket, at size 128×1, with fallback (null)
+18:38:10:168 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/blanket_com.rafaelmardojai.Blanket.png), width 48@1
+18:38:10:169 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/blanket_com.rafaelmardojai.Blanket.png), width 64@1
+18:38:10:169 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/blanket_com.rafaelmardojai.Blanket.png), width 128@1
+18:38:10:174 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/5bc637d7002e25c9d4a069dce5fed2c878e3c7fb-blanket_com.rafaelmardojai.Blanket.png), width 128@1
+18:38:10:174 Gs  	Considering icon of type GThemedIcon (com.rafaelmardojai.Blanket), width 0@1
+18:38:10:175 Gs  No icon found
+18:38:10:175 Gs  Looking for icon for io.github.seadve.Mousai, at size 128×1, with fallback (null)
+18:38:10:175 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/mousai_io.github.seadve.Mousai.png), width 48@1
+18:38:10:175 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/mousai_io.github.seadve.Mousai.png), width 64@1
+18:38:10:176 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/mousai_io.github.seadve.Mousai.png), width 128@1
+18:38:10:176 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/381cde4c26f7151e80c3559a2e95d62ad76bc06c-mousai_io.github.seadve.Mousai.png), width 128@1
+18:38:10:176 Gs  	Considering icon of type GThemedIcon (io.github.seadve.Mousai), width 0@1
+18:38:10:177 Gs  No icon found
+18:38:10:177 Gs  Looking for icon for io.github.mrvladus.List, at size 128×1, with fallback (null)
+18:38:10:186 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/errands_io.github.mrvladus.List.png), width 48@1
+18:38:10:186 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/errands_io.github.mrvladus.List.png), width 64@1
+18:38:10:186 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/errands_io.github.mrvladus.List.png), width 128@1
+18:38:10:187 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/d9371b71ab22abf5653384c615646a7234fe4b62-errands_io.github.mrvladus.List.png), width 128@1
+18:38:10:187 Gs  	Considering icon of type GThemedIcon (io.github.mrvladus.List), width 0@1
+18:38:10:188 Gs  No icon found
+18:38:10:188 Gs  Looking for icon for io.bassi.Amberol, at size 128×1, with fallback (null)
+18:38:10:188 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/amberol_io.bassi.Amberol.png), width 48@1
+18:38:10:188 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/amberol_io.bassi.Amberol.png), width 64@1
+18:38:10:189 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/amberol_io.bassi.Amberol.png), width 128@1
+18:38:10:193 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/2d772da54d971bcd576dec906d253756be3f142c-amberol_io.bassi.Amberol.png), width 128@1
+18:38:10:194 Gs  	Considering icon of type GThemedIcon (io.bassi.Amberol), width 0@1
+18:38:10:195 Gs  No icon found
+18:38:10:195 Gs  Looking for icon for org.gnome.DejaDup, at size 128×1, with fallback (null)
+18:38:10:195 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/deja-dup_org.gnome.DejaDup.png), width 48@1
+18:38:10:196 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/deja-dup_org.gnome.DejaDup.png), width 64@1
+18:38:10:196 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/deja-dup_org.gnome.DejaDup.png), width 128@1
+18:38:10:196 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/f4260b47827849a645ea24fa774d3c3a5f6ee339-deja-dup_org.gnome.DejaDup.png), width 128@1
+18:38:10:206 Gs  	Considering icon of type GThemedIcon (org.gnome.DejaDup), width 0@1
+18:38:10:206 Gs  No icon found
+18:38:10:207 Gs  Looking for icon for com.belmoussaoui.Authenticator, at size 128×1, with fallback (null)
+18:38:10:207 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/gnome-authenticator_com.belmoussaoui.Authenticator.png), width 48@1
+18:38:10:208 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/gnome-authenticator_com.belmoussaoui.Authenticator.png), width 64@1
+18:38:10:208 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/gnome-authenticator_com.belmoussaoui.Authenticator.png), width 128@1
+18:38:10:209 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/dbc2bf032775622ff46cb5b2726a4fca1c286d11-gnome-authenticator_com.belmoussaoui.Authenticator.png), width 128@1
+18:38:10:218 Gs  	Considering icon of type GThemedIcon (com.belmoussaoui.Authenticator), width 0@1
+18:38:10:218 Gs  No icon found
+18:38:10:218 Gs  Looking for icon for app.drey.Dialect, at size 128×1, with fallback (null)
+18:38:10:219 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/dialect_app.drey.Dialect.png), width 48@1
+18:38:10:219 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/dialect_app.drey.Dialect.png), width 64@1
+18:38:10:219 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/dialect_app.drey.Dialect.png), width 128@1
+18:38:10:220 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/579821633cb70c4bbcd949da7f24c2dcf52e4b38-dialect_app.drey.Dialect.png), width 128@1
+18:38:10:220 Gs  	Considering icon of type GThemedIcon (app.drey.Dialect), width 0@1
+18:38:10:220 Gs  No icon found
+18:38:10:220 Gs  Looking for icon for de.haeckerfelix.Fragments, at size 128×1, with fallback (null)
+18:38:10:221 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/fragments_de.haeckerfelix.Fragments.png), width 48@1
+18:38:10:221 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/fragments_de.haeckerfelix.Fragments.png), width 64@1
+18:38:10:230 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/fragments_de.haeckerfelix.Fragments.png), width 128@1
+18:38:10:231 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/65ca4f3a74e8d1a53b930ebbdf4d849187ebdc92-fragments_de.haeckerfelix.Fragments.png), width 128@1
+18:38:10:232 Gs  	Considering icon of type GThemedIcon (de.haeckerfelix.Fragments), width 0@1
+18:38:10:232 Gs  No icon found
+18:38:10:233 Gs  Looking for icon for com.belmoussaoui.Decoder, at size 128×1, with fallback (null)
+18:38:10:233 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/gnome-decoder_com.belmoussaoui.Decoder.png), width 48@1
+18:38:10:250 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/gnome-decoder_com.belmoussaoui.Decoder.png), width 64@1
+18:38:10:250 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/gnome-decoder_com.belmoussaoui.Decoder.png), width 128@1
+18:38:10:250 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/5caa00cab98c209c9a73b1f4c6554fa5c61e5589-gnome-decoder_com.belmoussaoui.Decoder.png), width 128@1
+18:38:10:251 Gs  	Considering icon of type GThemedIcon (com.belmoussaoui.Decoder), width 0@1
+18:38:10:251 Gs  No icon found
+18:38:10:251 Gs  Looking for icon for de.haeckerfelix.Shortwave, at size 128×1, with fallback (null)
+18:38:10:252 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/shortwave_de.haeckerfelix.Shortwave.png), width 48@1
+18:38:10:252 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/shortwave_de.haeckerfelix.Shortwave.png), width 64@1
+18:38:10:252 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/shortwave_de.haeckerfelix.Shortwave.png), width 128@1
+18:38:10:253 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/74ce735efeb291ea168b944c7809c0ac427aada6-shortwave_de.haeckerfelix.Shortwave.png), width 128@1
+18:38:10:263 Gs  	Considering icon of type GThemedIcon (de.haeckerfelix.Shortwave), width 0@1
+18:38:10:264 Gs  No icon found
+18:38:10:264 Gs  Looking for icon for app.drey.EarTag, at size 128×1, with fallback (null)
+18:38:10:264 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/eartag_app.drey.EarTag.png), width 48@1
+18:38:10:265 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/eartag_app.drey.EarTag.png), width 64@1
+18:38:10:265 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/eartag_app.drey.EarTag.png), width 128@1
+18:38:10:270 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/c6d1852ca81b25c91bad3601bbe04a642d9c688f-eartag_app.drey.EarTag.png), width 128@1
+18:38:10:282 Gs  	Considering icon of type GThemedIcon (app.drey.EarTag), width 0@1
+18:38:10:282 Gs  No icon found
+18:38:10:283 Gs  Looking for icon for org.gnome.gitlab.somas.Apostrophe, at size 128×1, with fallback (null)
+18:38:10:283 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/apostrophe_org.gnome.gitlab.somas.Apostrophe.png), width 48@1
+18:38:10:283 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/apostrophe_org.gnome.gitlab.somas.Apostrophe.png), width 64@1
+18:38:10:283 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/apostrophe_org.gnome.gitlab.somas.Apostrophe.png), width 128@1
+18:38:10:284 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/587d823eac55f6d78dae5ba80da0ec9c010c565b-apostrophe_org.gnome.gitlab.somas.Apostrophe.png), width 128@1
+18:38:10:284 Gs  	Considering icon of type GThemedIcon (org.gnome.gitlab.somas.Apostrophe), width 0@1
+18:38:10:284 Gs  No icon found
+18:38:10:284 Gs  Looking for icon for org.gnome.Podcasts, at size 128×1, with fallback (null)
+18:38:10:285 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/gnome-podcasts_org.gnome.Podcasts.png), width 48@1
+18:38:10:294 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/gnome-podcasts_org.gnome.Podcasts.png), width 64@1
+18:38:10:294 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/gnome-podcasts_org.gnome.Podcasts.png), width 128@1
+18:38:10:294 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/6d8d8f684a569c2ece1e0c206d1b76b3ae7e0f31-gnome-podcasts_org.gnome.Podcasts.png), width 128@1
+18:38:10:295 Gs  	Considering icon of type GThemedIcon (org.gnome.Podcasts), width 0@1
+18:38:10:295 Gs  No icon found
+18:38:10:295 Gs  Looking for icon for app.drey.Warp, at size 128×1, with fallback (null)
+18:38:10:296 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/warp_app.drey.Warp.png), width 48@1
+18:38:10:296 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/warp_app.drey.Warp.png), width 64@1
+18:38:10:296 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/128x128/warp_app.drey.Warp.png), width 128@1
+18:38:10:296 Gs  	Considering icon of type GsRemoteIcon (/home/jr-test/.cache/gnome-software/icons/9fc4e7d4969b3b50e8bc28e2be3d0c8671f3db93-warp_app.drey.Warp.png), width 128@1
+18:38:10:310 Gs  	Considering icon of type GThemedIcon (app.drey.Warp), width 0@1
+18:38:10:311 Gs  No icon found
+18:38:10:311 Gs  no ->sort_func() set, using random!
+18:38:10:311 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 50583ms
+18:38:10:312 Gs  failed to get featured apps: no apps to show
+18:38:10:314 pxbackend px_config_sysconfig_set_config_file: Could not read file /etc/sysconfig/proxy
+18:38:10:315 pxbackend Active config plugins:
+18:38:10:316 pxbackend  - config-env
+18:38:10:316 pxbackend  - config-xdp
+18:38:10:316 pxbackend  - config-kde
+18:38:10:316 pxbackend  - config-gnome
+18:38:10:316 pxbackend  - config-sysconfig
+18:38:10:398 pxbackend px_manager_constructed: Up and running
+18:38:10:401 pxbackend px_manager_get_proxies_sync: url=https://appstream.debian.org:443 online=1
+18:38:10:402 pxbackend px_manager_get_proxies_sync: Proxy[0] = direct://
+18:38:11:190 Gs  emitting global finished
+18:38:11:193 Gs  emitting global setup
+18:38:12:962 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/fr/romainvigier/MetadataCleaner/bd177553be05f48e82abd2c814e5fe45/icons/128x128/metadata-cleaner_fr.romainvigier.MetadataCleaner.png: Not Found
+18:38:12:963 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:12:963 Gs  Downloading 1 icons for app app.drey.Warp
+18:38:13:009 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/app/drey/Warp/f1d3df5bf9a4e32a81b1445eb6014e4a/icons/128x128/warp_app.drey.Warp.png: Not Found
+18:38:13:010 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:010 Gs  Downloading 1 icons for app org.gnome.Podcasts
+18:38:13:042 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/Podcasts/aaa7d174b48032eadbda9027420a666b/icons/128x128/gnome-podcasts_org.gnome.Podcasts.png: Not Found
+18:38:13:044 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:044 Gs  Downloading 1 icons for app org.gnome.gitlab.somas.Apostrophe
+18:38:13:089 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/gitlab.somas.Apostrophe/bc975a33bf7821fa7f5855085f861f48/icons/128x128/apostrophe_org.gnome.gitlab.somas.Apostrophe.png: Not Found
+18:38:13:090 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:090 Gs  Downloading 1 icons for app app.drey.EarTag
+18:38:13:127 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/app/drey/EarTag/6c543aa7b0d41a45f6d9a0f8d8f04a75/icons/128x128/eartag_app.drey.EarTag.png: Not Found
+18:38:13:128 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:128 Gs  Downloading 1 icons for app de.haeckerfelix.Shortwave
+18:38:13:164 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/de/haeckerfelix/Shortwave/3d6d07abe4c120f1e2f1e44cc9035e4b/icons/128x128/shortwave_de.haeckerfelix.Shortwave.png: Not Found
+18:38:13:164 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:165 Gs  Downloading 1 icons for app com.belmoussaoui.Decoder
+18:38:13:246 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/com/belmoussaoui/Decoder/69830f8abb1d65d945680a1e7b6c89e1/icons/128x128/gnome-decoder_com.belmoussaoui.Decoder.png: Not Found
+18:38:13:247 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:247 Gs  Downloading 1 icons for app de.haeckerfelix.Fragments
+18:38:13:297 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/de/haeckerfelix/Fragments/764529bac61c38a7fcb47768bddd5be6/icons/128x128/fragments_de.haeckerfelix.Fragments.png: Not Found
+18:38:13:314 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:314 Gs  Downloading 1 icons for app app.drey.Dialect
+18:38:13:358 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/app/drey/Dialect/246b57ac7541a810909e394da0ce77be/icons/128x128/dialect_app.drey.Dialect.png: Not Found
+18:38:13:359 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:359 Gs  Downloading 1 icons for app com.belmoussaoui.Authenticator
+18:38:13:396 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/com/belmoussaoui/Authenticator/9d9b5df421f1f0cd51547f9dbfa2786d/icons/128x128/gnome-authenticator_com.belmoussaoui.Authenticator.png: Not Found
+18:38:13:397 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:399 Gs  Downloading 1 icons for app org.gnome.DejaDup
+18:38:13:443 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/DejaDup/9205835601fb0b6a6c1393e713ee5325/icons/128x128/deja-dup_org.gnome.DejaDup.png: Not Found
+18:38:13:444 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:444 Gs  Downloading 1 icons for app io.bassi.Amberol
+18:38:13:491 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/io/bassi/Amberol/e152df56ba9a9d28629d17363b3b1a7b/icons/128x128/amberol_io.bassi.Amberol.png: Not Found
+18:38:13:491 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:492 Gs  Downloading 1 icons for app io.github.mrvladus.List
+18:38:13:540 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/io/github/mrvladus.List/4cd4f3f065bed0640b6cd4ca95120a34/icons/128x128/errands_io.github.mrvladus.List.png: Not Found
+18:38:13:541 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:558 Gs  Downloading 1 icons for app io.github.seadve.Mousai
+18:38:13:604 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/io/github/seadve.Mousai/d5ac56329a89434da306ba36a74bd6be/icons/128x128/mousai_io.github.seadve.Mousai.png: Not Found
+18:38:13:609 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:609 Gs  Downloading 1 icons for app com.rafaelmardojai.Blanket
+18:38:13:647 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/com/rafaelmardojai/Blanket/513ee9e52ff6c961486792c73e61ffa2/icons/128x128/blanket_com.rafaelmardojai.Blanket.png: Not Found
+18:38:13:648 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:648 Gs  Downloading 1 icons for app org.gnome.gitlab.YaLTeR.VideoTrimmer
+18:38:13:697 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/gitlab.YaLTeR.VideoTrimmer/ee89df99cc0b8fe68edb4efaba68e164/icons/128x128/gnome-video-trimmer_org.gnome.gitlab.YaLTeR.VideoTrimmer.png: Not Found
+18:38:13:714 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:714 Gs  Downloading 1 icons for app com.github.hugolabe.Wike
+18:38:13:758 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/com/github/hugolabe.Wike/7b1e86abf459524bf17558361e90c7b1/icons/128x128/wike_com.github.hugolabe.Wike.png: Not Found
+18:38:13:759 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:759 Gs  Downloading 1 icons for app com.belmoussaoui.Obfuscate
+18:38:13:798 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/com/belmoussaoui/Obfuscate/e95859bde659e88cb1f5cb482ab11e0a/icons/128x128/obfuscate_com.belmoussaoui.Obfuscate.png: Not Found
+18:38:13:798 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:799 Gs  Downloading 1 icons for app de.schmidhuberj.DieBahn
+18:38:13:844 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/de/schmidhuberj/DieBahn/039425703eca9f769b04940a06dd341a/icons/128x128/railway-gtk_de.schmidhuberj.DieBahn.png: Not Found
+18:38:13:858 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:38:13:858 Gs  Downloading 1 icons for app org.gnome.World.Secrets
+18:38:13:896 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/World.Secrets/d0219eab8105cd2dc2a87d959427423b/icons/128x128/secrets_org.gnome.World.Secrets.png: Not Found
+18:38:16:115 Gs  First hourly updates check
+18:38:16:142 Gs  Chaining cancellation from 0xaaaaf626bbb0 to 0xaaaaf6b88970
+18:38:16:144 Gs  Getting updates
+18:38:16:145 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:38:16:146 PackageKit role now get-updates
+18:38:16:151 Gs  no plugin could handle get-langpacks
+18:38:16:151 Gs  no refine flags set for transaction
+18:38:16:152 Gs  running get-langpacks with dedupe-flags=7 with refine-flags=require-icon with search=C.UTF-8, elapsed time since creation 10ms
+18:38:16:170 Gs  Getting upgrades
+18:38:16:172 Gs  no plugin could handle listing distro upgrades
+18:38:16:172 Gs  No distro upgrades to refine
+18:38:16:172 Gs  running ListDistroUpgrades job with dedupe-flags=7
+18:38:16:180 Gs  plugin 'appstream' failed to list apps: Unsupported query
+18:38:16:181 Gs  no language pack found
+18:38:16:187 Gs  no upgrades; withdrawing upgrades-available notification
+18:38:16:187 Gs  emitting global waiting
+18:38:16:188 Gs  emitting global finished
+18:38:16:354 Gs  emitting waiting(packagekit)
+18:38:16:418 PackageKit emit transaction-list-changed
+18:38:31:941 Gs  emitting global querying
+18:38:32:121 PackageKit emit transaction-list-changed
+18:38:32:128 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 60648ms
+18:38:32:139 Gs  no ->sort_func() set, using random!
+18:38:32:141 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 61931ms
+18:38:32:152 Gs  overview page verify category 'input-sources' size:21~>21 subcat:'all' size:21~>21
+18:38:32:158 Gs  emitting global finished
+18:38:32:219 Gs  emitting global setup
+18:38:53:555 Gs  emitting global querying
+18:38:53:778 PackageKit emit transaction-list-changed
+18:38:53:786 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 81489ms
+18:38:53:797 Gs  no ->sort_func() set, using random!
+18:38:53:798 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 83590ms
+18:38:53:799 Gs  overview page verify category 'fonts' size:48~>48 subcat:'all' size:48~>48
+18:38:53:807 Gs  emitting global finished
+18:38:53:901 Gs  emitting global setup
+18:39:15:219 Gs  emitting global querying
+18:39:15:516 PackageKit emit transaction-list-changed
+18:39:15:519 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 103148ms
+18:39:15:521 Gs  no ->sort_func() set, using random!
+18:39:15:522 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 105314ms
+18:39:15:522 Gs  overview page verify category 'codecs' size:14~>14 subcat:'all' size:14~>14
+18:39:15:542 Gs  emitting global finished
+18:39:15:635 Gs  emitting global setup
+18:39:37:031 Gs  emitting global querying
+18:39:37:752 PackageKit emit transaction-list-changed
+18:39:37:761 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 122944ms
+18:39:37:766 Gs  app invalid as state unknown system/*/*/org.gnome.Software.WebApp_962f69328d6450369f25a6fdb6bbd1764d11a3c8.desktop/*
+18:39:37:767 Gs  app invalid as console system/package/debian-trixie-main/org.kde.clazy/*
+18:39:37:767 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.kdev-php/*
+18:39:37:768 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.kdev-python/*
+18:39:37:768 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.kuiviewerpart/*
+18:39:37:768 Gs  app invalid as console system/package/debian-trixie-main/org.opensurge2d.SurgeScript/*
+18:39:37:774 Gs  no ->sort_func() set, using random!
+18:39:37:774 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 127567ms
+18:39:37:775 Gs  overview page verify category 'develop' size:176~>136 subcat:'all' size:176~>136
+18:39:37:800 Gs  emitting global finished
+18:39:37:826 Gs  emitting global setup
+18:39:59:372 Gs  emitting global querying
+18:40:01:137 PackageKit emit transaction-list-changed
+18:40:01:150 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 143800ms
+18:40:01:152 Gs  app invalid as state unknown system/*/*/org.gnome.Software.WebApp_ea52ad18346faac27072cd1654243dfb7c70ef14.desktop/*
+18:40:01:154 Gs  app invalid as console system/package/debian-trixie-main/org.scilab.scilab_cli/*
+18:40:01:173 Gs  no ->sort_func() set, using random!
+18:40:01:174 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 150968ms
+18:40:01:175 Gs  overview page verify category 'learn' size:598~>283 subcat:'all' size:598~>283
+18:40:01:216 Gs  emitting global finished
+18:40:01:222 Gs  emitting global setup
+18:40:23:202 Gs  emitting global querying
+18:40:24:050 PackageKit emit transaction-list-changed
+18:40:24:061 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 162650ms
+18:40:24:071 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.kio_gdrive/*
+18:40:24:072 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.kio_zeroconf/*
+18:40:24:077 Gs  removing QT version of system/package/debian-trixie-main/transmission-qt.desktop/*
+18:40:24:084 Gs  no ->sort_func() set, using random!
+18:40:24:085 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 173883ms
+18:40:24:085 Gs  overview page verify category 'socialize' size:162~>176 subcat:'all' size:162~>176
+18:40:24:107 Gs  emitting global finished
+18:40:24:108 Gs  emitting global setup
+18:40:45:767 Gs  emitting global querying
+18:40:46:585 PackageKit emit transaction-list-changed
+18:40:46:627 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 182563ms
+18:40:46:633 Gs  app invalid as console system/package/debian-trixie-main/au.org.zap.trader/*
+18:40:46:635 Gs  app invalid as only a generic: system/package/debian-trixie-main/io.github.feralinteractive.gamemode/*
+18:40:46:636 Gs  app invalid as console system/package/debian-trixie-main/org.opensurge2d.SurgeScript/*
+18:40:46:636 Gs  app invalid as only a generic: system/package/debian-trixie-main/io.github.flightlessmango.mangohud/*
+18:40:46:651 Gs  no ->sort_func() set, using random!
+18:40:46:652 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 196451ms
+18:40:46:652 Gs  overview page verify category 'play' size:932~>406 subcat:'all' size:932~>406
+18:40:46:703 Gs  emitting global setup
+18:40:46:704 Gs  emitting global finished
+18:41:08:067 Gs  emitting global querying
+18:41:10:835 PackageKit emit transaction-list-changed
+18:41:10:882 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 200431ms
+18:41:10:885 Gs  app invalid as state unknown system/*/*/org.gnome.Software.WebApp_527a2dd6729c3574227c145bbc447997f0048537.desktop/*
+18:41:10:885 Gs  app invalid as state unknown system/*/*/org.gnome.Software.WebApp_e41134be0ce95da0832878faa90cf3473b1b52d7.desktop/*
+18:41:10:885 Gs  app invalid as state unknown system/*/*/org.gnome.Software.WebApp_ea52ad18346faac27072cd1654243dfb7c70ef14.desktop/*
+18:41:10:886 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.merkuro.contact/*
+18:41:10:887 Gs  app invalid as state unknown system/*/*/org.gnome.Software.WebApp_4dda9043da5b2d2aa57c6064c907c1ae3fe58941.desktop/*
+18:41:10:887 Gs  app invalid as state unknown system/*/*/org.gnome.Software.WebApp_e7aada0261449b5239c5c458c48fe92717950d1a.desktop/*
+18:41:10:887 Gs  app invalid as blocklisted system/package/debian-trixie-main/plank.desktop/*
+18:41:10:888 Gs  app invalid as console system/package/debian-trixie-main/io.github.darrylb123.usbrelay/*
+18:41:10:888 Gs  app invalid as only a generic: system/package/debian-trixie-main/net.sf.cdemu.image_analyzer/*
+18:41:10:889 Gs  app invalid as console system/package/debian-trixie-main/org.kde.kdialog/*
+18:41:10:890 Gs  app invalid as only a generic: system/package/debian-trixie-main/io.github.feralinteractive.gamemode/*
+18:41:10:890 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.kamera/*
+18:41:10:891 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.kcron/*
+18:41:10:891 Gs  app invalid as only a generic: system/package/debian-trixie-main/io.github.flightlessmango.mangohud/*
+18:41:10:891 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.markdownpart/*
+18:41:10:895 Gs  removing KDE version of system/package/debian-trixie-main/kchmviewer.desktop/*
+18:41:10:908 Gs  no ->sort_func() set, using random!
+18:41:10:910 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 220710ms
+18:41:10:910 Gs  overview page verify category 'work' size:424~>514 subcat:'all' size:424~>514
+18:41:10:968 Gs  emitting global setup
+18:41:10:969 Gs  emitting global finished
+18:41:31:820 Gs  emitting global querying
+18:41:33:771 PackageKit emit transaction-list-changed
+18:41:33:820 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 221034ms
+18:41:33:822 Gs  app invalid as state unknown system/*/*/org.gnome.Software.WebApp_527a2dd6729c3574227c145bbc447997f0048537.desktop/*
+18:41:33:823 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.kdegraphics_thumbnailers/*
+18:41:33:824 Gs  app invalid as addon system/package/debian-trixie-main/org.kde.svgpart/*
+18:41:33:825 Gs  app invalid as console system/package/debian-trixie-main/com.github.whipper_team.Whipper/*
+18:41:33:827 Gs  app invalid as console system/package/debian-trixie-main/io.sourceforge.mp3guessenc.mp3guessenc/*
+18:41:33:839 Gs  no ->sort_func() set, using random!
+18:41:33:840 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 243641ms
+18:41:33:840 Gs  overview page verify category 'create' size:684~>407 subcat:'all' size:684~>407
+18:41:33:863 Gs  overview page found category 'Create' which claims 407 apps
+18:41:33:872 Gs  overview page found category 'Work' which claims 514 apps
+18:41:33:879 Gs  overview page found category 'Play' which claims 406 apps
+18:41:33:891 Gs  overview page found category 'Socialize' which claims 176 apps
+18:41:33:900 Gs  overview page found category 'Learn' which claims 283 apps
+18:41:33:910 Gs  overview page found category 'Develop' which claims 136 apps
+18:41:33:939 Gs  overview page found 1922 category apps
+18:41:33:939 Gs  Overview refresh finished: setting UI to show results
+18:41:34:170 Gs  emitting global setup
+18:41:34:171 Gs  emitting global finished
+18:41:34:182 Gs  setting state from startup to action-get-updates (has-update:0, has-upgrade:0)
+18:41:34:184 PackageKit role now get-updates
+18:41:34:185 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to BE, 4
+18:41:34:188 Gs  no plugin could handle listing distro upgrades
+18:41:34:188 Gs  No distro upgrades to refine
+18:41:34:188 Gs  running ListDistroUpgrades job with dedupe-flags=7
+18:41:34:191 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to BE, 4
+18:41:34:194 Gs  plugin 'appstream' failed to list apps: Unsupported query
+18:41:34:195 Gs  updates-shell: no upgrades to show
+18:41:34:195 Gs  plugin 'packagekit' failed to list apps: Unsupported query
+18:41:34:458 Gs  emitting global waiting
+18:41:34:458 Gs  emitting global finished
+18:41:34:524 Gs  packagekit adopted system/package/debian-trixie-main/org.gnome.cantarell/*
+18:41:34:525 Gs  packagekit adopted system/package/debian-trixie-main/org.gnome.Terminal.desktop/*
+18:41:34:530 Gs  packagekit adopted system/package/debian-trixie-main/org.gnome.Nautilus/*
+18:41:34:530 Gs  packagekit adopted system/package/debian-trixie-main/de.urwpp.URWCoreFontSetLevel2/*
+18:41:34:530 Gs  packagekit adopted system/package/debian-trixie-main/org.pulseaudio.pavucontrol/*
+18:41:34:530 Gs  nothing adopted system/*/*/org.gnome.Software.desktop/*
+18:41:34:531 Gs  nothing adopted system/*/*/org.gphoto.libgphoto2/*
+18:41:34:531 Gs  nothing adopted system/*/*/org.freedesktop.colord/*
+18:41:34:531 Gs  nothing adopted system/*/*/org.gnome.Settings.desktop/*
+18:41:34:531 Gs  nothing adopted system/*/*/org.freedesktop.packagekit/*
+18:41:34:531 Gs  nothing adopted system/*/*/org.freedesktop.appstream.cli/*
+18:41:34:531 Gs  nothing adopted system/*/*/nm-connection-editor.desktop/*
+18:41:34:533 Gs  emitting waiting(packagekit)
+18:41:34:533 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:41:34:584 PackageKit emit transaction-list-changed
+18:41:35:631 PackageKit role now resolve
+18:41:35:638 GsPluginPackageKit getting history for 10 packages
+18:41:35:720 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:41:35:823 Gs  emitting global waiting
+18:41:35:895 PackageKit emit transaction-list-changed
+18:41:36:336 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 2148ms
+18:41:36:336 Gs  returning imperfect match: */*/*/system/* != */*/*/com.github.debian-13/*
+18:41:36:342 Gs  packagekit adopted */*/*/com.github.debian-13/*
+18:41:36:343 Gs  emitting global finished
+18:41:36:383 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:41:36:798 PackageKit role now get-updates
+18:41:36:918 Gs  emitting global waiting
+18:41:36:950 PackageKit emit transaction-list-changed
+18:41:55:825 Gs  emitting global querying
+18:41:55:931 PackageKit emit transaction-list-changed
+18:41:55:931 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 276211ms
+18:41:55:932 Gs  pushing back entry for overview
+18:41:56:000 Gs  content rating system is guessed as IARC from C.UTF-8
+18:41:56:012 Gs  Looking for icon for firefox-esr.desktop, at size 128×1, with fallback (null)
+18:41:56:013 Gs  No icon found
+18:41:56:014 Gs  Looking for icon for firefox-esr.desktop, at size 96×1, with fallback (null)
+18:41:56:014 Gs  No icon found
+18:41:56:014 Gs  Looking for icon for firefox-esr.desktop, at size 64×1, with fallback (null)
+18:41:56:014 Gs  No icon found
+18:41:56:014 Gs  Looking for icon for firefox-esr.desktop, at size 128×1, with fallback org.gnome.Software.Generic
+18:41:56:015 Gs  Using fallback icon org.gnome.Software.Generic
+18:41:56:094 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:41:56:526 Gtk snapshot symbolic icon using mask
+18:41:56:536 Gtk snapshot symbolic icon using mask
+18:41:56:543 Gtk snapshot symbolic icon using mask
+18:41:56:550 Gtk snapshot symbolic icon using mask
+18:41:57:403 PackageKit role now get-details
+18:41:57:405 GsPluginPackageKit getting history for 1 packages
+18:41:57:795 PackageKit emit transaction-list-changed
+18:41:57:900 Gs  emitting global finished
+18:41:57:908 Gs  content rating system is guessed as IARC from C.UTF-8
+18:41:57:908 Gs  emitting setup(packagekit)
+18:41:57:909 Gs  emitting global waiting
+18:42:26:139 Gs  emitting querying(packagekit)
+18:42:26:140 Gs  emitting setup(packagekit)
+18:42:31:422 PackageKit emit transaction-list-changed
+18:42:31:433 Gs  Setting I/O priority of thread 0xaaaaf67e44e0 to IDLE, 7
+18:42:31:548 Gs  emitting global finished
+18:42:31:549 Gs  emitting global setup
+18:42:38:788 PackageKit role now resolve
+18:42:38:794 PackageKit role now get-details
+18:42:38:795 PackageKit role now get-updates
+18:42:38:874 Gs  emitting global finished
+18:42:39:175 Gs  emitting global waiting
+18:42:39:300 PackageKit emit transaction-list-changed
+18:42:39:378 PackageKit emit transaction-list-changed
+18:42:39:415 PackageKit emit transaction-list-changed
+18:43:00:161 Gs  emitting global querying
+18:43:00:331 PackageKit emit transaction-list-changed
+18:43:00:335 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:43:00:335 Gs  Downloading 1 icons for app org.gnome.Software.desktop
+18:43:00:338 Gs  running Refine job with dedupe-flags=7, elapsed time since creation 85813ms
+18:43:00:338 Gs  app invalid as only a generic: system/*/*/org.gphoto.libgphoto2/*
+18:43:00:339 Gs  app invalid as only a generic: system/package/debian-trixie-main/org.freedesktop.colord/*
+18:43:00:339 Gs  app invalid as console system/*/*/org.freedesktop.appstream.cli/*
+18:43:00:339 Gs  app invalid as blocklisted system/package/debian-trixie-main/nm-connection-editor.desktop/*
+18:43:00:340 Gs  app invalid as font: system/package/debian-trixie-main/org.gnome.cantarell/*
+18:43:00:345 Gs  app invalid as font: system/package/debian-trixie-main/de.urwpp.URWCoreFontSetLevel2/*
+18:43:00:346 Gs  no ->sort_func() set, using random!
+18:43:00:346 Gs  running ListApps job with dedupe-flags=7, elapsed time since creation 86157ms
+18:43:00:350 pxbackend px_manager_get_proxies_sync: url=https://appstream.debian.org:443 online=1
+18:43:00:350 pxbackend px_manager_get_proxies_sync: Proxy[0] = direct://
+18:43:00:580 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/Software.desktop/15ed03be283e2ac85337f15fbc406f68/icons/128x128/gnome-software_org.gnome.Software.png: Not Found
+18:43:00:581 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:43:00:585 Gs  Downloading 1 icons for app nm-connection-editor.desktop
+18:43:00:619 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/n/nm/nm-connection-editor.desktop/857b0781952475ce8caf69e825590006/icons/128x128/nm-connection-editor_preferences-system-network.png: Not Found
+18:43:00:620 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:43:00:620 Gs  Downloading 1 icons for app org.pulseaudio.pavucontrol
+18:43:00:660 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/pulseaudio/pavucontrol/d24da4514e2828a526cdce9e3900e811/icons/128x128/pavucontrol_multimedia-volume-control.png: Not Found
+18:43:00:661 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:43:00:661 Gs  Downloading 2 icons for app de.urwpp.URWCoreFontSetLevel2
+18:43:00:705 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/de/urwpp/URWCoreFontSetLevel2/2934ae6bc4507a76cdf40727f949124c/icons/128x128/fonts-urw-base35_d050000l-regular.png: Not Found
+18:43:00:744 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/de/urwpp/URWCoreFontSetLevel2/2934ae6bc4507a76cdf40727f949124c/icons/128x128@2/fonts-urw-base35_d050000l-regular.png: Not Found
+18:43:00:745 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:43:00:745 Gs  Downloading 1 icons for app org.gnome.Settings.desktop
+18:43:00:786 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/Settings.desktop/36394566ee236c64e029d5909f448610/icons/128x128/gnome-control-center_org.gnome.Settings.png: Not Found
+18:43:00:786 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:43:00:787 Gs  Downloading 1 icons for app org.gnome.Nautilus
+18:43:00:829 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/Nautilus/05eedf6d53b5147cc8196381429bb6f8/icons/128x128/nautilus_org.gnome.Nautilus.png: Not Found
+18:43:00:831 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:43:00:831 Gs  Downloading 1 icons for app org.gnome.Terminal.desktop
+18:43:00:863 Gs  emitting global finished
+18:43:00:864 Gs  Looking for icon for org.gnome.Terminal.desktop, at size 64×1, with fallback org.gnome.Software.Generic
+18:43:00:865 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/gnome-terminal_org.gnome.Terminal.png), width 48@1
+18:43:00:868 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/gnome-terminal_org.gnome.Terminal.png), width 64@1
+18:43:00:872 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/Terminal.desktop/95c1912b0a6bccff701a181d0da7c376/icons/128x128/gnome-terminal_org.gnome.Terminal.png: Not Found
+18:43:00:873 Gs  Setting I/O priority of thread 0xaaaaf67e6840 to IDLE, 7
+18:43:00:873 18:43:00:875 Gs  Looking for icon for org.freedesktop.packagekit, at size 64×1, with fallback org.gnome.Software.Generic
+18:43:00:876 Gs  Using fallback icon org.gnome.Software.Generic
+18:43:00:877 Gs  Looking for icon for org.gnome.Nautilus, at size 64×1, with fallback org.gnome.Software.Generic
+Gs  Downloading 2 icons for app org.gnome.cantarell
+18:43:00:880 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/nautilus_org.gnome.Nautilus.png), width 48@1
+18:43:00:880 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/nautilus_org.gnome.Nautilus.png), width 64@1
+18:43:00:882 Gs  Looking for icon for org.gnome.Software.desktop, at size 64×1, with fallback org.gnome.Software.Generic
+18:43:00:882 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/gnome-software_org.gnome.Software.png), width 48@1
+18:43:00:882 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/gnome-software_org.gnome.Software.png), width 64@1
+18:43:00:883 Gs  Looking for icon for org.gnome.Settings.desktop, at size 64×1, with fallback org.gnome.Software.Generic
+18:43:00:884 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/gnome-control-center_org.gnome.Settings.png), width 48@1
+18:43:00:884 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/gnome-control-center_org.gnome.Settings.png), width 64@1
+18:43:00:887 Gs  Looking for icon for org.pulseaudio.pavucontrol, at size 64×1, with fallback org.gnome.Software.Generic
+18:43:00:887 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/48x48/pavucontrol_multimedia-volume-control.png), width 48@1
+18:43:00:887 Gs  	Considering icon of type GFileIcon (/var/lib/swcatalog/icons/debian-trixie-main/64x64/pavucontrol_multimedia-volume-control.png), width 64@1
+18:43:00:888 Gs  emitting global setup
+18:43:00:908 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/cantarell/4c38d602fb128d0a2feca1f75d57cee7/icons/128x128/fonts-cantarell_cantarell-regular.png: Not Found
+18:43:00:952 Gs  Error downloading remote icon: Failed to download icon https://appstream.debian.org/media/trixie/org/gnome/cantarell/4c38d602fb128d0a2feca1f75d57cee7/icons/128x128@2/fonts-cantarell_cantarell-regular.png: Not Found
+
+Dec 10 18:31:29 localhost systemd[1]: Starting polkit.service - Authorization Manager...
+Dec 10 18:31:31 localhost polkitd[362]: Started polkitd version 126
+Dec 10 18:31:31 localhost polkitd[362]: Loading rules from directory /etc/polkit-1/rules.d
+Dec 10 18:31:31 localhost polkitd[362]: Loading rules from directory /run/polkit-1/rules.d
+Dec 10 18:31:31 localhost polkitd[362]: Error opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 10 18:31:31 localhost polkitd[362]: Loading rules from directory /usr/local/share/polkit-1/rules.d
+Dec 10 18:31:31 localhost polkitd[362]: Error opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)
+Dec 10 18:31:31 localhost polkitd[362]: Loading rules from directory /usr/share/polkit-1/rules.d
+Dec 10 18:31:31 localhost polkitd[362]: Finished loading, compiling and executing 8 rules
+Dec 10 18:31:31 localhost polkitd[362]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Dec 10 18:31:31 localhost systemd[1]: Started polkit.service - Authorization Manager.
+Dec 10 18:32:03 localhost.localdomain polkitd[362]: Registered Authentication Agent for unix-session:1 (system bus name :1.36 [lxpolkit], object path /org/freedesktop/PolicyKit1/AuthenticationAgent, locale C.UTF-8)
+Dec 10 18:33:44 localhost.localdomain polkitd[362]: Operator of unix-session:1 successfully authenticated as unix-user:jr-test to gain TEMPORARY authorization for action org.freedesktop.accounts.user-administration for system-bus-name::1.40 [gdbus call --system --interactive --timeout 120 --dest org.freedesktop.Accounts --object-path /org/freedesktop/Accounts/User1000 --method org.freedesktop.Accounts.User.SetAutomaticLogin false] (owned by unix-user:jr-test)
+Dec 10 18:34:09 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 10 18:34:09 localhost.localdomain PackageKit[917]: daemon start
+Dec 10 18:34:10 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 10 18:34:11 localhost.localdomain PackageKit[917]: uid 1000 is trying to obtain org.freedesktop.packagekit.system-sources-refresh auth (only_trusted:0)
+Dec 10 18:34:11 localhost.localdomain PackageKit[917]: uid 1000 obtained auth for org.freedesktop.packagekit.system-sources-refresh
+Dec 10 18:34:11 localhost.localdomain PackageKit[917]: uid 1000 is trying to obtain org.freedesktop.packagekit.system-sources-refresh auth (only_trusted:0)
+Dec 10 18:34:11 localhost.localdomain PackageKit[917]: uid 1000 obtained auth for org.freedesktop.packagekit.system-sources-refresh
+Dec 10 18:35:10 localhost.localdomain PackageKit[917]: refresh-cache transaction /2_dbccaade from uid 1000 finished with success after 59054ms
+Dec 10 18:35:31 localhost.localdomain PackageKit[917]: daemon quit
+Dec 10 18:35:31 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 10 18:35:31 localhost.localdomain systemd[1]: packagekit.service: Consumed 56.145s CPU time, 201M memory peak.
+Dec 10 18:36:11 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 10 18:36:11 localhost.localdomain PackageKit[1260]: daemon start
+Dec 10 18:36:13 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 10 18:36:33 localhost.localdomain PackageKit[1260]: daemon quit
+Dec 10 18:36:33 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 10 18:37:31 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 10 18:37:32 localhost.localdomain PackageKit[1521]: daemon start
+Dec 10 18:37:33 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 10 18:38:10 localhost.localdomain PackageKit[1521]: resolve transaction /3_dabecebb from uid 1000 finished with success after 35721ms
+Dec 10 18:38:32 localhost.localdomain PackageKit[1521]: resolve transaction /4_bbddbbec from uid 1000 finished with success after 21946ms
+Dec 10 18:38:53 localhost.localdomain PackageKit[1521]: resolve transaction /5_debecdcb from uid 1000 finished with success after 21565ms
+Dec 10 18:39:15 localhost.localdomain PackageKit[1521]: resolve transaction /6_debabdae from uid 1000 finished with success after 21600ms
+Dec 10 18:39:37 localhost.localdomain PackageKit[1521]: resolve transaction /7_eedbbabe from uid 1000 finished with success after 22084ms
+Dec 10 18:40:00 localhost.localdomain PackageKit[1521]: resolve transaction /8_eabbbcab from uid 1000 finished with success after 23225ms
+Dec 10 18:40:23 localhost.localdomain PackageKit[1521]: resolve transaction /9_cbbeabac from uid 1000 finished with success after 22873ms
+Dec 10 18:40:46 localhost.localdomain PackageKit[1521]: resolve transaction /10_bbdaacbb from uid 1000 finished with success after 22355ms
+Dec 10 18:41:10 localhost.localdomain PackageKit[1521]: resolve transaction /11_aeedeedc from uid 1000 finished with success after 24060ms
+Dec 10 18:41:33 localhost.localdomain PackageKit[1521]: resolve transaction /12_aebaddba from uid 1000 finished with success after 22940ms
+Dec 10 18:41:55 localhost.localdomain PackageKit[1521]: resolve transaction /13_ccccecab from uid 1000 finished with success after 22272ms
+Dec 10 18:42:31 localhost.localdomain PackageKit[1521]: get-updates transaction /15_bdaceacc from uid 1000 finished with success after 35350ms
+Dec 10 18:43:00 localhost.localdomain PackageKit[1521]: resolve transaction /16_baaddebb from uid 1000 finished with success after 28831ms
+Traceback (most recent call last):
+  File [35m"/usr/bin/qemu-app-center.py"[0m, line [35m144[0m, in [35m<module>[0m
+    [31mwait_for[0m[1;31m(lambda:any('firefox' in w['name'].lower() for w in widgets(find_name='Firefox ESR')),'actual selected Firefox package details',seconds=240)[0m
+    [31m~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/bin/qemu-app-center.py"[0m, line [35m72[0m, in [35mwait_for[0m
+    raise RuntimeError('Timed out: '+label)
+[1;35mRuntimeError[0m: [35mTimed out: actual selected Firefox package details[0m
+JR_QEMU_CHECK_FAILED status=1
+    PID    PPID USER     STAT WCHAN                        COMMAND
+      1       0 root     Ss   do_epoll_wait                /sbin/init splash
+      2       0 root     S    kthreadd                     [kthreadd]
+      3       2 root     S    kthread_worker_fn            [pool_workqueue_release]
+      4       2 root     I<   rescuer_thread               [kworker/R-kvfree_rcu_reclaim]
+      5       2 root     I<   rescuer_thread               [kworker/R-rcu_gp]
+      6       2 root     I<   rescuer_thread               [kworker/R-sync_wq]
+      7       2 root     I<   rescuer_thread               [kworker/R-slub_flushwq]
+      8       2 root     I<   rescuer_thread               [kworker/R-netns]
+      9       2 root     I<   rescuer_thread               [kworker/R-quota_events_unbound]
+     10       2 root     I    worker_thread                [kworker/0:0-events]
+     11       2 root     I    worker_thread                [kworker/0:1-cgroup_free]
+     12       2 root     I<   worker_thread                [kworker/0:0H-events_highpri]
+     14       2 root     I<   rescuer_thread               [kworker/R-mm_percpu_wq]
+     15       2 root     I    rcu_tasks_one_gp             [rcu_tasks_rude_kthread]
+     16       2 root     I    rcu_tasks_one_gp             [rcu_tasks_trace_kthread]
+     17       2 root     S    smpboot_thread_fn            [ksoftirqd/0]
+     18       2 root     I    rcu_gp_kthread               [rcu_sched]
+     19       2 root     S    kthread_worker_fn            [rcu_exp_par_gp_kthread_worker/0]
+     20       2 root     S    kthread_worker_fn            [rcu_exp_gp_kthread_worker]
+     21       2 root     S    smpboot_thread_fn            [migration/0]
+     22       2 root     S    smpboot_thread_fn            [cpuhp/0]
+     23       2 root     S    smpboot_thread_fn            [cpuhp/1]
+     24       2 root     S    smpboot_thread_fn            [migration/1]
+     25       2 root     S    smpboot_thread_fn            [ksoftirqd/1]
+     27       2 root     I<   worker_thread                [kworker/1:0H-events_highpri]
+     30       2 root     S    devtmpfs_work_loop           [kdevtmpfs]
+     31       2 root     I<   rescuer_thread               [kworker/R-inet_frag_wq]
+     32       2 root     S    kauditd_thread               [kauditd]
+     33       2 root     I<   worker_thread                [kworker/1:1H-kblockd]
+     34       2 root     I    worker_thread                [kworker/1:1-rcu_gp]
+     35       2 root     S    watchdog                     [khungtaskd]
+     36       2 root     S    oom_reaper                   [oom_reaper]
+     37       2 root     I<   rescuer_thread               [kworker/R-writeback]
+     38       2 root     S    kcompactd                    [kcompactd0]
+     39       2 root     SN   ksm_scan_thread              [ksmd]
+     40       2 root     SN   khugepaged                   [khugepaged]
+     41       2 root     I<   rescuer_thread               [kworker/R-kintegrityd]
+     42       2 root     I<   rescuer_thread               [kworker/R-kblockd]
+     43       2 root     I<   rescuer_thread               [kworker/R-blkcg_punt_bio]
+     44       2 root     I<   rescuer_thread               [kworker/R-tpm_dev_wq]
+     45       2 root     I<   rescuer_thread               [kworker/R-edac-poller]
+     46       2 root     I<   rescuer_thread               [kworker/R-devfreq_wq]
+     47       2 root     S    kthread_worker_fn            [watchdogd]
+     48       2 root     I    worker_thread                [kworker/u8:2-kvfree_rcu_reclaim]
+     49       2 root     I<   worker_thread                [kworker/0:1H-kblockd]
+     50       2 root     S    kswapd                       [kswapd0]
+     58       2 root     I<   rescuer_thread               [kworker/R-kthrotld]
+     63       2 root     I<   rescuer_thread               [kworker/R-mld]
+     64       2 root     I<   rescuer_thread               [kworker/R-ipv6_addrconf]
+     69       2 root     I<   rescuer_thread               [kworker/R-kstrp]
+     71       2 root     I<   worker_thread                [kworker/u9:0]
+    106       2 root     I    worker_thread                [kworker/u8:4-kvfree_rcu_reclaim]
+    119       2 root     I    worker_thread                [kworker/u8:6-flush-254:0]
+    209       2 root     S    kjournald2                   [jbd2/vda-8]
+    210       2 root     I<   rescuer_thread               [kworker/R-ext4-rsv-conversion]
+    225       2 root     I    worker_thread                [kworker/1:2-events]
+    253       1 root     Ss   do_epoll_wait                /usr/lib/systemd/systemd-journald
+    298       1 root     Ss   do_epoll_wait                /usr/lib/systemd/systemd-udevd
+    310       2 root     S    psi_rtpoll_worker            [psimon]
+    341       1 root     Ssl  do_sys_poll                  /usr/libexec/accounts-daemon
+    343       1 message+ Ss   do_epoll_wait                /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    344       1 root     Ss   do_epoll_wait                /usr/lib/systemd/systemd-logind
+    345       1 root     Ssl  do_sys_poll                  /usr/libexec/udisks2/udisksd
+    353       1 root     Ssl  do_sys_poll                  /usr/sbin/NetworkManager --no-daemon
+    362       1 polkitd  Ssl  do_sys_poll                  /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+    401       1 root     Ssl  do_sys_poll                  /usr/sbin/gdm3
+    406       1 root     Ss   do_wait                      /bin/sh /usr/bin/qemu-desktop-check
+    414     401 root     Sl   do_sys_poll                  gdm-session-worker [pam/gdm-autologin]
+    423       2 root     S    psi_rtpoll_worker            [psimon]
+    436       1 jr-test  Ss   do_epoll_wait                /usr/lib/systemd/systemd --user
+    446     436 jr-test  S    do_sigtimedwait.isra.0       (sd-pam)
+    476     436 jr-test  Ss   do_epoll_wait                /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    479     436 jr-test  Ssl  do_epoll_wait                /usr/bin/pipewire
+    481     436 jr-test  Ssl  do_epoll_wait                /usr/bin/pipewire -c filter-chain.conf
+    482     436 jr-test  Ssl  do_sys_poll                  /usr/bin/pulseaudio --daemonize=no --log-target=journal
+    486     436 jr-test  Ssl  do_sys_poll                  /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+    492     414 jr-test  Ssl+ do_sys_poll                  /usr/libexec/gdm-x-session --register-session --run-script /usr/bin/jr-mode-session --mode lite
+    496     492 jr-test  Sl+  do_epoll_wait                /usr/lib/xorg/Xorg vt2 -displayfd 3 -auth /run/user/1000/gdm/Xauthority -nolisten tcp -background none -noreset -keeptty -novtswitch -verbose 3
+    514     492 jr-test  S+   sigsuspend.isra.0            /bin/sh /usr/bin/jr-lite-session
+    556     514 jr-test  Sl+  do_sys_poll                  /usr/bin/openbox --startup /usr/lib/aarch64-linux-gnu/openbox-autostart OPENBOX
+    557     514 jr-test  Sl+  do_sys_poll                  lxpolkit
+    558     514 jr-test  Sl+  do_sys_poll                  xss-lock --transfer-sleep-lock -- i3lock --nofork --color=101923
+    576     436 jr-test  Ssl  do_sys_poll                  /usr/libexec/at-spi-bus-launcher
+    586     576 jr-test  S    do_epoll_wait                /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/1000/at-spi/bus_0
+    593     436 jr-test  Ssl  futex_wait_queue             /usr/bin/python3 -s -E -B /usr/share/jr-os-lite/desktop.py --shell
+    595     436 jr-test  Sl   do_sys_poll                  /usr/libexec/at-spi2-registryd --use-gnome-session
+    719     436 jr-test  Ssl  do_sys_poll                  /usr/libexec/dconf-service
+    814     436 jr-test  Ssl  do_sys_poll                  /usr/libexec/gvfsd
+   1122       1 jr-test  S    do_epoll_wait                python3 -s -E -B /usr/share/jr-os-lite/app_center.py --browser firefox
+   1172    1122 jr-test  S    do_sys_poll                  xprop -spy -root -notype _NET_CLIENT_LIST
+   1173    1122 jr-test  Rl   do_sys_poll                  /usr/bin/gnome-software --verbose --details=system/package/debian-trixie-main/firefox-esr.desktop/*
+   1196     436 jr-test  Ssl  do_sys_poll                  /usr/libexec/xdg-desktop-portal
+   1204     436 jr-test  Ssl  do_sys_poll                  /usr/libexec/xdg-permission-store
+   1212     436 jr-test  Ssl  do_sys_poll                  /usr/libexec/xdg-document-portal
+   1219    1212 root     Ss   unix_stream_read_generic     fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+   1225     436 jr-test  Ssl  do_sys_poll                  /usr/libexec/xdg-desktop-portal-gtk
+   1474       1 root     Ssl  do_sys_poll                  /usr/libexec/upowerd
+   1521       1 root     Ssl  do_sys_poll                  /usr/libexec/packagekitd
+   2084     406 root     R    -                            ps -ww -eo pid,ppid,user,stat,wchan:28,args
+Dec 10 18:31:35 localhost.localdomain systemd[1]: Starting gdm.service - GNOME Display Manager...
+Dec 10 18:31:37 localhost.localdomain systemd[1]: Started gdm.service - GNOME Display Manager.
+Dec 10 18:31:38 localhost.localdomain gdm-autologin][414]: gkr-pam: no password is available for user
+Dec 10 18:31:39 localhost.localdomain gdm-autologin][414]: pam_env(gdm-autologin:session): Unable to open env file: /etc/default/locale
+Dec 10 18:31:39 localhost.localdomain gdm-autologin][414]: pam_unix(gdm-autologin:session): session opened for user jr-test(uid=1000) by jr-test(uid=0)
+Dec 10 18:31:41 localhost.localdomain systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+Dec 10 18:31:41 localhost.localdomain (systemd)[436]: pam_unix(systemd-user:session): session opened for user jr-test(uid=1000) by jr-test(uid=0)
+Dec 10 18:31:41 localhost.localdomain systemd[436]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Queued start job for default target default.target.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Created slice app.slice - User Application Slice.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Created slice session.slice - User Core Session Slice.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Reached target paths.target - Paths.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Reached target timers.target - Timers.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Starting dbus.socket - D-Bus User Message Bus Socket...
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Starting gcr-ssh-agent.socket - GCR ssh-agent wrapper...
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Listening on gnome-keyring-daemon.socket - GNOME Keyring daemon.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Listening on keyboxd.socket - GnuPG public key management service.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Listening on pk-debconf-helper.socket - debconf communication socket.
+Dec 10 18:31:43 localhost.localdomain systemd[436]: Listening on pulseaudio.socket - Sound System.
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Listening on gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Reached target sockets.target - Sockets.
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Reached target basic.target - Basic System.
+Dec 10 18:31:44 localhost.localdomain systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Starting dbus.service - D-Bus User Message Bus...
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Starting gnome-initial-setup-copy-worker.service - GNOME Initial Setup Copy Worker...
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Started filter-chain.service - PipeWire filter chain daemon.
+Dec 10 18:31:44 localhost.localdomain systemd[436]: Starting pulseaudio.service - Sound Service...
+Dec 10 18:31:45 localhost.localdomain systemd[436]: Finished gnome-initial-setup-copy-worker.service - GNOME Initial Setup Copy Worker.
+Dec 10 18:31:45 localhost.localdomain systemd[436]: Started gnome-keyring-daemon.service - GNOME Keyring daemon.
+Dec 10 18:31:45 localhost.localdomain systemd[436]: Started dbus.service - D-Bus User Message Bus.
+Dec 10 18:31:45 localhost.localdomain gnome-keyring-daemon[486]: GNOME_KEYRING_CONTROL=/run/user/1000/keyring
+Dec 10 18:31:46 localhost.localdomain pipewire[479]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Dec 10 18:31:46 localhost.localdomain pipewire[479]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+Dec 10 18:31:46 localhost.localdomain pipewire[479]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Dec 10 18:31:46 localhost.localdomain pipewire[479]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+Dec 10 18:31:46 localhost.localdomain pipewire[479]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Dec 10 18:31:46 localhost.localdomain pipewire[479]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+Dec 10 18:31:47 localhost.localdomain pulseaudio[482]: Failed to open cookie file '/home/jr-test/.config/pulse/cookie': No such file or directory
+Dec 10 18:31:47 localhost.localdomain pulseaudio[482]: Failed to load authentication key '/home/jr-test/.config/pulse/cookie': No such file or directory
+Dec 10 18:31:47 localhost.localdomain pulseaudio[482]: Failed to open cookie file '/home/jr-test/.pulse-cookie': No such file or directory
+Dec 10 18:31:47 localhost.localdomain pulseaudio[482]: Failed to load authentication key '/home/jr-test/.pulse-cookie': No such file or directory
+Dec 10 18:31:48 localhost.localdomain systemd[436]: Started pulseaudio.service - Sound Service.
+Dec 10 18:31:48 localhost.localdomain systemd[436]: Reached target default.target - Main User Target.
+Dec 10 18:31:48 localhost.localdomain systemd[436]: Startup finished in 6.219s.
+Dec 10 18:32:01 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service' requested by ':1.11' (uid=1000 pid=557 comm="lxpolkit")
+Dec 10 18:32:02 localhost.localdomain systemd[436]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+Dec 10 18:32:02 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Successfully activated service 'org.a11y.Bus'
+Dec 10 18:32:02 localhost.localdomain systemd[436]: Started at-spi-dbus-bus.service - Accessibility services bus.
+Dec 10 18:32:02 localhost.localdomain systemd[436]: Starting jr-desktop.service - JR OS Lite desktop...
+Dec 10 18:32:03 localhost.localdomain at-spi-bus-launcher[586]: dbus-daemon[586]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=557 comm="lxpolkit")
+Dec 10 18:32:03 localhost.localdomain systemd[436]: Started jr-desktop.service - JR OS Lite desktop.
+Dec 10 18:32:03 localhost.localdomain at-spi-bus-launcher[586]: dbus-daemon[586]: Successfully activated service 'org.a11y.atspi.Registry'
+Dec 10 18:32:03 localhost.localdomain at-spi-bus-launcher[595]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Dec 10 18:32:58 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Activating via systemd: service name='ca.desrt.dconf' unit='dconf.service' requested by ':1.16' (uid=1000 pid=714 comm="gsettings set org.gnome.desktop.interface toolkit-")
+Dec 10 18:32:58 localhost.localdomain systemd[436]: Starting dconf.service - User preferences database...
+Dec 10 18:32:58 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+Dec 10 18:32:58 localhost.localdomain systemd[436]: Started dconf.service - User preferences database.
+Dec 10 18:32:59 localhost.localdomain systemd[436]: Started run-p723-i1023.scope - [systemd-run] /usr/bin/python3 -B /usr/bin/qemu-setup-ui.py.
+Dec 10 18:33:27 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.13' (uid=1000 pid=557 comm="lxpolkit")
+Dec 10 18:33:27 localhost.localdomain systemd[436]: Starting gvfs-daemon.service - Virtual filesystem service...
+Dec 10 18:33:27 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+Dec 10 18:33:27 localhost.localdomain systemd[436]: Started gvfs-daemon.service - Virtual filesystem service.
+Dec 10 18:33:46 localhost.localdomain systemd[436]: run-p723-i1023.scope: Consumed 12.456s CPU time, 31.8M memory peak.
+Dec 10 18:33:57 localhost.localdomain systemd[436]: Started run-p889-i1189.scope - [systemd-run] /usr/bin/python3 -B /usr/bin/qemu-refresh-ui.py.
+Dec 10 18:35:38 localhost.localdomain systemd[436]: run-p889-i1189.scope: Consumed 40.335s CPU time, 80.7M memory peak.
+Dec 10 18:35:40 localhost.localdomain systemd[436]: Started run-p1122-i1422.scope - [systemd-run] /usr/bin/env GSK_RENDERER=cairo python3 -s -E -B /usr/share/jr-os-lite/app_center.py --browser firefox.
+Dec 10 18:36:02 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.35' (uid=1000 pid=1173 comm="/usr/bin/gnome-software --verbose --details=system")
+Dec 10 18:36:02 localhost.localdomain systemd[436]: Starting xdg-desktop-portal.service - Portal service...
+Dec 10 18:36:02 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.PermissionStore' unit='xdg-permission-store.service' requested by ':1.36' (uid=1000 pid=1196 comm="/usr/libexec/xdg-desktop-portal")
+Dec 10 18:36:02 localhost.localdomain systemd[436]: Starting xdg-permission-store.service - sandboxed app permission store...
+Dec 10 18:36:03 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+Dec 10 18:36:03 localhost.localdomain systemd[436]: Started xdg-permission-store.service - sandboxed app permission store.
+Dec 10 18:36:03 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Documents' unit='xdg-document-portal.service' requested by ':1.36' (uid=1000 pid=1196 comm="/usr/libexec/xdg-desktop-portal")
+Dec 10 18:36:03 localhost.localdomain systemd[436]: Starting xdg-document-portal.service - flatpak document portal service...
+Dec 10 18:36:03 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+Dec 10 18:36:03 localhost.localdomain systemd[436]: Started xdg-document-portal.service - flatpak document portal service.
+Dec 10 18:36:03 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+Dec 10 18:36:03 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.gtk' unit='xdg-desktop-portal-gtk.service' requested by ':1.36' (uid=1000 pid=1196 comm="/usr/libexec/xdg-desktop-portal")
+Dec 10 18:36:03 localhost.localdomain systemd[436]: Starting xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+Dec 10 18:36:06 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+Dec 10 18:36:06 localhost.localdomain systemd[436]: Started xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.Settings as a last-resort fallback
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+Dec 10 18:36:06 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+Dec 10 18:36:07 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+Dec 10 18:36:07 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+Dec 10 18:36:07 localhost.localdomain xdg-desktop-por[1196]: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+Dec 10 18:36:07 localhost.localdomain dbus-daemon[476]: [session uid=1000 pid=476 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+Dec 10 18:36:07 localhost.localdomain systemd[436]: Started xdg-desktop-portal.service - Portal service.
+-- No entries --
+[  739.208123] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  739.227824] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  739.307284] systemd-journald[253]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  739.381610] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  739.447822] systemd-shutdown[1]: Process 2178 (plymouthd-fd-es) has been marked to be excluded from killing. It is running from the root file system, and thus likely to block re-mounting of the root file system to read-only. Please consider moving it into an initrd file system instead.
+[  739.453820] systemd-shutdown[1]: Unmounting file systems.
+[  739.465988] (sd-umount)[2179]: Unmounting '/run/credentials/systemd-journald.service'.
+[  739.479471] (sd-remount)[2180]: Remounting '/' read-only with options ''.
+[  739.573007] EXT4-fs (vda): re-mounted 175eb79f-e85e-40ce-8ea6-b7d7aadd04aa ro.
+[  739.612234] systemd-shutdown[1]: All filesystems unmounted.
+[  739.612598] systemd-shutdown[1]: Deactivating swaps.
+[  739.613419] systemd-shutdown[1]: All swaps deactivated.
+[  739.613684] systemd-shutdown[1]: Detaching loop devices.
+[  739.667659] systemd-shutdown[1]: All loop devices detached.
+[  739.668013] systemd-shutdown[1]: Stopping MD devices.
+[  739.669721] systemd-shutdown[1]: All MD devices stopped.
+[  739.669996] systemd-shutdown[1]: Detaching DM devices.
+[  739.671936] systemd-shutdown[1]: All DM devices detached.
+[  739.672265] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  739.678590] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  739.685521] systemd-shutdown[1]: Powering off.
+[  739.689180] reboot: Power down
