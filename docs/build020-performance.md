@@ -20,6 +20,8 @@ Both initial modes passed four actual transitions on each architecture (run 4745
 | x86_64 / lite | 88.59–89.19 | 1.13–1.74 | 98.20–110.08 | 74.36–75.54 | 7.47–8.06 |
 | x86_64 / gnome | 688.61–706.62 | 0.08–117.74 | 98.76–107.32 | 400.27–628.49 | 13.08–15.00 |
 
+Readiness scope: Lite requires its mapped JR window and exclusive Openbox process. GNOME currently requires an exclusive Shell process plus `SessionManager.IsSessionRunning`; this is protocol/session readiness, not a first-painted-frame measurement. The newer ARM keyboard-grab failure remains under investigation. These timings do not qualify visual responsiveness or eliminate that failure.
+
 Raw and derived evidence: `hardware/build020-evidence/8e3f303-47457888571/derived-session-metrics.json`. The isolated same-image authorization comparison above remains the appropriate before/after control; this table does not imply a controlled GNOME performance improvement.
 
 ## Historical comparison — source 8a9210d

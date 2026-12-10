@@ -1,0 +1,40 @@
+--- qualified-session-controller
++++ disposable-diagnostic-copy
+@@ -170,8 +170,35 @@
+     # Enable only the disposable human user's accessibility bridge for widget
+     # inspection. Authentication and lock policy remain unchanged.
+     call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
+-    call('gdbus', 'call', '--timeout','50', '--session', '--dest', 'org.gnome.ScreenSaver',
+-         '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock',timeout=60)
++    print('JR_GNOME_LOCK_PRE_REQUEST_CONTEXT',call('--describe').stdout.strip(),flush=True)
++    print('JR_GNOME_LOCK_PRE_REQUEST_ACTIVE_WINDOW',call('xprop','-root','_NET_ACTIVE_WINDOW',check=False).stdout.strip(),flush=True)
++    try:
++        call('gdbus', 'call', '--timeout','50', '--session', '--dest', 'org.gnome.ScreenSaver',
++             '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock',timeout=60)
++    except subprocess.SubprocessError:
++        print('JR_GNOME_LOCK_FAILURE_READ_ONLY_DIAGNOSTICS_NOT_A_PASS',flush=True)
++        # Print Xorg's active grabs only. This does not release any grab or
++        # terminate its owner. Never substitute XF86Ungrab/XF86ClearGrab.
++        for command in [('xdotool','key','XF86LogGrabInfo'),
++                        ('xprop','-root','_NET_ACTIVE_WINDOW'),
++                        ('xwininfo','-root','-tree')]:
++            try:
++                result=call(*command,check=False,timeout=15)
++                print('JR_LOCK_DIAGNOSTIC',command,result.returncode,
++                      result.stdout[-16000:],result.stderr[-3000:],flush=True)
++            except (OSError,subprocess.SubprocessError) as diagnostic_error:
++                print('JR_LOCK_DIAGNOSTIC_UNAVAILABLE',command,type(diagnostic_error).__name__,flush=True)
++        time.sleep(2)  # Allow the diagnostic Xorg log message to reach journald.
++        subprocess.run(['ps','-u',str(uid),'-o','pid,ppid,comm'],check=False,timeout=10)
++        subprocess.run(['journalctl','-b','--no-pager','-n','400'],check=False,timeout=15)
++        for logfile in sorted((home/'.local/share/xorg').glob('Xorg.*.log')):
++            try:
++                with logfile.open('rb') as stream:
++                    stream.seek(max(0,logfile.stat().st_size-65536))
++                    print('JR_LOCK_XORG_LOG',logfile,stream.read(65536).decode(errors='replace'),flush=True)
++            except OSError as diagnostic_error:
++                print('JR_LOCK_XORG_LOG_UNAVAILABLE',type(diagnostic_error).__name__,flush=True)
++        raise
+     def locked():
+         return 'true' in call('gdbus', 'call', '--timeout','50', '--session', '--dest', 'org.gnome.ScreenSaver',
+                              '--object-path', '/org/gnome/ScreenSaver', '--method',

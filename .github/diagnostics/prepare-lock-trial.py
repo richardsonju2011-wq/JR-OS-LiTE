@@ -25,6 +25,12 @@ replacement = """    print('JR_GNOME_LOCK_PRE_REQUEST_CONTEXT',call('--describe'
              '--object-path', '/org/gnome/ScreenSaver', '--method', 'org.gnome.ScreenSaver.Lock',timeout=60)
     except subprocess.SubprocessError:
         print('JR_GNOME_LOCK_FAILURE_READ_ONLY_DIAGNOSTICS_NOT_A_PASS',flush=True)
+        # The compositor may belong to a session scope, not user@UID.service.
+        # Capture the actual human user's journal before verbose Xorg output.
+        try:
+            subprocess.run(['journalctl','-b','_UID='+str(uid),'--no-pager','-n','300'],check=False,timeout=15)
+        except (OSError,subprocess.SubprocessError) as diagnostic_error:
+            print('JR_LOCK_USER_JOURNAL_UNAVAILABLE',type(diagnostic_error).__name__,flush=True)
         # Print Xorg's active grabs only. This does not release any grab or
         # terminate its owner. Never substitute XF86Ungrab/XF86ClearGrab.
         for command in [('xdotool','key','XF86LogGrabInfo'),
@@ -42,8 +48,22 @@ replacement = """    print('JR_GNOME_LOCK_PRE_REQUEST_CONTEXT',call('--describe'
         for logfile in sorted((home/'.local/share/xorg').glob('Xorg.*.log')):
             try:
                 with logfile.open('rb') as stream:
-                    stream.seek(max(0,logfile.stat().st_size-65536))
-                    print('JR_LOCK_XORG_LOG',logfile,stream.read(65536).decode(errors='replace'),flush=True)
+                    size=logfile.stat().st_size
+                    stream.seek(max(0,size-2*1024*1024))
+                    captured=stream.read(2*1024*1024).decode(errors='replace')
+                import re
+                starts=list(re.finditer(r'Printing all(?: currently)? active(?: device)? grabs:',captured,re.I))
+                print('JR_LOCK_XORG_CAPTURE',str(logfile),'bytes='+str(size),
+                      'tail_truncated='+str(size>2*1024*1024),flush=True)
+                if starts:
+                    active=captured[starts[-1].start():]
+                    end=re.search(r'End list of active(?: device)? grabs',active,re.I)
+                    if end: active=active[:end.end()+100]
+                    print('JR_LOCK_XORG_ACTIVE_GRABS','section_truncated='+str(len(active)>16000),
+                          active[:16000],flush=True)
+                else:
+                    print('JR_LOCK_XORG_ACTIVE_HEADER_UNAVAILABLE',flush=True)
+                print('JR_LOCK_XORG_LOG_TAIL',captured[-12000:],flush=True)
             except OSError as diagnostic_error:
                 print('JR_LOCK_XORG_LOG_UNAVAILABLE',type(diagnostic_error).__name__,flush=True)
         raise

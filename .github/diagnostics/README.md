@@ -41,3 +41,29 @@ on the feature branch. Its scoped `build-020` push trigger now runs only when
 the workflow or instrumentation code changes. No main-branch modification or
 repository permission change is needed; other OS tests are not restarted by
 this diagnostic trigger.
+
+The completed `7ef517d` trial reproduced the original lock failure. Its bounded
+64 KiB Xorg tail/400 journal lines lost the earlier active-grab section beneath
+the large passive-shortcut listing; no owner is established from that data.
+The updated collector reads at most 2 MiB, extracts the last active section,
+reports truncation explicitly and includes the actual human UID journal.
+The original exception still propagates; this is not a successful-lock retry.
+
+## Isolated Lite notification memory comparison
+
+`prepare-shell-context.py` changes only an exact disposable shell copy. It
+compares the existing Python introspection binding with explicitly typed calls
+to GLib's documented global-default context,
+[`pending`](https://docs.gtk.org/glib/method.MainContext.pending.html) and
+[`iteration`](https://docs.gtk.org/glib/method.MainContext.iteration.html).
+The context is borrowed, not freed; the callback retains the library handle.
+Dispatch frequency and its finite iteration limit remain unchanged.
+
+Both profiles run the unchanged native UI tests, including actual D-Bus
+notification delivery, at 1366×768 and 1920×1080 in the same built container.
+The wrapper records loaded modules/libraries after those tests; original
+RSS/CPU samples and PNGs remain separate. The existing Dockerfile under
+`android/` is reused without modifying Android code. This component experiment
+does not qualify a whole OS, authentication, candidate-kernel boot or the
+complete desktop memory target. Production adoption requires measured benefit
+and subsequent integrated qualification.

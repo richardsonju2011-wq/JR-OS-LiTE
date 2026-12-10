@@ -1,0 +1,60 @@
+name: Measure Lite notification binding in isolated native UI
+on:
+  push:
+    branches: [build-020]
+    paths: ['.github/workflows/shell-context-experiment.yml', '.github/diagnostics/prepare-shell-context.py', '.github/diagnostics/run-shell-context.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  component-comparison:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the existing unchanged native desktop component environment
+        run: docker build --build-arg BASE=${{ matrix.base }} --build-arg TEST_UID=$(id -u) --build-arg TEST_GID=$(id -g) -f android/desktop019.Dockerfile -t jr-context-test .
+      - name: Compare real notification and UI behavior at both resolutions
+        run: |
+          set -euo pipefail
+          image=$(docker image inspect --format '{{.Id}}' jr-context-test)
+          mkdir "$RUNNER_TEMP/context-reports"
+          printf '%s\n' "$image" > "$RUNNER_TEMP/context-reports/container-image.txt"
+          for profile in baseline ctypes; do
+            for size in 1366x768 1920x1080; do
+              directory="$RUNNER_TEMP/context-reports/$profile-$size"
+              mkdir "$directory"
+              docker run --rm --read-only --network=none --cap-drop=ALL --security-opt no-new-privileges \
+                --memory=512m --cpus=2 --pids-limit=128 --user "$(id -u):$(id -g)" \
+                --tmpfs /tmp:rw,nosuid,nodev,size=128m,mode=1777 \
+                -e HOME=/tmp/home -e JR_CONTEXT_PROFILE="$profile" -e JR_CONTEXT_SIZE="$size" \
+                -v "$PWD:/input:ro" -v "$directory:/out" "$image" sh -eu -c '
+                  mkdir -p /tmp/home
+                  cp -a /input/scripts /tmp/scripts
+                  python3 -B /input/.github/diagnostics/prepare-shell-context.py /input/scripts/shell.py /tmp/scripts/shell.py /out "$JR_CONTEXT_PROFILE"
+                  dbus-run-session -- xvfb-run -a -s "-screen 0 ${JR_CONTEXT_SIZE}x24" python3 -B /input/.github/diagnostics/run-shell-context.py
+                '
+            done
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shell-context-${{ matrix.arch }}-actual-component-reports
+          path: |
+            ${{ runner.temp }}/context-reports/**/*.png
+            ${{ runner.temp }}/context-reports/**/*.json
+            ${{ runner.temp }}/context-reports/**/*.patch
+            ${{ runner.temp }}/context-reports/container-image.txt
