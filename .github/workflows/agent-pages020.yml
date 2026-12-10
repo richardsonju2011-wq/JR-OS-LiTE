@@ -1,0 +1,54 @@
+name: Profile native Lite authorization memory pages
+on:
+  push:
+    branches: [build-020]
+    paths: ['.github/workflows/agent-pages020.yml', '.github/diagnostics/prepare-agent-map-trial.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  appcenter:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read native agent page accounting around the unchanged password qualification
+        run: |
+          set -euo pipefail
+          builder=$(bash debian/prepare-rootfs-builder.sh '${{ matrix.base }}')
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames" "$RUNNER_TEMP/fixture"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
+          case '${{ matrix.arch }}' in
+            arm64) expected=efedfdf5f5e612c4f0291fc39d1045c223cfc326fa515321b9c67d14adf8ead8 ;;
+            amd64) expected=0e30429660591caa8b6165cb40bd6844b9eee6e81d7bce66d8e699b027f8a306 ;;
+            *) exit 1 ;;
+          esac
+          printf '%s  %s\n' "$expected" "$RUNNER_TEMP/rootfs/jr-os-lite-${{ matrix.arch }}.tar.gz" | sha256sum -c -
+          cp -a debian/. "$RUNNER_TEMP/fixture/"
+          python3 -B .github/diagnostics/prepare-agent-map-trial.py debian/qemu-auth-agent.py "$RUNNER_TEMP/fixture/qemu-auth-agent.py" "$RUNNER_TEMP/diagnostic"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/fixture:/input/debian:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_MODE=lite -e JR_TEST_AUTH_AGENT_PROFILE=software '${{ matrix.base }}' bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-agent-pages-${{ matrix.arch }}-reports
+          path: |
+            ${{ runner.temp }}/frames/*.png
+            ${{ runner.temp }}/frames/boot.log
+            ${{ runner.temp }}/diagnostic/*.patch
+            ${{ runner.temp }}/diagnostic/fixture-provenance.json
+            ${{ runner.temp }}/rootfs/SHA256SUMS
+            ${{ runner.temp }}/frames/test-stack-versions.tsv
+            ${{ runner.temp }}/frames/test-kernel-SHA256SUMS
