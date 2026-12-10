@@ -1,0 +1,11 @@
+--- canonical-id-trial
++++ observed-full-data-id-trial
+@@ -242,7 +242,7 @@
+     assert lite_locked(),'Incorrect password removed the native lock'
+     print('JR_APP_CENTER_IDLE_LOCK_WRONG_PASSWORD_DENIED',flush=True)
+     ensure_unlocked()
+-    call('gnome-software','--details='+APPLICATION)
++    call('gnome-software','--details=system/package/debian-trixie-main/'+APPLICATION+'/*')
+     transaction(True)
+     assert critical()==before,'App transaction changed protected core package versions'
+     call('python3','-B','/usr/share/jr-os-lite/package_policy.py')
