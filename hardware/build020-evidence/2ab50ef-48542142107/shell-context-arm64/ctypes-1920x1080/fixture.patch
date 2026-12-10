@@ -1,0 +1,36 @@
+--- product-shell
++++ disposable-ctypes-shell
+@@ -180,7 +180,14 @@
+             import dbus
+             import dbus.service
+             from dbus.mainloop.glib import DBusGMainLoop
+-            from gi.repository import GLib
++            import ctypes
++            glib = ctypes.CDLL('libglib-2.0.so.0')
++            glib.g_main_context_default.argtypes = []
++            glib.g_main_context_default.restype = ctypes.c_void_p
++            glib.g_main_context_pending.argtypes = [ctypes.c_void_p]
++            glib.g_main_context_pending.restype = ctypes.c_int
++            glib.g_main_context_iteration.argtypes = [ctypes.c_void_p, ctypes.c_int]
++            glib.g_main_context_iteration.restype = ctypes.c_int
+             DBusGMainLoop(set_as_default=True)
+             owner = self
+             class Notifications(dbus.service.Object):
+@@ -202,11 +209,14 @@
+                 @dbus.service.signal('org.freedesktop.Notifications', signature='uu')
+                 def NotificationClosed(self, identity, reason): pass
+             self.notification_server = Notifications()
+-            context=GLib.MainContext.default()
++            # Borrow the global default context; GLib owns it. The dispatch
++            # closure retains the library handle for the context's lifetime.
++            context=glib.g_main_context_default()
++            if not context: raise RuntimeError('GLib default context unavailable')
+             def dispatch():
+                 for unused in range(32):
+-                    if not context.pending(): break
+-                    context.iteration(False)
++                    if not glib.g_main_context_pending(context): break
++                    glib.g_main_context_iteration(context,0)
+                 self.root.after(250,dispatch)
+             dispatch()
+         except Exception as error:

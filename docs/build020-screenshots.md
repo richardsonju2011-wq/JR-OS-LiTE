@@ -1,5 +1,7 @@
 # Build 020 actual interface captures
 
+[Actual ARM64 notification-binding trial, 1920×1080](../hardware/build020-evidence/2ab50ef-48542142107/shell-context-arm64/ctypes-1920x1080/notifications.png): native Linux/Xvfb component test with real D-Bus delivery, not a full OS boot or adopted candidate. Baseline/trial source hashes, RAM reports and library maps are preserved on both architectures.
+
 Latest actual integrated-image originals (`8e3f303`, job 145476424324), 1920×1080, unaltered PNG bytes verified against artifact provenance:
 
 - [Native installer GPT/SHA-256 progress with speed/ETA](../hardware/build020-evidence/8e3f303-47458059009/current-payload-installer-reports/current-installer-frames/installer-live/boot-199.png). This is integrity checking, not a screenshot of copying.

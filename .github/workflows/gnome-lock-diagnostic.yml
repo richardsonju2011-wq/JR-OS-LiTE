@@ -2,7 +2,7 @@ name: Diagnose ARM64 GNOME secure keyboard grab
 on:
   push:
     branches: [build-020]
-    paths: ['.github/workflows/gnome-lock-diagnostic.yml', '.github/diagnostics/prepare-lock-trial.py']
+    paths: ['.github/workflows/gnome-lock-diagnostic.yml', '.github/diagnostics/prepare-lock-trial.py', '.github/diagnostics/audit-archive-shadow.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
           mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames" "$RUNNER_TEMP/fixture"
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=arm64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
+          python3 -B .github/diagnostics/audit-archive-shadow.py "$RUNNER_TEMP/rootfs/jr-os-lite-arm64.tar.gz" "$RUNNER_TEMP/rootfs/shadow-aging.json"
           printf '%s  %s\n' efedfdf5f5e612c4f0291fc39d1045c223cfc326fa515321b9c67d14adf8ead8 "$RUNNER_TEMP/rootfs/jr-os-lite-arm64.tar.gz" | sha256sum -c -
           cp -a debian/. "$RUNNER_TEMP/fixture/"
           python3 -B .github/diagnostics/prepare-lock-trial.py debian/qemu-session-switch.py "$RUNNER_TEMP/fixture/qemu-session-switch.py" "$RUNNER_TEMP/diagnostic"
@@ -38,3 +39,4 @@ jobs:
             ${{ runner.temp }}/diagnostic/fixture-provenance.json
             ${{ runner.temp }}/rootfs/SHA256SUMS
             ${{ runner.temp }}/rootfs/rootfs-manifest.jsonl
+            ${{ runner.temp }}/rootfs/shadow-aging.json

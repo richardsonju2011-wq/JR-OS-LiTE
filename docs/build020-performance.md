@@ -1,5 +1,7 @@
 # Build 020 measured desktop comparison
 
+Isolated notification-binding experiment at `2ab50ef`, run 48542142107: actual native UI and D-Bus tests passed ARM64/x86-64 at 1366×768 and 1920×1080. Shell RSS fell by about 3 MiB (ARM 2,968–3,000 KiB; x86 3,108–3,148 KiB) in the same built container per architecture. This excludes native authorization/locking agents, Xvfb and whole-system services, so it does not qualify the complete desktop target. Short CPU samples do not establish a CPU improvement. Product sources remain unchanged; no adoption. Full data: `hardware/build020-evidence/2ab50ef-48542142107/derived-component-comparison.json`.
+
 Latest same-runner / same-immutable-archive comparison: `8e3f303`, run 47457888658. Both profiles passed actual delayed negative/positive native PAM authorization and fsck on both architectures. Archive checksums, selected kernel and test stack match within each architecture. Original records and derived groups: `hardware/build020-evidence/8e3f303-47457888658/derived-paired-metrics.json`.
 
 | Lite desktop group (KiB RSS) | x86 baseline | x86 agent-only software | ARM baseline | ARM agent-only software |
