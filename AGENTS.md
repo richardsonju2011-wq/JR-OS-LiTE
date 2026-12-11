@@ -301,3 +301,28 @@ Targeted Firefox run48771150186 at99631ee failed; AMD job skipped actual qualifi
 
 
 ARM Firefox launch repair verified at17ceb17: targeted run48775516059 ARM149950266567 passed the complete real Firefox workflow. The AMD matrix member deliberately skipped its build/test and is not an AMD qualification pass. Full regression48778334487: x86149959914482 passed; ARM149959914781 passed exact native Firefox window assertion after82.2 seconds (unchanged90-second bound), normal close, locking and removal, but later failed Manual updates interface missing. That separate assertion follows fixed five-second UI settling; do not increase deadlines blindly or call full regression a pass. Full App Center48778339527: x86149959945806 passed; ARM149959945349 was still running at checkpoint. Preserve successful original App Center shutdown repair. Source scope17ceb17; original build-020 unchanged. Targeted and failed full ARM artifacts preserved with original PNG/checksum provenance under hardware/build020-evidence/17ceb17-*. RC1 incomplete. Kernel/Android/sandbox/PAM/Polkit/package checks unchanged. Next: inspect actual manual-updates failure UI/readiness, collect remaining App Center result, qualify full regression before any promotion. $0 spent; no Build021.
+
+
+## Deferred Build 021 — JR IconKit (owner requirements)
+
+Do not implement Build 021 until Build 020 RC1 software qualification passes. Saving this specification does not qualify RC1, authorize physical Chromebook changes, or release boot binaries. Continue existing Build 020 qualification first; preserve all verified features, evidence and security protections.
+
+Implement a complete customizable iOS/macOS-inspired icon system shared by JR LiTE Mode and JR Desktop Mode:
+
+- JR Glass: rounded-square icons with glass highlights and gradients.
+- JR Mac: macOS-inspired application, folder, storage and system icons.
+- JR Classic: standard Linux icons.
+- Automatic: adapt to current light/dark appearance.
+
+Research compatible open-source packs including WhiteSur, MacTahoe and other available macOS/iOS-inspired themes. Reuse assets where appropriate to conserve time and usage. Verify redistribution licenses for the actual selected assets and preserve licenses/attribution. Do not redistribute unauthorized proprietary Apple assets. Theme names or repository licensing alone do not establish provenance for every bundled asset.
+
+Add Settings → Personalization → Icons: theme selection, genuine live icon previews, light/dark/automatic appearance, accent-colored icons, adjustable size, restore defaults, preferences persisted across reboot. Apply changes immediately without reboot.
+
+Integrate with both JR desktops, GNOME, launcher, taskbar/dock, file manager, App Center, Settings, desktop shortcuts, installed Linux applications and Android applications when Android is enabled. Create original JR-branded system-application icons; provide appropriate unsupported-application fallbacks. Android remains disabled at startup and existing runtime protections remain intact.
+
+LiTE uses lightweight static SVG/PNG assets with minimal CPU/GPU/RAM overhead. Normal Desktop may offer richer glass visuals while preserving responsiveness. Support ARM64 and AMD64, with all icons available offline. Test actual theme switching, persistence, compatibility, accessibility, rendering and measured performance on both architectures; do not infer results from previews or asset generation alone.
+
+Work autonomously through implementation/testing/repairs after the RC1 gate passes. Avoid unnecessary builds, repeated analysis and file reads. Budget $0; no purchases or additional credits. This queued feature must not interrupt Build 020 RC1 qualification.
+
+
+Build021 JR IconKit specification queued in AGENTS.md by owner; no IconKit implementation until Build020 RC1 passes. Current qualification repair: original full ARM Firefox failure frame boot-272.png visibly shows Loading Updates. Replace one-shot five-second accessibility assertion with the same predicate under existing generic180-second readiness bound. No package transaction or product policy change. Regression executes actual extracted wait/predicate: delayed real labels succeed; permanently missing UI still fails at180sec. Both diagnostic/readiness tests passed locally. Targeted ARM Firefox runtime pending; full regression follows only after target succeeds. $0; RC1 incomplete.

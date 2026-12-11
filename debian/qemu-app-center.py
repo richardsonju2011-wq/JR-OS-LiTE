@@ -232,8 +232,11 @@ try:
     assert critical()==before,'App transaction changed protected core package versions'
     call('python3','-B','/usr/share/jr-os-lite/package_policy.py')
     call('gnome-software','--mode=updates')
-    time.sleep(5)
-    assert any('update' in w['name'].lower() for w in widgets()),'Manual updates interface missing'
+    # Mapping a loading page does not guarantee its accessibility tree is
+    # ready. Observe the same native UI assertion within the existing generic
+    # readiness bound instead of assuming it completes after five seconds.
+    wait_for(lambda:any('update' in w['name'].lower() for w in widgets()),
+             'Manual updates interface missing')
     print('JR_APP_CENTER_MANUAL_UPDATES_UI_VISIBLE_NOT_A_COMPLETED_UPDATE',flush=True)
     first=store_resources();time.sleep(5);second=store_resources()
     print('JR_APP_CENTER_MEASUREMENTS',json.dumps({'scope':'native Software plus JR supervisor and its X11 observer; excludes PackageKit system daemon and desktop',
