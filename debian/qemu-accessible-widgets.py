@@ -10,7 +10,7 @@ gi.require_version('Atspi','2.0')
 from gi.repository import Atspi, Gio, GLib
 
 bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
-if sys.argv[1:]==['--initial-setup']:
+if sys.argv[1:] in (['--initial-setup'],['--enable-accessibility']):
     # Like the existing GDM probe, opt the disposable setup session into its
     # real accessibility bridge. A started bus and a written GTK preference
     # alone do not guarantee org.a11y.Status.IsEnabled. No PAM/account/lock
@@ -27,6 +27,7 @@ if sys.argv[1:]==['--initial-setup']:
     after=enabled()
     print('JR_INITIAL_SETUP_A11Y_BRIDGE',json.dumps({'before':before,'after':after}),file=sys.stderr,flush=True)
     if after is not True:raise RuntimeError('Native setup accessibility bridge did not enable')
+    if sys.argv[1:]==['--enable-accessibility']:sys.exit(0)
 address=bus.call_sync('org.a11y.Bus','/org/a11y/bus','org.a11y.Bus','GetAddress',None,
               GLib.VariantType.new('(s)'),Gio.DBusCallFlags.NONE,10000,None)
 os.environ['AT_SPI_BUS_ADDRESS']=address.unpack()[0]

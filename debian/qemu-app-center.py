@@ -70,6 +70,8 @@ assert not installed(),'Choose a disposable app absent from the base image'
 call('python3','-B','/usr/share/jr-os-lite/package_policy.py')
 assert call('gsettings','get','org.gnome.software','download-updates').stdout.strip()=='false'
 call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
+bridge=call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--enable-accessibility')
+print('JR_STORE_NATIVE_ACCESSIBILITY_BRIDGE',bridge.stderr,flush=True)
 log=Path('/tmp/jr-app-center-test.log').open('w')
 password=Path('/root/jr-ci-password').read_text().strip()
 
@@ -131,7 +133,10 @@ try:
             print('JR_APP_CENTER_NATIVE_CATALOG_AUTHORIZATION_DIALOG',flush=True)
             time.sleep(4)
         result=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import store_windows;print('\\n'.join(store_windows()))")
-        return bool(result.stdout.strip())
+        # An X11 window can map before GTK registers a usable AT-SPI tree.
+        # Require actual visible native controls within the same startup bound
+        # before beginning a package-details or transaction assertion.
+        return bool(result.stdout.strip()) and bool(widgets(controls=True))
     wait_for(initial_store_window,'actual App Center window after native catalog refresh',seconds=240)
     print('JR_APP_CENTER_NATIVE_WINDOW_VISIBLE',flush=True)
     search_started=time.monotonic()
