@@ -24,10 +24,24 @@ test ! -e root/usr/sbin/policy-rc.d
 printf '#!/bin/sh\nexit 101\n' > root/usr/sbin/policy-rc.d
 chmod 0755 root/usr/sbin/policy-rc.d
 chroot root apt-get update
-chroot root apt-get install -y --no-install-recommends linux-image-amd64 live-boot initramfs-tools
-rm root/usr/sbin/policy-rc.d
+mkdir -p root/etc/initramfs-tools/conf.d
 printf 'MODULES=most\n' > root/etc/initramfs-tools/conf.d/jr-live
 printf '\nvirtio_gpu\n' >> root/etc/initramfs-tools/modules
+chroot root apt-get install -y --no-install-recommends live-boot initramfs-tools kmod linux-base
+# Preserve JR's runtime linux-image* APT exclusion. Resolve/download the new
+# native kernel using the construction container's authenticated Debian index,
+# then install that exact Debian package (including dpkg hooks/inventory) only
+# into this disposable live tree. Never relax the runtime pins to build it.
+kernel_package=$(apt-cache depends linux-image-amd64 | awk '/Depends: linux-image-/ {print $2; exit}')
+test -n "$kernel_package"
+mkdir kernel-deb
+(cd kernel-deb && apt-get download "$kernel_package")
+mapfile -t kernel_archives < <(find kernel-deb -maxdepth 1 -name '*.deb')
+test "${#kernel_archives[@]}" -eq 1
+test "$(dpkg-deb -f "${kernel_archives[0]}" Architecture)" = amd64
+cp "${kernel_archives[0]}" root/tmp/jr-live-kernel.deb
+chroot root dpkg -i /tmp/jr-live-kernel.deb
+rm root/tmp/jr-live-kernel.deb root/usr/sbin/policy-rc.d
 chroot root update-initramfs -u -k all
 version=$(find root/boot -maxdepth 1 -name 'vmlinuz-*' -printf '%f\n' | sort -V | tail -1)
 test -n "$version"

@@ -23,7 +23,7 @@ jobs:
           builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" "$BASE" bash /input/release/build-live-amd64.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" "$BASE" bash /input/release/build-live-amd64.sh | tee "$RUNNER_TEMP/evidence/live-assembly.log"
       - name: Boot BIOS and UEFI from actual ISO and virtual USB
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/evidence:/evidence" "$BASE" bash -eu -c '
