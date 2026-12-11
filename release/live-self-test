@@ -1,0 +1,12 @@
+#!/bin/sh
+# Invoked only by the explicit virtual diagnostics boot option.
+set -eu
+test "$(findmnt -n -o FSTYPE /)" = overlay
+systemctl is-active --quiet gdm
+test "$(swapon --noheadings --show | wc -l)" -eq 0
+! findmnt -rn -S /dev/vda | grep -q .
+! findmnt -rn -S /dev/vda1 | grep -q .
+echo JR_LIVE_OVERLAY_GDM_NO_SWAP_NO_SENTINEL_MOUNT
+# Give the recorder time to capture the real display before natural poweroff.
+sleep 30
+systemctl poweroff

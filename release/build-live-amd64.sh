@@ -1,0 +1,86 @@
+#!/bin/bash
+# Run only inside a disposable native amd64 Debian container. No block targets.
+set -euo pipefail
+test -f /.dockerenv
+test "$(dpkg --print-architecture)" = amd64
+test -f /out/jr-os-lite-amd64.tar.gz
+test ! -e /out/live-work
+test ! -e /out/JR-OS-LiTE-x86_64.iso
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y --no-install-recommends grub-pc-bin grub-efi-amd64-bin grub-common \
+    xorriso mtools squashfs-tools python3
+mkdir -p /out/live-work/root /out/live-work/iso/live /out/live-work/iso/boot/grub
+cd /out/live-work
+tar -xzf /out/jr-os-lite-amd64.tar.gz -C root
+test ! -e root/dev/null
+mknod -m 0666 root/dev/null c 1 3
+mknod -m 0666 root/dev/zero c 1 5
+mknod -m 0666 root/dev/random c 1 8
+mknod -m 0666 root/dev/urandom c 1 9
+cp /etc/resolv.conf root/etc/resolv.conf
+# Suppress services only while assembling this copy, never in its runtime.
+test ! -e root/usr/sbin/policy-rc.d
+printf '#!/bin/sh\nexit 101\n' > root/usr/sbin/policy-rc.d
+chmod 0755 root/usr/sbin/policy-rc.d
+chroot root apt-get update
+chroot root apt-get install -y --no-install-recommends linux-image-amd64 live-boot initramfs-tools
+rm root/usr/sbin/policy-rc.d
+printf 'MODULES=most\n' > root/etc/initramfs-tools/conf.d/jr-live
+printf '\nvirtio_gpu\n' >> root/etc/initramfs-tools/modules
+chroot root update-initramfs -u -k all
+version=$(find root/boot -maxdepth 1 -name 'vmlinuz-*' -printf '%f\n' | sort -V | tail -1)
+test -n "$version"
+version=${version#vmlinuz-}
+cp "root/boot/vmlinuz-$version" iso/live/vmlinuz
+cp "root/boot/initrd.img-$version" iso/live/initrd
+# Restrict live media discovery to this unique ISO filesystem; no persistence
+# or local swap probing. In-session desktop automount is disabled as well.
+install -d root/usr/share/glib-2.0/schemas
+cat > root/usr/share/glib-2.0/schemas/99-jr-live.gschema.override <<'EOF'
+[org.gnome.desktop.media-handling]
+automount=false
+automount-open=false
+EOF
+chroot root glib-compile-schemas /usr/share/glib-2.0/schemas
+install -m 0755 /input/release/live-self-test root/usr/bin/jr-live-self-test
+cat > root/etc/systemd/system/jr-live-self-test.service <<'EOF'
+[Unit]
+Description=Read-only virtual live boot qualification
+After=graphical.target
+ConditionKernelCommandLine=jr.selftest
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/jr-live-self-test
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+TimeoutStartSec=120
+[Install]
+WantedBy=graphical.target
+EOF
+chroot root systemctl enable jr-live-self-test.service
+chroot root apt-get clean
+rm root/etc/resolv.conf
+dpkg-query --admindir="$PWD/root/var/lib/dpkg" -W -f='${binary:Package}\t${Version}\n' > /out/iso-packages.tsv
+mksquashfs root iso/live/filesystem.squashfs -noappend -comp zstd -Xcompression-level 6 -processors 2 -mem 256M
+cat > iso/boot/grub/grub.cfg <<'EOF'
+serial --unit=0 --speed=115200
+terminal_input console serial
+terminal_output console serial
+set timeout=15
+set default=0
+echo JR_GRUB_READY
+menuentry 'Try JR OS Lite' {
+    linux /live/vmlinuz boot=live live-media=/dev/disk/by-label/JR_LITE_020 nopersistence noswap console=tty0 console=ttyS0,115200
+    initrd /live/initrd
+}
+menuentry 'Live boot diagnostics (virtual qualification)' {
+    linux /live/vmlinuz boot=live live-media=/dev/disk/by-label/JR_LITE_020 nopersistence noswap console=tty0 console=ttyS0,115200 jr.selftest
+    initrd /live/initrd
+}
+EOF
+grub-mkrescue -o /out/JR-OS-LiTE-x86_64.iso iso -- -volid JR_LITE_020
+xorriso -indev /out/JR-OS-LiTE-x86_64.iso -report_el_torito plain -report_system_area plain > /out/iso-structure.txt 2>&1
+(cd /out && sha256sum JR-OS-LiTE-x86_64.iso iso-packages.tsv > ISO-SHA256SUMS)
+printf '%s\n' 'Candidate only: no qualified disk installer or Secure Boot chain; do not publish binary.' > /out/iso-release-status.txt

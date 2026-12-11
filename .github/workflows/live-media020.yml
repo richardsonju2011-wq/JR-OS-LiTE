@@ -1,0 +1,41 @@
+name: Qualify actual x86 live ISO and virtual USB boot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      BASE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble actual live media from existing JR rootfs
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/evidence"
+          builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" "$BASE" bash /input/release/build-live-amd64.sh
+      - name: Boot BIOS and UEFI from actual ISO and virtual USB
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/evidence:/evidence" "$BASE" bash -eu -c '
+            apt-get update
+            apt-get install -y --no-install-recommends qemu-system-x86 ovmf e2fsprogs python3 python3-pil
+            python3 -B /input/release/test-live-amd64.py'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-media-x86-reports-only
+          path: |
+            ${{ runner.temp }}/evidence/*.log
+            ${{ runner.temp }}/evidence/*.json
+            ${{ runner.temp }}/evidence/*.png
+            ${{ runner.temp }}/rootfs/ISO-SHA256SUMS
+            ${{ runner.temp }}/rootfs/iso-structure.txt
+            ${{ runner.temp }}/rootfs/iso-packages.tsv
+            ${{ runner.temp }}/rootfs/iso-release-status.txt
