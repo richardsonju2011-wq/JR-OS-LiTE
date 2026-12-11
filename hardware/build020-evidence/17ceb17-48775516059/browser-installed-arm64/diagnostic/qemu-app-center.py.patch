@@ -1,0 +1,101 @@
+--- qualified-qemu-app-center.py
++++ firefox-trial-qemu-app-center.py
+@@ -12,9 +12,9 @@
+ 
+ HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
+ APP_HELPER=[*HELPER,'--user-scope']
+-PACKAGE='gnome-calculator'
+-APPLICATION='org.gnome.Calculator.desktop'
+-SEARCH_QUERY='GNOME Calculator'
++PACKAGE='firefox-esr'
++APPLICATION='firefox-esr.desktop'
++# Browser entry qualification; catalog search is covered separately.
+ def call(*args,check=True,**kwargs):
+     result=run_probe([*HELPER,*args],timeout=kwargs.pop('timeout',30),input_data=kwargs.pop('input',None),**kwargs)
+     if check and result.returncode:raise RuntimeError(result.stderr[-2000:])
+@@ -117,7 +117,7 @@
+ print('JR_EXISTING_ACCOUNT_SETUP_REAL_BACKEND_PASSED_NOT_ACCOUNT_CREATION',flush=True)
+ native_task('qemu-refresh-ui.py','catalog-cancel-retry')
+ launch=subprocess.Popen([*APP_HELPER,'env','GSK_RENDERER=cairo','python3','-s','-E','-B',
+-    '/usr/share/jr-os-lite/app_center.py'],stdout=log,stderr=log)
++    '/usr/share/jr-os-lite/app_center.py','--browser','firefox'],stdout=log,stderr=log)
+ closed_cleanly=False
+ try:
+     initial_authorizations=0
+@@ -139,20 +139,8 @@
+         return bool(result.stdout.strip()) and bool(widgets(controls=True))
+     wait_for(initial_store_window,'actual App Center window after native catalog refresh',seconds=240)
+     print('JR_APP_CENTER_NATIVE_WINDOW_VISIBLE',flush=True)
+-    search_started=time.monotonic()
+-    # Keep the expensive broad-query failures in the qualification record.
+-    # This precise human query independently qualifies a real visible search
+-    # and native transactions; it does not prove broad-search performance.
+-    print('JR_APP_CENTER_SEARCH_QUERY',SEARCH_QUERY,flush=True)
+-    call('gnome-software','--search='+SEARCH_QUERY)
+-    wait_for(lambda:any(w['name']=='Calculator' for w in widgets(find_name='Calculator')),'real application search result',seconds=360)
+-    print('JR_APP_CENTER_SEARCH_PASSED','seconds='+str(time.monotonic()-search_started),flush=True)
+-    # Navigate the real existing window using the documented upstream CLI.
+-    # This does not execute a package transaction or bypass authorization.
+-    # The package-only route creates a fresh anonymous GsApp in upstream
+-    # details_pkg_activated(). Follow the real catalog identity instead so
+-    # install state and its normal Uninstall action share the same object.
+-    call('gnome-software','--details='+APPLICATION)
++    wait_for(lambda:any('firefox' in w['name'].lower() for w in widgets(find_name='Firefox ESR')),'actual selected Firefox package details',seconds=240)
++    print('JR_FIREFOX_EXISTING_BROWSER_STORE_ENTRY_VISIBLE',flush=True)
+     def transaction(removing):
+         clicked=False;authorizations=0;previous=None;end=time.monotonic()+240
+         clicked_at=0;confirmation_checked=False;first_action_trail=None
+@@ -210,11 +198,40 @@
+             else:time.sleep(2)
+         raise RuntimeError('Store transaction did not complete through its real UI')
+     transaction(False)
+-    # Native app launch proves more than a changed package status.
+-    app=subprocess.Popen([*HELPER,'env','GSK_RENDERER=cairo','gnome-calculator'],
+-                         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+-    wait_for(lambda:'Calculator' in call('xwininfo','-root','-tree').stdout,'installed calculator window',seconds=45)
+-    call('xdotool','search','--class','gnome-calculator','windowclose',check=False)
++    native_task('qemu-setup-ui.py','firefox-selection-setup','--browser','firefox')
++    assert call('xdg-settings','get','default-web-browser').stdout.strip()==APPLICATION
++    assert call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from first_setup import read_preferences;p,complete=read_preferences();assert complete and p.browser=='firefox';print('saved')").stdout.strip()=='saved'
++    print('JR_FIREFOX_REAL_SETUP_DEFAULT_AND_PREFERENCES_PASSED',flush=True)
++    # Run as the actual ordinary user. Never disable Firefox's sandbox.
++    app=subprocess.Popen([*HELPER,'firefox-esr','--no-remote','--new-window','about:blank'],
++                         stdout=log,stderr=log)
++    browser_started=time.monotonic()
++    print('JR_FIREFOX_LAUNCH_STARTED',json.dumps({'pid':app.pid,'monotonic':browser_started}),flush=True)
++    def browser_windows():
++        result=call('xdotool','search','--onlyvisible','--class','^firefox-esr$',check=False)
++        return result.stdout.splitlines() if result.returncode==0 else []
++    try:
++        wait_for(lambda:app.poll() is None and bool(browser_windows()),'actual installed Firefox window',seconds=90)
++    except Exception:
++        # Observe the original failure, never retry or make it a pass. Publish
++        # the native log before any potentially slow failure-cleanup queries.
++        log.flush()
++        print('JR_FIREFOX_FAILED_LAUNCH',json.dumps({'pid':app.pid,'returncode':app.poll(),
++            'elapsed':time.monotonic()-browser_started}),flush=True)
++        print('JR_FIREFOX_NATIVE_LOG_BEFORE_CLEANUP',Path('/tmp/jr-app-center-test.log').read_text()[-16000:],flush=True)
++        for arguments in [('wmctrl','-lpGx'),('xprop','-root','_NET_CLIENT_LIST'),
++                          ('dpkg-query','-W','-f=${Package} ${Version}\n','firefox-esr')]:
++            try:
++                observation=call(*arguments,check=False,timeout=10)
++                print('JR_FIREFOX_FAILED_LAUNCH_READ_ONLY',json.dumps({'command':arguments,
++                    'elapsed':time.monotonic()-browser_started,'status':observation.returncode,
++                    'stdout':observation.stdout[-12000:],'stderr':observation.stderr[-2000:]}),flush=True)
++            except (RuntimeError,subprocess.TimeoutExpired) as error:
++                print('JR_FIREFOX_LAUNCH_DIAGNOSTIC_UNAVAILABLE',arguments,type(error).__name__,flush=True)
++        raise
++    print('JR_FIREFOX_NATIVE_SANDBOX_NOT_DISABLED_WINDOW_VISIBLE',flush=True)
++    for window in browser_windows():call('wmctrl','-ic',window)
++    wait_for(lambda:app.poll() is not None and not browser_windows(),'ordinary Firefox window close',seconds=60)
+     # Regress the observed removal failure: native accessibility can still
+     # expose the authorization dialog underneath an authenticated lock.
+     context=json.loads(call('--describe').stdout)
+@@ -256,6 +273,7 @@
+     assert critical()==before and not installed(),'Manual metadata refresh installed or changed protected packages'
+     print('JR_MANUAL_METADATA_REFRESH_COMPLETED_NO_PACKAGE_INSTALLATION',flush=True)
+     print('JR_APP_CENTER_WINDOW_CLOSE_NO_RESIDENT_STORE_PASSED',flush=True)
++    print('JR_FIREFOX_SELECTION_INSTALL_LAUNCH_REMOVE_PASSED',flush=True)
+     print('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',flush=True)
+ finally:
+     if not closed_cleanly:
