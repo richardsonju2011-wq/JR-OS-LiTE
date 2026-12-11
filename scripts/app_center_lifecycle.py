@@ -56,14 +56,15 @@ def supervise(arguments):
                 event=selector.select(timeout=1 if closed is not None else 2)
                 if observer.poll() is not None:
                     raise RuntimeError('App Center window observer stopped; use native Quit')
-                if event or not seen:
-                    for unused,mask in event:
-                        line=observer.stdout.readline()
-                        if not line:raise RuntimeError('App Center window observer disconnected')
-                    windows=store_windows()
-                    if windows:
-                        seen=True;closed=None;idle_observations=0
-                    elif seen and closed is None:closed=time.monotonic()
+                # Reconcile the current client list even when X11 events are missed.
+                # Keep the existing transaction-idle and native quit guards.
+                for unused,mask in event:
+                    line=observer.stdout.readline()
+                    if not line:raise RuntimeError('App Center window observer disconnected')
+                windows=store_windows()
+                if windows:
+                    seen=True;closed=None;idle_observations=0
+                elif seen and closed is None:closed=time.monotonic()
                 if not seen:
                     if process.poll() not in (None,0):
                         raise RuntimeError('GNOME Software exited before opening its window')
