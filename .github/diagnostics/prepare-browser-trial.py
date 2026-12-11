@@ -8,8 +8,11 @@ import sys
 
 source, destination, reports = map(Path, sys.argv[1:4])
 mode = sys.argv[4] if len(sys.argv)==5 else 'identity-trial'
-if len(sys.argv) not in (4,5) or mode not in ('identity-trial','installed'):
+if len(sys.argv)==6:mode=sys.argv[4]
+browser=sys.argv[5] if len(sys.argv)==6 else 'firefox'
+if len(sys.argv) not in (4,5,6) or mode not in ('identity-trial','installed') or browser not in ('firefox','chromium'):
     raise ValueError('Unknown browser qualification mode')
+if browser!='firefox' and mode!='installed':raise ValueError('Chromium requires actual installed-product qualification')
 reports.mkdir(parents=True, exist_ok=False)
 records = {}
 for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
@@ -84,6 +87,12 @@ for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
         if updated.count(needle) != expected:
             raise ValueError('Original qualification fixture changed: '+name)
         updated = updated.replace(needle, replacement)
+    if browser=='chromium':
+        # Same native workflow and assertions, actual Debian package/browser;
+        # Chromium has no Firefox remote-instance option. Never alter sandbox.
+        updated=updated.replace("'--no-remote',",'').replace('firefox-esr','chromium')
+        updated=updated.replace('Firefox ESR','Chromium').replace('Firefox','Chromium')
+        updated=updated.replace('FIREFOX','CHROMIUM').replace('firefox','chromium')
     ast.parse(updated)
     target.write_text(updated, encoding='utf-8', newline='\n')
     (reports/(name+'.patch')).write_text(''.join(difflib.unified_diff(text.splitlines(True),updated.splitlines(True),
@@ -117,7 +126,7 @@ if mode=='installed':
     updated=text.replace(needle,needle+check);target.write_text(updated,encoding='utf-8',newline='\n')
     records['test-qemu.sh']={'original_sha256':hashlib.sha256(original).hexdigest(),'trial_sha256':hashlib.sha256(target.read_bytes()).hexdigest()}
     (reports/'test-qemu.sh.patch').write_text(''.join(difflib.unified_diff(text.splitlines(True),updated.splitlines(True),fromfile='ordinary-fixture',tofile='installed-browser-verification')),encoding='utf-8',newline='\n')
-    (reports/'fixture-provenance.json').write_text(json.dumps({'fixtures':records,'actual_installed_app_center_sha256':product_sha,'scope':'Actual installed Firefox entry using the deployed session renderer environment (no fixture-forced Cairo), native setup/default preferences, normal-user browser window and removal; original PAM/locking/protected-package/cleanup/fsck assertions retained. No App Center/cache/kernel/Android overlay or production policy changes in this VM fixture. Reboot persistence, Chromium and actual package upgrades are separate gates.'},indent=2)+'\n',encoding='utf-8',newline='\n')
+    (reports/'fixture-provenance.json').write_text(json.dumps({'browser':browser,'fixtures':records,'actual_installed_app_center_sha256':product_sha,'scope':'Actual installed '+browser+' entry using the deployed session renderer environment (no fixture-forced Cairo), native setup/default preferences, normal-user browser window and removal; original PAM/locking/protected-package/cleanup/fsck assertions retained. No App Center/cache/kernel/Android overlay or production policy changes in this VM fixture. Reboot persistence, Chromium and actual package upgrades are separate gates.'},indent=2)+'\n',encoding='utf-8',newline='\n')
     raise SystemExit(0)
 
 # Propose only a browser-entry identity fix in the disposable disk. The base
