@@ -79,6 +79,21 @@ class NativeShutdownTests(unittest.TestCase):
         for owner,request in [([1],[0]),([None],[1])]:
             with self.assertRaises(RuntimeError):self.run_shutdown(owner,request,[True,True])
 
+    def test_window_probe_timeout_is_unknown_and_resets_close_observations(self):
+        from unittest.mock import Mock
+        owner=Mock();owner.poll.return_value=0;request=Mock();request.poll.return_value=0
+        clock=[0]
+        def sleep(seconds):clock[0]+=seconds
+        snapshots=iter([['0x1'],[],[],[],subprocess.TimeoutExpired(['xprop'],.5),['0x1'],[],[],[],[]])
+        def windows():
+            value=next(snapshots)
+            if isinstance(value,Exception):raise value
+            return value
+        with patch.object(lifecycle.time,'sleep',side_effect=sleep),patch.object(lifecycle.time,'monotonic',side_effect=lambda:clock[0]),patch.object(lifecycle,'store_windows',side_effect=windows),patch.object(lifecycle,'packagekit_idle',return_value=True) as idle,patch.object(lifecycle.subprocess,'Popen',return_value=request) as launch:
+            self.assertEqual(lifecycle.watch_store(owner),0)
+            self.assertEqual(idle.call_count,3)
+            launch.assert_called_once_with(['/usr/bin/gnome-software','--quit'])
+
     def test_unknown_transaction_state_never_launches_quit(self):
         from unittest.mock import Mock
         owner=Mock();clock=[0]

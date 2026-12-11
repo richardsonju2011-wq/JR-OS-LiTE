@@ -67,7 +67,16 @@ def watch_store(process):
                 print('JR_APP_CENTER_NATIVE_QUIT_REAPED',flush=True)
                 return 0
             continue
-        windows=store_windows()
+        try:
+            windows=store_windows()
+        except subprocess.TimeoutExpired:
+            # A bounded read probe can miss its CPU slot during application
+            # startup. Unknown is neither a closed window nor a fatal store
+            # error. Invalidate accumulated idle observations, then resample.
+            closed=None;idle_observations=0
+            if not seen and time.monotonic()-started>90:
+                raise RuntimeError('App Center window state remained unavailable during startup')
+            continue
         if windows:
             seen=True;closed=None;idle_observations=0
         elif seen and closed is None:closed=time.monotonic()
