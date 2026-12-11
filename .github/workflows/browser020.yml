@@ -1,9 +1,15 @@
 name: Qualify installed JR Firefox integration
 on:
   push:
-    branches: [build-020, build-020-qualification-fix]
+    branches: [build-020]
     paths: ['.github/workflows/browser020.yml', '.github/diagnostics/prepare-browser-trial.py', 'scripts/app_center.py', 'scripts/app_center_lifecycle.py', 'scripts/repository_refresh.py', 'scripts/shell.py', 'debian/qemu-accessible-widgets.py', 'debian/qemu-app-center.py', 'debian/build-rootfs.sh', 'debian/zz-jr-metadata-cache']
   workflow_dispatch:
+    inputs:
+      architecture:
+        description: Qualification scope (skipped matrix members are not passes)
+        type: choice
+        options: [all, arm64, amd64]
+        default: all
 permissions:
   contents: read
 jobs:
@@ -25,6 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Exercise existing browser entry, real setup and browser as normal user
+        if: github.event_name != 'workflow_dispatch' || inputs.architecture == 'all' || inputs.architecture == matrix.arch
         run: |
           set -euo pipefail
           builder=$(bash debian/prepare-rootfs-builder.sh '${{ matrix.base }}')
@@ -34,7 +41,7 @@ jobs:
           cp -a debian/. "$RUNNER_TEMP/fixture/"
           python3 -B .github/diagnostics/prepare-browser-trial.py debian "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/diagnostic" installed
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/fixture:/input/debian:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_APP_CENTER=1 '${{ matrix.base }}' bash /input/debian/test-qemu.sh
-      - if: always()
+      - if: always() && (github.event_name != 'workflow_dispatch' || inputs.architecture == 'all' || inputs.architecture == matrix.arch)
         uses: actions/upload-artifact@v4
         with:
           name: browser-installed-${{ matrix.arch }}-reports

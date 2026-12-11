@@ -47,10 +47,30 @@ for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
     # Run as the actual ordinary user. Never disable Firefox's sandbox.
     app=subprocess.Popen([*HELPER,'firefox-esr','--no-remote','--new-window','about:blank'],
                          stdout=log,stderr=log)
+    browser_started=time.monotonic()
+    print('JR_FIREFOX_LAUNCH_STARTED',json.dumps({'pid':app.pid,'monotonic':browser_started}),flush=True)
     def browser_windows():
         result=call('xdotool','search','--onlyvisible','--class','^firefox-esr$',check=False)
         return result.stdout.splitlines() if result.returncode==0 else []
-    wait_for(lambda:app.poll() is None and bool(browser_windows()),'actual installed Firefox window',seconds=90)
+    try:
+        wait_for(lambda:app.poll() is None and bool(browser_windows()),'actual installed Firefox window',seconds=90)
+    except Exception:
+        # Observe the original failure, never retry or make it a pass. Publish
+        # the native log before any potentially slow failure-cleanup queries.
+        log.flush()
+        print('JR_FIREFOX_FAILED_LAUNCH',json.dumps({'pid':app.pid,'returncode':app.poll(),
+            'elapsed':time.monotonic()-browser_started}),flush=True)
+        print('JR_FIREFOX_NATIVE_LOG_BEFORE_CLEANUP',Path('/tmp/jr-app-center-test.log').read_text()[-16000:],flush=True)
+        for arguments in [('wmctrl','-lpGx'),('xprop','-root','_NET_CLIENT_LIST'),
+                          ('dpkg-query','-W','-f=${Package} ${Version}\\n','firefox-esr')]:
+            try:
+                observation=call(*arguments,check=False,timeout=10)
+                print('JR_FIREFOX_FAILED_LAUNCH_READ_ONLY',json.dumps({'command':arguments,
+                    'elapsed':time.monotonic()-browser_started,'status':observation.returncode,
+                    'stdout':observation.stdout[-12000:],'stderr':observation.stderr[-2000:]}),flush=True)
+            except (RuntimeError,subprocess.TimeoutExpired) as error:
+                print('JR_FIREFOX_LAUNCH_DIAGNOSTIC_UNAVAILABLE',arguments,type(error).__name__,flush=True)
+        raise
     print('JR_FIREFOX_NATIVE_SANDBOX_NOT_DISABLED_WINDOW_VISIBLE',flush=True)
     for window in browser_windows():call('wmctrl','-ic',window)
     wait_for(lambda:app.poll() is not None and not browser_windows(),'ordinary Firefox window close',seconds=60)

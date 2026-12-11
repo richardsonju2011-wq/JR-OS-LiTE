@@ -269,10 +269,15 @@ finally:
             print('JR_STORE_FAILURE_DIAGNOSTIC_UNAVAILABLE',type(error).__name__,flush=True)
     # Official graceful Quit, never kill a package manager mid-transaction.
     if not closed_cleanly:
-        idle=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import packagekit_idle;print(packagekit_idle())",check=False)
-        if idle.returncode==0 and idle.stdout.strip()=='True':
-            call('gnome-software','--quit',check=False)
-        else:print('JR_TEST_STORE_NOT_QUIT_ACTIVE_OR_UNKNOWN_TRANSACTION',flush=True)
+        try:
+            idle=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import packagekit_idle;print(packagekit_idle())",check=False)
+            if idle.returncode==0 and idle.stdout.strip()=='True':
+                call('gnome-software','--quit',check=False)
+            else:print('JR_TEST_STORE_NOT_QUIT_ACTIVE_OR_UNKNOWN_TRANSACTION',flush=True)
+        except (RuntimeError,subprocess.TimeoutExpired) as error:
+            # Unknown is never safe to Quit. Retain the primary exception and
+            # publish native logs even when this read-only cleanup probe fails.
+            print('JR_TEST_STORE_NOT_QUIT_CLEANUP_UNAVAILABLE',type(error).__name__,flush=True)
     try:launch.wait(timeout=20)
     except subprocess.TimeoutExpired:pass
     log.close()
