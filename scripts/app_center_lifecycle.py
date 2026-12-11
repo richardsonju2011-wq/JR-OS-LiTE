@@ -45,25 +45,42 @@ def supervise(arguments):
         # Poll the authoritative client list without a blocking event pipe.
         # Minimized windows remain clients and must not quit.
         process=subprocess.Popen(arguments)
-        seen=False;closed=None;started=time.monotonic();idle_observations=0
-        while True:
-            time.sleep(1 if closed is not None else 2)
-            windows=store_windows()
-            if windows:
-                seen=True;closed=None;idle_observations=0
-            elif seen and closed is None:closed=time.monotonic()
-            if not seen:
-                if process.poll() not in (None,0):
-                    raise RuntimeError('GNOME Software exited before opening its window')
-                if time.monotonic()-started>90:
-                    raise RuntimeError('App Center window did not appear; use native Quit')
-            if closed is not None and time.monotonic()-closed>=2:
-                # Do not interrupt an install/removal just because its UI
-                # was closed. Observe two empty daemon lists, not a PID guess.
-                if packagekit_idle():idle_observations+=1
-                else:idle_observations=0
-                if idle_observations>=2:
-                    subprocess.run(['/usr/bin/gnome-software','--quit'],check=True,timeout=15)
-                    if process.poll() is None:process.wait(timeout=20)
-                    return 0
+        return watch_store(process)
     finally:os.close(descriptor)
+
+
+def watch_store(process):
+    seen=False;closed=None;started=time.monotonic();idle_observations=0
+    quit_process=None
+    while True:
+        time.sleep(1 if closed is not None else 2)
+        if quit_process is not None:
+            # Native Quit can complete its D-Bus request before its original
+            # process drains outstanding callbacks. Reap both without a blocking
+            # wait deadline or further PackageKit activation during shutdown.
+            request_status=quit_process.poll()
+            owner_status=process.poll()
+            if request_status not in (None,0):
+                raise RuntimeError('GNOME Software rejected native Quit')
+            if request_status==0 and owner_status is not None:
+                if owner_status!=0:raise RuntimeError('GNOME Software failed during shutdown')
+                print('JR_APP_CENTER_NATIVE_QUIT_REAPED',flush=True)
+                return 0
+            continue
+        windows=store_windows()
+        if windows:
+            seen=True;closed=None;idle_observations=0
+        elif seen and closed is None:closed=time.monotonic()
+        if not seen:
+            if process.poll() not in (None,0):
+                raise RuntimeError('GNOME Software exited before opening its window')
+            if time.monotonic()-started>90:
+                raise RuntimeError('App Center window did not appear; use native Quit')
+        if closed is not None and time.monotonic()-closed>=2:
+            # Do not interrupt an install/removal just because its UI
+            # was closed. Observe two empty daemon lists, not a PID guess.
+            if packagekit_idle():idle_observations+=1
+            else:idle_observations=0
+            if idle_observations>=2:
+                print('JR_APP_CENTER_NATIVE_QUIT_REQUESTED_AFTER_TWO_IDLE_OBSERVATIONS',flush=True)
+                quit_process=subprocess.Popen(['/usr/bin/gnome-software','--quit'])
