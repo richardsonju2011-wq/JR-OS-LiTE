@@ -52,6 +52,7 @@ def widgets(controls=False,passwords=False,find_name=None):
         # already terminated this timed-out probe's descendants.
         print('JR_ACCESSIBILITY_PROBE_RETRY_AFTER_TIMEOUT',flush=True)
         return []
+    if result.stderr:print('JR_NATIVE_WIDGET_PROBE_DIAGNOSTIC',result.stderr[-4000:],flush=True)
     return json.loads(result.stdout) if result.returncode==0 else []
 def click(widget):
     call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
@@ -252,6 +253,15 @@ try:
     print('JR_APP_CENTER_WINDOW_CLOSE_NO_RESIDENT_STORE_PASSED',flush=True)
     print('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',flush=True)
 finally:
+    if not closed_cleanly:
+        # Read-only second traversal on failure only; never activate a widget,
+        # retry the failed transaction, or turn this fatal result into a pass.
+        try:
+            diagnostic=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',
+                            '--store-diagnostic',check=False,timeout=60)
+            print('JR_STORE_FAILURE_ACCESSIBILITY_DIAGNOSTIC',diagnostic.stdout[-20000:],diagnostic.stderr[-2000:],flush=True)
+        except (subprocess.TimeoutExpired,RuntimeError) as error:
+            print('JR_STORE_FAILURE_DIAGNOSTIC_UNAVAILABLE',type(error).__name__,flush=True)
     # Official graceful Quit, never kill a package manager mid-transaction.
     if not closed_cleanly:
         idle=call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import packagekit_idle;print(packagekit_idle())",check=False)

@@ -37,7 +37,8 @@ find_name=None
 if len(sys.argv)==2 and sys.argv[1].startswith('--store-find='):
     find_name=sys.argv[1].split('=',1)[1]
     if not find_name or len(find_name)>160:raise ValueError('Invalid store widget name')
-store_only=sys.argv[1:] in (['--store'],['--store-controls']) or find_name is not None
+diagnostic=sys.argv[1:]==['--store-diagnostic']
+store_only=diagnostic or sys.argv[1:] in (['--store'],['--store-controls']) or find_name is not None
 setup_only=sys.argv[1:]==['--initial-setup']
 controls_only=sys.argv[1:] in (['--controls'],['--store-controls'])
 passwords_only=sys.argv[1:]==['--passwords']
@@ -76,10 +77,14 @@ if len(sys.argv)>1 and not (controls_only or passwords_only or store_only or set
     print(json.dumps({'action':sys.argv[1],'name':record['name'],'role':record['role']}))
     sys.exit(0)
 queue=deque([(desktop,[])]);widgets=[]
+inspection={'applications':[],'unshown_pruned':0,'errors':{},'visited':0}
 for unused in range(3000):
     if not queue:break
     item,trail=queue.popleft()
     try:
+        inspection['visited']+=1
+        if item.get_role()==Atspi.Role.APPLICATION:
+            inspection['applications'].append({'name':item.get_name()[:160],'children':item.get_child_count()})
         if auth_only and item.get_role()==Atspi.Role.APPLICATION and item.get_name()!='lxpolkit':
             continue
         if passwords_only and item.get_role()==Atspi.Role.APPLICATION and item.get_name() not in ('lxpolkit','gnome-shell'):
@@ -90,12 +95,13 @@ for unused in range(3000):
             continue
         states=item.get_state_set()
         role_name=item.get_role_name()
-        if (store_only and item.get_role() not in (Atspi.Role.APPLICATION,Atspi.Role.DESKTOP_FRAME)
+        if (store_only and not diagnostic and item.get_role() not in (Atspi.Role.APPLICATION,Atspi.Role.DESKTOP_FRAME)
                 and not states.contains(Atspi.StateType.SHOWING)):
             # GtkStack keeps hidden catalog/details pages in its tree. Reading
             # those descendants can exceed the ARM probe bound while the
             # current search page is already visible. Act only on the mapped
             # store UI, retaining desktop/application roots for traversal.
+            inspection['unshown_pruned']+=1
             continue
         keep=(not (controls_only or passwords_only) or role_name in ('button','push button','password text','text',
               'entry','check box','toggle button','radio button','combo box','list item'))
@@ -129,5 +135,14 @@ for unused in range(3000):
         for index in range(item.get_child_count()):
             child=item.get_child_at_index(index)
             if child is not None:queue.append((child,trail+[index]))
-    except Exception:continue
-print(json.dumps(widgets))
+    except Exception as error:
+        kind=type(error).__name__
+        inspection['errors'][kind]=inspection['errors'].get(kind,0)+1
+        continue
+if diagnostic:
+    inspection['remaining_queue']=len(queue)
+    inspection['visible_controls']=[w for w in widgets if w['role'] in ('button','push button','toggle button')]
+    print(json.dumps(inspection))
+else:
+    if store_only and not widgets:print('JR_EMPTY_STORE_ACCESSIBILITY',json.dumps(inspection),file=sys.stderr,flush=True)
+    print(json.dumps(widgets))
