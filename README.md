@@ -1,5 +1,7 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+Calamares-enabled live ISO at `0c9145f` passed actual byte-identical repeat, BIOS/UEFI CD/virtual-USB boot, live isolation, normal identity initialization and natural shutdown in [49011406402](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/49011406402). The separate disposable-disk GUI fixture selected the wrong virtual root and is being corrected to UUID/serial identities. Full disk installation is still unqualified; binaries remain withheld.
+
 New actual [ARM64 GNOME desktop screenshot](docs/screenshots/build020-dec12-gnome-verified.zip) ([scope/provenance](docs/screenshots/build020-dec12-gnome-verified.json), [SHA-256](docs/screenshots/build020-dec12-gnome-verified.zip.sha256)). Both actual candidate-kernel desktop boots and offline IMG/BIN packaging passed [48985559929](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/48985559929) against the frozen 6217e5b product. Base x86 ISO repeat/four-way boots passed; Calamares-enabled repeat and full disk installation remain open. **Build 020 RC1 remains incomplete; no boot binaries released.**
 
 New genuine captures: [native installer and fresh ARM64 kernel Lite desktop](docs/screenshots/build020-dec12-installer-kernel-verified.zip), with [scope/provenance](docs/screenshots/build020-dec12-installer-kernel-verified.json) and [SHA-256](docs/screenshots/build020-dec12-installer-kernel-verified.zip.sha256). Previous captures are preserved.

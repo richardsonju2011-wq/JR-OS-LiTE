@@ -29,8 +29,13 @@ wall clock, leaving monotonic time and the host clock unchanged. Its build-only
 Native installer authentication/accessibility/cancellation passed separately
 in [48984379059](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/48984379059).
 The required standard Debian `dbus-x11` dependency is now staged in the live
-profile. The graphical frontend and opt-in disposable-target preflight have
-separate pending tests. Capacity/partition-page cancellation cannot substitute
+profile. The Calamares-enabled ISO also passed strict repeat and all four virtual
+firmware/media boots at 0c9145f/49011406402, including normal machine-ID generation.
+Its withheld SHA-256 is
+`fc7357ec8b6d86667a1ad3937792f4eac060849f30c8db9b41320c59d4ba2005`.
+Only the generated ldconfig auxiliary cache is omitted; `/etc/ld.so.cache` and
+AppStream metadata remain. The graphical frontend and opt-in disposable-target
+preflight have separate pending tests. Capacity/partition-page cancellation cannot substitute
 for actual disk installation and a firmware boot of the installed result.
 
 The clean ARM research composition in

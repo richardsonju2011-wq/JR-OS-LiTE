@@ -141,11 +141,22 @@ assert any('JR OS Lite' in w['name'] for w in page),'Wrong installer branding or
 if Path('/etc/jr-test-installer-preflight').is_file():
     # This named disk exists only in the QEMU fixture. No target is formatted,
     # selected for erasure or installed; the host verifies its full hash later.
-    assert subprocess.check_output(['lsblk','-dn','-o','SERIAL','/dev/vdb'],text=True).strip()=='JR-TEST-DISPOSABLE'
-    assert subprocess.check_output(['blockdev','--getsize64','/dev/vdb'],text=True).strip()==str(16*1024**3)
-    assert not subprocess.check_output(['lsblk','-n','-o','MOUNTPOINTS','/dev/vdb'],text=True).strip()
-    assert subprocess.run(['blkid','-p','/dev/vdb'],stdout=subprocess.DEVNULL).returncode==2
-    assert subprocess.check_output(['findmnt','-n','-o','SOURCE','/'],text=True).strip()=='/dev/vda'
+    devices=[line.split(maxsplit=1) for line in subprocess.check_output(
+        ['lsblk','-d','-n','-p','-o','NAME,SERIAL'],text=True).splitlines()]
+    def named_device(serial):
+        found=[Path(row[0]) for row in devices if len(row)==2 and row[1]==serial]
+        assert len(found)==1,'Virtual disk serial is missing or ambiguous'
+        return found[0].resolve(strict=True)
+    target=named_device('JR-TEST-DISPOSABLE')
+    live=named_device('JR-LIVE-SOURCE')
+    assert target!=live,'Live source and target alias one device'
+    assert subprocess.check_output(['blockdev','--getsize64',str(target)],text=True).strip()==str(16*1024**3)
+    assert subprocess.check_output(['blockdev','--getro',str(target)],text=True).strip()=='0'
+    assert not subprocess.check_output(['lsblk','-n','-o','MOUNTPOINTS',str(target)],text=True).strip()
+    assert subprocess.run(['blkid','-p',str(target)],stdout=subprocess.DEVNULL).returncode==2
+    mounted=Path(subprocess.check_output(['findmnt','-n','-o','SOURCE','/'],text=True).strip()).resolve(strict=True)
+    assert mounted==live,'Actual live root does not match the source disk serial'
+    print('JR_NATIVE_DISPOSABLE_DISK_IDENTITY_MAP',json.dumps({'live':str(live),'target':str(target)}),flush=True)
     def next_page():
         def control():
             matches=[w for w in widgets('--installer') if w['name'].replace('&','')=='Next'
@@ -162,9 +173,9 @@ if Path('/etc/jr-test-installer-preflight').is_file():
     next_page()
     named_page(lambda w:w['name'].replace('&','')=='Keyboard model:','native keyboard page')
     next_page()
-    page=named_page(lambda w:'/dev/vdb' in w['name'],'native disposable disk partition page')
+    page=named_page(lambda w:str(target) in w['name'],'native disposable disk partition page')
     assert any('erase' in w['name'].lower() and w['role']=='radio button' for w in page),'Native partition choices unavailable'
-    assert not any('/dev/vda' in w['name'] and w['role']=='combo box' for w in page),'Mounted live root selected as install target'
+    assert not any(str(live) in w['name'] and w['role']=='combo box' for w in page),'Mounted live root selected as install target'
     print('JR_CALAMARES_DISK_CAPACITY_AND_PARTITION_PAGE_PASSED',flush=True)
     time.sleep(6)
 cancel=[w for w in page if w['name'].replace('&','')=='Cancel' and w['role'] in ('button','push button') and w['enabled']]
@@ -181,6 +192,11 @@ while running() and time.monotonic()<end:
     time.sleep(2)
 assert not running(),'Installer did not close normally after native cancellation'
 assert chooser_window()==chooser,'Live chooser disappeared unexpectedly'
-call('xdotool','windowclose',chooser)
+# Send the window manager's ordinary close request, not XDestroyWindow.
+chooser_pid=int(call('systemctl','--user','show','jr-live-welcome-install-test.service',
+    '--property=MainPID','--value').stdout.strip())
+assert chooser_pid>1,'No actual chooser service process'
+call('wmctrl','-i','-c',chooser)
 wait(lambda:not chooser_window(),'ordinary chooser window close')
+wait(lambda:not Path('/proc',str(chooser_pid)).exists(),'natural chooser process exit')
 print('JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED',flush=True)

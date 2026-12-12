@@ -43,13 +43,23 @@ sha256sum "$work/installer-target.img" > "$work/installer-target-SHA256SUMS"
 '''+boundary)
     drive='    -drive "file=$work/root.ext4,format=raw,if=virtio" \\\n'
     assert text.count(drive)==1
-    text=text.replace(drive,drive+'    -drive "file=$work/installer-target.img,format=raw,if=none,id=jr-install-target" \\\n    -device virtio-blk-pci,drive=jr-install-target,serial=JR-TEST-DISPOSABLE \\\n')
+    text=text.replace(drive,'    -drive "file=$work/root.ext4,format=raw,if=none,id=jr-live-root" \\\n    -device virtio-blk-pci,drive=jr-live-root,serial=JR-LIVE-SOURCE \\\n    -drive "file=$work/installer-target.img,format=raw,if=none,id=jr-install-target" \\\n    -device virtio-blk-pci,drive=jr-install-target,serial=JR-TEST-DISPOSABLE \\\n')
+    text=text.replace(boundary,'''fixture_root_uuid=$(blkid -s UUID -o value "$work/root.ext4")
+[[ "$fixture_root_uuid" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]
+'''+boundary)
+    text=text.replace('"root=/dev/vda rw ', '"root=UUID=$fixture_root_uuid rw ')
+
     check='test "$rc" -eq 0\n'
     assert text.count(check)==1
     text=text.replace(check,check+'''sha256sum -c "$work/installer-target-SHA256SUMS"
 cp "$work/installer-target-SHA256SUMS" /evidence/installer-target-SHA256SUMS
 tr -d '\\r' < "$work/boot.log" | grep -Fx JR_CALAMARES_DISK_CAPACITY_AND_PARTITION_PAGE_PASSED
 ''')
+
+# The App Center's longer backstop exceeds this native workflow's limit.
+# Keep the same UI deadlines and leave time to preserve real failure evidence.
+assert text.count('guest_timeout=2700; capture_interval=5')==1
+text=text.replace('guest_timeout=2700; capture_interval=5','guest_timeout=1500; capture_interval=5')
 
 marker='JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED'
 assert text.count(marker)==1
