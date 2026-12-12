@@ -42,9 +42,10 @@ diagnostic=sys.argv[1:]==['--store-diagnostic']
 store_only=diagnostic or sys.argv[1:] in (['--store'],['--store-controls']) or find_name is not None
 setup_only=sys.argv[1:]==['--initial-setup']
 controls_only=sys.argv[1:] in (['--controls'],['--store-controls'])
+keyring_only=sys.argv[1:]==['--keyring-dialog']
 passwords_only=sys.argv[1:]==['--passwords']
 auth_only=sys.argv[1:]==['--auth-dialogs']
-if len(sys.argv)>1 and not (controls_only or passwords_only or store_only or setup_only or auth_only):
+if len(sys.argv)>1 and not (controls_only or passwords_only or store_only or setup_only or auth_only or keyring_only):
     if sys.argv[1] not in ('--activate','--focus'):raise ValueError('Unsupported native UI action')
     record=json.loads(sys.stdin.read(16385));trail=record['trail']
     if not isinstance(trail,list) or len(trail)>80 or not all(type(i) is int and 0<=i<10000 for i in trail):
@@ -86,6 +87,8 @@ for unused in range(3000):
         inspection['visited']+=1
         if item.get_role()==Atspi.Role.APPLICATION:
             inspection['applications'].append({'name':item.get_name()[:160],'children':item.get_child_count()})
+        if keyring_only and item.get_role()==Atspi.Role.APPLICATION and item.get_name()!='gcr-prompter':
+            continue
         if auth_only and item.get_role()==Atspi.Role.APPLICATION and item.get_name()!='lxpolkit':
             continue
         if passwords_only and item.get_role()==Atspi.Role.APPLICATION and item.get_name() not in ('lxpolkit','gnome-shell'):

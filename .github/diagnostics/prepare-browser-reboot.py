@@ -75,6 +75,8 @@ hook='''    assert call('xdg-settings','get','default-web-browser').stdout.strip
     print('JR_BROWSER_AUTHENTICATED_REBOOT_PERSISTENCE_PASSED',flush=True)
     print('JR_DEBIAN_DESKTOP_READY',flush=True)
 '''.replace('BINARY',repr(binary))
+if browser=='chromium':
+    hook=hook.replace('    def browser_windows():\n',"    from qemu_keyring import create_native_keyring\n    keyring_requested=False\n    def browser_windows():\n        global keyring_requested\n        if not keyring_requested:keyring_requested=create_native_keyring(call,password)\n")
 write('qemu-browser-resume.py',updated.replace(needle,needle+'\n'+hook),original)
 
 name='test-qemu.sh';original=(destination/name).read_text()

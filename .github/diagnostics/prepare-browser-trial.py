@@ -93,6 +93,10 @@ for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
         updated=updated.replace("'--no-remote',",'').replace('firefox-esr','chromium')
         updated=updated.replace('Firefox ESR','Chromium').replace('Firefox','Chromium')
         updated=updated.replace('FIREFOX','CHROMIUM').replace('firefox','chromium')
+        if name=='qemu-app-center.py':
+            needle='    def browser_windows():\n'
+            assert updated.count(needle)==1
+            updated=updated.replace(needle,"    from qemu_keyring import create_native_keyring\n    keyring_requested=False\n"+needle+"        global keyring_requested\n        if not keyring_requested:keyring_requested=create_native_keyring(call,password)\n")
     ast.parse(updated)
     target.write_text(updated, encoding='utf-8', newline='\n')
     (reports/(name+'.patch')).write_text(''.join(difflib.unified_diff(text.splitlines(True),updated.splitlines(True),
@@ -123,6 +127,7 @@ if mode=='installed':
     if text.count(needle)!=1:raise ValueError('Extraction changed')
     check=('test "$(sha256sum "$root/usr/share/jr-os-lite/app_center.py" | cut -d \' \' -f1)" = "'+product_sha+'"\n'
            'sha256sum "$root/usr/share/jr-os-lite/app_center.py" > /evidence/app-center-installed-SHA256SUMS\n')
+    if browser=='chromium':check+='install -m 0644 /input/debian/qemu_keyring.py "$root/usr/bin/qemu_keyring.py"\n'
     updated=text.replace(needle,needle+check);target.write_text(updated,encoding='utf-8',newline='\n')
     records['test-qemu.sh']={'original_sha256':hashlib.sha256(original).hexdigest(),'trial_sha256':hashlib.sha256(target.read_bytes()).hexdigest()}
     (reports/'test-qemu.sh.patch').write_text(''.join(difflib.unified_diff(text.splitlines(True),updated.splitlines(True),fromfile='ordinary-fixture',tofile='installed-browser-verification')),encoding='utf-8',newline='\n')
