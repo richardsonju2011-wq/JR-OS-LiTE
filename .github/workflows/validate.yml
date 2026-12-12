@@ -31,7 +31,6 @@ jobs:
       - run: python3 -B scripts/test_firefox_probe020.py
       - run: python3 -B scripts/test_browser_variants020.py
       - run: python3 -B scripts/test_keyring_fixture020.py
-      - run: python3 -B scripts/test_live_routes020.py
       - run: python3 -B scripts/test_calamares_profile020.py
       - run: python3 -B .github/diagnostics/test-shadow-audit.py
       - run: python3 -B debian/test_build_account_dates.py
@@ -71,6 +70,7 @@ jobs:
           blt_dir="$(find "$tk_dir/usr/lib" -name libBLT.2.5.so.8.6 -printf '%h\n' -quit)"
           test -n "$blt_dir"
           export LD_LIBRARY_PATH="$blt_dir:$tk_dir/usr/lib/$(gcc -print-multiarch)"
+          /usr/bin/python3 -B scripts/test_live_routes020.py
           /usr/bin/python3 -B scripts/test_android_emulator.py
           /usr/bin/python3 -B scripts/test_build018.py
           xvfb-run -a env JR_TEST_GUI=1 /usr/bin/python3 -B scripts/test_app_center020.py
