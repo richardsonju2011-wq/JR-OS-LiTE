@@ -1,7 +1,7 @@
 #!/bin/sh
 # Read-only collector independent of graphical.target reaching readiness.
 set -u
-sleep 30
+snapshot() {
 echo JR_LIVE_STARTUP_DIAGNOSTICS
 systemctl list-jobs --no-pager
 systemctl status gdm plymouth-quit-wait jr-live-self-test jr-live-splash-handoff --no-pager
@@ -10,3 +10,10 @@ setup_uid=$(id -u gnome-initial-setup)
 journalctl -b "_UID=$setup_uid" --no-pager -o json -n 120
 ps -eo pid,ppid,user,stat,args
 echo JR_LIVE_STARTUP_DIAGNOSTICS_END
+}
+sleep 30
+snapshot
+# Observe the later state too: the first snapshot preceded the normal
+# Plymouth ping disappearance, so it cannot explain the subsequent stall.
+sleep 60
+snapshot

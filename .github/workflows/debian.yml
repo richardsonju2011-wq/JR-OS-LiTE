@@ -64,6 +64,10 @@ jobs:
             python3 -B scripts/compare_rootfs.py \
               "$RUNNER_TEMP/jr-debian/jr-os-lite-arm64.tar.gz" \
               "$RUNNER_TEMP/jr-debian-repeat/jr-os-lite-arm64.tar.gz"
+            python3 -B scripts/audit_appstream_cache020.py \
+              "$RUNNER_TEMP/jr-debian/jr-os-lite-arm64.tar.gz" \
+              "$RUNNER_TEMP/jr-debian-repeat/jr-os-lite-arm64.tar.gz" \
+              > "$RUNNER_TEMP/jr-debian/appstream-cache-difference.json"
             exit 1
           fi
       - name: Boot Debian and verify its graphical session under QEMU TCG
@@ -83,4 +87,5 @@ jobs:
             ${{ runner.temp }}/jr-debian-repeat/rootfs-manifest.jsonl
             ${{ runner.temp }}/jr-debian/SHA256SUMS
             ${{ runner.temp }}/jr-debian/runtime-policy-review.json
+            ${{ runner.temp }}/jr-debian/appstream-cache-difference.json
             ${{ runner.temp }}/jr-debian-repeat/runtime-policy-review.json
