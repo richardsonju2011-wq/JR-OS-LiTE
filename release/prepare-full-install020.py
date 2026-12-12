@@ -1,0 +1,77 @@
+"""Extend the qualified private preflight into an actual disk-install test.
+
+The distributable ISO and existing preflight generator are unchanged. This
+fixture alone attaches the qualified ISO, actuates final native confirmation,
+then firmware-boots the instrumented disposable result. No release binary.
+"""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import textwrap
+
+source, destination, reports = map(Path, sys.argv[1:])
+subprocess.run([sys.executable, '-B', str(source / 'release/prepare-calamares-ui-fixture.py'),
+                str(source), str(destination), str(reports), '--disk-preflight'], check=True)
+test = destination / 'debian/test-qemu.sh'
+text = test.read_text(encoding='utf-8')
+package_line = 'apt-get install -y --no-install-recommends "$emulator_package" "$kernel_package" '
+assert text.count(package_line) == 1
+text = text.replace(package_line, package_line + 'fdisk ')
+needle = 'cp /usr/bin/xdotool "$root/usr/bin/"\n'
+assert text.count(needle) == 1
+text = text.replace(needle, '''touch "$root/etc/jr-test-installer-full"
+install -m 0644 /product/release/calamares-full-install020.py "$root/usr/bin/calamares_full_install020.py"
+install -m 0644 /product/release/installed-gdm020.py "$root/usr/bin/installed-gdm020.py"
+''' + needle)
+needle = '    -kernel "$kernel" "${boot_initrd[@]}" '
+assert text.count(needle) == 1
+text = text.replace(needle, '    -cdrom /installer-iso/JR-OS-LiTE-x86_64.iso ' + chr(92) + '\n' + needle)
+needle = 'test ! -e "$work/installer-target.img"'
+assert text.count(needle) == 1
+text = text.replace(needle, '''test -f /installer-iso/JR-OS-LiTE-x86_64.iso
+printf '%s  %s\\n' fc7357ec8b6d86667a1ad3937792f4eac060849f30c8db9b41320c59d4ba2005 /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
+''' + needle)
+needle = 'sha256sum -c "$work/installer-target-SHA256SUMS"'
+assert text.count(needle) == 1
+text = text.replace(needle, '''cp "$work/installer-target-SHA256SUMS" /evidence/blank-target-SHA256SUMS
+sha256sum "$work/installer-target.img" > /evidence/installed-target-before-boot-SHA256SUMS
+! cmp -s "$work/installer-target-SHA256SUMS" /evidence/installed-target-before-boot-SHA256SUMS
+''')
+text = text.replace('JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED', 'JR_NATIVE_FULL_DISK_INSTALL_SOURCE_PHASE_PASSED')
+text += '''
+bash /product/release/test-installed-disk020.sh "$work/installer-target.img" "$work"
+'''
+test.write_text(text, encoding='utf-8', newline='\n')
+
+driver = destination / 'debian/qemu-app-center.py'
+text = driver.read_text(encoding='utf-8')
+start = text.index('cancel=[w for w in page')
+end = text.index("assert chooser_window()==chooser", start)
+original_cancel = text[start:end]
+text = text[:start] + '''if Path('/etc/jr-test-installer-full').is_file():
+    from calamares_full_install020 import install
+    install(call,widgets,activate,wait,running,target,live,password)
+    result=Path('/run/jr-native-install-result.json')
+    assert result.is_file()
+    print('JR_NATIVE_INSTALL_RESULT',json.dumps(json.loads(result.read_text(encoding='utf-8')),separators=(',',':')),flush=True)
+else:
+''' + textwrap.indent(original_cancel, '    ') + text[end:]
+text = text.replace('JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED', 'JR_NATIVE_FULL_DISK_INSTALL_SOURCE_PHASE_PASSED')
+ast.parse(text)
+driver.write_text(text, encoding='utf-8', newline='\n')
+probe = destination / 'debian/qemu-accessible-widgets.py'
+text = probe.read_text(encoding='utf-8')
+needle = "'password':item.get_role()==Atspi.Role.PASSWORD_TEXT,"
+assert text.count(needle) == 1
+text = text.replace(needle, needle + "\n                        'checked':states.contains(Atspi.StateType.CHECKED),")
+probe.write_text(text, encoding='utf-8', newline='\n')
+scope = json.loads((reports / 'fixture-scope.json').read_text(encoding='utf-8'))
+scope.update(scope='Actual native x86 installation to disposable 16 GiB disk; BIOS/installed GDM boot attempted. Human desktop login remains a separate open gate.',
+             actual_install_attempt=True, qualified_source_iso_sha256='fc7357ec8b6d86667a1ad3937792f4eac060849f30c8db9b41320c59d4ba2005',
+             generated_test_sha256=hashlib.sha256(test.read_bytes()).hexdigest(),
+             generated_driver_sha256=hashlib.sha256(driver.read_bytes()).hexdigest(),
+             qa_instrumented_target_only=True, publish_binary=False)
+(reports / 'fixture-scope.json').write_text(json.dumps(scope, indent=2) + '\n',encoding='utf-8',newline='\n')
