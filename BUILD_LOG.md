@@ -1,5 +1,7 @@
 # Build log
 
+Owner low-usage stop checkpoint: published implementation 35061ac; current installer run49025441151/job150796773549 was still active at last observation, exact source reconstruction passed, final installation result unknown. Both component architectures passed 49025436644. No new qualification dispatched. Existing original evidence and screenshots remain preserved. AGENTS.md records exact resume/import/remaining tasks; leave GitHub Actions running, stop polling, $0.
+
 ## Native password page passed; confirmation-label fixture repaired — 2026-12-12
 
 Actual retry 7976bcd/run49023135966/job150789285129 FAILED before final confirmation: the fixture searched for “Install now” while the visible native Qt button is exactly “Install Now”. Original 1280x800 PNG 160 proves the modal is waiting. This is a fixture label mismatch, not an installer or authentication bypass. Actual source ISO matched e8b2c7ad…dc5e1c7; native wrong/correct authorization, weak-password rejection with functional dictionary, strong-password acceptance and exact target-only summary passed. PNG 120 shows the green validation mark, enabled Next and autologin off. No disk installation/installed boot pass. Original artifact/provenance preserved, archive SHA355d1f5f8dde7f48d658b129ed8defbe35048225dca3816b6561f6e0f4957e90. New screenshots-only ZIP docs/screenshots/build020-dec12-password-validated.zip preserves actual PNG bytes and per-image scope.
