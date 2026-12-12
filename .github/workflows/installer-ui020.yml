@@ -1,0 +1,38 @@
+name: Qualify native x86 Calamares authorization and cancellation
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/installer-ui020.yml]
+permissions:
+  contents: read
+jobs:
+  native-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      BASE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build product then exercise separately staged native GUI
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
+          builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          python3 -B release/prepare-calamares-ui-fixture.py "$PWD" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/scope"
+          bash -n "$RUNNER_TEMP/fixture/debian/test-qemu.sh"
+          docker run --rm -v "$RUNNER_TEMP/fixture:/input:ro" -v "$PWD:/product:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_APP_CENTER=1 "$BASE" bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calamares-native-ui-reports-only
+          path: |
+            ${{ runner.temp }}/scope/*.json
+            ${{ runner.temp }}/frames/*.png
+            ${{ runner.temp }}/frames/boot.log
+            ${{ runner.temp }}/frames/*.json
+            ${{ runner.temp }}/frames/*.tsv
+            ${{ runner.temp }}/frames/*SHA256SUMS

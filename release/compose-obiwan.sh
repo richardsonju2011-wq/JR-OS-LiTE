@@ -15,8 +15,12 @@ apt-get install -y --no-install-recommends device-tree-compiler u-boot-tools \
 mkdir /out/obiwan-current
 cd /out/obiwan-current
 dtb=/out/kernel-build/arch/arm64/boot/dts/mediatek
+mkdir overlay-build
+for name in mt8189-skywalker-obiwan-kb mt8189-skywalker-obiwan-rt5682s-rt1019p; do
+    cp "$dtb/$name.dtbo" overlay-build/
+done
 fdtoverlay -i "$dtb/mt8189-skywalker-obiwan.dtb" -o merged.dtb \
-    "$dtb/mt8189-skywalker-obiwan-kb.dtbo" "$dtb/mt8189-skywalker-obiwan-rt5682s-rt1019p.dtbo"
+    overlay-build/mt8189-skywalker-obiwan-kb.dtbo overlay-build/mt8189-skywalker-obiwan-rt5682s-rt1019p.dtbo
 python3 -B /input/scripts/isolate_dtb.py merged.dtb isolated.dtb > isolation.json
 python3 -B /input/scripts/validate_obiwan_dtb.py isolated.dtb > dt-validation.json
 python3 -B /input/scripts/check_storage_mapping.py /input/hardware/build011-round1/observations.json isolation.json > storage-mapping.json

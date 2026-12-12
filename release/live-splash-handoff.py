@@ -22,6 +22,7 @@ def main():
     end=time.monotonic()+180
     while time.monotonic()<end:
         if subprocess.run(['plymouth','--ping'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=5).returncode:
+            print('JR_LIVE_SPLASH_PING_ABSENT_NORMAL_HANDOFF',flush=True)
             return  # GDM already performed the normal handoff.
         for process in Path('/proc').glob('[0-9]*'):
             try:

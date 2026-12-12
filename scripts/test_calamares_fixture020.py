@@ -1,0 +1,22 @@
+"""Validate real fixture construction; not native installer runtime evidence."""
+import ast,json,subprocess,sys,tempfile,unittest
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+class FixtureTests(unittest.TestCase):
+    def test_distinct_native_scope_and_original_product_preserved(self):
+        original=(ROOT/'debian/test-qemu.sh').read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            fixture=Path(directory)/'fixture';reports=Path(directory)/'reports'
+            subprocess.run([sys.executable,'-B',str(ROOT/'release/prepare-calamares-ui-fixture.py'),
+                str(ROOT),str(fixture),str(reports)],check=True)
+            controller=(fixture/'debian/qemu-app-center.py').read_text()
+            ast.parse(controller)
+            script=(fixture/'debian/test-qemu.sh').read_text()
+            self.assertNotIn('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',script)
+            self.assertIn('JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED',script)
+            self.assertIn("'/usr/bin/pkexec','/usr/bin/calamares'",controller)
+            self.assertIn('Installer bypassed negative/positive native authentication',controller)
+            self.assertFalse(json.loads((reports/'fixture-scope.json').read_text())['disk_install_qualified'])
+            self.assertEqual(original,(ROOT/'debian/test-qemu.sh').read_bytes())
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,88 @@
+"""Disposable VM only: native administrator authentication and GUI cancellation.
+
+This does not run partition jobs or qualify disk installation. The controller
+never starts Calamares as root: the active user's manager starts stock pkexec.
+"""
+import json,subprocess,time
+from pathlib import Path
+from qemu_probe import run
+
+HELPER=['python3','-B','/usr/bin/qemu-user-command.py']
+def call(*args,input=None,check=True):
+    result=run([*HELPER,*args],input_data=input,timeout=40)
+    if check and result.returncode:raise RuntimeError(result.stderr[-2000:])
+    return result
+def widgets(flag):
+    return json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py',flag).stdout)
+def activate(widget):
+    call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--activate',input=json.dumps(widget))
+def running():
+    return subprocess.run(['pgrep','-x','calamares'],stdout=subprocess.DEVNULL).returncode==0
+def failures():
+    return subprocess.check_output(['journalctl','-b','--no-pager','-o','cat'],text=True).count('pam_unix(polkit-1:auth): authentication failure')
+def wait(probe,label,seconds=180):
+    end=time.monotonic()+seconds
+    while time.monotonic()<end:
+        result=probe()
+        if result:return result
+        time.sleep(2)
+    raise RuntimeError('Timed out: '+label)
+
+assert not running(),'An existing installer would invalidate this test'
+assert subprocess.check_output(['systemd-detect-virt'],text=True).strip()=='qemu'
+uid=call('id','-u').stdout.strip()
+agent=call('pgrep','-u',uid,'-x','lxpolkit').stdout.strip()
+password=Path('/root/jr-ci-password').read_text().strip()
+assert password
+before=failures()
+# A fresh user-manager service reflects an ordinary desktop launch. Merely
+# forking pkexec beneath the root observer's no-new-privileges helper would
+# instead test an unrelated inherited restriction. No policy is relaxed.
+call('systemd-run','--user','--collect','--unit=jr-calamares-ui-test',
+     '/usr/bin/pkexec','/usr/bin/calamares')
+wrong=correct=acknowledged=False
+end=time.monotonic()+240
+while time.monotonic()<end:
+    if running():
+        assert wrong and acknowledged and correct and failures()>before,'Installer bypassed negative/positive native authentication'
+        break
+    page=widgets('--auth-dialogs')
+    if wrong and failures()>before and not acknowledged:
+        errors=[w for w in page if 'Authentication failed!' in w['name'] and 'Wrong password?' in w['name']]
+        if errors:
+            error=max(errors,key=lambda w:len(w['trail']))
+            dialogs=[w for w in page if w['role'] in ('dialog','alert','frame','window') and error['trail'][:len(w['trail'])]==w['trail']]
+            if dialogs:
+                dialog=max(dialogs,key=lambda w:len(w['trail']))
+                buttons=[w for w in page if w['name']=='OK' and w['role'] in ('button','push button') and w['enabled'] and w['trail'][:len(dialog['trail'])]==dialog['trail']]
+                if len(buttons)==1:activate(buttons[0]);acknowledged=True
+        time.sleep(2);continue
+    fields=[w for w in page if w['password'] and w['enabled']]
+    if fields and (not wrong or acknowledged and not correct):
+        call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--focus',input=json.dumps(fields[0]))
+        call('xdotool','key','ctrl+a')
+        call('xdotool','type','--clearmodifiers','--file','-',input=password if wrong else 'invalid-'+password)
+        call('xdotool','key','Return')
+        if wrong:correct=True
+        else:wrong=True
+    time.sleep(2)
+else:raise RuntimeError('Native installer authorization failed')
+assert call('pgrep','-u',uid,'-x','lxpolkit').stdout.strip()==agent,'Native authorization agent was replaced'
+print('JR_CALAMARES_NATIVE_WRONG_DENIED_CORRECT_AUTHORIZED',flush=True)
+page=wait(lambda:widgets('--installer'),'actual Calamares accessibility tree')
+print('JR_CALAMARES_NATIVE_VISIBLE_WIDGETS',json.dumps([(w['name'],w['role']) for w in page]),flush=True)
+assert any('JR OS Lite' in w['name'] for w in page),'Wrong installer branding or startup failure'
+cancel=[w for w in page if w['name'].replace('&','')=='Cancel' and w['role'] in ('button','push button') and w['enabled']]
+assert len(cancel)==1,'No unique native cancellation control'
+time.sleep(6)  # Preserve a genuine initial-page screenshot before interaction.
+activate(cancel[0])
+end=time.monotonic()+60
+confirmed=False
+while running() and time.monotonic()<end:
+    page=widgets('--installer')
+    if not confirmed and any('really want to cancel' in w['name'].lower() for w in page):
+        yes=[w for w in page if w['name'].replace('&','')=='Yes' and w['role'] in ('button','push button') and w['enabled']]
+        if len(yes)==1:activate(yes[0]);confirmed=True
+    time.sleep(2)
+assert not running(),'Installer did not close normally after native cancellation'
+print('JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED',flush=True)
