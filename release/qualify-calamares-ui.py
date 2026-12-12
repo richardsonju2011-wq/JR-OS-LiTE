@@ -86,13 +86,13 @@ def open_chooser(unit):
 # Tk exposes ordinary keyboard navigation; preserve the separate Calamares
 # accessibility assertions instead of substituting pixel clicks for them.
 open_chooser('jr-live-welcome-try-test')
-call('xdotool','key','Tab','Return')
+call('xdotool','key','Tab','space')
 wait(lambda:not chooser_window(),'Try returns to the live desktop')
 assert not running(),'Try unexpectedly started an installer'
 assert 'JR OS Lite Desktop' in call('xwininfo','-root','-tree').stdout
 print('JR_NATIVE_TRY_RETURNS_TO_DESKTOP',flush=True)
 chooser=open_chooser('jr-live-welcome-install-test')
-call('xdotool','key','Tab','Tab','Return')
+call('xdotool','key','Tab','Tab','space')
 wrong=correct=acknowledged=False
 end=time.monotonic()+240
 while time.monotonic()<end:
@@ -138,6 +138,35 @@ except RuntimeError:
     raise
 print('JR_CALAMARES_NATIVE_VISIBLE_WIDGETS',json.dumps([(w['name'],w['role']) for w in page]),flush=True)
 assert any('JR OS Lite' in w['name'] for w in page),'Wrong installer branding or startup failure'
+if Path('/etc/jr-test-installer-preflight').is_file():
+    # This named disk exists only in the QEMU fixture. No target is formatted,
+    # selected for erasure or installed; the host verifies its full hash later.
+    assert subprocess.check_output(['lsblk','-dn','-o','SERIAL','/dev/vdb'],text=True).strip()=='JR-TEST-DISPOSABLE'
+    assert subprocess.check_output(['blockdev','--getsize64','/dev/vdb'],text=True).strip()==str(16*1024**3)
+    assert not subprocess.check_output(['lsblk','-n','-o','MOUNTPOINTS','/dev/vdb'],text=True).strip()
+    assert subprocess.run(['blkid','-p','/dev/vdb'],stdout=subprocess.DEVNULL).returncode==2
+    assert subprocess.check_output(['findmnt','-n','-o','SOURCE','/'],text=True).strip()=='/dev/vda'
+    def next_page():
+        def control():
+            matches=[w for w in widgets('--installer') if w['name'].replace('&','')=='Next'
+                     and w['role'] in ('button','push button') and w['enabled']]
+            return matches[0] if len(matches)==1 else None
+        activate(wait(control,'enabled native installer Next'))
+    def named_page(predicate,label):
+        def probe():
+            current=widgets('--installer')
+            return current if any(predicate(w) for w in current) else None
+        return wait(probe,label)
+    next_page()
+    named_page(lambda w:w['name'].replace('&','')=='Region:','native location page')
+    next_page()
+    named_page(lambda w:w['name'].replace('&','')=='Keyboard model:','native keyboard page')
+    next_page()
+    page=named_page(lambda w:'/dev/vdb' in w['name'],'native disposable disk partition page')
+    assert any('erase' in w['name'].lower() and w['role']=='radio button' for w in page),'Native partition choices unavailable'
+    assert not any('/dev/vda' in w['name'] and w['role']=='combo box' for w in page),'Mounted live root selected as install target'
+    print('JR_CALAMARES_DISK_CAPACITY_AND_PARTITION_PAGE_PASSED',flush=True)
+    time.sleep(6)
 cancel=[w for w in page if w['name'].replace('&','')=='Cancel' and w['role'] in ('button','push button') and w['enabled']]
 assert len(cancel)==1,'No unique native cancellation control'
 time.sleep(6)  # Preserve a genuine initial-page screenshot before interaction.

@@ -4,6 +4,18 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 class FixtureTests(unittest.TestCase):
+    def test_disposable_disk_is_opt_in_and_must_remain_byte_identical(self):
+        with tempfile.TemporaryDirectory() as directory:
+            fixture=Path(directory)/'fixture';reports=Path(directory)/'reports'
+            subprocess.run([sys.executable,'-B',str(ROOT/'release/prepare-calamares-ui-fixture.py'),
+                str(ROOT),str(fixture),str(reports),'--disk-preflight'],check=True)
+            script=(fixture/'debian/test-qemu.sh').read_text()
+            self.assertIn('truncate -s 16G "$work/installer-target.img"',script)
+            self.assertIn('serial=JR-TEST-DISPOSABLE',script)
+            self.assertIn('sha256sum -c "$work/installer-target-SHA256SUMS"',script)
+            self.assertIn('JR_CALAMARES_DISK_CAPACITY_AND_PARTITION_PAGE_PASSED',script)
+            self.assertTrue(json.loads((reports/'fixture-scope.json').read_text())['disposable_disk_preflight'])
+            self.assertFalse(json.loads((reports/'fixture-scope.json').read_text())['disk_install_qualified'])
     def test_distinct_native_scope_and_original_product_preserved(self):
         original=(ROOT/'debian/test-qemu.sh').read_bytes()
         with tempfile.TemporaryDirectory() as directory:
@@ -28,5 +40,6 @@ class FixtureTests(unittest.TestCase):
             self.assertNotIn('QT_LINUX_ACCESSIBILITY_ALWAYS_ON',controller)
             self.assertIn('Installer bypassed negative/positive native authentication',controller)
             self.assertFalse(json.loads((reports/'fixture-scope.json').read_text())['disk_install_qualified'])
+            self.assertNotIn('-drive "file=$work/installer-target.img',script)
             self.assertEqual(original,(ROOT/'debian/test-qemu.sh').read_bytes())
 if __name__=='__main__':unittest.main()

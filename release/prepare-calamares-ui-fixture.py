@@ -2,7 +2,9 @@
 import ast,hashlib,json,shutil,sys
 from pathlib import Path
 
-source,destination,reports=map(Path,sys.argv[1:])
+if len(sys.argv) not in (4,5) or len(sys.argv)==5 and sys.argv[4]!='--disk-preflight':raise ValueError('Unsupported fixture arguments')
+source,destination,reports=map(Path,sys.argv[1:4])
+disk_preflight=len(sys.argv)==5
 if destination.resolve()==source.resolve():raise ValueError('Separate fixture required')
 destination.mkdir(exist_ok=False);reports.mkdir(exist_ok=False)
 shutil.copytree(source/'debian',destination/'debian')
@@ -28,6 +30,27 @@ sha256sum "$root/usr/bin/calamares" "$root/usr/share/polkit-1/actions/com.github
 dpkg-query --admindir="$root/var/lib/dpkg" -W -f='${binary:Package}\t${Version}\n' > /evidence/native-installer-packages.tsv
 '''
 text=text.replace(needle,stage+'\n'+needle)
+if disk_preflight:
+    # Only a new regular file in this disposable container is attached, never
+    # a host device. The original rootfs and default GUI fixture stay intact.
+    text=text.replace('truncate -s 6G "$work/root.ext4"',
+        'touch "$root/etc/jr-test-installer-preflight"\ntruncate -s 6G "$work/root.ext4"')
+    boundary='set +e\nguest_timeout=900; capture_interval=2'
+    assert text.count(boundary)==1
+    text=text.replace(boundary,'''test ! -e "$work/installer-target.img"
+truncate -s 16G "$work/installer-target.img"
+sha256sum "$work/installer-target.img" > "$work/installer-target-SHA256SUMS"
+'''+boundary)
+    drive='    -drive "file=$work/root.ext4,format=raw,if=virtio" \\\n'
+    assert text.count(drive)==1
+    text=text.replace(drive,drive+'    -drive "file=$work/installer-target.img,format=raw,if=virtio,serial=JR-TEST-DISPOSABLE" \\\n')
+    check='test "$rc" -eq 0\n'
+    assert text.count(check)==1
+    text=text.replace(check,check+'''sha256sum -c "$work/installer-target-SHA256SUMS"
+cp "$work/installer-target-SHA256SUMS" /evidence/installer-target-SHA256SUMS
+tr -d '\\r' < "$work/boot.log" | grep -Fx JR_CALAMARES_DISK_CAPACITY_AND_PARTITION_PAGE_PASSED
+''')
+
 marker='JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED'
 assert text.count(marker)==1
 test.write_text(text.replace(marker,'JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED'),encoding='utf-8',newline='\n')
@@ -36,4 +59,4 @@ driver=(source/'release/qualify-calamares-ui.py').read_bytes();ast.parse(driver)
 (reports/'fixture-scope.json').write_text(json.dumps({'scope':'actual x86 native Try/Install chooser and Calamares authorization/welcome/cancel only; no disk installation',
     'original_test_sha256':hashlib.sha256(before).hexdigest(),'fixture_test_sha256':hashlib.sha256(test.read_bytes()).hexdigest(),
     'driver_sha256':hashlib.sha256(driver).hexdigest(),'physical_targets':False,'native_authentication':'unchanged auth_admin; wrong/correct password required',
-    'disk_install_qualified':False},indent=2)+'\n')
+    'disk_install_qualified':False,'disposable_disk_preflight':disk_preflight},indent=2)+'\n')

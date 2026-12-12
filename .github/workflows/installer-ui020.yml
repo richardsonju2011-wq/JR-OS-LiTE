@@ -1,9 +1,11 @@
 name: Qualify native x86 Calamares authorization and cancellation
 on:
   workflow_dispatch:
-  push:
-    branches: [build-020-qualification-fix]
-    paths: [.github/workflows/installer-ui020.yml]
+    inputs:
+      disk_preflight:
+        description: Add a disposable virtual 16 GiB target; test capacity and partition page, then cancel (no installation)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -22,7 +24,7 @@ jobs:
           mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/frames"
           builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
-          python3 -B release/prepare-calamares-ui-fixture.py "$PWD" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/scope"
+          python3 -B release/prepare-calamares-ui-fixture.py "$PWD" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/scope" ${{ inputs.disk_preflight && '--disk-preflight' || '' }}
           bash -n "$RUNNER_TEMP/fixture/debian/test-qemu.sh"
           docker run --rm -v "$RUNNER_TEMP/fixture:/input:ro" -v "$PWD:/product:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_APP_CENTER=1 "$BASE" bash /input/debian/test-qemu.sh
       - if: always()
