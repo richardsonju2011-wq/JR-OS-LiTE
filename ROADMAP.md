@@ -1,5 +1,9 @@
 # Build 020 RC1 roadmap
 
+## Password-dictionary image qualification passed — 2026-12-12
+
+cee9126 component run49021534726 PASSED both AMD64/ARM64. Actual changed Calamares ISO run49021551215/job150784148944 PASSED native libcrack weak-password rejection/strong-test acceptance, complete byte-identical repeat, all four BIOS/UEFI CD/virtual-USB boots, normal machine identity, live isolation, unchanged media/sentinel and natural shutdown. Original reports/PNGs/provenance preserved under hardware/build020-evidence/cee9126-49021551215/live-media-x86/. Withheld ISO SHA256 e8b2c7ad75ad1b6aa269e4f933984e029b4df149cca4a9d68ac7c81d8dc5e1c7. Authentication policy unchanged. Actual disk-install workflow now pins this qualified replacement image, preserving the older fc7357 image evidence. Full native installation/installed BIOS-GDM boot is next; not yet passed. No unchanged ARM kernel rebuild. RC1 incomplete; binaries withheld; Android off; $0.
+
 ## Installer password-dictionary repair — 2026-12-12
 
 Actual full-disk run 49019269529/job150776741319 at 4d577da FAILED before final installation confirmation. Source ISO reconstructed byte-identically at fc7357ec8b6d86667a1ad3937792f4eac060849f30c8db9b41320c59d4ba2005; Try/native wrong-correct authentication/target identity/partition navigation passed. Original serial and genuine Users-page PNG prove missing /var/cache/cracklib/cracklib_dict.pwd: Calamares reports “error loading dictionary” and correctly disables Next. No actual disk installation or installed boot passed. Original artifact SHA e4b21046a049c2205167046d3176e14c968007d6acec44c4f7c99097503c8070 preserved under hardware/build020-evidence/4d577da-49019269529/calamares-full-disk/.
