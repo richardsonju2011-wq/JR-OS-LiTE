@@ -69,8 +69,30 @@ print('JR_NATIVE_DBUS_X11_HELPER',hashlib.sha256(launcher.read_bytes()).hexdiges
 # A fresh user-manager service reflects an ordinary desktop launch. Merely
 # forking pkexec beneath the root observer's no-new-privileges helper would
 # instead test an unrelated inherited restriction. No policy is relaxed.
-call('systemd-run','--user','--collect','--unit=jr-calamares-ui-test',
-     '/usr/bin/pkexec','/usr/bin/calamares')
+frontend=Path('/usr/share/jr-installer/welcome.py')
+assert "subprocess.Popen(['/usr/bin/pkexec','/usr/bin/calamares'])" in frontend.read_text(), 'Native frontend privilege route differs'
+def chooser_window():
+    found=call('xdotool','search','--onlyvisible','--name','^Try or install JR OS Lite$',check=False).stdout.split()
+    return found[0] if len(found)==1 else None
+
+def open_chooser(unit):
+    call('systemd-run','--user','--collect','--unit='+unit,
+         '/usr/bin/python3','-s','-E','-B',str(frontend))
+    window=wait(chooser_window,'actual native Try/Install chooser')
+    call('xdotool','windowactivate','--sync',window)
+    time.sleep(6)  # Preserve the actual chooser before normal keyboard input.
+    return window
+
+# Tk exposes ordinary keyboard navigation; preserve the separate Calamares
+# accessibility assertions instead of substituting pixel clicks for them.
+open_chooser('jr-live-welcome-try-test')
+call('xdotool','key','Tab','Return')
+wait(lambda:not chooser_window(),'Try returns to the live desktop')
+assert not running(),'Try unexpectedly started an installer'
+assert 'JR OS Lite Desktop' in call('xwininfo','-root','-tree').stdout
+print('JR_NATIVE_TRY_RETURNS_TO_DESKTOP',flush=True)
+chooser=open_chooser('jr-live-welcome-install-test')
+call('xdotool','key','Tab','Tab','Return')
 wrong=correct=acknowledged=False
 end=time.monotonic()+240
 while time.monotonic()<end:
@@ -78,7 +100,7 @@ while time.monotonic()<end:
         assert wrong and acknowledged and correct and failures()>before,'Installer bypassed negative/positive native authentication'
         break
     if correct:
-        state=call('systemctl','--user','show','jr-calamares-ui-test.service',
+        state=call('systemctl','--user','show','jr-live-welcome-install-test.service',
                    '--property=LoadState','--property=ActiveState','--property=Result',check=False).stdout
         if 'LoadState=not-found' in state or 'ActiveState=failed' in state:
             raise RuntimeError('Native Calamares exited before mapped UI; inspect its user journal')
@@ -109,7 +131,7 @@ try:
     page=wait(lambda:widgets('--installer'),'actual Calamares accessibility tree')
 except RuntimeError:
     # Bounded read-only output from the exact native application scope.
-    print(subprocess.run(['journalctl','-b','_SYSTEMD_USER_UNIT=jr-calamares-ui-test.service',
+    print(subprocess.run(['journalctl','-b','_SYSTEMD_USER_UNIT=jr-live-welcome-install-test.service',
         '--no-pager','-n','120'],capture_output=True,text=True,timeout=15).stdout,flush=True)
     print(subprocess.run(['ps','-C','dbus-daemon','-o','pid,ppid,uid,args'],
         capture_output=True,text=True,timeout=10).stdout,flush=True)
@@ -129,4 +151,7 @@ while running() and time.monotonic()<end:
         if len(yes)==1:activate(yes[0]);confirmed=True
     time.sleep(2)
 assert not running(),'Installer did not close normally after native cancellation'
+assert chooser_window()==chooser,'Live chooser disappeared unexpectedly'
+call('xdotool','windowclose',chooser)
+wait(lambda:not chooser_window(),'ordinary chooser window close')
 print('JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED',flush=True)
