@@ -1,0 +1,13 @@
+[Unit]
+Description=Read-only virtual live boot qualification
+After=gdm.service
+ConditionKernelCommandLine=jr.selftest
+[Service]
+Type=simple
+ExecStart=/usr/bin/jr-live-self-test
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+RuntimeMaxSec=120
+[Install]
+WantedBy=graphical.target

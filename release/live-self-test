@@ -2,6 +2,14 @@
 # Invoked only by the explicit virtual diagnostics boot option.
 set -eu
 test "$(findmnt -n -o FSTYPE /)" = overlay
+# A simple service must finish starting before its wanted-by target can be
+# reached. Observe that target asynchronously; do not order this service after
+# the very target which wants it or hold it in a oneshot startup transaction.
+attempt=0
+while ! systemctl is-active --quiet graphical.target && [ "$attempt" -lt 60 ]; do
+    sleep 1
+    attempt=$((attempt + 1))
+done
 systemctl is-active --quiet gdm
 systemctl is-active --quiet graphical.target
 test "$(swapon --noheadings --show | wc -l)" -eq 0

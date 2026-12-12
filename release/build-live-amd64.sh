@@ -101,21 +101,7 @@ TTYPath=/dev/ttyS0
 WantedBy=graphical.target
 EOF
 chroot root systemctl enable jr-live-diagnostics.service
-cat > root/etc/systemd/system/jr-live-self-test.service <<'EOF'
-[Unit]
-Description=Read-only virtual live boot qualification
-After=graphical.target
-ConditionKernelCommandLine=jr.selftest
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/jr-live-self-test
-StandardOutput=tty
-StandardError=tty
-TTYPath=/dev/ttyS0
-TimeoutStartSec=120
-[Install]
-WantedBy=graphical.target
-EOF
+install -m 0644 /input/release/jr-live-self-test.service root/etc/systemd/system/jr-live-self-test.service
 chroot root systemctl enable jr-live-self-test.service
 chroot root apt-get clean
 rm root/etc/resolv.conf root/tmp/jr-live-snapshot.list
