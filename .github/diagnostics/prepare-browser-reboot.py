@@ -27,9 +27,10 @@ hook='''    import hashlib,pwd
     wait_for(lambda:call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import packagekit_idle;print(packagekit_idle())").stdout.strip()=='True','idle package manager before actual browser reboot')
     files={relative:hashlib.sha256((home/relative).read_bytes()).hexdigest() for relative in
         ('.config/jr-os-lite/setup.json','.config/jr-os-lite/desktop-mode.json')}
+    assert '\\nSession=jr-lite\\n' in Path('/var/lib/AccountsService/users/jr-test').read_text()
     state=Path('/var/lib/jr-browser-reboot.json');assert not state.exists()
     state.write_text(json.dumps({'uid':account.pw_uid,'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text(),
-        'files':files,'package':PACKAGE,'application':APPLICATION,
+        'files':files,'package':PACKAGE,'application':APPLICATION,'xsession':'jr-lite',
         'package_version':subprocess.check_output(['dpkg-query','-W','-f=${Version}',PACKAGE],text=True)})+'\\n');state.chmod(0o600)
     Path('/run/jr-browser-reboot-requested').touch()
     print('JR_BROWSER_NATIVE_INSTALL_SETUP_BEFORE_REBOOT_PASSED',flush=True)
@@ -57,6 +58,9 @@ write(name,updated,original)
 
 original=(source/'qemu-onboarding-resume.py').read_text()
 updated=original.replace('/var/lib/jr-onboarding-test.json','/var/lib/jr-browser-reboot.json')
+selector="    window=wait_for(selector,'remembered JR desktop selector after password login')\n    call('xdotool','windowfocus','--sync',window,'key','Return')\n"
+assert updated.count(selector)==1
+updated=updated.replace(selector,"    assert state['xsession']=='jr-lite','Unexpected fixture GDM session'\n    def remembered_session():\n        context=json.loads(call('--describe').stdout)\n        return context['environment'].get('XDG_SESSION_DESKTOP')==state['xsession']\n    wait_for(remembered_session,'explicit remembered JR Lite GDM session')\n")
 needle="    print('JR_SETUP_AUTHENTICATED_REBOOT_PERSISTENCE_PASSED',flush=True)"
 assert updated.count(needle)==1
 binary='firefox-esr' if browser=='firefox' else 'chromium'

@@ -7,8 +7,12 @@ test -f /out/jr-os-lite-amd64.tar.gz
 test ! -e /out/live-work
 test ! -e /out/JR-OS-LiTE-x86_64.iso
 export DEBIAN_FRONTEND=noninteractive
-apt-get update
-apt-get install -y --no-install-recommends grub-pc-bin grub-efi-amd64-bin grub-common \
+snapshot=${JR_LIVE_SNAPSHOT:-20261211T000000Z}
+[[ "$snapshot" =~ ^[0-9]{8}T[0-9]{6}Z$ ]]
+printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s/ trixie main\ndeb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/%s/ trixie-security main\n' "$snapshot" "$snapshot" > /tmp/jr-live-snapshot.list
+apt_options=(-o Dir::Etc::sourcelist=/tmp/jr-live-snapshot.list -o Dir::Etc::sourceparts=-)
+apt-get "${apt_options[@]}" update
+apt-get "${apt_options[@]}" install -y --no-install-recommends grub-pc-bin grub-efi-amd64-bin grub-common \
     xorriso mtools squashfs-tools python3
 mkdir -p /out/live-work/root /out/live-work/iso/live /out/live-work/iso/boot/grub
 cd /out/live-work
@@ -19,30 +23,32 @@ mknod -m 0666 root/dev/zero c 1 5
 mknod -m 0666 root/dev/random c 1 8
 mknod -m 0666 root/dev/urandom c 1 9
 cp /etc/resolv.conf root/etc/resolv.conf
+cp /tmp/jr-live-snapshot.list root/tmp/
 # Suppress services only while assembling this copy, never in its runtime.
 test ! -e root/usr/sbin/policy-rc.d
 printf '#!/bin/sh\nexit 101\n' > root/usr/sbin/policy-rc.d
 chmod 0755 root/usr/sbin/policy-rc.d
-chroot root apt-get update
+chroot root apt-get "${apt_options[@]}" update
 mkdir -p root/etc/initramfs-tools/conf.d
 printf 'MODULES=most\n' > root/etc/initramfs-tools/conf.d/jr-live
 printf '\nvirtio_gpu\n' >> root/etc/initramfs-tools/modules
-chroot root apt-get install -y --no-install-recommends live-boot initramfs-tools kmod linux-base
+chroot root apt-get "${apt_options[@]}" install -y --no-install-recommends live-boot initramfs-tools kmod linux-base
 # Preserve JR's runtime linux-image* APT exclusion. Resolve/download the new
 # native kernel using the construction container's authenticated Debian index,
 # then install that exact Debian package (including dpkg hooks/inventory) only
 # into this disposable live tree. Never relax the runtime pins to build it.
-kernel_package=$(apt-cache depends linux-image-amd64 | awk '/Depends: linux-image-/ {print $2; exit}')
+kernel_package=$(apt-cache "${apt_options[@]}" depends linux-image-amd64 | awk '/Depends: linux-image-/ {print $2; exit}')
 test -n "$kernel_package"
 mkdir kernel-deb
-(cd kernel-deb && apt-get download "$kernel_package")
+(cd kernel-deb && apt-get "${apt_options[@]}" download "$kernel_package")
 mapfile -t kernel_archives < <(find kernel-deb -maxdepth 1 -name '*.deb')
 test "${#kernel_archives[@]}" -eq 1
 test "$(dpkg-deb -f "${kernel_archives[0]}" Architecture)" = amd64
 cp "${kernel_archives[0]}" root/tmp/jr-live-kernel.deb
 chroot root dpkg -i /tmp/jr-live-kernel.deb
 rm root/tmp/jr-live-kernel.deb root/usr/sbin/policy-rc.d
-chroot root update-initramfs -u -k all
+epoch=1796083200
+SOURCE_DATE_EPOCH=$epoch chroot root update-initramfs -u -k all
 version=$(find root/boot -maxdepth 1 -name 'vmlinuz-*' -printf '%f\n' | sort -V | tail -1)
 test -n "$version"
 version=${version#vmlinuz-}
@@ -75,9 +81,11 @@ WantedBy=graphical.target
 EOF
 chroot root systemctl enable jr-live-self-test.service
 chroot root apt-get clean
-rm root/etc/resolv.conf
+rm root/etc/resolv.conf root/tmp/jr-live-snapshot.list
+find root/var/log -type f -exec truncate -s 0 '{}' +
 dpkg-query --admindir="$PWD/root/var/lib/dpkg" -W -f='${binary:Package}\t${Version}\n' > /out/iso-packages.tsv
-mksquashfs root iso/live/filesystem.squashfs -noappend -comp zstd -Xcompression-level 6 -processors 2 -mem 256M
+printf '%s\n' "$snapshot" > /out/iso-source.txt
+mksquashfs root iso/live/filesystem.squashfs -noappend -comp zstd -Xcompression-level 6 -processors 2 -mem 256M -all-time "$epoch" -mkfs-time "$epoch"
 cat > iso/boot/grub/grub.cfg <<'EOF'
 serial --unit=0 --speed=115200
 terminal_input console serial
@@ -94,7 +102,9 @@ menuentry 'Live boot diagnostics (virtual qualification)' {
     initrd /live/initrd
 }
 EOF
-grub-mkrescue -o /out/JR-OS-LiTE-x86_64.iso iso -- -volid JR_LITE_020
+find iso -exec touch -h -d "@$epoch" '{}' +
+SOURCE_DATE_EPOCH=$epoch grub-mkrescue -o /out/JR-OS-LiTE-x86_64.iso iso -- -volid JR_LITE_020
+(cd iso && sha256sum live/vmlinuz live/initrd live/filesystem.squashfs boot/grub/grub.cfg > /out/ISO-STAGE-SHA256SUMS)
 xorriso -indev /out/JR-OS-LiTE-x86_64.iso -report_el_torito plain -report_system_area plain > /out/iso-structure.txt 2>&1
-(cd /out && sha256sum JR-OS-LiTE-x86_64.iso iso-packages.tsv > ISO-SHA256SUMS)
+(cd /out && sha256sum JR-OS-LiTE-x86_64.iso iso-packages.tsv iso-source.txt > ISO-SHA256SUMS)
 printf '%s\n' 'Candidate only: no qualified disk installer or Secure Boot chain; do not publish binary.' > /out/iso-release-status.txt

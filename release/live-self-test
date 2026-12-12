@@ -6,7 +6,9 @@ systemctl is-active --quiet gdm
 test "$(swapon --noheadings --show | wc -l)" -eq 0
 ! findmnt -rn -S /dev/vda | grep -q .
 ! findmnt -rn -S /dev/vda1 | grep -q .
-echo JR_LIVE_OVERLAY_GDM_NO_SWAP_NO_SENTINEL_MOUNT
-# Give the recorder time to capture the real display before natural poweroff.
+# Let the native GDM display settle before the recorder captures it.
 sleep 30
+systemctl is-active --quiet gdm
+echo JR_LIVE_OVERLAY_GDM_NO_SWAP_NO_SENTINEL_MOUNT
+sleep 10
 systemctl poweroff
