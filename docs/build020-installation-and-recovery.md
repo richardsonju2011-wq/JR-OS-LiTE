@@ -130,3 +130,5 @@ The output remains a research candidate with binaries withheld; offline packagin
 is not a Recovery Utility writer test, firmware acceptance or physical boot.
 
 Native installer branding follows the [Calamares 3.3.14 descriptor schema](https://github.com/calamares/calamares/blob/v3.3.14/src/branding/default/branding.desc). The actual first GUI trial caught its required slideshow field; the corrected profile uses one original static JR SVG and no log-upload server. Native GUI/cancellation and complete disk installation remain separate gates.
+
+The mastering fix uses [documented xorrisofs reproducibility controls](https://manpages.debian.org/bookworm/xorriso/xorrisofs.1.en.html), with a payload-derived non-secret disk UUID and the fixed build epoch. Recovery Utility and firmware gates are unaffected. The installer accessibility experiment uses the already packaged [upstream X11 bus advertisement hook](https://github.com/GNOME/at-spi2-core/blob/main/bus/00-at-spi), not relaxed pkexec environment or X access permissions. Both changes require actual qualification.

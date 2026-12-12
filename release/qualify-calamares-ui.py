@@ -3,7 +3,7 @@
 This does not run partition jobs or qualify disk installation. The controller
 never starts Calamares as root: the active user's manager starts stock pkexec.
 """
-import json,subprocess,time
+import ast,hashlib,json,subprocess,time
 from pathlib import Path
 from qemu_probe import run
 
@@ -43,6 +43,22 @@ before=failures()
 # Do not inject variables through pkexec or change its sanitization policy.
 call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
 call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--enable-accessibility')
+# The packaged upstream hook advertises the existing accessibility bus to
+# X11 clients without access to the user's session bus (including stock
+# pkexec GUI apps). This is metadata on the already authorized display, not
+# xhost permission changes, environment injection or an authentication bypass.
+hook=Path('/etc/xdg/Xwayland-session.d/00-at-spi')
+assert hook.is_file() and not hook.is_symlink(),'Missing native AT-SPI X11 advertisement hook'
+owner=call('dpkg-query','-S',str(hook)).stdout.strip()
+assert owner.startswith('at-spi2-core:'),'Unexpected accessibility hook owner'
+before_property=call('xprop','-root','AT_SPI_BUS',check=False).stdout
+call('/bin/sh',str(hook))
+address=ast.literal_eval(call('gdbus','call','--session','--dest','org.a11y.Bus','--object-path','/org/a11y/bus',
+    '--method','org.a11y.Bus.GetAddress').stdout)[0]
+after_property=call('xprop','-root','AT_SPI_BUS').stdout
+assert address.startswith('unix:') and address in after_property,'Native X11 accessibility bus advertisement differs'
+print('JR_NATIVE_X11_ACCESSIBILITY_ADVERTISEMENT',json.dumps({'already_present':address in before_property,
+    'matches_session_bus':True,'owner':owner,'hook_sha256':hashlib.sha256(hook.read_bytes()).hexdigest()}),flush=True)
 # A fresh user-manager service reflects an ordinary desktop launch. Merely
 # forking pkexec beneath the root observer's no-new-privileges helper would
 # instead test an unrelated inherited restriction. No policy is relaxed.
