@@ -1,0 +1,28 @@
+--- original
++++ reboot-profile
+@@ -20,6 +20,7 @@
+ root=$work/root
+ mkdir "$root"
+ tar -xzf "/out/jr-os-lite-$arch.tar.gz" -C "$root"
++install -m 0644 /input/debian/qemu-browser-resume.py "$root/usr/bin/qemu-browser-resume.py"
+ test "$(sha256sum "$root/usr/share/jr-os-lite/app_center.py" | cut -d ' ' -f1)" = "1e8c5e393e6f004715766780bf6918c61c51925b50cd5da59a821d6cf53db172"
+ sha256sum "$root/usr/share/jr-os-lite/app_center.py" > /evidence/app-center-installed-SHA256SUMS
+ install -m 0644 /input/debian/qemu_keyring.py "$root/usr/bin/qemu_keyring.py"
+@@ -183,7 +184,7 @@
+ # Candidate Plymouth diagnostics stream to this disposable serial console.
+ # The ineffective virtual mode hint was removed; no physical FIT arguments
+ # or kernel security policy are changed by this fixture.
+-reboot_policy=(-no-reboot)
++reboot_policy=()
+ if [ "${JR_TEST_SWITCH:-0}" = 1 ]; then guest_timeout=1800; capture_interval=4; fi
+ if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then guest_timeout=2700; capture_interval=5; fi
+ if [ -n "${JR_TEST_AUTH_AGENT_PROFILE:-}" ]; then guest_timeout=600; capture_interval=3; fi
+@@ -215,7 +216,7 @@
+     tr -d '\r' < "$work/boot.log" | grep -Fx JR_SESSION_SWITCHES_PASSED
+ fi
+ if [ "${JR_TEST_APP_CENTER:-0}" = 1 ]; then
+-    tr -d '\r' < "$work/boot.log" | grep -Fx JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED
++    tr -d '\r' < "$work/boot.log" | grep -Fx JR_BROWSER_AUTHENTICATED_REBOOT_PERSISTENCE_PASSED
+     e2fsck -fn "$work/root.ext4"
+ fi
+ if [ -n "${JR_TEST_AUTH_AGENT_PROFILE:-}" ]; then

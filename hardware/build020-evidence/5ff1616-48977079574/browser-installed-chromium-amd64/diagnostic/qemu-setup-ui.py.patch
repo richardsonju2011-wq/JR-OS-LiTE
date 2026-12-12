@@ -1,0 +1,24 @@
+--- qualified-qemu-setup-ui.py
++++ firefox-trial-qemu-setup-ui.py
+@@ -16,10 +16,12 @@
+ parser.add_argument('--allow-authentication-retry',action='store_true')
+ parser.add_argument('--enable-automatic-login',action='store_true')
+ parser.add_argument('--desktop-mode',choices=('lite','gnome'))
++parser.add_argument('--browser',choices=('later','chromium'),default='later')
+ options=parser.parse_args()
+ root=tk.Tk();wizard=SetupWizard(root)
+ if options.desktop_mode:wizard.desktop.set(options.desktop_mode)
+ wizard.automatic.set(options.enable_automatic_login)
++wizard.browser.set(options.browser)
+ deadline=time.monotonic()+(180 if options.allow_authentication_retry else 90)
+ def drive():
+     if time.monotonic()>deadline:
+@@ -42,7 +44,7 @@
+ root.after(3000,drive);root.mainloop()
+ values,complete=read_preferences()
+ assert complete,'Real setup backend did not complete'
+-assert values.browser=='later' and values.automatic_login is options.enable_automatic_login and values.updates=='manual'
++assert values.browser==options.browser and values.automatic_login is options.enable_automatic_login and values.updates=='manual'
+ assert values.performance=='maximum'
+ if options.desktop_mode:assert values.desktop==options.desktop_mode
+ import subprocess

@@ -1,0 +1,51 @@
+--- original
++++ reboot-profile
+@@ -28,7 +28,7 @@
+     raise RuntimeError('Timed out after reboot: '+label) from last
+ 
+ try:
+-    state=json.loads(Path('/var/lib/jr-onboarding-test.json').read_text())
++    state=json.loads(Path('/var/lib/jr-browser-reboot.json').read_text())
+     assert Path('/proc/sys/kernel/random/boot_id').read_text()!=state['boot_id'],'No real guest reboot occurred'
+     assert pwd.getpwnam('jr-test').pw_uid==state['uid'],'Provisioned account changed'
+     assert subprocess.check_output(['passwd','-S','jr-test'],text=True).split()[1]=='P'
+@@ -98,8 +98,11 @@
+     def selector():
+         result=call('xdotool','search','--name','^JR desktop mode$',check=False)
+         return result.stdout.splitlines()[0] if result.returncode==0 else None
+-    window=wait_for(selector,'remembered JR desktop selector after password login')
+-    call('xdotool','windowfocus','--sync',window,'key','Return')
++    assert state['xsession']=='jr-lite','Unexpected fixture GDM session'
++    def remembered_session():
++        context=json.loads(call('--describe').stdout)
++        return context['environment'].get('XDG_SESSION_DESKTOP')==state['xsession']
++    wait_for(remembered_session,'explicit remembered JR Lite GDM session')
+     wait_for(lambda:'JR OS Lite Desktop' in call('xwininfo','-root','-tree').stdout,'remembered Lite desktop')
+     assert subprocess.run(['pgrep','-u',str(state['uid']),'-x','gnome-shell'],capture_output=True).returncode!=0
+     for relative,digest in state['files'].items():
+@@ -114,6 +117,25 @@
+     time.sleep(5)
+     assert call('xdotool','search','--name','^Welcome to JR OS Lite$',check=False).returncode!=0,'Completed setup relaunched'
+     print('JR_SETUP_AUTHENTICATED_REBOOT_PERSISTENCE_PASSED',flush=True)
++    assert call('xdg-settings','get','default-web-browser').stdout.strip()==state['application']
++    assert subprocess.check_output(['dpkg-query','-W','-f=${db:Status-Status}',state['package']],text=True)=='installed'
++    assert subprocess.check_output(['dpkg-query','-W','-f=${Version}',state['package']],text=True)==state['package_version']
++    call('python3','-B','/usr/share/jr-os-lite/package_policy.py')
++    browser_process=subprocess.Popen([*HELPER,'chromium','--new-window','about:blank'])
++    from qemu_keyring import create_native_keyring
++    keyring_requested=False
++    def browser_windows():
++        global keyring_requested
++        if not keyring_requested:keyring_requested=create_native_keyring(call,password)
++        result=call('xdotool','search','--onlyvisible','--class','^'+'chromium'+'$',check=False)
++        return result.stdout.splitlines() if result.returncode==0 else []
++    wait_for(lambda:browser_process.poll() is None and bool(browser_windows()),'actual installed browser window after reboot',seconds=90)
++    print('JR_BROWSER_NATIVE_SANDBOX_AFTER_AUTHENTICATED_REBOOT_WINDOW_VISIBLE',flush=True)
++    for window in browser_windows():call('wmctrl','-ic',window)
++    wait_for(lambda:browser_process.poll() is not None and not browser_windows(),'ordinary browser close after reboot',seconds=60)
++    print('JR_BROWSER_AUTHENTICATED_REBOOT_PERSISTENCE_PASSED',flush=True)
++    print('JR_DEBIAN_DESKTOP_READY',flush=True)
++
+ except Exception:
+     traceback.print_exc()
+     print('JR_SETUP_AUTHENTICATED_REBOOT_PERSISTENCE_FAILED',flush=True)
