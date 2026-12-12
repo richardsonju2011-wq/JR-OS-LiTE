@@ -12,6 +12,10 @@ Target: Obiwan Rev 3 / Skywalker, MT8189 ARM64, SKU `0x20003`, FW_CONFIG `0x4240
 
 Publish verified source/evidence normally to the repair branch and verify remote accessibility. This linked workspace currently has detached HEAD; use a normal non-force HEAD:refs/heads/build-020-qualification-fix push after checking remote ancestry, not an absent local branch ref. Maintain PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, KNOWN_ISSUES.md and README.md. Record real passes/failures/skips/simulations/untested scope. Never infer bootability/hardware compatibility from an image hash or a process PID, or present mockups as OS screenshots. Do not declare Stable without physical validation.
 
+## Active resume — owner usage reset
+
+Owner reset usage and authorized continuing RC1; historical low-usage stop instructions below are superseded. Resume checkpoint 5bdb3bd. Existing installer run49025441151/job150796773549 FAILED after actual final confirmation and initial partitioning, not during authentication. Original evidence imported. PNG172 reports partition failure and sfdisk --force --append /dev/vdb; fdisk is demonstrably installed. Full scrollable backend error was not captured. Fixture-only bounded noneditable/nonpassword native error-text capture added; two local generated-fixture/confirmation regressions pass. Next run must obtain exact backend failure, then fix that cause without weakening confirmation/security. Installed boot/authentication/fsck remain open. Do not repeat passed ISO/kernel gates. $0.
+
 ## Low-usage owner checkpoint — current targeted test only
 
 Owner now reports 4% usage remaining: save and commit the checkpoint, preserve evidence, leave existing GitHub Actions active, and stop unnecessary polling. Do not wait on or cancel the remote run in this session. No new builds, purchases, broad regression replay or Build 021. Do not repeat status checks rapidly.
@@ -67,3 +71,7 @@ Integrate with both JR desktops, GNOME, launcher, taskbar/dock, file manager, Ap
 LiTE uses lightweight static SVG/PNG assets with minimal CPU/GPU/RAM overhead. Normal Desktop may offer richer glass visuals while preserving responsiveness. Support ARM64 and AMD64, with all icons available offline. Test actual theme switching, persistence, compatibility, accessibility, rendering and measured performance on both architectures; do not infer results from previews or asset generation alone.
 
 Work autonomously through implementation/testing/repairs after the RC1 gate passes. Avoid unnecessary builds, repeated analysis and file reads. Budget $0; no purchases or additional credits. This queued feature must not interrupt Build 020 RC1 qualification.
+
+## Additional deferred Build 021 owner requirements
+
+After RC1 software acceptance passes, owner authorizes Build 021 JR IconKit (existing specification) and JR Wallpaper Engine. Research .tendies package format/provenance and safe importing; support compatible animations, layers/depth effects, static fallback and battery saving. Handle absent Apple MercuryPoster assets gracefully; do not bundle proprietary Apple assets. Native GNOME and Personalization integration required. Treat imported packages as untrusted data: no arbitrary code execution or extraction outside the destination. No implementation before RC1 gates pass. Maintain $0 and hardware/security restrictions.

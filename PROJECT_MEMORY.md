@@ -1,5 +1,11 @@
 # Project memory
 
+## Resumed native partition failure — 2026-12-12
+
+Resume from 5bdb3bd: existing run49025441151/job150796773549 completed FAILED. Actual native authentication, weak/strong password validation, target summary and final Install Now confirmation passed. Native partitioning began and failed creating /dev/vdb partition; actual installed desktop/boot/fsck were not reached. Original evidence preserved under hardware/build020-evidence/35061ac-49025441151/calamares-full-disk/. PNG172 identifies sfdisk --force --append /dev/vdb, but the scrollable details are clipped. Native package inventory proves fdisk 2.41.5-0+deb13u1 is installed; do not invent a missing-sfdisk cause.
+
+Fixture-only read-only error-text capture now records noneditable/nonpassword native details with a 16 KiB bound before preserving the original failure. Two generated-fixture/confirmation regressions passed locally. No product/kernel/overlay/Android change, no relaxed assertions/deadlines. Next targeted actual install run must collect the full native backend error, then repair its demonstrated cause. Preserve qualified source ISO e8b2c7ad75ad1b6aa269e4f933984e029b4df149cca4a9d68ac7c81d8dc5e1c7 and previous kernel/image/browser/session evidence; no duplicate image qualification. RC1 incomplete, binaries withheld, Android off, $0.
+
 Owner low-usage stop checkpoint: published implementation 35061ac; current installer run49025441151/job150796773549 was still active at last observation, exact source reconstruction passed, final installation result unknown. Both component architectures passed 49025436644. No new qualification dispatched. Existing original evidence and screenshots remain preserved. AGENTS.md records exact resume/import/remaining tasks; leave GitHub Actions running, stop polling, $0.
 
 ## Native password page passed; confirmation-label fixture repaired — 2026-12-12

@@ -67,6 +67,17 @@ text = probe.read_text(encoding='utf-8')
 needle = "'password':item.get_role()==Atspi.Role.PASSWORD_TEXT,"
 assert text.count(needle) == 1
 text = text.replace(needle, needle + "\n                        'checked':states.contains(Atspi.StateType.CHECKED),")
+needle = "installer_only=sys.argv[1:]==['--installer']"
+assert text.count(needle) == 1
+text = text.replace(needle, "installer_error=sys.argv[1:]==['--installer-error']\ninstaller_only=installer_error or sys.argv[1:]==['--installer']")
+needle = "                    if passwords_only and widgets[-1]['password'] and widgets[-1]['enabled']:"
+assert text.count(needle) == 1
+text = text.replace(needle, """                    if installer_error and not widgets[-1]['password'] and not widgets[-1]['editable']:
+                        # Read only the native failure details, never entry contents.
+                        iface=item.get_text_iface()
+                        if iface is not None:
+                            widgets[-1]['error_text']=iface.get_text(0,min(iface.get_character_count(),16384))
+""" + needle)
 probe.write_text(text, encoding='utf-8', newline='\n')
 scope = json.loads((reports / 'fixture-scope.json').read_text(encoding='utf-8'))
 scope.update(scope='Actual native x86 installation to disposable 16 GiB disk; BIOS/installed GDM boot attempted. Human desktop login remains a separate open gate.',

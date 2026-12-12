@@ -90,6 +90,10 @@ def install(call, widgets, activate, wait, running, target, live, password):
     def finished():
         current = page()
         if any('installation failed' in w['name'].lower() for w in current):
+            try:
+                print('JR_NATIVE_INSTALL_FAILURE_DETAILS', json.dumps(widgets('--installer-error')), flush=True)
+            except Exception as error:
+                print('JR_NATIVE_INSTALL_FAILURE_DETAILS_UNAVAILABLE', type(error).__name__, flush=True)
             raise RuntimeError('Actual native installer reported installation failure')
         controls = [w for w in current if w['name'].replace('&', '') in ('Done', 'Finish')
                     and w['role'] in ('button', 'push button') and w['enabled']]
