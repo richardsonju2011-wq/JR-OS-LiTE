@@ -59,6 +59,13 @@ after_property=call('xprop','-root','AT_SPI_BUS').stdout
 assert address.startswith('unix:') and address in after_property,'Native X11 accessibility bus advertisement differs'
 print('JR_NATIVE_X11_ACCESSIBILITY_ADVERTISEMENT',json.dumps({'already_present':address in before_property,
     'matches_session_bus':True,'owner':owner,'hook_sha256':hashlib.sha256(hook.read_bytes()).hexdigest()}),flush=True)
+# Qt 6.8 checks its session-bus connection before X11's AT_SPI_BUS fallback.
+# The fixture adds Debian's standard autolaunch helper, never a user bus
+# address/environment passed through pkexec or an alternate auth policy.
+launcher=Path('/usr/bin/dbus-launch')
+assert launcher.is_file() and not launcher.is_symlink(),'Missing standard D-Bus X11 helper'
+assert call('dpkg-query','-S',str(launcher)).stdout.startswith('dbus-x11:')
+print('JR_NATIVE_DBUS_X11_HELPER',hashlib.sha256(launcher.read_bytes()).hexdigest(),flush=True)
 # A fresh user-manager service reflects an ordinary desktop launch. Merely
 # forking pkexec beneath the root observer's no-new-privileges helper would
 # instead test an unrelated inherited restriction. No policy is relaxed.
@@ -98,7 +105,15 @@ while time.monotonic()<end:
 else:raise RuntimeError('Native installer authorization failed')
 assert call('pgrep','-u',uid,'-x','lxpolkit').stdout.strip()==agent,'Native authorization agent was replaced'
 print('JR_CALAMARES_NATIVE_WRONG_DENIED_CORRECT_AUTHORIZED',flush=True)
-page=wait(lambda:widgets('--installer'),'actual Calamares accessibility tree')
+try:
+    page=wait(lambda:widgets('--installer'),'actual Calamares accessibility tree')
+except RuntimeError:
+    # Bounded read-only output from the exact native application scope.
+    print(subprocess.run(['journalctl','-b','_SYSTEMD_USER_UNIT=jr-calamares-ui-test.service',
+        '--no-pager','-n','120'],capture_output=True,text=True,timeout=15).stdout,flush=True)
+    print(subprocess.run(['ps','-C','dbus-daemon','-o','pid,ppid,uid,args'],
+        capture_output=True,text=True,timeout=10).stdout,flush=True)
+    raise
 print('JR_CALAMARES_NATIVE_VISIBLE_WIDGETS',json.dumps([(w['name'],w['role']) for w in page]),flush=True)
 assert any('JR OS Lite' in w['name'] for w in page),'Wrong installer branding or startup failure'
 cancel=[w for w in page if w['name'].replace('&','')=='Cancel' and w['role'] in ('button','push button') and w['enabled']]

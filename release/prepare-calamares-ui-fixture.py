@@ -20,7 +20,7 @@ printf '#!/bin/sh\nexit 101\n' > "$root/usr/sbin/policy-rc.d"
 chmod 0755 "$root/usr/sbin/policy-rc.d"
 cp /etc/resolv.conf "$root/etc/resolv.conf"
 chroot "$root" apt-get update
-chroot "$root" apt-get install -y --no-install-recommends calamares calamares-settings-debian grub2-common grub-pc-bin grub-efi-amd64-bin efibootmgr squashfs-tools
+chroot "$root" apt-get install -y --no-install-recommends dbus-x11 calamares calamares-settings-debian grub2-common grub-pc-bin grub-efi-amd64-bin efibootmgr squashfs-tools
 python3 -B /product/release/configure-calamares.py "$root" > /evidence/native-installer-profile.json
 install -m 0644 /product/release/live-welcome.py "$root/usr/share/jr-installer/welcome.py"
 rm "$root/usr/sbin/policy-rc.d" "$root/etc/resolv.conf"

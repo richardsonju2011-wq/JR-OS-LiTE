@@ -15,6 +15,8 @@ class FixtureTests(unittest.TestCase):
             script=(fixture/'debian/test-qemu.sh').read_text()
             self.assertNotIn('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',script)
             self.assertIn('JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED',script)
+            self.assertIn('dbus-x11 calamares calamares-settings-debian',script)
+            self.assertIn('Missing standard D-Bus X11 helper',controller)
             self.assertIn("'/usr/bin/pkexec','/usr/bin/calamares'",controller)
             self.assertIn("'--enable-accessibility'",controller)
             self.assertIn('/etc/xdg/Xwayland-session.d/00-at-spi',controller)
