@@ -13,7 +13,7 @@ printf 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s/
 apt_options=(-o Dir::Etc::sourcelist=/tmp/jr-live-snapshot.list -o Dir::Etc::sourceparts=-)
 apt-get "${apt_options[@]}" update
 apt-get "${apt_options[@]}" install -y --no-install-recommends grub-pc-bin grub-efi-amd64-bin grub-common \
-    xorriso mtools squashfs-tools python3
+    xorriso mtools squashfs-tools python3 faketime
 mkdir -p /out/live-work/root /out/live-work/iso/live /out/live-work/iso/boot/grub
 cd /out/live-work
 tar -xzf /out/jr-os-lite-amd64.tar.gz -C root
@@ -128,12 +128,7 @@ EOF
 find iso -exec touch -h -d "@$epoch" '{}' +
 python3 -B /input/release/iso-identity020.py iso > /out/iso-identity.json
 guid=$(python3 -c 'import json; print(json.load(open("/out/iso-identity.json"))["gpt_disk_guid"])')
-stamp=$(date -u -d "@$epoch" +%Y%m%d%H%M%S00)
-# grub-mkrescue supplies its own time-dependent mastering options. Explicit
-# final native xorriso arguments must override them; SOURCE_DATE_EPOCH alone did
-# not prevent the observed date-derived GPT GUID / header CRC difference.
-SOURCE_DATE_EPOCH=$epoch grub-mkrescue -o /out/JR-OS-LiTE-x86_64.iso iso -- \
-    -volid JR_LITE_020 -volume_date uuid "$stamp" -boot_image any "gpt_disk_guid=$guid"
+bash /input/release/master-live-iso.sh iso /out/JR-OS-LiTE-x86_64.iso "$guid"
 (cd iso && sha256sum live/vmlinuz live/initrd live/filesystem.squashfs boot/grub/grub.cfg > /out/ISO-STAGE-SHA256SUMS)
 xorriso -indev /out/JR-OS-LiTE-x86_64.iso -report_el_torito plain -report_system_area plain > /out/iso-structure.txt 2>&1
 (cd /out && sha256sum JR-OS-LiTE-x86_64.iso iso-packages.tsv iso-source.txt > ISO-SHA256SUMS)

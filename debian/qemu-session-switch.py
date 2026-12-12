@@ -1,5 +1,6 @@
 """Disposable VM only: normal GDM password login and real JR mode transitions."""
 import os
+import sys
 import json
 from pathlib import Path
 import subprocess
@@ -72,6 +73,11 @@ def ready(mode):
         'gdbus', 'call', '--session', '--dest', 'org.gnome.SessionManager',
         '--object-path', '/org/gnome/SessionManager', '--method',
         'org.gnome.SessionManager.IsSessionRunning').stdout
+
+# Read-only probe for the common candidate-kernel observer. Exit before any
+# shared-file write, mode preference, logout, login or locking action below.
+if sys.argv[1:] == ['--probe-gnome-ready']:
+    raise SystemExit(0 if ready('gnome') else 1)
 
 initial = Path('/etc/jr-test-mode').read_text().strip()
 sentinel = home/'Documents/jr-mode-shared.txt'

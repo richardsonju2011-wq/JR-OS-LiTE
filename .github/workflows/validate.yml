@@ -34,6 +34,7 @@ jobs:
       - run: python3 -B scripts/test_calamares_profile020.py
       - run: python3 -B scripts/test_live_splash020.py
       - run: python3 -B scripts/test_iso_identity020.py
+      - run: python3 -B scripts/test_gnome_readiness020.py
       - run: python3 -B scripts/test_live_unit_order020.py
       - run: python3 -B scripts/test_appstream_cache_audit020.py
       - run: python3 -B scripts/test_calamares_fixture020.py
@@ -63,6 +64,10 @@ jobs:
           sh -n scripts/collect_storage.sh
           bash -n debian/merge-obiwan-overlays.sh
           bash -n debian/test-qemu.sh
+          sh -n debian/qemu-desktop-check
+          bash -n release/master-live-iso.sh
+          bash -n release/test-mastering020.sh
+          bash -n release/build-live-amd64.sh
           bash -n debian/test-current-installer.sh
       - name: Test native desktop under Xvfb
         run: |
