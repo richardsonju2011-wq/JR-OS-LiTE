@@ -1,5 +1,7 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+Current Build 020 RC1 gates: [acceptance status](docs/build020-acceptance-current.md), [media and recovery](docs/build020-installation-and-recovery.md). [Download four genuine QEMU screenshots](docs/screenshots/build020-dec12-verified.zip) with [provenance](docs/screenshots/build020-dec12-verified.json). This archive contains screenshots only; RC1 is incomplete and both OS installer binaries remain withheld.
+
 Current release-format status: see [current acceptance gates](docs/build020-acceptance-current.md) and [installation/recovery requirements](docs/build020-installation-and-recovery.md). Preserved passing browser/store regressions are not disk-installer qualification: the existing graphical installer creates a new regular image file. Actual hybrid ISO/USB firmware boot and clean current-rootfs Obiwan candidates are under reports-only qualification. No qualified installer binaries are downloadable, no physical writes or firmware changes are authorized, and Build021/IconKit remains deferred. Historical checkpoints below are source-scoped; do not read their pending entries as the current gate table.
 
 
