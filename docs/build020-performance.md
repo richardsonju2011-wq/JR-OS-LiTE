@@ -1,8 +1,17 @@
 # Build 020 measured desktop comparison
 
+Latest current-product measurement: run 48901884572, source 2bbc63a. Both native delayed negative/positive authorization jobs passed. The final short post-authorization window measured:
+
+| Architecture | Desktop RSS (KiB) | Display server RSS (KiB) | Desktop CPU (% of one core) |
+| --- | ---: | ---: | ---: |
+| amd64 | 102260–102264 | 109768–109768 | 1.564 |
+| arm64 | 100188–100192 | 103240–103240 | 2.447 |
+
+Android was off. Other user processes, display-server memory and whole-system available memory are separately recorded in [derived current measurements](../hardware/build020-evidence/2bbc63a-48901884572/derived-current-memory.json). These short TCG observations are not steady-idle or target-hardware guarantees. Earlier x86 post-authorization samples exceeded 100 MiB; this repeat does not establish a reliable upper bound or a new optimization. The older comparative evidence below remains source-scoped. Firefox authenticated reboot now passed both architectures (48906637857); Chromium x86 passed and ARM launch remains open.
+
 The final stock-password-icon experiment passed both functional jobs (9a0173e, run 48629571112; 149449492950 x86 / 149449493577 ARM), but did not improve memory. Raster versus baseline post-auth agent RSS: 34,532 vs 34,368 KiB x86, 34,232 vs 33,928 ARM; full desktop: 103,552 vs 102,456 x86 and 100,688 vs 100,268 ARM. Originals/derived comparison preserved. Do not adopt the icon assets as an optimization; they remain experiments. x86 after-use target remains open. Browser reboot persistence, Chromium, complete upgrade path, early candidate splash and production/hardware gates remain open. RC1 incomplete; Android off; physical binaries withheld; no physical changes; no Build 021; expenditure $0.
 
-Both corrected Yaru functional icon trials passed at `da29779`, run 48620805040 (x86 149418225023 / ARM 149418223904), including unchanged delayed native wrong/modal/correct PAM, same-agent PID, D-Bus notification, per-agent environment/actual PNG lookup, shutdown and fsck. This does not establish a memory optimization: agent post-auth RSS increased 34,200→34,408 KiB x86 and 33,960→34,172 ARM. Full desktop changed 102,460→102,224 x86 and 100,348→100,512 ARM; small total differences do not justify attributing a saving to icons. Original evidence and derived comparison are preserved; no adoption. The actual native capture still shows a fallback/missing authentication image. A separate corrected asset trial now supplies the missing canonical dialog-password and the exact gtk-dialog-authentication name used by the upstream native agent from the already installed Evolution Data Server PNG, with exact qualified input SHA, dpkg owner/version and copied upstream copyright. No new downloads, icon invention, agent/PAM binary change or successful memory claim. Syntax checks passed; actual visual/runtime/memory result pending. Data: `hardware/build020-evidence/da29779-48620805040/derived-icon-comparison.json`.
+Both corrected Yaru functional icon trials passed at `da29779`, run 48620805040 (x86 149418225023 / ARM 149418223904), including unchanged delayed native wrong/modal/correct PAM, same-agent PID, D-Bus notification, per-agent environment/actual PNG lookup, shutdown and fsck. This does not establish a memory optimization: agent post-auth RSS increased 34,200â†’34,408 KiB x86 and 33,960â†’34,172 ARM. Full desktop changed 102,460â†’102,224 x86 and 100,348â†’100,512 ARM; small total differences do not justify attributing a saving to icons. Original evidence and derived comparison are preserved; no adoption. The actual native capture still shows a fallback/missing authentication image. A separate corrected asset trial now supplies the missing canonical dialog-password and the exact gtk-dialog-authentication name used by the upstream native agent from the already installed Evolution Data Server PNG, with exact qualified input SHA, dpkg owner/version and copied upstream copyright. No new downloads, icon invention, agent/PAM binary change or successful memory claim. Syntax checks passed; actual visual/runtime/memory result pending. Data: `hardware/build020-evidence/da29779-48620805040/derived-icon-comparison.json`.
 
 Actual same-archive paired notification-binding boots passed both architectures at `d86f1b1`, run 48612706724 (x86 149389099457 / ARM 149389098644), including unchanged 30-second delayed wrong-password/native-modal/correct-password PAM, same native agent PID, real shell D-Bus notification delivery, natural shutdown and fsck. Archive, selected kernel and package/emulator stack match between profiles. Full post-authorization Lite RSS changed from 110,248 to 102,588 KiB on x86, and 107,304 to 99,916 on ARM. The x86 below-100-MiB target is still missed by 188 KiB; these are short VM observations, not steady-idle/hardware guarantees. Original captures/maps/reports and derived comparisons are preserved. Production adoption is deferred to a combined payload qualification, avoiding redundant image rebuilds. See `hardware/build020-evidence/d86f1b1-48612706724/derived-paired-binding-metrics.json`.
 
@@ -10,10 +19,10 @@ Fresh actual four-way switching measurements (`f6873c7`, run 48559294430), acros
 
 | Architecture / desktop | Desktop RSS, MiB | Display-server RSS, MiB | Desktop CPU, % of one core |
 | --- | ---: | ---: | ---: |
-| x86_64 / gnome | 685.2–712.6 | 99.5–106.7 | 0.5–4.0 |
-| x86_64 / lite | 88.7–89.2 | 96.8–103.6 | 1.5–1.7 |
-| aarch64 / gnome | 699.4–713.3 | 94.9–100.7 | 0.0–4.1 |
-| aarch64 / lite | 86.4–86.5 | 94.5–100.7 | 2.3–3.0 |
+| x86_64 / gnome | 685.2â€“712.6 | 99.5â€“106.7 | 0.5â€“4.0 |
+| x86_64 / lite | 88.7â€“89.2 | 96.8â€“103.6 | 1.5â€“1.7 |
+| aarch64 / gnome | 699.4â€“713.3 | 94.9â€“100.7 | 0.0â€“4.1 |
+| aarch64 / lite | 86.4â€“86.5 | 94.5â€“100.7 | 2.3â€“3.0 |
 
 RSS sums count shared pages repeatedly. External user applications/services and whole-system MemAvailable are recorded separately in the original/derived JSON. Android is off. These are short TCG VM observations, not steady idle or hardware measurements; no cross-run improvement is inferred. Session login uses GDM, so these Lite values do not include the later growth caused by an in-session native Polkit authorization prompt; the after-use target remains open. Zero rounded CPU values in sparse short samples do not imply absence of background work. Current Shell layout-complete readiness differs from older protocol-only transition timing; do not compare them as startup-speed improvements. Full data: `hardware/build020-evidence/f6873c7-48559294430/derived-session-metrics.json`.
 
@@ -21,7 +30,7 @@ Read-only native-agent page probes at `724d9ed` passed both actual delayed wrong
 
 Fresh same-archive repeat at `29a4f0d`, run 48547436030, passed native delayed negative/positive authorization and fsck on both architectures. Initial optimized full Lite desktop RSS: x86 90,904 KiB / ARM 88,460 KiB; after authorization: x86 109,968 / ARM 107,176 KiB. The below-100-MiB after-use target remains unmet. Both architectures reproduce their corresponding `8e3f303` archive hashes; selected kernel and package/emulator stack match between the two profiles in this run. Original groups, short CPU samples and derived assertions: `hardware/build020-evidence/29a4f0d-48547436030/derived-paired-metrics.json`. These are QEMU observations, not physical or steady-idle benchmarks; cross-run CPU/startup improvement is not inferred.
 
-Isolated notification-binding experiment at `2ab50ef`, run 48542142107: actual native UI and D-Bus tests passed ARM64/x86-64 at 1366×768 and 1920×1080. Shell RSS fell by about 3 MiB (ARM 2,968–3,000 KiB; x86 3,108–3,148 KiB) in the same built container per architecture. This excludes native authorization/locking agents, Xvfb and whole-system services, so it does not qualify the complete desktop target. Short CPU samples do not establish a CPU improvement. Product sources remain unchanged; no adoption. Full data: `hardware/build020-evidence/2ab50ef-48542142107/derived-component-comparison.json`.
+Isolated notification-binding experiment at `2ab50ef`, run 48542142107: actual native UI and D-Bus tests passed ARM64/x86-64 at 1366Ã—768 and 1920Ã—1080. Shell RSS fell by about 3 MiB (ARM 2,968â€“3,000 KiB; x86 3,108â€“3,148 KiB) in the same built container per architecture. This excludes native authorization/locking agents, Xvfb and whole-system services, so it does not qualify the complete desktop target. Short CPU samples do not establish a CPU improvement. Product sources remain unchanged; no adoption. Full data: `hardware/build020-evidence/2ab50ef-48542142107/derived-component-comparison.json`.
 
 Latest same-runner / same-immutable-archive comparison: `8e3f303`, run 47457888658. Both profiles passed actual delayed negative/positive native PAM authorization and fsck on both architectures. Archive checksums, selected kernel and test stack match within each architecture. Original records and derived groups: `hardware/build020-evidence/8e3f303-47457888658/derived-paired-metrics.json`.
 
@@ -32,22 +41,22 @@ Latest same-runner / same-immutable-archive comparison: `8e3f303`, run 474578886
 
 The full desktop group includes launcher/session, Openbox, native authorization and locking agents. Xorg, external apps and other user/system services are separately classified in the original JSON; RSS sums count shared pages repeatedly. Android is off. Post-authorization optimized desktop CPU over the short measurement windows: x86 1.53%, ARM 2.91% of one core; these are QEMU observations, not steady-idle or hardware benchmarks, and no CPU/startup improvement is asserted. The below-100-MiB after-use target remains unmet. Earlier cross-run archive variance remains unresolved despite current identical repeated archives.
 
-## Current default-image session comparison — 8e3f303
+## Current default-image session comparison â€” 8e3f303
 
 Both initial modes passed four actual transitions on each architecture (run 47457888571). The following ranges span the short per-session samples from all four jobs. They are warm launch-to-readiness observations, not cold boot or hardware performance. GNOME remains busy during parts of these windows. Display-server and other-user groups exclude system services; Android is off.
 
 | Architecture / mode | Desktop RSS MiB | Desktop CPU % one core | Xorg RSS MiB | Other user RSS MiB | Warm readiness seconds |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| aarch64 / lite | 85.80–86.69 | 1.21–1.49 | 94.48–97.95 | 69.84–70.54 | 9.91–10.16 |
-| aarch64 / gnome | 633.69–708.23 | 0.00–95.76 | 90.08–99.69 | 371.66–601.62 | 15.70–20.05 |
-| x86_64 / lite | 88.59–89.19 | 1.13–1.74 | 98.20–110.08 | 74.36–75.54 | 7.47–8.06 |
-| x86_64 / gnome | 688.61–706.62 | 0.08–117.74 | 98.76–107.32 | 400.27–628.49 | 13.08–15.00 |
+| aarch64 / lite | 85.80â€“86.69 | 1.21â€“1.49 | 94.48â€“97.95 | 69.84â€“70.54 | 9.91â€“10.16 |
+| aarch64 / gnome | 633.69â€“708.23 | 0.00â€“95.76 | 90.08â€“99.69 | 371.66â€“601.62 | 15.70â€“20.05 |
+| x86_64 / lite | 88.59â€“89.19 | 1.13â€“1.74 | 98.20â€“110.08 | 74.36â€“75.54 | 7.47â€“8.06 |
+| x86_64 / gnome | 688.61â€“706.62 | 0.08â€“117.74 | 98.76â€“107.32 | 400.27â€“628.49 | 13.08â€“15.00 |
 
 Readiness scope: Lite requires its mapped JR window and exclusive Openbox process. GNOME currently requires an exclusive Shell process plus `SessionManager.IsSessionRunning`; this is protocol/session readiness, not a first-painted-frame measurement. The newer ARM keyboard-grab failure remains under investigation. These timings do not qualify visual responsiveness or eliminate that failure.
 
 Raw and derived evidence: `hardware/build020-evidence/8e3f303-47457888571/derived-session-metrics.json`. The isolated same-image authorization comparison above remains the appropriate before/after control; this table does not imply a controlled GNOME performance improvement.
 
-## Historical comparison — source 8a9210d
+## Historical comparison â€” source 8a9210d
 
 Observed source: `8a9210d`; ARM64 job 145051379223 and x86-64 job 145051379276. Both selected runs passed their full switching/locking tests: the ARM64 run qualified Lite locking, while the x86-64 run qualified GNOME locking. ARM64 GNOME locking remains a separate open gate. These are Debian generic-kernel QEMU TCG sessions with two virtual CPUs and 3072 MiB RAM, not Chromebook measurements. The candidate-kernel and installer evidence is separate.
 
@@ -74,14 +83,14 @@ All four actual session jobs passed in run 47443449785. Measurements below combi
 
 | Architecture | Mode | Desktop peak RSS per window (MiB) | Xorg peak RSS (MiB) | Desktop CPU (% of one core) | Session launch to readiness |
 | --- | --- | --- | --- | --- | --- |
-| aarch64 | lite | 138.5–138.9 | 94.4–97.7 | 1.39–2.91% | 10.05–20.29 s |
-| aarch64 | gnome | 616.5–708.8 | 86.2–99.7 | 0.92–105.26% | 18.32–37.58 s |
-| x86_64 | lite | 141.2–141.5 | 99.4–104.2 | 1.55–1.79% | 7.75–8.00 s |
-| x86_64 | gnome | 686.2–707.3 | 98.5–109.9 | 0.56–114.64% | 13.06–15.05 s |
+| aarch64 | lite | 138.5â€“138.9 | 94.4â€“97.7 | 1.39â€“2.91% | 10.05â€“20.29 s |
+| aarch64 | gnome | 616.5â€“708.8 | 86.2â€“99.7 | 0.92â€“105.26% | 18.32â€“37.58 s |
+| x86_64 | lite | 141.2â€“141.5 | 99.4â€“104.2 | 1.55â€“1.79% | 7.75â€“8.00 s |
+| x86_64 | gnome | 686.2â€“707.3 | 98.5â€“109.9 | 0.56â€“114.64% | 13.06â€“15.05 s |
 
 The complete Lite group remains above 100 MiB. The isolated agent-renderer experiment has not produced an accepted memory improvement. Whole authenticated transitions also include greeter/authentication/probe time and are available separately in the data; they must not be presented as desktop startup alone.
 
-Integrated App Center source 977ee7a passed both architecture workflows. Busy native-store samples were 229,684–338,404 KiB RSS on x86 (127.80% of one core across 5.689 s) and 266,844–312,112 KiB on ARM64 (129.30% across 5.499 s). These short busy windows are not idle benchmarks and exclude PackageKit/desktop/system services. Both stopped-store snapshots had zero processes, RSS and CPU; PackageKit exited natively after its idle interval. Original logs: hardware/build020-evidence/977ee7a-47442957220.
+Integrated App Center source 977ee7a passed both architecture workflows. Busy native-store samples were 229,684â€“338,404 KiB RSS on x86 (127.80% of one core across 5.689 s) and 266,844â€“312,112 KiB on ARM64 (129.30% across 5.499 s). These short busy windows are not idle benchmarks and exclude PackageKit/desktop/system services. Both stopped-store snapshots had zero processes, RSS and CPU; PackageKit exited natively after its idle interval. Original logs: hardware/build020-evidence/977ee7a-47442957220.
 
 The initial two-attempt native authorization experiment at 1bf0c50 failed on both architectures: both real setup operations reported a request timeout. No memory result is accepted. The pending product fix uses gdbus `--timeout 90` for interactive AccountsService changes, inside the existing 120-second subprocess bound; it changes no PAM/Polkit policy. The actual delayed wrong/correct-password regression is mandatory before accepting either agent profile. GLib documents the [gdbus tool timeout in seconds and its default argument](https://github.com/GNOME/glib/blob/2.84.4/gio/gdbus-tool.c); the precise effect of this fix remains subject to runtime tests.
 
@@ -93,11 +102,11 @@ At baa04cb, both actual x86 delayed-authentication profiles passed: baseline age
 
 All four actual native delayed wrong-password/error-dialog/correct-password tests passed in run 47451323292, including unchanged agent PID and read-only fsck. The independently built archive hashes match per architecture; full package/source checksums, raw process groups and PSS/maps are preserved in [derived data and original evidence](../hardware/build020-evidence/19bb8b2-47451323292/derived-matching-image-comparison.json).
 
-| Architecture | Agent RSS baseline → software (KiB) | Whole desktop initial baseline → software (KiB) | Whole desktop after authentication baseline → software (KiB) |
+| Architecture | Agent RSS baseline â†’ software (KiB) | Whole desktop initial baseline â†’ software (KiB) | Whole desktop after authentication baseline â†’ software (KiB) |
 | --- | --- | --- | --- |
-| x86-64 | 87,284 → 34,368 | 144,140 → 90,712 | 163,472 → 110,660 |
-| ARM64 | 86,828 → 33,976 | 141,804 → 88,716 | 160,036 → 107,492 |
+| x86-64 | 87,284 â†’ 34,368 | 144,140 â†’ 90,712 | 163,472 â†’ 110,660 |
+| ARM64 | 86,828 â†’ 33,976 | 141,804 â†’ 88,716 | 160,036 â†’ 107,492 |
 
-The optimization is adopted only for Lite's native authorization agent. It avoids that agent's GL/LLVM mappings and leaves desktop/application graphics defaults and authentication policy intact. Default-image integration remains pending. The full after-use desktop remains approximately 105–108 MiB; do not claim the complete below-100-MiB target. These short QEMU windows establish neither hardware performance nor a CPU/startup improvement. The tightened future workflow pairs both profiles on one immutable archive/runner and checks the actual emulator/kernel stack too. Earlier differing cross-run archives remain an open reproducibility issue and are not erased by this later matching pair.
+The optimization is adopted only for Lite's native authorization agent. It avoids that agent's GL/LLVM mappings and leaves desktop/application graphics defaults and authentication policy intact. Default-image integration remains pending. The full after-use desktop remains approximately 105â€“108 MiB; do not claim the complete below-100-MiB target. These short QEMU windows establish neither hardware performance nor a CPU/startup improvement. The tightened future workflow pairs both profiles on one immutable archive/runner and checks the actual emulator/kernel stack too. Earlier differing cross-run archives remain an open reproducibility issue and are not erased by this later matching pair.
 
 The successful `b778f8e` startup-ordering experiment waits for GNOME 48.7's native layout startup-complete event for the current user/PID before marking GNOME ready. Earlier IsSessionRunning-only timings precede this boundary and must not be compared as equivalent readiness measurements. This corrects a premature test prerequisite; no product startup-speed improvement is inferred. Regular four-way results under the adopted boundary remain pending.

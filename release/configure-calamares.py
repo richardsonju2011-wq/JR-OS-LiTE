@@ -49,7 +49,7 @@ def configure(root,divert=False):
         'live-config-systemd','live-tools','calamares','calamares-settings-debian']}]})
     config('modules/shellprocess.conf',{'dontChroot':False,'timeout':30,'script':[
         'cp -- /usr/share/jr-installer/upstream-jr-welcome.desktop /usr/share/applications/jr-welcome.desktop',
-        'rm -f -- /usr/share/applications/jr-install-system.desktop /usr/share/applications/jr-live-welcome.desktop /usr/share/jr-installer/live-mode /usr/share/jr-installer/welcome.py /etc/systemd/system/graphical.target.wants/jr-live-self-test.service /etc/systemd/system/jr-live-self-test.service /etc/systemd/system/graphical.target.wants/jr-live-diagnostics.service /etc/systemd/system/jr-live-diagnostics.service']})
+        'rm -f -- /usr/share/applications/jr-install-system.desktop /usr/share/applications/jr-live-welcome.desktop /usr/share/jr-installer/live-mode /usr/share/jr-installer/welcome.py /etc/systemd/system/graphical.target.wants/jr-live-self-test.service /etc/systemd/system/jr-live-self-test.service /etc/systemd/system/graphical.target.wants/jr-live-diagnostics.service /etc/systemd/system/jr-live-diagnostics.service /etc/systemd/system/graphical.target.wants/jr-live-splash-handoff.service /etc/systemd/system/jr-live-splash-handoff.service /usr/bin/jr-live-splash-handoff.py']})
     config('branding/jr/branding.desc',{'componentName':'jr','strings':{
         'productName':'JR OS Lite','shortProductName':'JR OS Lite','version':'Build 020 RC1',
         'shortVersion':'020','versionedName':'JR OS Lite Build 020 RC1',

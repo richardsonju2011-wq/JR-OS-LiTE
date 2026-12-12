@@ -69,6 +69,21 @@ automount=false
 automount-open=false
 EOF
 chroot root glib-compile-schemas /usr/share/glib-2.0/schemas
+install -m 0755 /input/release/live-splash-handoff.py root/usr/bin/jr-live-splash-handoff.py
+cat > root/etc/systemd/system/jr-live-splash-handoff.service <<'EOF'
+[Unit]
+Description=Hand off live first-account splash after native Shell startup
+After=gdm.service
+ConditionPathExists=/run/live/medium
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B /usr/bin/jr-live-splash-handoff.py
+StandardOutput=journal+console
+RuntimeMaxSec=190
+[Install]
+WantedBy=graphical.target
+EOF
+chroot root systemctl enable jr-live-splash-handoff.service
 install -m 0755 /input/release/live-self-test root/usr/bin/jr-live-self-test
 install -m 0755 /input/release/live-diagnostics root/usr/bin/jr-live-diagnostics
 cat > root/etc/systemd/system/jr-live-diagnostics.service <<'EOF'

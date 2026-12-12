@@ -3,6 +3,7 @@
 set -eu
 test "$(findmnt -n -o FSTYPE /)" = overlay
 systemctl is-active --quiet gdm
+systemctl is-active --quiet graphical.target
 test "$(swapon --noheadings --show | wc -l)" -eq 0
 ! findmnt -rn -S /dev/vda | grep -q .
 ! findmnt -rn -S /dev/vda1 | grep -q .
