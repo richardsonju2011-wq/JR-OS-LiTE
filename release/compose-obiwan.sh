@@ -25,7 +25,7 @@ python3 -B /input/scripts/isolate_dtb.py merged.dtb isolated.dtb > isolation.jso
 python3 -B /input/scripts/validate_obiwan_dtb.py isolated.dtb > dt-validation.json
 python3 -B /input/scripts/check_storage_mapping.py /input/hardware/build011-round1/observations.json isolation.json > storage-mapping.json
 lz4 -f /out/kernel-build/arch/arm64/boot/Image Image.lz4
-mkimage -D '-I dts -O dtb -p 2048' -f auto -A arm64 -O linux -T kernel \
+SOURCE_DATE_EPOCH=1796083200 mkimage -D '-I dts -O dtb -p 2048' -f auto -A arm64 -O linux -T kernel \
     -C lz4 -a 0 -d Image.lz4 -b isolated.dtb jr-obiwan.itb
 printf '%s\n' 'console=tty1 root=PARTUUID=%U/PARTNROFF=1 rootwait ro noresume' > cmdline
 dd if=/dev/zero of=bootloader.bin bs=512 count=1 status=none

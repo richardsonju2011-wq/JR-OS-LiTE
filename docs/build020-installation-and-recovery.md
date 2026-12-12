@@ -117,3 +117,14 @@ must never be offered as the physical installer.
 These builds use regular files and virtual devices only. No host dependency
 installation, physical disk write, firmware or Chromebook-setting change is
 performed. All applicable gates remain required before publication.
+
+## Composition-only reproduction of the qualified ARM baseline
+
+The manual `compose-obiwan020.yml` workflow deliberately checks out qualified
+source `6217e5b1ca26b7e1fc2e9e0d1a88803c6227dac4`, rebuilds with the existing
+compiler cache, and verifies the six exact inputs in
+`release/qualified-obiwan-inputs.json` before reusing any earlier virtual tests.
+It applies only the new composition wrapper, then checks the unchanged isolated
+DT and FIT hashes and actual IMG/BIN byte identity. A changed input fails closed.
+The output remains a research candidate with binaries withheld; offline packaging
+is not a Recovery Utility writer test, firmware acceptance or physical boot.

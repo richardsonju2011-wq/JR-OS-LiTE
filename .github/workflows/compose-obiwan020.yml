@@ -1,0 +1,72 @@
+name: Compose Obiwan candidate from exact qualified input bytes
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/compose-obiwan020.yml]
+permissions:
+  contents: read
+jobs:
+  composition:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 65
+    env:
+      BASE: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6217e5b1ca26b7e1fc2e9e0d1a88803c6227dac4
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: qualification-tools
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: jr014-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-${{ github.run_id }}
+          restore-keys: jr014-arm64-ccache-${{ hashFiles('kernel/jr-debian.config') }}-
+      - name: Reproduce pinned inputs using existing compiler cache
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/kernel" "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/ccache"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/kernel:/out" "$BASE" bash /input/kernel/build-systemd.sh > "$RUNNER_TEMP/evidence/systemd-build.log" 2>&1
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/kernel:/out" -v "$RUNNER_TEMP/ccache:/ccache" "$BASE" bash /input/kernel/build.sh > "$RUNNER_TEMP/evidence/kernel-build.log" 2>&1
+          builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=arm64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh > "$RUNNER_TEMP/evidence/rootfs-build.log" 2>&1
+      - name: Require exact qualified bytes before composition without repeating passed VM tests
+        run: |
+          set -euo pipefail
+          python3 qualification-tools/release/check-qualified-compose-inputs.py qualification-tools/release/qualified-obiwan-inputs.json --kernel-dir "$RUNNER_TEMP/kernel" --rootfs-dir "$RUNNER_TEMP/rootfs" > "$RUNNER_TEMP/evidence/qualified-input-identity.json"
+      - name: Compose corrected clean candidate and verify unchanged isolated DT and FIT
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/input:ro" -v "$PWD/qualification-tools:/tools:ro" -v "$RUNNER_TEMP/kernel:/out" -v "$RUNNER_TEMP/rootfs:/current-rootfs:ro" "$BASE" bash /tools/release/compose-obiwan.sh > "$RUNNER_TEMP/evidence/compose.log" 2>&1
+          python3 - "$RUNNER_TEMP/kernel/obiwan-current" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          candidate=Path(sys.argv[1]);expected=json.loads(Path('qualification-tools/release/qualified-obiwan-inputs.json').read_text())
+          for file,key in [('isolated.dtb','isolated_dtb_sha256'),('jr-obiwan.itb','fit_sha256')]:
+              assert hashlib.sha256((candidate/file).read_bytes()).hexdigest()==expected[key],file+' differs from qualified source'
+          PY
+      - name: Verify byte-identical BIN compatibility copy without writing USB
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/kernel/obiwan-current"
+          cp --reflink=auto --sparse=always JR-OS-LiTE-Obiwan-ARM64.candidate.img JR-OS-LiTE-Obiwan-ARM64.candidate.bin
+          cmp JR-OS-LiTE-Obiwan-ARM64.candidate.img JR-OS-LiTE-Obiwan-ARM64.candidate.bin
+          sha256sum JR-OS-LiTE-Obiwan-ARM64.candidate.* > RECOVERY-PACKAGING-SHA256SUMS
+          printf '%s\n' 'Offline byte-identical IMG/BIN packaging only. Actual Recovery Utility selection/writing/readback, firmware acceptance and physical boot remain untested. No binary publication.' > recovery-packaging.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: obiwan-qualified-composition-reports-only
+          path: |
+            ${{ runner.temp }}/evidence/*.log
+            ${{ runner.temp }}/evidence/*.json
+            ${{ runner.temp }}/kernel/obiwan-current/*.json
+            ${{ runner.temp }}/kernel/obiwan-current/*.txt
+            ${{ runner.temp }}/kernel/obiwan-current/*SHA256SUMS
+            ${{ runner.temp }}/kernel/KERNEL-SHA256SUMS
