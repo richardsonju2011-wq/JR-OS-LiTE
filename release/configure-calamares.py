@@ -54,8 +54,14 @@ def configure(root,divert=False):
         'productName':'JR OS Lite','shortProductName':'JR OS Lite','version':'Build 020 RC1',
         'shortVersion':'020','versionedName':'JR OS Lite Build 020 RC1',
         'shortVersionedName':'JR OS Lite 020','bootloaderEntryName':'JR OS Lite',
-        'productUrl':'https://github.com/richardsonju2011-wq/JR-OS-LiTE'},
-        'images':{'productLogo':'jr.svg'}})
+        'productUrl':'https://github.com/richardsonju2011-wq/JR-OS-LiTE',
+        'supportUrl':'','knownIssuesUrl':'','releaseNotesUrl':'','donateUrl':''},
+        'windowExpanding':'normal','windowPlacement':'center','windowSize':'900px,600px',
+        'sidebar':'widget','navigation':'widget',
+        'images':{'productLogo':'jr.svg','productIcon':'jr.svg','productWelcome':'jr.svg'},
+        'style':{'SidebarBackground':'#101923','SidebarText':'#e6f2f4',
+                 'SidebarBackgroundCurrent':'#61ddca','SidebarTextCurrent':'#101923'},
+        'slideshow':['jr.svg'],'uploadServer':{'type':'none','url':'','sizeLimit':0}})
     # Branding lives under /etc/calamares/branding, not the modules directory.
     write('etc/calamares/branding/jr/jr.svg','<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" rx="24" fill="#101923"/><text x="15" y="89" font-family="sans-serif" font-size="78" fill="#61ddca">JR</text></svg>\n')
     write('usr/lib/jr-installer/grub-install',r'''#!/bin/bash

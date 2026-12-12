@@ -46,6 +46,11 @@ while time.monotonic()<end:
     if running():
         assert wrong and acknowledged and correct and failures()>before,'Installer bypassed negative/positive native authentication'
         break
+    if correct:
+        state=call('systemctl','--user','show','jr-calamares-ui-test.service',
+                   '--property=LoadState','--property=ActiveState','--property=Result',check=False).stdout
+        if 'LoadState=not-found' in state or 'ActiveState=failed' in state:
+            raise RuntimeError('Native Calamares exited before mapped UI; inspect its user journal')
     page=widgets('--auth-dialogs')
     if wrong and failures()>before and not acknowledged:
         errors=[w for w in page if 'Authentication failed!' in w['name'] and 'Wrong password?' in w['name']]

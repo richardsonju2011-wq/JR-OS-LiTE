@@ -128,3 +128,5 @@ It applies only the new composition wrapper, then checks the unchanged isolated
 DT and FIT hashes and actual IMG/BIN byte identity. A changed input fails closed.
 The output remains a research candidate with binaries withheld; offline packaging
 is not a Recovery Utility writer test, firmware acceptance or physical boot.
+
+Native installer branding follows the [Calamares 3.3.14 descriptor schema](https://github.com/calamares/calamares/blob/v3.3.14/src/branding/default/branding.desc). The actual first GUI trial caught its required slideshow field; the corrected profile uses one original static JR SVG and no log-upload server. Native GUI/cancellation and complete disk installation remain separate gates.

@@ -20,6 +20,12 @@ class CalamaresProfileTests(unittest.TestCase):
             self.assertFalse(result['virtual_install_qualified'])
             settings=json.loads((root/'etc/calamares/settings.conf').read_text())
             self.assertTrue(settings['prompt-install'])
+            branding=json.loads((root/'etc/calamares/branding/jr/branding.desc').read_text())
+            self.assertEqual(branding['slideshow'],['jr.svg'])
+            for asset in list(branding['images'].values())+branding['slideshow']:
+                self.assertTrue((root/'etc/calamares/branding/jr'/asset).is_file())
+            self.assertEqual(branding['uploadServer']['type'],'none')
+            self.assertIn('SidebarBackground',branding['style'])
             jobs=settings['sequence'][1]['exec']
             self.assertNotIn('dpkg-unsafe-io',jobs);self.assertNotIn('hwclock',jobs)
             wrapper=(root/'usr/lib/jr-installer/grub-install').read_text()
