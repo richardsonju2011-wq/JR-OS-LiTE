@@ -65,6 +65,7 @@ for name in ('qemu-app-center.py', 'qemu-setup-ui.py'):
             'elapsed':time.monotonic()-browser_started}),flush=True)
         print('JR_FIREFOX_NATIVE_LOG_BEFORE_CLEANUP',Path('/tmp/jr-app-center-test.log').read_text()[-16000:],flush=True)
         for arguments in [('wmctrl','-lpGx'),('xprop','-root','_NET_CLIENT_LIST'),
+                          ('xwininfo','-root','-tree'),('ps','-eo','pid,ppid,comm,stat,pcpu,rss,wchan:24'),
                           ('dpkg-query','-W','-f=${Package} ${Version}\\n','firefox-esr')]:
             try:
                 observation=call(*arguments,check=False,timeout=10)

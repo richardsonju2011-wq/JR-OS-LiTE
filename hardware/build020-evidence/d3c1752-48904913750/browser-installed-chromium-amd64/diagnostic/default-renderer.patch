@@ -1,0 +1,11 @@
+--- software-renderer-browser-fixture
++++ actual-session-renderer-fixture
+@@ -116,7 +116,7 @@
+ native_task('qemu-setup-ui.py','existing-account-setup')
+ print('JR_EXISTING_ACCOUNT_SETUP_REAL_BACKEND_PASSED_NOT_ACCOUNT_CREATION',flush=True)
+ native_task('qemu-refresh-ui.py','catalog-cancel-retry')
+-launch=subprocess.Popen([*APP_HELPER,'env','GSK_RENDERER=cairo','python3','-s','-E','-B',
++launch=subprocess.Popen([*APP_HELPER,'python3','-s','-E','-B',
+     '/usr/share/jr-os-lite/app_center.py','--browser','chromium'],stdout=log,stderr=log)
+ closed_cleanly=False
+ try:

@@ -1,0 +1,22 @@
+--- original
++++ reboot-profile
+@@ -202,6 +202,19 @@
+     assert call('xdg-settings','get','default-web-browser').stdout.strip()==APPLICATION
+     assert call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from first_setup import read_preferences;p,complete=read_preferences();assert complete and p.browser=='firefox';print('saved')").stdout.strip()=='saved'
+     print('JR_FIREFOX_REAL_SETUP_DEFAULT_AND_PREFERENCES_PASSED',flush=True)
++    import hashlib,pwd
++    account=pwd.getpwnam('jr-test');home=Path(account.pw_dir)
++    wait_for(lambda:call('python3','-c',"import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from app_center_lifecycle import packagekit_idle;print(packagekit_idle())").stdout.strip()=='True','idle package manager before actual browser reboot')
++    files={relative:hashlib.sha256((home/relative).read_bytes()).hexdigest() for relative in
++        ('.config/jr-os-lite/setup.json','.config/jr-os-lite/desktop-mode.json')}
++    assert '\nSession=jr-lite\n' in Path('/var/lib/AccountsService/users/jr-test').read_text()
++    state=Path('/var/lib/jr-browser-reboot.json');assert not state.exists()
++    state.write_text(json.dumps({'uid':account.pw_uid,'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text(),
++        'files':files,'package':PACKAGE,'application':APPLICATION,'xsession':'jr-lite',
++        'package_version':subprocess.check_output(['dpkg-query','-W','-f=${Version}',PACKAGE],text=True)})+'\n');state.chmod(0o600)
++    Path('/run/jr-browser-reboot-requested').touch()
++    print('JR_BROWSER_NATIVE_INSTALL_SETUP_BEFORE_REBOOT_PASSED',flush=True)
++    raise SystemExit(0)
+     # Run as the actual ordinary user. Never disable Firefox's sandbox.
+     app=subprocess.Popen([*HELPER,'firefox-esr','--no-remote','--new-window','about:blank'],
+                          stdout=log,stderr=log)

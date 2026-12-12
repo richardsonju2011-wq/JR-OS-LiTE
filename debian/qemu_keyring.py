@@ -11,8 +11,16 @@ def create_native_keyring(call,password):
     if not any(w['name']=='Choose password for new keyring' for w in page):return False
     fields=[w for w in page if w['password'] and w['enabled']]
     if len(fields)!=2:raise RuntimeError('Unexpected native keyring creation fields')
+    # Use the freshly observed visible native field centres. Starting a full
+    # new AT-SPI Python process for each focus consumed most of the unchanged
+    # ARM browser launch deadline. Ordinary mouse/keyboard input has no GI
+    # startup cost and does not change the encrypted keyring or browser policy.
+    if any(type(w.get(axis)) is not int or not 0<=w[axis]<32768 for w in fields for axis in ('x','y')):
+        raise RuntimeError('Invalid native keyring field coordinates')
+    if (fields[0]['x'],fields[0]['y'])==(fields[1]['x'],fields[1]['y']):
+        raise RuntimeError('Native keyring fields overlap')
     for field in fields:
-        call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--focus',input=json.dumps(field))
+        call('xdotool','mousemove',str(field['x']),str(field['y']),'click','1')
         call('xdotool','key','ctrl+a')
         call('xdotool','type','--clearmodifiers','--file','-',input=password)
     actions=[w for w in read() if w['name']=='Continue' and w['role'] in ('button','push button') and w['enabled']]

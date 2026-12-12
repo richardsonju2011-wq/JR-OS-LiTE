@@ -1,0 +1,19 @@
+--- original
++++ reboot-profile
+@@ -50,8 +50,16 @@
+ app_center_test() {
+     if [ -e /etc/jr-test-app-center ]; then
+         python3 -B /usr/bin/qemu-app-center.py > "$serial" 2>&1
++        if [ -e /run/jr-browser-reboot-requested ]; then
++            systemctl reboot
++            exit 0
++        fi
+     fi
+ }
++if [ -e /var/lib/jr-browser-reboot.json ]; then
++    python3 -B /usr/bin/qemu-browser-resume.py > "$serial" 2>&1
++    exit 0
++fi
+ i=0
+ while [ "$i" -lt 90 ]; do
+     if [ "$(cat /etc/jr-test-mode 2>/dev/null || echo lite)" = gnome ]; then
