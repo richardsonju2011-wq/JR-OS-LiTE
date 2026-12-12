@@ -108,6 +108,9 @@ rm root/etc/resolv.conf root/tmp/jr-live-snapshot.list
 find root/var/log -type f -exec truncate -s 0 '{}' +
 dpkg-query --admindir="$PWD/root/var/lib/dpkg" -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' > /out/iso-packages.tsv
 printf '%s\n' "$snapshot" > /out/iso-source.txt
+# Read-only per-file identities locate actual staged-payload differences.
+# GNU find does not follow symlinks; hashes record public package bytes only.
+(cd root && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum) > /out/iso-runtime-files-SHA256SUMS
 mksquashfs root iso/live/filesystem.squashfs -noappend -comp zstd -Xcompression-level 6 -processors 2 -mem 256M -all-time "$epoch" -mkfs-time "$epoch"
 cat > iso/boot/grub/grub.cfg <<'EOF'
 serial --unit=0 --speed=115200

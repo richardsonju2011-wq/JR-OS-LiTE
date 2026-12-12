@@ -4,6 +4,47 @@
 final procedures and checks, not instructions to flash a research candidate.
 See [current acceptance gates](build020-acceptance-current.md).
 
+## Current reproducible engineering checks (not released downloads)
+
+The base x86 live profile at `ad60454` passed actual ISO byte-for-byte repeat
+and BIOS/UEFI optical/virtual-USB boot tests in
+[48984973476](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/48984973476).
+Its withheld SHA-256 is
+`2e6d642de680ce8853ecf288dcaf4c764885a9d84fbe645a7e768e604f46cf11`.
+It excludes Calamares. These boots reach native initial setup with
+`graphical.target` active; they do not qualify a completed desktop login,
+installation, Secure Boot or a physical computer.
+
+Use the existing manual **Qualify actual x86 live ISO and virtual USB boot**
+workflow on `build-020-qualification-fix` to reproduce construction on an
+authorized Linux runner. `disk_installer=false` reproduces the base profile;
+`true` stages the still-gated genuine Calamares profile. The workflow is the
+executable command record: pinned Debian container, signed dated APT inputs,
+rootfs construction, lightweight real GRUB mastering repeat, actual complete
+ISO repeat, then four boot tests. Reports/screenshots are uploaded; images are
+withheld. `release/master-live-iso.sh` controls only its construction process's
+wall clock, leaving monotonic time and the host clock unchanged. Its build-only
+`faketime` library is not copied into the runtime rootfs.
+
+Native installer authentication/accessibility/cancellation passed separately
+in [48984379059](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/48984379059).
+The required standard Debian `dbus-x11` dependency is now staged in the live
+profile. The graphical frontend and opt-in disposable-target preflight have
+separate pending tests. Capacity/partition-page cancellation cannot substitute
+for actual disk installation and a firmware boot of the installed result.
+
+The clean ARM research composition in
+[48981363949](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/48981363949)
+uses the explicitly frozen `6217e5b` rootfs and newly generated module-signing
+certificate, not a blanket qualification of the latest source tree. Real
+same-build security/Lite tests, unchanged keyboard/audio/UFS-isolated device
+tree, FIT-contained kernel identity and GPT inspection passed. A subsequent
+host-side BIN copy failed permissions; the correction keeps the copy inside
+the construction container. GNOME startup/visible desktop and corrected packaging passed together in
+[48985559929](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/48985559929). Never relax the old exact-input guard or reuse a private
+signing key to imitate an earlier kernel hash. Final source integration,
+latest-image runtime coverage and all physical/firmware gates remain required.
+
 ## Files and checksums
 
 Final release names are `JR-OS-LiTE-x86_64.iso` and

@@ -1,5 +1,22 @@
 # Build 020 measured desktop comparison
 
+Short early-session observations from the same fresh ARM64 kernel/frozen product,
+run 48985559929 (TCG, not physical hardware or steady idle):
+
+| Profile | Desktop RSS | Display server RSS | Other user processes RSS | Desktop CPU, one core | Session-launch to readiness detection |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lite | 80,984 KiB | 101,724 KiB | 70,972 KiB | 1.08% | 18.16 s |
+| GNOME | 702,144 KiB | 98,704 KiB | 612,840 KiB | 59.44% | 50.43 s |
+
+GNOME was sampled just after its native startup barrier; high early CPU is not
+an idle-performance result. GNOME Shell includes Mutter in the same process.
+RSS sums double-count shared mappings, exclude system services/Android, and are
+separate from whole-system available RAM. These are not an optimization claim,
+a guaranteed memory bound or full power-on boot timings. Original reports and
+`derived-desktop-comparison.json` preserve scope/classification. Recommend Lite
+for constrained memory; longer GNOME idle/responsiveness qualification remains open.
+
+
 Latest current-product measurement: run 48901884572, source 2bbc63a. Both native delayed negative/positive authorization jobs passed. The final short post-authorization window measured:
 
 | Architecture | Desktop RSS (KiB) | Display server RSS (KiB) | Desktop CPU (% of one core) |

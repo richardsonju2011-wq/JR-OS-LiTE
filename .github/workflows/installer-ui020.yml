@@ -18,6 +18,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validate virtual disk device arguments before building an OS
+        if: inputs.disk_preflight == true
+        run: |
+          set -euo pipefail
+          docker run --rm "$BASE" bash -eu -c '
+            apt-get update
+            apt-get install -y --no-install-recommends qemu-system-x86
+            work=$(mktemp -d)
+            truncate -s 16G "$work/target.img"
+            printf "info qtree\nquit\n" | timeout 15 qemu-system-x86_64 -machine q35 -m 128 -S -nodefaults -display none -serial none -monitor stdio -drive "file=$work/target.img,format=raw,if=none,id=jr-install-target" -device virtio-blk-pci,drive=jr-install-target,serial=JR-TEST-DISPOSABLE > "$work/qtree.txt"
+            grep -F JR-TEST-DISPOSABLE "$work/qtree.txt"'
       - name: Build product then exercise separately staged native GUI
         run: |
           set -euo pipefail

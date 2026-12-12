@@ -43,7 +43,7 @@ sha256sum "$work/installer-target.img" > "$work/installer-target-SHA256SUMS"
 '''+boundary)
     drive='    -drive "file=$work/root.ext4,format=raw,if=virtio" \\\n'
     assert text.count(drive)==1
-    text=text.replace(drive,drive+'    -drive "file=$work/installer-target.img,format=raw,if=virtio,serial=JR-TEST-DISPOSABLE" \\\n')
+    text=text.replace(drive,drive+'    -drive "file=$work/installer-target.img,format=raw,if=none,id=jr-install-target" \\\n    -device virtio-blk-pci,drive=jr-install-target,serial=JR-TEST-DISPOSABLE \\\n')
     check='test "$rc" -eq 0\n'
     assert text.count(check)==1
     text=text.replace(check,check+'''sha256sum -c "$work/installer-target-SHA256SUMS"
