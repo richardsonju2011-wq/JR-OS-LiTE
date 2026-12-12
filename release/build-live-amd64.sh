@@ -33,6 +33,12 @@ mkdir -p root/etc/initramfs-tools/conf.d
 printf 'MODULES=most\n' > root/etc/initramfs-tools/conf.d/jr-live
 printf '\nvirtio_gpu\n' >> root/etc/initramfs-tools/modules
 chroot root apt-get "${apt_options[@]}" install -y --no-install-recommends live-boot initramfs-tools kmod linux-base
+if [ "${JR_LIVE_INSTALLER:-none}" = calamares ]; then
+    chroot root apt-get "${apt_options[@]}" install -y --no-install-recommends calamares calamares-settings-debian \
+        grub2-common grub-pc-bin grub-efi-amd64-bin efibootmgr squashfs-tools
+    python3 -B /input/release/configure-calamares.py "$PWD/root" > /out/native-installer-profile.json
+    install -m 0644 /input/release/live-welcome.py root/usr/share/jr-installer/welcome.py
+fi
 # Preserve JR's runtime linux-image* APT exclusion. Resolve/download the new
 # native kernel using the construction container's authenticated Debian index,
 # then install that exact Debian package (including dpkg hooks/inventory) only
@@ -64,6 +70,22 @@ automount-open=false
 EOF
 chroot root glib-compile-schemas /usr/share/glib-2.0/schemas
 install -m 0755 /input/release/live-self-test root/usr/bin/jr-live-self-test
+install -m 0755 /input/release/live-diagnostics root/usr/bin/jr-live-diagnostics
+cat > root/etc/systemd/system/jr-live-diagnostics.service <<'EOF'
+[Unit]
+Description=Read-only live startup diagnostics
+After=gdm.service
+ConditionKernelCommandLine=jr.selftest
+[Service]
+Type=simple
+ExecStart=/usr/bin/jr-live-diagnostics
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+[Install]
+WantedBy=graphical.target
+EOF
+chroot root systemctl enable jr-live-diagnostics.service
 cat > root/etc/systemd/system/jr-live-self-test.service <<'EOF'
 [Unit]
 Description=Read-only virtual live boot qualification
@@ -83,7 +105,7 @@ chroot root systemctl enable jr-live-self-test.service
 chroot root apt-get clean
 rm root/etc/resolv.conf root/tmp/jr-live-snapshot.list
 find root/var/log -type f -exec truncate -s 0 '{}' +
-dpkg-query --admindir="$PWD/root/var/lib/dpkg" -W -f='${binary:Package}\t${Version}\n' > /out/iso-packages.tsv
+dpkg-query --admindir="$PWD/root/var/lib/dpkg" -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' > /out/iso-packages.tsv
 printf '%s\n' "$snapshot" > /out/iso-source.txt
 mksquashfs root iso/live/filesystem.squashfs -noappend -comp zstd -Xcompression-level 6 -processors 2 -mem 256M -all-time "$epoch" -mkfs-time "$epoch"
 cat > iso/boot/grub/grub.cfg <<'EOF'

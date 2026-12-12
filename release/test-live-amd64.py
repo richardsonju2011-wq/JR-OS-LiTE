@@ -30,6 +30,7 @@ for firmware in ('bios','uefi'):
                     '-device','qemu-xhci','-device','usb-storage,drive=live,bootindex=1']
         with (evidence/(name+'-qemu.log')).open('w') as errors:
             process=subprocess.Popen(args,stdout=errors,stderr=errors)
+            captured=False
             try:
                 end=time.monotonic()+360
                 while not Path(qmp).exists() and process.poll() is None and time.monotonic()<end:time.sleep(.2)
@@ -60,4 +61,10 @@ for firmware in ('bios','uefi'):
                     'sentinel_sha256_unchanged':before,'iso_sha256':original,'native_gdm_active':True,
                     'root_overlay':True,'physical_hardware':False,'disk_installer_qualified':False},indent=2)+'\n')
             finally:
+                if not captured and process.poll() is None:
+                    try:
+                        frame=evidence/(name+'-failure.ppm');command('screendump',{'filename':str(frame)})
+                        with Image.open(frame) as image:image.save(evidence/(name+'-failure.png'))
+                        frame.unlink()
+                    except (OSError,ValueError,RuntimeError):pass
                 if process.poll() is None:process.terminate();process.wait(timeout=10)

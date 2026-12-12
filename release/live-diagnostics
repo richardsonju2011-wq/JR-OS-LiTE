@@ -1,0 +1,10 @@
+#!/bin/sh
+# Read-only collector independent of graphical.target reaching readiness.
+set -u
+sleep 30
+echo JR_LIVE_STARTUP_DIAGNOSTICS
+systemctl list-jobs --no-pager
+systemctl status gdm plymouth-quit-wait jr-live-self-test --no-pager
+journalctl -b -u gdm -u plymouth-start -u plymouth-quit-wait --no-pager -n 150
+ps -eo pid,ppid,user,stat,args
+echo JR_LIVE_STARTUP_DIAGNOSTICS_END

@@ -258,6 +258,9 @@ class Shell:
         return ui
 
     def welcome(self):
+        if Path('/usr/share/jr-installer/live-mode').is_file():
+            self.spawn(['python3','-s','-E','-B','/usr/share/jr-installer/welcome.py'])
+            return
         window=self.panel('Welcome to JR OS Lite')
         tk.Label(window,text='Try your desktop. Keep your options open.',bg=BG,fg=FG,
                  font=('DejaVu Sans',16)).pack(anchor='w',padx=22,pady=18)
@@ -270,6 +273,9 @@ class Shell:
         return window
 
     def install(self):
+        if Path('/usr/share/jr-installer/live-mode').is_file():
+            self.spawn(['/usr/bin/pkexec','/usr/bin/calamares'])
+            return
         ui=self.controls('Home')
         ui.root.withdraw()
         ui.install()

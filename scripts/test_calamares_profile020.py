@@ -1,0 +1,36 @@
+"""Build-time installer configuration security contracts, not disk installs."""
+import importlib.util,json,tempfile,unittest
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+spec=importlib.util.spec_from_file_location('jr_calamares',ROOT/'release/configure-calamares.py')
+profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+
+class CalamaresProfileTests(unittest.TestCase):
+    def tree(self,root,active='auth_admin'):
+        for name in ['usr/bin','usr/lib/x86_64-linux-gnu/calamares/modules','usr/share/polkit-1/actions','usr/share/applications']:
+            (root/name).mkdir(parents=True,exist_ok=True)
+        (root/'usr/bin/calamares').write_text('fixture only; never executed')
+        (root/'usr/share/applications/jr-welcome.desktop').write_text('original JR launcher')
+        (root/'usr/share/polkit-1/actions/com.github.calamares.calamares.policy').write_text('<policyconfig><action id="com.github.calamares.calamares.pkexec.run"><defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>'+active+'</allow_active></defaults><annotate key="org.freedesktop.policykit.exec.path">/usr/bin/calamares</annotate></action></policyconfig>')
+    def test_native_authentication_and_confirmation_are_required(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.tree(root)
+            result=profile.configure(root)
+            self.assertFalse(result['virtual_install_qualified'])
+            settings=json.loads((root/'etc/calamares/settings.conf').read_text())
+            self.assertTrue(settings['prompt-install'])
+            jobs=settings['sequence'][1]['exec']
+            self.assertNotIn('dpkg-unsafe-io',jobs);self.assertNotIn('hwclock',jobs)
+            wrapper=(root/'usr/lib/jr-installer/grub-install').read_text()
+            self.assertIn('--no-nvram --removable',wrapper)
+            self.assertIn('--force) continue',wrapper)
+            self.assertEqual((root/'usr/share/jr-installer/upstream-jr-welcome.desktop').read_text(),'original JR launcher')
+            cleanup=json.loads((root/'etc/calamares/modules/shellprocess.conf').read_text())
+            self.assertFalse(cleanup['dontChroot']);self.assertIn('live-mode',cleanup['script'][1])
+    def test_weaker_native_policy_rejected_before_configuration_write(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.tree(root,'yes')
+            with self.assertRaises(ValueError):profile.configure(root)
+            self.assertFalse((root/'etc/calamares/settings.conf').exists())
+if __name__=='__main__':unittest.main()

@@ -1,5 +1,7 @@
 # Build 020 RC1 acceptance and installer formats
 
+Latest checkpoint: actual x86 ISO four-way boot passed at bb7be70; snapshot/repeat boot failed at a38993f (repeat skipped). Chromium x86 passed at d3c1752, ARM launch failed. Firefox authenticated reboot and final current-payload kernel replay are pending. Calamares configuration is opt-in source, not a qualified disk installer.
+
 This is the current gate index; continuity documents also retain historical
 failures and pending checkpoints. Baseline: `1bb58be`. RC1 is incomplete. $0.
 
@@ -20,9 +22,9 @@ failures and pending checkpoints. Baseline: `1bb58be`. RC1 is incomplete. $0.
 | Candidate kernel positive/negative security controls | Passed unchanged-kernel/current-payload boot at b80f76a, run 48633601836. Later package guard/observer product changes need final integrated payload replay before image release. Exact stock configuration is unavailable. |
 | Actual full-size installation regression | b80f76a run 48633601836 passed the actual large-image copy/boot workflow. **This writes a new regular image file, not an installation disk.** It does not qualify a PC or Chromebook disk installer. |
 | Physical-target installer implementation | Missing: authenticated privileged writer, explicit reviewed target/confirmation, capacity/integrity checks, mounted-disk/ancestry/boot-media rejection, cancellation boundaries and recovery, disposable-disk installation/firmware boot tests. Preserve the safe existing image-file copier. |
-| Live desktop memory | After native authorization, short QEMU desktop RSS is about 102704–102708 KiB x86 and 100020 KiB ARM at b80f76a. Cross-platform after-use below-100-MiB target remains open. RSS excludes display server/system services; these are not physical steady-idle benchmarks. |
+| Live desktop memory | After native authorization, short QEMU desktop RSS is about 102704â€“102708 KiB x86 and 100020 KiB ARM at b80f76a. Cross-platform after-use below-100-MiB target remains open. RSS excludes display server/system services; these are not physical steady-idle benchmarks. |
 | CPU/startup/responsiveness/stability | Existing scoped samples and restart/shutdown tests retained. Final live-media/account/installer changes require their own measured readiness, CPU/memory and stability results. |
-| Boot splash and genuine captures | Desktop/installer captures at 1366×768 and 1920×1080 preserved. Early candidate display/Plymouth remains unqualified. Native GDM is not itself the JR desktop. |
+| Boot splash and genuine captures | Desktop/installer captures at 1366Ã—768 and 1920Ã—1080 preserved. Early candidate display/Plymouth remains unqualified. Native GDM is not itself the JR desktop. |
 | Android | Prior x86 functionality preserved, runtime unchanged and disabled at startup. ARM framework/SurfaceFlinger/crosvm/KVM/Mali unresolved; documented limitation, not a new pass. |
 | Production security/update review | Open: supported kernel/custom compatibility component update strategy, pinned-family vulnerability maintenance, stock-vs-candidate differences and release review. Virtual security controls do not establish production qualification. |
 | License/source and release checksums | Existing attribution/source pins retained. New image packages require exact inventory, source/license coverage, image checksums and retained build provenance. No fabricated checksum for an absent/unqualified deliverable. |

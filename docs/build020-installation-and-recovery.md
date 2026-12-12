@@ -1,0 +1,119 @@
+# Build 020 media, installation and recovery
+
+**No qualified installer download is available yet.** These are the required
+final procedures and checks, not instructions to flash a research candidate.
+See [current acceptance gates](build020-acceptance-current.md).
+
+## Files and checksums
+
+Final release names are `JR-OS-LiTE-x86_64.iso` and
+`JR-OS-LiTE-Obiwan-ARM64.img`. A release must include `SHA256SUMS`, exact source
+commit, package/source inventory, licenses, build commands and qualification
+reports. Current CI keeps candidate binaries private to its disposable runner;
+it uploads reports only. A hash proves byte identity, not bootability or safety.
+
+Read-only checksum commands after obtaining a qualified release:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\JR-OS-LiTE-x86_64.iso
+Get-FileHash -Algorithm SHA256 .\JR-OS-LiTE-Obiwan-ARM64.img
+```
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+Compare against the published release manifest, not a hash from an unrelated
+build or test fixture. No checksum is fabricated for an absent release image.
+
+## Standard Intel/AMD PC
+
+1. Confirm the exact PC architecture is x86-64. Review the release's BIOS/UEFI,
+   Secure Boot and peripheral compatibility report. Do not change security
+   settings to make an unqualified image boot.
+2. Use an approved disposable USB drive with enough capacity. Independently
+   identify its model/capacity; all its contents will be replaced. Use a raw
+   image writer's disk-image mode, not file-copy mode. Reconfirm the selected
+   external target before authorizing the write. This development pass does not
+   write any physical USB drive.
+3. Verify full written-image readback against the ISO SHA-256. Boot through the
+   machine's existing one-time external boot menu. The BIOS and UEFI virtual
+   CD/USB results must correspond to the exact released image bytes.
+4. The finished image must show graphical **Try JR OS Lite** and **Install JR OS
+   Lite** options. Initial live-media work exposes Try while the disk installer
+   remains unqualified. Do not treat the current image-file copier as a disk
+   installer.
+5. In Try mode, unrelated internal filesystems must remain unmounted, local
+   swap and persistence disabled. Confirm live isolation before installation.
+6. Install must require native authorization, explicit target review and a
+   separate destructive confirmation. Boot media, mounted disks and unsafe
+   targets must be rejected. This path requires disposable-virtual-disk tests
+   before release, including cancellation/failure, firmware boot of the result,
+   shutdown/reboot and filesystem integrity.
+
+The current ISO assembler uses Debian precompiled kernel/live-boot and GRUB.
+Its first qualification does **not** establish a Secure Boot signing chain,
+authenticated disk installation, arbitrary PC hardware support or Stable status.
+
+## Obiwan Rev 3 Chromebook
+
+Only the exact Skywalker/Obiwan Rev 3, MT8189, SKU `0x20003`, FW_CONFIG
+`0x42400000` candidate is relevant. An ARM64 ISO or another board's image is not
+interchangeable. Current research signatures use public developer keys and do
+not establish acceptance by the device's existing firmware policy.
+
+Chromium's documented [Recovery Utility local-image flow](https://www.chromium.org/chromium-os/developer-library/getting-started/setup-chromebook/)
+selects a `.bin` file. Qualification must separately demonstrate the actual
+supported utility can select/write/read back this release. If a byte-identical
+`.bin` compatibility copy is supplied, its digest must exactly match the `.img`.
+Changing a filename cannot fix FIT signatures, firmware policy or hardware.
+The extension's actual `.img` selection behavior is currently unverified.
+
+Do not enter ChromeOS recovery installation to boot JR OS. Recovery installation
+and external boot are different operations. Do not follow the linked document's
+firmware-setting or internal-install commands: those actions are outside this
+project's authorization. No `crossystem`/`flashrom` probing is permitted.
+
+Once all gates and an explicit physical-USB write approval exist, the final
+hardware procedure is: verify image/hash; identify an approved disposable USB;
+use the qualified local-image writer flow; verify full readback; attempt only
+an external boot permitted by the **existing** firmware policy. Stop on policy
+rejection. Do not disable protections or install another bootloader.
+
+The live environment must not expose or mount the internal UFS controller
+`112b0000.ufshci`. Offline disabling in the exact final DT must be followed by
+physical read-only ancestry/isolation diagnostics. Never identify internal
+storage solely by a `/dev/sdX` name. The physical installer must reject internal
+UFS even after confirmation; an authorized separate external target is needed.
+
+## Recovery without changing internal storage
+
+Power off, remove JR media and boot the existing internal ChromeOS through its
+normal path. Do not select an option that resets the machine, changes secure
+mode or installs recovery content. Preserve the original firmware and internal
+partitions throughout testing.
+
+Google's [ChromeOS recovery guide](https://support.google.com/chromebook/answer/1080595)
+describes a separate recovery operation that can erase local data. That is not
+authorized or needed for these non-destructive external-boot tests. If internal
+ChromeOS no longer starts, stop testing and obtain owner direction before any
+recovery write.
+
+## Reproducing development candidates (disposable Linux only)
+
+`.github/workflows/live-media020.yml` builds a real hybrid ISO and boots it
+through BIOS/UEFI from optical and virtual USB media with a writable sentinel
+disk. It uploads structure, hash, boot and isolation reports, not the ISO.
+`release/build-live-amd64.sh` requires the existing native amd64 rootfs artifact;
+it installs dependencies only inside its disposable container.
+
+The existing kernel workflow's `current_payload_only=true`,
+`skip_current_installer=false`, `compose_clean_candidate=true` path rebuilds the
+unchanged ARM candidate, replays actual security/large-copy tests and composes a
+separate clean current-rootfs board candidate. It rejects CI account/password/
+timer/autologin contamination. `installer-source.img` is a **test fixture** and
+must never be offered as the physical installer.
+
+These builds use regular files and virtual devices only. No host dependency
+installation, physical disk write, firmware or Chromebook-setting change is
+performed. All applicable gates remain required before publication.

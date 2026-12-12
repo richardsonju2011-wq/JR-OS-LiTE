@@ -1,9 +1,11 @@
 name: Qualify actual x86 live ISO and virtual USB boot
 on:
-  push:
-    branches: [build-020-qualification-fix]
-    paths: ['.github/workflows/live-media020.yml', 'release/**']
   workflow_dispatch:
+    inputs:
+      disk_installer:
+        description: Stage genuine Calamares candidate (installation not qualified by boot-only tests)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -23,7 +25,7 @@ jobs:
           builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" "$BASE" bash /input/release/build-live-amd64.sh | tee "$RUNNER_TEMP/evidence/live-assembly.log"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_LIVE_INSTALLER='${{ inputs.disk_installer && 'calamares' || 'none' }}' "$BASE" bash /input/release/build-live-amd64.sh | tee "$RUNNER_TEMP/evidence/live-assembly.log"
       - name: Boot BIOS and UEFI from actual ISO and virtual USB
         run: |
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/evidence:/evidence" "$BASE" bash -eu -c '
@@ -35,7 +37,7 @@ jobs:
           set -euo pipefail
           mkdir "$RUNNER_TEMP/repeat"
           cp --reflink=auto "$RUNNER_TEMP/rootfs/jr-os-lite-amd64.tar.gz" "$RUNNER_TEMP/repeat/"
-          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/repeat:/out" "$BASE" bash /input/release/build-live-amd64.sh | tee "$RUNNER_TEMP/evidence/repeat-assembly.log"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/repeat:/out" -e JR_LIVE_INSTALLER='${{ inputs.disk_installer && 'calamares' || 'none' }}' "$BASE" bash /input/release/build-live-amd64.sh | tee "$RUNNER_TEMP/evidence/repeat-assembly.log"
           cp "$RUNNER_TEMP/repeat/ISO-STAGE-SHA256SUMS" "$RUNNER_TEMP/evidence/repeat-stage-SHA256SUMS"
           cp "$RUNNER_TEMP/repeat/ISO-SHA256SUMS" "$RUNNER_TEMP/evidence/repeat-ISO-SHA256SUMS"
           cmp "$RUNNER_TEMP/rootfs/iso-packages.tsv" "$RUNNER_TEMP/repeat/iso-packages.tsv"
@@ -57,3 +59,4 @@ jobs:
             ${{ runner.temp }}/rootfs/iso-packages.tsv
             ${{ runner.temp }}/rootfs/iso-source.txt
             ${{ runner.temp }}/rootfs/iso-release-status.txt
+            ${{ runner.temp }}/rootfs/native-installer-profile.json
