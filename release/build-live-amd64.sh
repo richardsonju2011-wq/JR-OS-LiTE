@@ -130,10 +130,10 @@ python3 -B /input/release/iso-identity020.py iso > /out/iso-identity.json
 guid=$(python3 -c 'import json; print(json.load(open("/out/iso-identity.json"))["gpt_disk_guid"])')
 stamp=$(date -u -d "@$epoch" +%Y%m%d%H%M%S00)
 # grub-mkrescue supplies its own time-dependent mastering options. Explicit
-# final xorrisofs arguments must override them; SOURCE_DATE_EPOCH alone did
+# final native xorriso arguments must override them; SOURCE_DATE_EPOCH alone did
 # not prevent the observed date-derived GPT GUID / header CRC difference.
 SOURCE_DATE_EPOCH=$epoch grub-mkrescue -o /out/JR-OS-LiTE-x86_64.iso iso -- \
-    -volid JR_LITE_020 --modification-date="$stamp" --gpt_disk_guid "$guid"
+    -volid JR_LITE_020 -volume_date uuid "$stamp" -boot_image any "gpt_disk_guid=$guid"
 (cd iso && sha256sum live/vmlinuz live/initrd live/filesystem.squashfs boot/grub/grub.cfg > /out/ISO-STAGE-SHA256SUMS)
 xorriso -indev /out/JR-OS-LiTE-x86_64.iso -report_el_torito plain -report_system_area plain > /out/iso-structure.txt 2>&1
 (cd /out && sha256sum JR-OS-LiTE-x86_64.iso iso-packages.tsv iso-source.txt > ISO-SHA256SUMS)
