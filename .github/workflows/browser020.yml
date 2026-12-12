@@ -5,6 +5,10 @@ on:
     paths: ['.github/workflows/browser020.yml', '.github/diagnostics/prepare-browser-trial.py', 'scripts/app_center.py', 'scripts/app_center_lifecycle.py', 'scripts/repository_refresh.py', 'scripts/shell.py', 'debian/qemu-accessible-widgets.py', 'debian/qemu-app-center.py', 'debian/build-rootfs.sh', 'debian/zz-jr-metadata-cache']
   workflow_dispatch:
     inputs:
+      reboot_persistence:
+        description: Qualify actual browser preferences and native launch after real guest reboot
+        type: boolean
+        default: false
       browser:
         description: Actual installed browser to qualify
         type: choice
@@ -44,12 +48,16 @@ jobs:
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           (cd "$RUNNER_TEMP/rootfs" && sha256sum -c SHA256SUMS)
           cp -a debian/. "$RUNNER_TEMP/fixture/"
-          python3 -B .github/diagnostics/prepare-browser-trial.py debian "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/diagnostic" installed '${{ inputs.browser || 'firefox' }}'
+          if [ '${{ inputs.reboot_persistence }}' = true ]; then
+            python3 -B .github/diagnostics/prepare-browser-reboot.py debian "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/diagnostic" '${{ inputs.browser || 'firefox' }}'
+          else
+            python3 -B .github/diagnostics/prepare-browser-trial.py debian "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/diagnostic" installed '${{ inputs.browser || 'firefox' }}'
+          fi
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/fixture:/input/debian:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_APP_CENTER=1 '${{ matrix.base }}' bash /input/debian/test-qemu.sh
       - if: always() && (github.event_name != 'workflow_dispatch' || inputs.architecture == 'all' || inputs.architecture == matrix.arch)
         uses: actions/upload-artifact@v4
         with:
-          name: browser-installed-${{ inputs.browser == 'chromium' && 'chromium-' || '' }}${{ matrix.arch }}-reports
+          name: browser-installed-${{ inputs.browser == 'chromium' && 'chromium-' || '' }}${{ matrix.arch }}${{ inputs.reboot_persistence && '-reboot' || '' }}-reports
           path: |
             ${{ runner.temp }}/frames/*.png
             ${{ runner.temp }}/frames/boot.log
