@@ -4,6 +4,10 @@ on:
     branches: [build-015]
   workflow_dispatch:
     inputs:
+      compose_clean_candidate:
+        description: Compose a clean current-rootfs Obiwan research candidate; no binary upload
+        type: boolean
+        default: false
       current_payload_only:
         description: 'Skip already-passed legacy-rootfs installer/compose tests; test current complete desktop payload'
         type: boolean
@@ -98,6 +102,12 @@ jobs:
             -v "$RUNNER_TEMP/current-rootfs:/current-rootfs:ro" \
             -v "$RUNNER_TEMP/current-installer-frames:/evidence" \
             "$BASE" bash /input/debian/test-current-installer.sh
+      - name: Compose clean current-rootfs Obiwan candidate after virtual qualification
+        if: inputs.compose_clean_candidate == true
+        run: |
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/jr-kernel:/out" \
+            -v "$RUNNER_TEMP/current-rootfs:/current-rootfs:ro" \
+            "$BASE" bash /input/release/compose-obiwan.sh
       - name: Preserve complete-payload installer evidence only
         if: always()
         uses: actions/upload-artifact@v4
@@ -130,6 +140,9 @@ jobs:
             ${{ runner.temp }}/jr-kernel/*.config
             ${{ runner.temp }}/jr-kernel/*.txt
             ${{ runner.temp }}/jr-kernel/*SHA256SUMS
+            ${{ runner.temp }}/jr-kernel/obiwan-current/*.json
+            ${{ runner.temp }}/jr-kernel/obiwan-current/*.txt
+            ${{ runner.temp }}/jr-kernel/obiwan-current/*SHA256SUMS
           if-no-files-found: warn
       - uses: actions/cache/save@v4
         if: always() && steps.cache-budget.outputs.allowed == 'true'
