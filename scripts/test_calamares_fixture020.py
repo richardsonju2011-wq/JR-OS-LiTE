@@ -16,6 +16,8 @@ class FixtureTests(unittest.TestCase):
             self.assertNotIn('JR_APP_CENTER_REAL_INSTALL_LAUNCH_REMOVE_PASSED',script)
             self.assertIn('JR_CALAMARES_NATIVE_AUTH_CANCEL_PASSED',script)
             self.assertIn("'/usr/bin/pkexec','/usr/bin/calamares'",controller)
+            self.assertIn("'--enable-accessibility'",controller)
+            self.assertNotIn('QT_LINUX_ACCESSIBILITY_ALWAYS_ON',controller)
             self.assertIn('Installer bypassed negative/positive native authentication',controller)
             self.assertFalse(json.loads((reports/'fixture-scope.json').read_text())['disk_install_qualified'])
             self.assertEqual(original,(ROOT/'debian/test-qemu.sh').read_bytes())

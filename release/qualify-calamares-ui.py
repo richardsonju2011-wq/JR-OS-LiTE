@@ -13,7 +13,9 @@ def call(*args,input=None,check=True):
     if check and result.returncode:raise RuntimeError(result.stderr[-2000:])
     return result
 def widgets(flag):
-    return json.loads(call('python3','-B','/usr/bin/qemu-accessible-widgets.py',flag).stdout)
+    result=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',flag)
+    if result.stderr:print('JR_CALAMARES_READ_ONLY_OBSERVER',result.stderr[-3000:],flush=True)
+    return json.loads(result.stdout)
 def activate(widget):
     call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--activate',input=json.dumps(widget))
 def running():
@@ -35,6 +37,12 @@ agent=call('pgrep','-u',uid,'-x','lxpolkit').stdout.strip()
 password=Path('/root/jr-ci-password').read_text().strip()
 assert password
 before=failures()
+# Qt activates its native accessibility bridge according to the session's
+# supported org.a11y.Status preference. Enable that in the disposable human
+# session before starting the actual app, like the existing GIS fixtures.
+# Do not inject variables through pkexec or change its sanitization policy.
+call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
+call('python3','-B','/usr/bin/qemu-accessible-widgets.py','--enable-accessibility')
 # A fresh user-manager service reflects an ordinary desktop launch. Merely
 # forking pkexec beneath the root observer's no-new-privileges helper would
 # instead test an unrelated inherited restriction. No policy is relaxed.
