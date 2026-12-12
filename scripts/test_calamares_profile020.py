@@ -11,6 +11,7 @@ class CalamaresProfileTests(unittest.TestCase):
         for name in ['usr/bin','usr/lib/x86_64-linux-gnu/calamares/modules','usr/share/polkit-1/actions','usr/share/applications']:
             (root/name).mkdir(parents=True,exist_ok=True)
         (root/'usr/bin/calamares').write_text('fixture only; never executed')
+        (root/'usr/bin/dbus-launch').write_text('fixture only; never executed')
         (root/'usr/share/applications/jr-welcome.desktop').write_text('original JR launcher')
         (root/'usr/share/polkit-1/actions/com.github.calamares.calamares.policy').write_text('<policyconfig><action id="com.github.calamares.calamares.pkexec.run"><defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>'+active+'</allow_active></defaults><annotate key="org.freedesktop.policykit.exec.path">/usr/bin/calamares</annotate></action></policyconfig>')
     def test_native_authentication_and_confirmation_are_required(self):
@@ -34,6 +35,13 @@ class CalamaresProfileTests(unittest.TestCase):
             self.assertEqual((root/'usr/share/jr-installer/upstream-jr-welcome.desktop').read_text(),'original JR launcher')
             cleanup=json.loads((root/'etc/calamares/modules/shellprocess.conf').read_text())
             self.assertFalse(cleanup['dontChroot']);self.assertIn('live-mode',cleanup['script'][1])
+    def test_missing_native_bus_helper_rejected_before_configuration_write(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.tree(root)
+            (root/'usr/bin/dbus-launch').unlink()
+            with self.assertRaisesRegex(ValueError,'native D-Bus X11 helper'):
+                profile.configure(root)
+            self.assertFalse((root/'etc/calamares/settings.conf').exists())
     def test_weaker_native_policy_rejected_before_configuration_write(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);self.tree(root,'yes')

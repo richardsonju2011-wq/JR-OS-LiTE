@@ -1,9 +1,11 @@
 name: Qualify fresh signed kernel and compose clean Obiwan candidate
 on:
   workflow_dispatch:
-  push:
-    branches: [build-020-qualification-fix]
-    paths: [.github/workflows/compose-fresh-obiwan020.yml]
+    inputs:
+      qualify_gnome:
+        description: Also test the native-startup-aware GNOME observer with this same kernel
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -47,6 +49,20 @@ jobs:
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/kernel:/kernel-out:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_KERNEL_DIR=/kernel-out -e JR_TEST_MODE=lite "$BASE" bash /input/debian/test-qemu.sh > "$RUNNER_TEMP/evidence/same-build-runtime.log" 2>&1
           grep -q JR_KERNEL_SECURITY_READY "$RUNNER_TEMP/frames/boot.log"
           grep -q JR_DEBIAN_DESKTOP_READY "$RUNNER_TEMP/frames/boot.log"
+      - name: Qualify candidate GNOME native startup without changing the frozen product
+        if: inputs.qualify_gnome == true
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/gnome-fixture"
+          mkdir -p "$fixture/kernel" "$RUNNER_TEMP/gnome-frames"
+          cp -a debian "$fixture/debian"
+          cp kernel/qemu-security-check "$fixture/kernel/"
+          cp qualification-tools/debian/qemu-desktop-check qualification-tools/debian/qemu-session-switch.py "$fixture/debian/"
+          sha256sum "$fixture/debian/qemu-desktop-check" "$fixture/debian/qemu-session-switch.py" > "$RUNNER_TEMP/evidence/gnome-observer-SHA256SUMS"
+          docker run --rm -v "$fixture:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/kernel:/kernel-out:ro" -v "$RUNNER_TEMP/gnome-frames:/evidence" -e JR_TEST_KERNEL_DIR=/kernel-out -e JR_TEST_MODE=gnome "$BASE" bash /input/debian/test-qemu.sh > "$RUNNER_TEMP/evidence/gnome-runtime.log" 2>&1
+          grep -q JR_GNOME_CURRENT_PID_LAYOUT_STARTUP_COMPLETE "$RUNNER_TEMP/gnome-frames/boot.log"
+          grep -q JR_KERNEL_SECURITY_READY "$RUNNER_TEMP/gnome-frames/boot.log"
+          grep -q JR_GNOME_SESSION_READY "$RUNNER_TEMP/gnome-frames/boot.log"
       - name: Compose only after real same-build runtime passes
         run: |
           set -euo pipefail
@@ -62,11 +78,12 @@ jobs:
       - name: Verify byte-identical BIN compatibility copy without writing USB
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/kernel/obiwan-current"
-          cp --reflink=auto --sparse=always JR-OS-LiTE-Obiwan-ARM64.candidate.img JR-OS-LiTE-Obiwan-ARM64.candidate.bin
-          cmp JR-OS-LiTE-Obiwan-ARM64.candidate.img JR-OS-LiTE-Obiwan-ARM64.candidate.bin
-          sha256sum JR-OS-LiTE-Obiwan-ARM64.candidate.* > RECOVERY-PACKAGING-SHA256SUMS
-          printf '%s\n' 'Offline byte-identical IMG/BIN packaging only. Actual Recovery Utility selection/writing/readback, firmware acceptance and physical boot remain untested. No binary publication.' > recovery-packaging.txt
+          docker run --rm -v "$RUNNER_TEMP/kernel/obiwan-current:/out" "$BASE" bash -eu -c '
+            cd /out
+            cp --reflink=auto --sparse=always JR-OS-LiTE-Obiwan-ARM64.candidate.img JR-OS-LiTE-Obiwan-ARM64.candidate.bin
+            cmp JR-OS-LiTE-Obiwan-ARM64.candidate.img JR-OS-LiTE-Obiwan-ARM64.candidate.bin
+            sha256sum JR-OS-LiTE-Obiwan-ARM64.candidate.* > RECOVERY-PACKAGING-SHA256SUMS
+            printf "%s\n" "Offline byte-identical IMG/BIN packaging only. Actual Recovery Utility selection/writing/readback, firmware acceptance and physical boot remain untested. No binary publication." > recovery-packaging.txt'
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -74,6 +91,7 @@ jobs:
           path: |
             ${{ runner.temp }}/evidence/*.log
             ${{ runner.temp }}/evidence/*.json
+            ${{ runner.temp }}/evidence/*SHA256SUMS
             ${{ runner.temp }}/kernel/obiwan-current/*.json
             ${{ runner.temp }}/kernel/obiwan-current/*.txt
             ${{ runner.temp }}/kernel/obiwan-current/*SHA256SUMS
@@ -83,3 +101,5 @@ jobs:
             ${{ runner.temp }}/kernel/kernel-version.txt
             ${{ runner.temp }}/frames/*.png
             ${{ runner.temp }}/frames/boot.log
+            ${{ runner.temp }}/gnome-frames/*.png
+            ${{ runner.temp }}/gnome-frames/boot.log

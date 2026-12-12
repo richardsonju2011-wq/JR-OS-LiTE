@@ -10,6 +10,8 @@ from xml.etree import ElementTree
 def configure(root,divert=False):
     root=root.resolve(strict=True)
     if root==Path('/') or not (root/'usr/bin/calamares').is_file():raise ValueError('Expected a staged installer tree')
+    launcher=root/'usr/bin/dbus-launch'
+    if not launcher.is_file() or launcher.is_symlink():raise ValueError('Missing native D-Bus X11 helper')
     modules='/usr/lib/x86_64-linux-gnu/calamares/modules'
     if not (root/modules.lstrip('/')).is_dir():raise ValueError('Only native amd64 installation is supported by this profile')
     policy=root/'usr/share/polkit-1/actions/com.github.calamares.calamares.policy'
