@@ -83,7 +83,7 @@ def install(call, widgets, activate, wait, running, target, live, password):
     print('JR_NATIVE_INSTALL_SUMMARY_TARGET_VERIFIED', str(target), flush=True)
     time.sleep(6)
     activate(button('Install'))
-    confirmation = button('Install now')
+    confirmation = button('Install Now')
     assert any(w['role'] in ('dialog', 'alert') for w in page()), 'No native final confirmation dialog'
     activate(confirmation)
     print('JR_NATIVE_FINAL_INSTALL_CONFIRMATION_ACCEPTED', flush=True)

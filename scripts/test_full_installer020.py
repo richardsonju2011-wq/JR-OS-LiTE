@@ -11,6 +11,32 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FullFixtureTests(unittest.TestCase):
+    def test_actual_native_confirmation_label_is_matched_without_case_folding(self):
+        # Actual 7976bcd/49023135966 PNG 160: Qt's final dialog exports
+        # "Install Now", distinct from the main-page "Install" button.
+        tree = ast.parse((ROOT / 'release/calamares-full-install020.py').read_text())
+        install = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'install')
+        button = next(node for node in install.body if isinstance(node, ast.FunctionDef) and node.name == 'button')
+        confirmation = next(node for node in install.body if isinstance(node, ast.Assign)
+                            and any(isinstance(target, ast.Name) and target.id == 'confirmation' for target in node.targets))
+        controls = [{'name': 'Install Now', 'role': 'button', 'enabled': True},
+                    {'name': 'Install', 'role': 'button', 'enabled': True},
+                    {'name': 'Go Back', 'role': 'button', 'enabled': True}]
+        def wait(probe, label):
+            result = probe()
+            if not result:
+                raise RuntimeError('Timed out: ' + label)
+            return result
+        namespace = {'page': lambda: controls, 'wait': wait}
+        exec(compile(ast.Module(body=[button], type_ignores=[]), '<actual native button probe>', 'exec'), namespace)
+        chosen = namespace['button'](ast.literal_eval(confirmation.value.args[0]))
+        self.assertIs(chosen, controls[0])
+        with self.assertRaises(RuntimeError):
+            namespace['button']('Install now')
+        controls[0]['enabled'] = False
+        with self.assertRaises(RuntimeError):
+            namespace['button']('Install Now')
+
     def test_actual_install_mode_preserves_original_and_requires_real_disk_boot(self):
         original = (ROOT / 'debian/test-qemu.sh').read_bytes()
         with tempfile.TemporaryDirectory() as directory:

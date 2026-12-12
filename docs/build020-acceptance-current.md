@@ -14,7 +14,7 @@ real weak/strong checker probes. Both architecture component suites passed
 [49021534726](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/49021534726).
 Changed-image native weak/strong password probes, strict repeat/four-way boot, isolation and natural shutdown PASSED in
 [49021551215](https://github.com/richardsonju2011-wq/JR-OS-LiTE/actions/runs/49021551215).
-The new qualified ISO hash is `e8b2c7ad75ad1b6aa269e4f933984e029b4df149cca4a9d68ac7c81d8dc5e1c7`; the full-install test is now repinned to it. No actual disk install or installed desktop pass is claimed.
+The new qualified ISO hash is `e8b2c7ad75ad1b6aa269e4f933984e029b4df149cca4a9d68ac7c81d8dc5e1c7`; the full-install test is now repinned to it. Actual retry 7976bcd/49023135966 passed native weak rejection, strong acceptance and target summary, then failed before confirmation because the fixture expected Install now rather than the visible Install Now. Only this exact fixture label is corrected; two local regressions pass, runtime retry pending. Genuine validated-password/confirmation captures are in docs/screenshots/build020-dec12-password-validated.zip. No actual disk install or installed desktop pass is claimed.
 
 Preserved milestones: actual native preflight/cancellation `6686291`;
 Calamares-enabled ISO repeat/four-way boots `0c9145f`; frozen-product ARM
