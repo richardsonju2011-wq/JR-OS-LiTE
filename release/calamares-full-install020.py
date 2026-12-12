@@ -58,6 +58,18 @@ def install(call, widgets, activate, wait, running, target, live, password):
         current, unused = wait(user_fields, 'fresh native account fields')
         enter(current[index], value)
     for index in range(len(secret)):
+        unused, current = wait(user_fields, 'fresh native weak-password fields')
+        enter(current[index], 'password')
+    def weak_rejected():
+        current = page()
+        next_buttons = [w for w in current if w['name'].replace('&', '') == 'Next'
+                        and w['role'] in ('button', 'push button')]
+        return (len(next_buttons) == 1 and not next_buttons[0]['enabled']
+                and any('dictionary check' in w['name'].lower() for w in current)
+                and not any('error loading dictionary' in w['name'].lower() for w in current))
+    wait(weak_rejected, 'native weak-password rejection with functional dictionary')
+    print('JR_NATIVE_WEAK_PASSWORD_REJECTED', flush=True)
+    for index in range(len(secret)):
         unused, current = wait(user_fields, 'fresh native password fields')
         enter(current[index], password)
     for field in page():
