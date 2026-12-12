@@ -108,10 +108,20 @@ rm root/etc/resolv.conf root/tmp/jr-live-snapshot.list
 find root/var/log -type f -exec truncate -s 0 '{}' +
 dpkg-query --admindir="$PWD/root/var/lib/dpkg" -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' > /out/iso-packages.tsv
 printf '%s\n' "$snapshot" > /out/iso-source.txt
+# Package installation may regenerate a D-Bus identity in the image template.
+python3 -B /input/release/normalize-live-state020.py root > /out/live-state-normalization.json
+squash_exclude=()
+if [ -e root/var/cache/ldconfig/aux-cache ] || [ -L root/var/cache/ldconfig/aux-cache ]; then
+    test -f root/var/cache/ldconfig/aux-cache
+    test ! -L root/var/cache/ldconfig/aux-cache
+    # This is ldconfig's inode-dependent builder accelerator, not the runtime
+    # /etc/ld.so.cache. Keep the builder file; omit only this derived member.
+    squash_exclude=(-e var/cache/ldconfig/aux-cache)
+fi
 # Read-only per-file identities locate actual staged-payload differences.
 # GNU find does not follow symlinks; hashes record public package bytes only.
-(cd root && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum) > /out/iso-runtime-files-SHA256SUMS
-mksquashfs root iso/live/filesystem.squashfs -noappend -comp zstd -Xcompression-level 6 -processors 2 -mem 256M -all-time "$epoch" -mkfs-time "$epoch"
+(cd root && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum) > /out/iso-staged-files-SHA256SUMS
+mksquashfs root iso/live/filesystem.squashfs -noappend -comp zstd -Xcompression-level 6 -processors 2 -mem 256M -all-time "$epoch" -mkfs-time "$epoch" "${squash_exclude[@]}"
 cat > iso/boot/grub/grub.cfg <<'EOF'
 serial --unit=0 --speed=115200
 terminal_input console serial

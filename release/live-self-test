@@ -18,6 +18,13 @@ test "$(swapon --noheadings --show | wc -l)" -eq 0
 # Let the native GDM display settle before the recorder captures it.
 sleep 30
 systemctl is-active --quiet gdm
+# The reusable image carries no machine ID; verify normal boot initialized it
+# and D-Bus uses that same identity without publishing the generated value.
+grep -Eq '^[0-9a-f]{32}$' /etc/machine-id
+! grep -qx '00000000000000000000000000000000' /etc/machine-id
+test "$(readlink /var/lib/dbus/machine-id)" = /etc/machine-id
+cmp -s /etc/machine-id /var/lib/dbus/machine-id
+echo JR_LIVE_MACHINE_ID_READY
 echo JR_LIVE_OVERLAY_GDM_NO_SWAP_NO_SENTINEL_MOUNT
 sleep 10
 systemctl poweroff

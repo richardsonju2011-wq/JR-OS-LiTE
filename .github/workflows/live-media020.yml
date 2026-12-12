@@ -40,9 +40,9 @@ jobs:
           cp "$RUNNER_TEMP/repeat/ISO-STAGE-SHA256SUMS" "$RUNNER_TEMP/evidence/repeat-stage-SHA256SUMS"
           cp "$RUNNER_TEMP/repeat/ISO-SHA256SUMS" "$RUNNER_TEMP/evidence/repeat-ISO-SHA256SUMS"
           cmp "$RUNNER_TEMP/rootfs/iso-packages.tsv" "$RUNNER_TEMP/repeat/iso-packages.tsv"
-          cp "$RUNNER_TEMP/repeat/iso-runtime-files-SHA256SUMS" "$RUNNER_TEMP/evidence/repeat-runtime-files-SHA256SUMS"
-          if ! cmp -s "$RUNNER_TEMP/rootfs/iso-runtime-files-SHA256SUMS" "$RUNNER_TEMP/repeat/iso-runtime-files-SHA256SUMS"; then
-            diff -u "$RUNNER_TEMP/rootfs/iso-runtime-files-SHA256SUMS" "$RUNNER_TEMP/repeat/iso-runtime-files-SHA256SUMS" > "$RUNNER_TEMP/evidence/runtime-difference.txt" || test "$?" -eq 1
+          cp "$RUNNER_TEMP/repeat/iso-staged-files-SHA256SUMS" "$RUNNER_TEMP/evidence/repeat-staged-files-SHA256SUMS"
+          if ! cmp -s "$RUNNER_TEMP/rootfs/iso-staged-files-SHA256SUMS" "$RUNNER_TEMP/repeat/iso-staged-files-SHA256SUMS"; then
+            diff -u "$RUNNER_TEMP/rootfs/iso-staged-files-SHA256SUMS" "$RUNNER_TEMP/repeat/iso-staged-files-SHA256SUMS" > "$RUNNER_TEMP/evidence/runtime-difference.txt" || test "$?" -eq 1
           fi
           cmp "$RUNNER_TEMP/rootfs/JR-OS-LiTE-x86_64.iso" "$RUNNER_TEMP/repeat/JR-OS-LiTE-x86_64.iso"
           echo 'Actual ISO byte-identical repeat passed' > "$RUNNER_TEMP/evidence/iso-repeat.txt"
@@ -64,10 +64,11 @@ jobs:
             ${{ runner.temp }}/evidence/*SHA256SUMS
             ${{ runner.temp }}/rootfs/ISO-SHA256SUMS
             ${{ runner.temp }}/rootfs/ISO-STAGE-SHA256SUMS
-            ${{ runner.temp }}/rootfs/iso-runtime-files-SHA256SUMS
+            ${{ runner.temp }}/rootfs/iso-staged-files-SHA256SUMS
             ${{ runner.temp }}/rootfs/iso-structure.txt
             ${{ runner.temp }}/rootfs/iso-packages.tsv
             ${{ runner.temp }}/rootfs/iso-source.txt
             ${{ runner.temp }}/rootfs/iso-release-status.txt
             ${{ runner.temp }}/rootfs/native-installer-profile.json
             ${{ runner.temp }}/rootfs/iso-identity.json
+            ${{ runner.temp }}/rootfs/live-state-normalization.json
