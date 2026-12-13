@@ -6,27 +6,45 @@ test "$#" -eq 2
 image=$1; work=$2
 test -f "$image"
 test ! -L "$image"
-mkdir /evidence/installer-copied
+for capture in installer-copied installer-restarted; do
+mkdir "/evidence/$capture"
 # QEMU normally removes its monitor socket; remove only the prior private
 # endpoint after its successful natural process exit, if one remains.
 test ! -e /tmp/jr-boot-qmp.sock || test -S /tmp/jr-boot-qmp.sock
 rm -f -- /tmp/jr-boot-qmp.sock
-JR_CAPTURE_SUBDIR=installer-copied JR_CAPTURE_INTERVAL=3 timeout 600 \
+JR_CAPTURE_SUBDIR="$capture" JR_CAPTURE_INTERVAL=3 timeout 600 \
     python3 -B /product/debian/capture-boot.py qemu-system-x86_64 \
     -machine q35 -cpu max -accel tcg -smp 2 -m 3072 -boot c -no-reboot \
     -vnc 127.0.0.1:0 -serial stdio -monitor none -nic none \
     -device virtio-gpu-pci,xres=1920,yres=1080 \
     -fw_cfg "name=opt/jr-test-password,file=$work/root/root/jr-ci-password" \
-    -drive "file=$image,format=raw,if=virtio" | tee /evidence/installer-copied/boot.log
-tr -d '\r' < /evidence/installer-copied/boot.log | grep -Fx JR_ACTUAL_INSTALLED_GDM_ACCOUNT_READY
-! grep -q JR_ACTUAL_INSTALLED_GDM_ACCOUNT_FAILED /evidence/installer-copied/boot.log
-tr -d '\r' < /evidence/installer-copied/boot.log | grep -Fx JR_ACTUAL_INSTALLED_PASSWORD_LOGIN_PASSED
+    -drive "file=$image,format=raw,if=virtio" | tee "/evidence/$capture/boot.log"
+tr -d '\r' < "/evidence/$capture/boot.log" | grep -Fx JR_ACTUAL_INSTALLED_GDM_ACCOUNT_READY
+! grep -q JR_ACTUAL_INSTALLED_GDM_ACCOUNT_FAILED "/evidence/$capture/boot.log"
+tr -d '\r' < "/evidence/$capture/boot.log" | grep -Fx JR_ACTUAL_INSTALLED_PASSWORD_LOGIN_PASSED
+done
 sha256sum "$image" > /evidence/installed-target-after-boot-SHA256SUMS
 python3 - <<'PY'
 import json
 from pathlib import Path
 text=Path('/evidence/boot.log').read_text(errors='replace')
 record=json.JSONDecoder().raw_decode(text.split('JR_NATIVE_INSTALL_RESULT ',1)[1].lstrip())[0]
+identities=[]
+for folder in ('installer-copied','installer-restarted'):
+ lines=(Path('/evidence')/folder/'boot.log').read_text().splitlines()
+ row=next(line.split('JR_INSTALLED_AUTH_IDENTITY ',1)[1] for line in lines if 'JR_INSTALLED_AUTH_IDENTITY ' in line)
+ identities.append(json.loads(row))
+first,second=identities
+assert first['boot_id']!=second['boot_id'],'No actual new kernel boot'
+assert first['machine_id']==second['machine_id'] and len(first['machine_id'])==32
+assert first['uid']==second['uid']
+assert second['previous_mode']==second['selected_mode']=='lite'
+assert second['sentinel_preexisted'] is True
+Path('/evidence/installed-cold-restart-result.json').write_text(json.dumps({
+ 'actual_installed_disk_power_cycle':True,'authenticated_both_boots':True,
+ 'identity_and_user_file_persisted':True,'identities':identities,
+ 'guest_initiated_reboot_qualified':False},indent=2)+'\n')
+
 assert record['actual_native_installation'] is True
 Path('/evidence/actual-install-result.json').write_text(json.dumps(record,indent=2)+'\n')
 Path('/evidence/installed-auth-result.json').write_text(json.dumps({
@@ -51,4 +69,4 @@ subprocess.run(['dd','if='+str(image),'of='+str(output),'bs=4M','skip='+str(p['s
 PY
 e2fsck -fn "$work/installed-root-check.ext4" 2>&1 | tee /evidence/installed-fsck.log
 printf '%s  %s\n' 3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
-printf '%s\n' 'Actual installed BIOS/GRUB/GDM/account/fsck gate passed. Instrumented virtual disk only; explicitly selected Xorg JR Lite native password login qualified; default Wayland/session, EFI, reboot, failure/retry and physical qualification remain open.' > /evidence/installed-qualification.txt
+printf '%s\n' 'Actual installed BIOS/GRUB/GDM/account/fsck gate passed. Instrumented virtual disk only; explicitly selected Xorg JR Lite native password login qualified; cold restart authenticated; default Wayland/session, EFI, guest-initiated reboot, failure/retry and physical qualification remain open.' > /evidence/installed-qualification.txt

@@ -1,5 +1,10 @@
 # Project memory
 
+## Installed cold-restart gate prepared
+
+Preserve native installed authentication/desktop/fsck pass49081230098 and both-architecture component49080958257. New fixture boots the same installed disk twice with natural poweroff between, requiring actual PAM negative/positive login and JR desktop on both boots, different kernel boot IDs, stable machine/account identity, persisted Lite preference and user-owned sentinel. This is a cold power-cycle gate, not a guest-initiated systemctl reboot claim. Strict natural shutdown handling remains unchanged; capture allowlist adds only installer-restarted. Three local fixture regressions and shell syntax passed. Product image3ffcbcd9 unchanged; no image/kernel repeats. Next await existing Linux regressions then dispatch one full install/cold-restart workflow. RC1 remains incomplete, Android off, $0.
+
+
 ## Installed native password desktop PASS — 2026-12-13
 
 fc20505/run49081230098/job150976504905 PASSED native installation, BIOS/GRUB boot from installed disk only, visible GDM target account, actual PAM wrong-password rejection and correct-password login, official JR selector, real JR Lite Xorg desktop, no simultaneous user GNOME, no autologin, natural shutdown and read-only filesystem integrity. Original reports/PNGs preserved; genuine installed first-setup/desktop screenshot047 in docs/screenshots/build020-dec13-installed-password-desktop.zip with hashes. Both architecture component suites49080958257 passed. Actual source image3ffcbcd9 unchanged.

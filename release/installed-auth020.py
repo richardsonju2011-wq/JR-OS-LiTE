@@ -27,6 +27,11 @@ def wait(probe,label,seconds=150):
 def qualify():
  assert subprocess.check_output(['systemd-detect-virt'],text=True).strip()=='qemu'
  uid=int(subprocess.check_output(['id','-u','jr-target']))
+ preference=Path('/home/jr-target/.config/jr-os-lite/desktop-mode.json')
+ previous=json.loads(preference.read_text())['mode'] if preference.exists() else None
+ sentinel=Path('/home/jr-target/Documents/jr-installed-auth-restart.txt')
+ existed=sentinel.exists()
+
  subprocess.run(['modprobe','qemu_fw_cfg'],check=True,timeout=15)
  secret=Path('/sys/firmware/qemu_fw_cfg/by_name/opt/jr-test-password/raw')
  info=secret.stat();assert info.st_uid==0 and not stat.S_IMODE(info.st_mode)&0o077
@@ -80,5 +85,18 @@ def qualify():
  assert subprocess.run(['pgrep','-u',str(uid),'-x','openbox'],capture_output=True).returncode==0
  assert subprocess.run(['pgrep','-u',str(uid),'-x','gnome-shell'],capture_output=True).returncode!=0
  record=json.loads(Path('/run/user',str(uid),'jr-desktop-start.json').read_text());assert record['mode']=='lite'
+
+ if existed:
+  assert sentinel.read_text()=='JR installed account restart qualification\n'
+  assert sentinel.stat().st_uid==uid
+ else:
+  code="from pathlib import Path;p=Path.home()/'Documents/jr-installed-auth-restart.txt';p.parent.mkdir(exist_ok=True);p.write_text('JR installed account restart qualification\\n')"
+  call('python3','-c',code)
+ assert sentinel.stat().st_uid==uid
+ print('JR_INSTALLED_AUTH_IDENTITY',json.dumps({
+  'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
+  'machine_id':Path('/etc/machine-id').read_text().strip(),
+  'uid':uid,'previous_mode':previous,'sentinel_preexisted':existed,
+  'selected_mode':record['mode']}),flush=True)
  print('JR_ACTUAL_INSTALLED_PASSWORD_LOGIN_PASSED',flush=True)
  time.sleep(12)

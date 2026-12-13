@@ -87,6 +87,11 @@ class FullFixtureTests(unittest.TestCase):
             boot_auth=(ROOT/'release/test-installed-disk020.sh').read_text()
             self.assertIn('name=opt/jr-test-password,file=$work/root/root/jr-ci-password',boot_auth)
             self.assertIn('grep -Fx JR_ACTUAL_INSTALLED_PASSWORD_LOGIN_PASSED',boot_auth)
+            self.assertIn('for capture in installer-copied installer-restarted',boot_auth)
+            self.assertIn("first['boot_id']!=second['boot_id']",boot_auth)
+            self.assertIn("second['previous_mode']==second['selected_mode']=='lite'",boot_auth)
+            self.assertIn("second['sentinel_preexisted'] is True",boot_auth)
+
             auth=(ROOT/'release/installed-auth020.py').read_text()
             ast.parse(auth)
             self.assertIn('pam_unix(gdm-password:auth): authentication failure',auth)

@@ -15,7 +15,7 @@ class UnexpectedShutdown(Exception):
     pass
 
 subdir=os.environ.get('JR_CAPTURE_SUBDIR','')
-if subdir not in ('','installer-live','installer-copied'):raise ValueError('Invalid capture directory')
+if subdir not in ('','installer-live','installer-copied','installer-restarted'):raise ValueError('Invalid capture directory')
 interval=float(os.environ.get('JR_CAPTURE_INTERVAL','2'))
 if not 2<=interval<=5:raise ValueError('Invalid capture interval')
 output=Path('/evidence')/subdir; output.mkdir(parents=True,exist_ok=True)
