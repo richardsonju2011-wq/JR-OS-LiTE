@@ -1,5 +1,9 @@
 # Build log
 
+## Maximum-efficiency checkpoint
+
+Implementation a84743f; both architecture component49121680873 PASSED. Single latest CI check found EFI49121762276, signed-live49121767336, product Wayland/switch49121473796 and ARM repeat/desktop49121243528/49121680811 all still running; leave them active, no duplicates/polling. Exact source scopes, next diagnostics and all remaining gates are in AGENTS.md and consolidated docs/build020-acceptance-current.md. Original acceptance index archived with SHA256 fa4f1ea6d157397d0fa8dbd8e180ddb50de8629168001f64d9ebc18112b871ed. Publish checkpoint and stop spending usage waiting. No physical changes or binary release; Android off, ARM Android unresolved, RC1 incomplete, Build021 deferred, expenditure$0.
+
 ## EFI observer and Secure Boot package failure preserved; targeted repairs
 
 ed5040a/EFI49118594819/job151094500970 FAILED before installation completion: bounded read-only --installer AT-SPI probe exceeded40 seconds while native UI screenshots progressed from partition flags1% to mounting3%. Exact original reports/PNGs preserved under hardware/build020-evidence/ed5040a-49118594819/. No native install/boot/fsck pass inferred. Prune unshown Qt installer wizard descendants and retry only read-only TimeoutExpired while native installer still exists, within unchanged900-second overall completion deadline. Real native failure/installer exit still fails; final Finish, authentication and fsck assertions unchanged. Five full-fixture and two GUI-fixture regressions passed locally. Installer workflow freezes qualified product176372a/ISO9898bab7 while current fixture tests the repair; it does not qualify the newer Wayland payload.

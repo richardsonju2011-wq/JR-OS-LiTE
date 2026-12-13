@@ -1,5 +1,28 @@
 # JR OS Lite development
 
+## Maximum-efficiency checkpoint — active jobs left running
+
+Owner: allowance critically limited (16% five-hour,25% weekly at instruction). Check existing CI once; do not wait/poll continuously, duplicate jobs, repeat unaffected passes, buy credits or begin Build021. Stop after publishing this checkpoint rather than spending usage waiting. Conserve reasoning/file reads; use targeted scripts and free GitHub Actions for lengthy qualification. Budget$0.
+
+Latest published implementation a84743f82680fcf2e813a1fee5ddda9123f26415, native session implementation f8e7c91d9d2b71ee0657079a0d26f58461ac94c7. Both architecture component49121680873 PASSED before these dispatches. Most recent single CI check: all five runs below IN PROGRESS; none cancelled or duplicated:
+
+- EFI native install49121762276 on a84743f, firmware=uefi; exact frozen176372a/ISO9898bab7. Must inspect actual Finish, two installed authenticated boots and final FAT/ext4 fsck. It does not qualify new Wayland payload.
+- Signed live component49121767336 on a84743f; pinned Debian shim/gcd/MokManager and official unsigned negative kernel. Require actual SecureBoot1/SetupMode0/lockdown and native rejection. No installer/physical/release pass inferred.
+- Product Wayland + four authenticated GNOME/Lite transitions49121473796 on f8e7c91, both architectures. Preserve earlier native auth/lock passes; require new session identities, actual Wayland/X11 types, shared home/preferences and inactive desktop cleanup.
+- Automatic ARM reproducibility/desktop49121243528 on f8e7c91 and49121680811 on a84743f. Leave both existing runs active; do not dispatch another rootfs/kernel/image job.
+
+### Next small tasks suitable for independent continuation
+
+1. Read completed job IDs/results, then import original reports with .jr-tools/import_runtime.py JOB calamares-full-disk / secureboot-live / wayland-arm64 / wayland-amd64 / actual-arm64-boot-frames as appropriate. Never infer success from a run PID/hash or partial stage. Preserve failures before edits.
+2. If EFI read-only observer still fails, inspect its exact timeout versus actual native transaction progress; preserve40-second probe/900-second completion limits, confirmation and Finish/boot/fsck assertions. Do not retry blindly or treat a living process as completion.
+3. If product Wayland fails, inspect native own-user AccountsService readback, actual GDM session type and ordinary logout cleanup. Do not force sessions as root or weaken PAM/Polkit/lock tests.
+4. If Secure Boot staging fails, inspect exact authenticated package paths/licenses/hashes first. Runtime requires actual firmware variables, lockdown and negative signature rejection; never disable validation or enroll keys to pass.
+5. After targeted session success, qualify installed/default/new-account routing, guest-initiated reboot, native interrupted install/recovery/retry, actual manual upgrades/protected packages, final performance/stability, source/licenses and new exact source/image identity. New runtime cannot inherit prior source image passes.
+6. Primary Obiwan: board-specific external native installer still missing; current-source final ARM composition pending product gate. Preserve kernel/config/DT/standard keyboard/audio and UFS112b0000.ufshci isolation. Existing Android x86 evidence unchanged/off at startup; ARM Android/crosvm/KVM/SurfaceFlinger/Mali unresolved. No Android/kernel/overlay source changes authorized.
+7. Current firmware external-boot/key policy after reset, actual Recovery Utility write/readback, physical UFS/peripherals/power/thermal/recovery require owner hardware evidence/explicit write authorization. Boot-screen state question remains unanswered; no crossystem/flashrom or settings changes. Binaries withheld, RC1 incomplete, no Stable/physical claims.
+
+Current acceptance index corrected/consolidated at docs/build020-acceptance-current.md; prior bytes archived docs/continuity/acceptance-through-a84743f.md SHA256 fa4f1ea6d157397d0fa8dbd8e180ddb50de8629168001f64d9ebc18112b871ed. Earlier screenshots/logs/hashes remain intact. Normal non-force publication only; preserve original build-020 at ecb42614d77c6b06c545d0e52e67036dfcabfb5b.
+
 ## EFI observer and Secure Boot package failure preserved; targeted repairs
 
 ed5040a/EFI49118594819/job151094500970 FAILED before installation completion: bounded read-only --installer AT-SPI probe exceeded40 seconds while native UI screenshots progressed from partition flags1% to mounting3%. Exact original reports/PNGs preserved under hardware/build020-evidence/ed5040a-49118594819/. No native install/boot/fsck pass inferred. Prune unshown Qt installer wizard descendants and retry only read-only TimeoutExpired while native installer still exists, within unchanged900-second overall completion deadline. Real native failure/installer exit still fails; final Finish, authentication and fsck assertions unchanged. Five full-fixture and two GUI-fixture regressions passed locally. Installer workflow freezes qualified product176372a/ISO9898bab7 while current fixture tests the repair; it does not qualify the newer Wayland payload.
