@@ -1,5 +1,12 @@
 # JR OS Lite development
 
+## Current two independent qualifications
+
+- Cold restart **49084482848** on frozen **828dd19b81d1ab9701dde1a951dba9a03082c6bc**, old qualified ISO3ffcbcd9: active. Installs once, two authenticated boots, identity/preference/user-file persistence/fsck. Do not duplicate. Both architecture component49084216594 passed.
+- Changed FAT32-ready image **49085433125** on **c597ea2ef49327bdff16c0c71a11a948cd1031c5**: active, dispatched only after both architecture component49085147980 PASSED. Obtain new actual SHA/repeat/four-way boot evidence before repinning any new full-install. No new install against old3ff pin on changed product.
+Native EFI prerequisites49084891441 passed and preserved. No kernel/overlay/Android source changes. Physical binaries withheld, Android off, $0, RC1 incomplete; primary ARM/default Wayland/EFI/Secure Boot/recovery/update/release gates still open. Import completed jobs using .jr-tools/import_runtime.py JOB calamares-full-disk or live-media-x86.
+
+
 ## Native EFI filesystem prerequisite qualified and integrated
 
 Targeted a357aa8/run49084891441/job150987952480 PASSED actual matching KPMCore FAT32 support before/after signed dosfstools4.2-1.2: create/check false before, true after in main/worker threads, plus actual96MiB regular-file FAT32 format/read-only fsck. Required normal packaged D-Bus/Polkit services; earlier missing-socket diagnostic preserved as FAILED. No permissive policy. Actual ISO inventory confirmed dosfstools absent.
