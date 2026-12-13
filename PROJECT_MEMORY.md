@@ -1,5 +1,9 @@
 # Project memory
 
+## Developer Preview audit active
+
+0bacf83 component49143775100 PASSED both architectures. Preview49143911939 IN PROGRESS on exact0bacf839d17c988b06b8a808535f9f1b203a5678, dispatched once. Exact frozen image/safety/copyright/corresponding-source checks precede owner-only draft staging; review successful complete assets and checksums before public prerelease publication. No ISO link/public binary yet. ARM64 Wayland49140817607 failure originals now imported as well; both remaining RC1 failures unresolved. Preserve EFI/ARM successes, no duplicate builds or polling, no physical modifications, Android off, Build021 deferred, $0. Next steps recorded in AGENTS.md.
+
 ## Developer Preview authorized separately — preparation checkpoint
 
 Owner now prioritizes an experimental x86 live-only Developer Preview for existing AMD BARLA/MrChromebox UEFI, separately from RC1. Reuse exact frozen176372a/ISO9898bab7 and preserve BIOS/UEFI live + native EFI successes. This does NOT authorize firmware/security changes, USB/internal writes, BARLA compatibility claims, full RC1 designation or ARM binary release. No preview is public yet.

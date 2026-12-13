@@ -1,5 +1,13 @@
 # JR OS Lite development
 
+## Active Developer Preview audit — stop while waiting
+
+Published implementation0bacf839d17c988b06b8a808535f9f1b203a5678; dual-architecture component49143775100 PASSED, all4 generated workflow shell steps parsed,3 local preview guard tests PASSED. Registered push skipped expensive staging as intended. Dispatched developer-preview020.yml exactly once after verified remote SHA and component success:49143911939 IN PROGRESS on exact0bacf83. No duplicate/rootfs/kernel qualification dispatch. Build reconstructs frozen176372a/known9898bab7 bytes; audit stages corresponding sources/copyrights and can create DRAFT ONLY tag build-020-developer-preview-1. No public download URL exists yet.
+
+Next: inspect completed49143911939 job/report before any retry. Import reports-only artifact (add developer-preview-audit helper allowlist). If safety/source/hash fails, preserve originals and fix exact error. If successful, review preview-safety/source-license audit, all assets/SHA256SUMS including ISO9898bab7 and full corresponding-source bundles, original VM evidence, notes and draft=true/prerelease=true. Check no partial upload; do not overwrite existing assets/tag. Owner authorizes public experimental live-only preview after applicable preview gates; publish the complete draft normally when review passes, verify anonymous download availability and asset SHA256, then provide actual direct ISO/checksum URLs. This is not RC1/Stable/BARLA or Obiwan physical qualification. No firmware/security changes or physical writes authorized. Exact preview use/limits in docs/build020-developer-preview.md.
+
+After preview, resolve persistent Secure Boot GPT80 overlap by fresh validated GPT/ElTorito construction (replay-last alone failed), and actual new-greeter AT-SPI registry activation/GLib stall without disabling accessibility/forcing X11/auth weakening. Wayland49140817607 is now COMPLETED FAILURE both architectures; imported ARM64/job151165096219 original reports too. No old Wayland jobs remain active. Existing EFI and ARM passes remain preserved, no repeats. Stop now because preview audit is the pending prerequisite; avoid polling. Android off, $0, RC1 incomplete, Build021 deferred.
+
 ## Developer Preview authorized separately — preparation checkpoint
 
 Owner now prioritizes an experimental x86 live-only Developer Preview for existing AMD BARLA/MrChromebox UEFI, separately from RC1. Reuse exact frozen176372a/ISO9898bab7 and preserve BIOS/UEFI live + native EFI successes. This does NOT authorize firmware/security changes, USB/internal writes, BARLA compatibility claims, full RC1 designation or ARM binary release. No preview is public yet.

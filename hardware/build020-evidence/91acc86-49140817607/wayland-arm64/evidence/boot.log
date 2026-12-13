@@ -1,0 +1,766 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000] Linux version 6.12.121+deb13-arm64 (debian-kernel@lists.debian.org) (aarch64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Debian 6.12.121-1 (2026-12-06)
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xff9fabc0-0xff9fe2ff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] cma: Reserved 64 MiB at 0x00000000f8600000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 34 pages/cpu s101592 r8192 d29480 u139264
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Address authentication (IMP DEF algorithm)
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: 52-bit Virtual Addressing (LPA2)
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/vda rw console=tty0 console=ttyAMA0 splash plymouth.ignore-serial-consoles 
+[    0.000000] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 786432
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 3MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 4MB
+[    0.000000] software IO TLB: mapped [mem 0x00000000f7c00000-0x00000000f8000000] (4MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 50814 entries in 200 pages
+[    0.000000] ftrace: allocated 200 pages with 3 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=2.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer(s) running at 1000.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1fffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000047] sched_clock: 61 bits at 1000MHz, resolution 1ns, wraps every 4398046511103ns
+[    0.014584] Console: colour dummy device 80x25
+[    0.016605] printk: legacy console [tty0] enabled
+[    0.023450] Calibrating delay loop (skipped), value calculated using timer frequency.. 2000.00 BogoMIPS (lpj=4000000)
+[    0.024016] pid_max: default: 32768 minimum: 301
+[    0.026607] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
+[    0.028688] landlock: Up and running.
+[    0.028803] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.033195] AppArmor: AppArmor initialized
+[    0.033906] TOMOYO Linux initialized
+[    0.038154] LSM support for eBPF active
+[    0.041932] VFS: Disk quotas dquot_6.6.0
+[    0.042151] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.043238] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.043405] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.096398] rcu: Hierarchical SRCU implementation.
+[    0.096548] rcu: 	Max phase no-delay instances is 1000.
+[    0.098078] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.105899] EFI services will not be available.
+[    0.108152] smp: Bringing up secondary CPUs ...
+[    0.115620] Detected PIPT I-cache on CPU1
+[    0.118702] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.123039] smp: Brought up 1 node, 2 CPUs
+[    0.123202] SMP: Total of 2 processors activated.
+[    0.123259] CPU: All CPU(s) started at EL1
+[    0.123471] CPU features: detected: Branch Target Identification
+[    0.123548] CPU features: detected: 32-bit EL0 Support
+[    0.123591] CPU features: detected: 32-bit EL1 Support
+[    0.123630] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.123679] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.123779] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.123902] CPU features: detected: Common not Private translations
+[    0.123947] CPU features: detected: CRC32 instructions
+[    0.123983] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.124028] CPU features: detected: Data cache clean to Point of Persistence
+[    0.124071] CPU features: detected: Data independent timing control (DIT)
+[    0.124111] CPU features: detected: E0PD
+[    0.124144] CPU features: detected: Enhanced Counter Virtualization
+[    0.124183] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.124225] CPU features: detected: Enhanced Privileged Access Never
+[    0.124264] CPU features: detected: Enhanced Virtualization Traps
+[    0.124303] CPU features: detected: Fine Grained Traps
+[    0.124385] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.124495] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.124567] CPU features: detected: 52-bit Virtual Addressing for KVM (LPA2)
+[    0.124609] CPU features: detected: LSE atomic instructions
+[    0.124646] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.124688] CPU features: detected: Privileged Access Never
+[    0.124754] CPU features: detected: RAS Extension Support
+[    0.124799] CPU features: detected: Random Number Generator
+[    0.124836] CPU features: detected: Speculation barrier (SB)
+[    0.124874] CPU features: detected: Stage-2 Force Write-Back
+[    0.124912] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.124957] CPU features: detected: TLB range maintenance instructions
+[    0.124996] CPU features: detected: WFx with timeout
+[    0.125068] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.125111] CPU features: detected: Scalable Vector Extension
+[    0.132361] alternatives: applying system-wide alternatives
+[    0.153359] CPU features: detected: Hardware dirty bit management on CPU0-1
+[    0.154254] SVE: maximum available vector length 256 bytes per vector
+[    0.154378] SVE: default vector length 64 bytes per vector
+[    0.203478] node 0 deferred pages initialised in 20ms
+[    0.204487] Memory: 2920812K/3145728K available (15808K kernel code, 3822K rwdata, 14000K rodata, 3136K init, 938K bss, 156100K reserved, 65536K cma-reserved)
+[    0.223123] devtmpfs: initialized
+[    0.253040] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.256870] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.257007] 0 pages in range for non-PLT usage
+[    0.257060] 514800 pages in range for PLT usage
+[    0.260761] pinctrl core: initialized pinctrl subsystem
+[    0.272735] DMI not present or invalid.
+[    0.293563] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.306816] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.308648] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.310531] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.310942] audit: initializing netlink subsys (disabled)
+[    0.313593] audit: type=2000 audit(0.280:1): state=initialized audit_enabled=0 res=1
+[    0.323235] thermal_sys: Registered thermal governor 'fair_share'
+[    0.323301] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.323372] thermal_sys: Registered thermal governor 'step_wise'
+[    0.323414] thermal_sys: Registered thermal governor 'user_space'
+[    0.323455] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.324138] cpuidle: using governor ladder
+[    0.324684] cpuidle: using governor menu
+[    0.326046] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.326885] ASID allocator initialised with 65536 entries
+[    0.331973] Serial: AMBA PL011 UART driver
+[    0.390520] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.392511] printk: legacy console [ttyAMA0] enabled
+[    0.430917] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.431228] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.431416] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.431574] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.431758] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.431928] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.432082] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.432238] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.451946] ACPI: Interpreter disabled.
+[    0.456854] iommu: Default domain type: Translated
+[    0.457119] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.464061] pps_core: LinuxPPS API ver. 1 registered
+[    0.464304] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.465134] PTP clock support registered
+[    0.465927] EDAC MC: Ver: 3.0.0
+[    0.468261] scmi_core: SCMI protocol bus registered
+[    0.485585] NetLabel: Initializing
+[    0.485827] NetLabel:  domain hash size = 128
+[    0.486108] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.487174] NetLabel:  unlabeled traffic allowed by default
+[    0.489008] vgaarb: loaded
+[    0.494353] clocksource: Switched to clocksource arch_sys_counter
+[    0.506545] AppArmor: AppArmor Filesystem Enabled
+[    0.507419] pnp: PnP ACPI: disabled
+[    0.548092] NET: Registered PF_INET protocol family
+[    0.550128] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.677367] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.678154] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.678642] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.679891] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.680610] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.682731] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    0.683368] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.683910] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.685690] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.686497] NET: Registered PF_XDP protocol family
+[    0.686855] PCI: CLS 0 bytes, default 64
+[    0.692859] Trying to unpack rootfs image as initramfs...
+[    0.694532] kvm [1]: HYP mode not available
+[    0.700517] Initialise system trusted keyrings
+[    0.703277] Key type blacklist registered
+[    0.704951] workingset: timestamp_bits=42 max_order=20 bucket_order=0
+[    0.705549] zbud: loaded
+[    0.708475] fuse: init (API version 7.41)
+[    0.712498] integrity: Platform Keyring initialized
+[    0.713126] integrity: Machine keyring initialized
+[    0.849183] Key type asymmetric registered
+[    0.849567] Asymmetric key parser 'x509' registered
+[    2.043975] Freeing initrd memory: 49172K
+[    2.187993] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    2.189528] io scheduler mq-deadline registered
+[    2.225211] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    2.227941] ledtrig-cpu: registered to indicate activity on CPUs
+[    2.229251] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    2.231408] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    2.232244] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    2.232984] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    2.233331] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    2.234281] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    2.235035] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    2.236819] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    2.237346] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    2.237612] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    2.238062] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    2.238275] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    2.239812] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    2.244182] pci 0000:00:01.0: [1af4:1050] type 00 class 0x038000 conventional PCI endpoint
+[    2.244647] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.244939] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.246105] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    2.246441] pci 0000:00:02.0: BAR 0 [io  0x0000-0x007f]
+[    2.246626] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.246844] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.250148] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    2.250635] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    2.250936] pci 0000:00:01.0: BAR 1 [mem 0x10000000-0x10000fff]: assigned
+[    2.251150] pci 0000:00:02.0: BAR 1 [mem 0x10001000-0x10001fff]: assigned
+[    2.251359] pci 0000:00:02.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    2.251797] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    2.252012] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    2.252190] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    2.288906] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    2.293420] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[    2.299771] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.311244] Serial: AMBA driver
+[    2.313040] msm_serial: driver initialized
+[    2.313579] SuperH (H)SCI(F) driver initialized
+[    2.325511] mousedev: PS/2 mouse device common for all mice
+[    2.333130] rtc-pl031 9010000.pl031: registered as rtc0
+[    2.334199] rtc-pl031 9010000.pl031: setting system clock to 2026-12-13T17:38:17 UTC (1797183497)
+[    2.352851] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    2.359832] NET: Registered PF_INET6 protocol family
+[    2.437216] Segment Routing with IPv6
+[    2.438180] In-situ OAM (IOAM) with IPv6
+[    2.438889] mip6: Mobile IPv6
+[    2.439319] NET: Registered PF_PACKET protocol family
+[    2.440472] mpls_gso: MPLS GSO support
+[    2.478634] registered taskstats version 1
+[    2.481647] Loading compiled-in X.509 certificates
+[    2.622566] Loaded X.509 cert 'Build time autogenerated kernel key: 1541ff68f7a6924d3fd0c52752e8a60eef952244'
+[    2.661571] Demotion targets for Node 0: null
+[    2.664066] Key type .fscrypt registered
+[    2.664300] Key type fscrypt-provisioning registered
+[    2.993012] Key type encrypted registered
+[    2.993371] AppArmor: AppArmor sha256 policy hashing enabled
+[    2.994782] ima: No TPM chip found, activating TPM-bypass!
+[    2.995080] ima: Allocated hash algorithm: sha256
+[    2.996621] ima: No architecture policies found
+[    2.997565] evm: Initialising EVM extended attributes:
+[    2.997783] evm: security.selinux
+[    2.998161] evm: security.SMACK64 (disabled)
+[    2.998309] evm: security.SMACK64EXEC (disabled)
+[    2.998443] evm: security.SMACK64TRANSMUTE (disabled)
+[    2.998570] evm: security.SMACK64MMAP (disabled)
+[    2.998697] evm: security.apparmor
+[    2.998832] evm: security.ima
+[    2.998926] evm: security.capability
+[    2.999058] evm: HMAC attrs: 0x1
+[    3.367057] clk: Disabling unused clocks
+[    3.367524] PM: genpd: Disabling unused power domains
+[    3.464275] Freeing unused kernel memory: 3136K
+[    3.838090] Checked W+X mappings: passed, no W+X pages found
+[    3.838994] Run /init as init process
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+[    7.221438] virtio_blk virtio1: 2/0/0 default/read/poll queues
+[    7.280179] virtio_blk virtio1: [vda] 12582912 512-byte logical blocks (6.44 GB/6.00 GiB)
+[    7.657337] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    8.190655] [drm] pci: virtio-gpu-pci detected at 0000:00:01.0
+[    8.191640] [drm] features: -virgl +edid -resource_blob -host_visible
+[    8.191686] [drm] features: -context_init
+[    8.194470] [drm] number of scanouts: 1
+[    8.194677] [drm] number of cap sets: 0
+[    8.207087] [drm] Initialized virtio_gpu 0.1.0 for 0000:00:01.0 on minor 0
+[    8.277006] Console: switching to colour frame buffer device 240x67
+[    8.299385] virtio-pci 0000:00:01.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... [    9.949673] EXT4-fs (vda): mounted filesystem ab3a0d89-493d-403d-8ab6-4365db8fcf82 r/w with ordered data mode. Quota mode: none.
+[   10.907538] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[   11.307925] systemd[1]: Inserted module 'autofs4'
+[   11.555147] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[   11.556939] systemd[1]: Detected virtualization qemu.
+[   11.557227] systemd[1]: Detected architecture arm64.
+[   11.573491] systemd[1]: No hostname configured, using default hostname.
+[   11.576116] systemd[1]: Hostname set to <localhost>.
+[   11.584784] systemd[1]: Initializing machine ID from random generator.
+[   11.787610] systemd[1]: Failed to open libbpf, cgroup BPF features disabled: Operation not supported
+[   13.946977] systemd[1]: Queued start job for default target graphical.target.
+[   14.101733] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[   14.117194] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[   14.126862] systemd[1]: Created slice user.slice - User and Session Slice.
+[   14.131463] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[   14.141069] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[   14.143861] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[   14.146095] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[   14.147830] systemd[1]: Reached target slices.target - Slice Units.
+[   14.149544] systemd[1]: Reached target swap.target - Swaps.
+[   14.170533] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[   14.175239] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[   14.179959] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[   14.184413] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[   14.187255] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[   14.188164] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   14.191008] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[   14.194768] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[   14.230748] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[   14.259822] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[   14.305745] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[   14.364263] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   14.432230] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[   14.511914] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[   14.642883] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[   14.777105] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[   14.888272] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   14.973487] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[   15.101343] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[   15.116477] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   15.321295] systemd[1]: Starting systemd-journald.service - Journal Service...
+[   15.403803] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[   15.414232] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[   15.471365] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[   15.479636] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   15.549697] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[   15.625131] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[   16.006436] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[   16.023496] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[   16.033740] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[   16.049064] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[   16.074613] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[   16.087492] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[   16.123118] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[   16.159275] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[   16.175731] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[   16.203015] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   16.210948] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   16.227295] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[   16.235182] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   16.251332] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   16.262469] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[   16.281675] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   16.301146] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   16.324662] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   16.427890] systemd-journald[253]: Collecting audit messages is disabled.
+[   16.450859] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[   16.519895] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[   16.541174] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[   16.559495] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[   16.669165] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   16.849026] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[   17.063330] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[   17.083856] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   17.270948] systemd[1]: Started systemd-journald.service - Journal Service.
+[   18.567387] systemd-journald[253]: Received client request to flush runtime journal.
+[   44.380517] input: JR QEMU private QA keyboard as /devices/virtual/input/input1
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, 1, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=336cfb577698312b1266da3e6b1ed83b\nJR_TEST_ATSPI_INITIALIZED\nJR_TEST_ATSPI_APPLICATION gnome-shell\nJR_TEST_ATSPI_APPLICATION gsd-color\nJR_TEST_ATSPI_APPLICATION gsd-keyboard\nJR_TEST_ATSPI_APPLICATION gsd-wacom\nJR_TEST_ATSPI_APPLICATION gsd-power\nJR_TEST_ATSPI_APPLICATION gsd-media-keys\n{\"observed_accessible_names\": [{\"name\": \"main\", \"role\": \"desktop frame\", \"showing\": false}]}\n"]
+JR_WAYLAND_NATIVE_GDM_ACCOUNT_READY
+JR_WAYLAND_NATIVE_PASSWORD_PROMPT_READY
+JR_WAYLAND_NATIVE_WRONG_PASSWORD_REJECTED
+JR_WAYLAND_GNOME_READY_PROBE 1 
+JR_WAYLAND_OWN_SESSION_PREFERENCE_AUTHORIZED
+JR_WAYLAND_NATIVE_LOCK_NEGATIVE_POSITIVE_PASSED
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, 1, "JR_TEST_A11Y_BUS_ENABLED {\"before\": false, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=7e4fd83bc3046ca5976b2d436b1edabd\nJR_TEST_ATSPI_INITIALIZED\n{\"observed_accessible_names\": [{\"name\": \"main\", \"role\": \"desktop frame\", \"showing\": false}]}\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2299): dbind-WARNING **: 17:50:04.605: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2299): dbind-ERROR **: 17:50:04.658: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2344): dbind-WARNING **: 17:50:24.086: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2344): dbind-ERROR **: 17:50:24.132: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2525): dbind-WARNING **: 17:50:39.359: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2525): dbind-ERROR **: 17:50:39.413: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2582): dbind-WARNING **: 17:50:52.492: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2582): dbind-ERROR **: 17:50:52.522: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2619): dbind-WARNING **: 17:51:04.881: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2619): dbind-ERROR **: 17:51:04.908: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2630): dbind-WARNING **: 17:51:16.923: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2630): dbind-ERROR **: 17:51:16.951: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2637): dbind-WARNING **: 17:51:28.998: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2637): dbind-ERROR **: 17:51:29.024: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2641): dbind-WARNING **: 17:51:40.714: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2641): dbind-ERROR **: 17:51:40.739: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2645): dbind-WARNING **: 17:51:52.598: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2645): dbind-ERROR **: 17:51:52.625: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+JR_WAYLAND_WIDGET_OBSERVER_FAILURE ["user", true, -5, "JR_TEST_A11Y_BUS_ENABLED {\"before\": true, \"after\": true}\nJR_TEST_A11Y_ADDRESS_RETURNED unix:path=/run/user/103/at-spi/bus,guid=09708bc34cf3394b76e630c66b1edabc\n\n(process:2650): dbind-WARNING **: 17:52:04.543: Couldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.\nJR_TEST_ATSPI_INITIALIZED\n\n(process:2650): dbind-ERROR **: 17:52:04.570: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\n"]
+Traceback (most recent call last):
+  File "/usr/bin/qemu-wayland020.py", line 145, in <module>
+    wait(lambda:widget('user'),'native GDM after logout')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/bin/qemu-wayland020.py", line 22, in wait
+    raise RuntimeError('Timed out: '+label)
+RuntimeError: Timed out: native GDM after logout
+JR_GNOME_WAYLAND_FAILED
+Dec 13 17:49:49 localhost.localdomain systemd[2186]: Started dconf.service - User preferences database.
+Dec 13 17:49:49 localhost.localdomain at-spi-bus-launcher[2290]: dbus-daemon[2290]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=103 pid=2153 comm="python3 -B /usr/bin/qemu-gdm-widget.py user jr-tes")
+Dec 13 17:49:49 localhost.localdomain at-spi-bus-launcher[2290]: dbus-daemon[2290]: Successfully activated service 'org.a11y.atspi.Registry'
+Dec 13 17:49:49 localhost.localdomain at-spi-bus-launcher[2293]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Dec 13 17:49:51 localhost.localdomain /usr/libexec/gdm-wayland-session[2283]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2283]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=103 pid=2231 comm="/usr/bin/gnome-shell")[0m
+Dec 13 17:49:51 localhost.localdomain org.gnome.Shell.desktop[2291]: Xwayland glamor: GBM Wayland interfaces not available
+Dec 13 17:49:51 localhost.localdomain org.gnome.Shell.desktop[2291]: Failed to initialize glamor, falling back to sw
+Dec 13 17:49:51 localhost.localdomain at-spi2-registr[2298]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mCouldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.[0m
+Dec 13 17:49:59 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mUnset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.[0m
+Dec 13 17:49:59 localhost.localdomain dbus-daemon[342]: [system] Activating via systemd: service name='org.freedesktop.locale1' unit='dbus-org.freedesktop.locale1.service' requested by ':1.170' (uid=103 pid=2231 comm="/usr/bin/gnome-shell")
+Dec 13 17:49:59 localhost.localdomain systemd[1]: Starting systemd-localed.service - Locale Service...
+Dec 13 17:50:00 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.2' (uid=103 pid=2231 comm="/usr/bin/gnome-shell")[0m
+Dec 13 17:50:01 localhost.localdomain systemd[1]: Started systemd-localed.service - Locale Service.
+Dec 13 17:50:01 localhost.localdomain dbus-daemon[342]: [system] Successfully activated service 'org.freedesktop.locale1'
+Dec 13 17:50:02 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.2' (uid=103 pid=2231 comm="/usr/bin/gnome-shell")[0m
+Dec 13 17:50:02 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'[0m
+Dec 13 17:50:05 localhost.localdomain dbus-daemon[342]: [system] Activating via systemd: service name='org.freedesktop.PackageKit' unit='packagekit.service' requested by ':1.170' (uid=103 pid=2231 comm="/usr/bin/gnome-shell")
+Dec 13 17:50:05 localhost.localdomain systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 13 17:50:05 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.2' (uid=103 pid=2231 comm="/usr/bin/gnome-shell")[0m
+Dec 13 17:50:05 localhost.localdomain PackageKit[2323]: [0;38:5:245m[0;1;31m[0;38:5:245mdaemon start[0m
+Dec 13 17:50:06 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mExtension dash-to-dock@micxgx.gmail.com already installed in /usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com. /usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com will not be loaded[0m
+Dec 13 17:50:06 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mExtension user-theme@gnome-shell-extensions.gcampax.github.com already installed in /usr/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com. /usr/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com will not be loaded[0m
+Dec 13 17:50:06 localhost.localdomain gnome-shell[2231]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to parse saved session file: Failed to open file “/var/lib/gdm3/.config/mutter/sessions/1085c823e44df5a335179718418182089700000022160000.ms”: No such file or directory[0m
+Dec 13 17:50:07 localhost.localdomain dbus-daemon[342]: [system] Successfully activated service 'org.freedesktop.PackageKit'
+Dec 13 17:50:07 localhost.localdomain systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 13 17:50:10 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mFailed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)[0m
+Dec 13 17:50:11 localhost.localdomain dbus-daemon[342]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.176' (uid=103 pid=2355 comm="/usr/libexec/gsd-rfkill")
+Dec 13 17:50:12 localhost.localdomain systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+Dec 13 17:50:12 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.freedesktop.systemd1' requested by ':1.12' (uid=103 pid=2372 comm="/usr/libexec/gsd-housekeeping")[0m
+Dec 13 17:50:12 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1[0m
+Dec 13 17:50:14 localhost.localdomain systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+Dec 13 17:50:14 localhost.localdomain dbus-daemon[342]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 13 17:50:14 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mWill monitor session c2[0m
+Dec 13 17:50:15 localhost.localdomain kernel: [0;38:5:245m[0;1;31m[0;38:5:245mrfkill: input handler disabled[0m
+Dec 13 17:50:15 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mError looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation[0m
+Dec 13 17:50:16 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.freedesktop.systemd1' requested by ':1.21' (uid=103 pid=2397 comm="/usr/libexec/gsd-sharing")[0m
+Dec 13 17:50:16 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1[0m
+Dec 13 17:50:16 localhost.localdomain gsd-sharing[2397]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to handle service change: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1[0m
+Dec 13 17:50:16 localhost.localdomain gsd-sharing[2397]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to handle service change: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1[0m
+Dec 13 17:50:16 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'[0m
+Dec 13 17:50:16 localhost.localdomain polkitd[363]: [0;1;39m[0;1;31m[0;1;39mRegistered Authentication Agent for unix-session:c2 (system bus name :1.170 [/usr/bin/gnome-shell], object path /org/freedesktop/PolicyKit1/AuthenticationAgent, locale C.UTF-8)[0m
+Dec 13 17:50:17 localhost.localdomain gnome-shell[2231]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mAT-SPI: Could not obtain desktop path or name[0m
+Dec 13 17:50:19 localhost.localdomain NetworkManager[352]: <info>  [1797184219.1784] agent-manager: agent[150446abb1fc63ba,:1.170/org.gnome.Shell.NetworkAgent/103]: agent registered
+Dec 13 17:50:20 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mFailed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered[0m
+Dec 13 17:50:21 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mGDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files[0m
+Dec 13 17:50:23 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mFailed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)[0m
+Dec 13 17:50:24 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'[0m
+Dec 13 17:50:24 localhost.localdomain gsd-keyboard[2362]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mCouldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.[0m
+Dec 13 17:50:24 localhost.localdomain gsd-wacom[2365]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mCouldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.[0m
+Dec 13 17:50:24 localhost.localdomain gsd-color[2336]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mCouldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.[0m
+Dec 13 17:50:24 localhost.localdomain gsd-media-keys[2352]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mCouldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.[0m
+Dec 13 17:50:24 localhost.localdomain gsd-power[2346]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mCouldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.[0m
+Dec 13 17:50:24 localhost.localdomain org.gnome.Shell.desktop[2519]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+Dec 13 17:50:24 localhost.localdomain org.gnome.Shell.desktop[2519]: > Warning:          Unsupported maximum keycode 708, clipping.
+Dec 13 17:50:24 localhost.localdomain org.gnome.Shell.desktop[2519]: >                   X11 cannot support keycodes above 255.
+Dec 13 17:50:24 localhost.localdomain org.gnome.Shell.desktop[2519]: > Warning:          Could not resolve keysym XF86KbdInputAssistPrevgrou
+Dec 13 17:50:24 localhost.localdomain org.gnome.Shell.desktop[2519]: > Warning:          Could not resolve keysym XF86KbdInputAssistNextgrou
+Dec 13 17:50:24 localhost.localdomain org.gnome.Shell.desktop[2519]: Errors from xkbcomp are not fatal to the X server
+Dec 13 17:50:28 localhost.localdomain gnome-session-binary[2216]: [0;1;39m[0;1;31m[0;1;39mEntering running state[0m
+Dec 13 17:50:32 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.32' (uid=103 pid=2512 comm="/usr/libexec/mutter-x11-frames")[0m
+Dec 13 17:50:32 localhost.localdomain gnome-shell[2231]: [0;1;39m[0;1;31m[0;1;39mRegistering session with GDM[0m
+Dec 13 17:50:33 localhost.localdomain PackageKit[2323]: [0;38:5:245m[0;1;31m[0;38:5:245mdaemon quit[0m
+Dec 13 17:50:33 localhost.localdomain systemd[1]: packagekit.service: Deactivated successfully.
+Dec 13 17:50:33 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.33' (uid=103 pid=2540 comm="/usr/libexec/xdg-desktop-portal")[0m
+Dec 13 17:50:33 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.19' (uid=103 pid=2346 comm="/usr/libexec/gsd-power")[0m
+Dec 13 17:50:34 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'[0m
+Dec 13 17:50:34 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gnome' requested by ':1.33' (uid=103 pid=2540 comm="/usr/libexec/xdg-desktop-portal")[0m
+Dec 13 17:50:38 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'[0m
+Dec 13 17:50:38 localhost.localdomain gsd-media-keys[2352]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to grab accelerator for keybinding settings:playback-repeat[0m
+Dec 13 17:50:38 localhost.localdomain gsd-media-keys[2352]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to grab accelerator for keybinding settings:hibernate[0m
+Dec 13 17:50:39 localhost.localdomain gnome-session[2216]: gnome-session-binary[2216]: WARNING: Could not retrieve current screensaver active state: Timeout was reached
+Dec 13 17:50:39 localhost.localdomain gnome-session-binary[2216]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mWARNING: Could not retrieve current screensaver active state: Timeout was reached[0m
+Dec 13 17:50:40 localhost.localdomain gnome-shell[2231]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+Dec 13 17:50:42 localhost.localdomain gnome-shell[2231]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185matk-bridge: GetRegisteredEvents returned message with unknown signature[0m
+Dec 13 17:50:42 localhost.localdomain gnome-shell[2231]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185matk-bridge: get_device_events_reply: unknown signature[0m
+Dec 13 17:50:44 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.35' (uid=103 pid=2563 comm="/usr/libexec/xdg-desktop-portal-gnome")[0m
+Dec 13 17:50:46 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'[0m
+Dec 13 17:50:48 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gnome'[0m
+Dec 13 17:50:48 localhost.localdomain xdg-desktop-por[2540]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files[0m
+Dec 13 17:50:48 localhost.localdomain xdg-desktop-por[2540]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files[0m
+Dec 13 17:50:48 localhost.localdomain xdg-desktop-por[2540]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files[0m
+Dec 13 17:50:48 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.33' (uid=103 pid=2540 comm="/usr/libexec/xdg-desktop-portal")[0m
+Dec 13 17:50:49 localhost.localdomain xdg-desktop-por[2596]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mCouldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.[0m
+Dec 13 17:50:51 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'[0m
+Dec 13 17:50:52 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Activating service name='org.freedesktop.secrets' requested by ':1.33' (uid=103 pid=2540 comm="/usr/libexec/xdg-desktop-portal")[0m
+Dec 13 17:50:52 localhost.localdomain systemd[2186]: Started gnome-keyring-daemon.service - GNOME Keyring daemon.
+Dec 13 17:50:52 localhost.localdomain gnome-keyring-daemon[2610]: GNOME_KEYRING_CONTROL=/run/user/103/keyring
+Dec 13 17:50:52 localhost.localdomain gnome-keyring-daemon[2610]: [0;1;39m[0;1;31m[0;1;39mThe Secret Service was already initialized[0m
+Dec 13 17:50:52 localhost.localdomain gnome-keyring-d[2610]: [0;1;39m[0;1;31m[0;1;39mThe Secret Service was already initialized[0m
+Dec 13 17:50:52 localhost.localdomain /usr/libexec/gdm-wayland-session[2606]: GNOME_KEYRING_CONTROL=/run/user/103/keyring
+Dec 13 17:50:52 localhost.localdomain gnome-keyring-daemon[2606]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdiscover_other_daemon: 1[0m
+Dec 13 17:50:55 localhost.localdomain systemd[1]: systemd-localed.service: Deactivated successfully.
+Dec 13 17:50:55 localhost.localdomain systemd[1]: systemd-localed.service: Consumed 1.019s CPU time, 2.3M memory peak.
+Dec 13 17:50:57 localhost.localdomain systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+Dec 13 17:50:57 localhost.localdomain systemd[1]: systemd-hostnamed.service: Consumed 1.045s CPU time, 2.3M memory peak.
+Dec 13 17:51:17 localhost.localdomain xdg-desktop-por[2540]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to create secret proxy: Error calling StartServiceByName for org.freedesktop.secrets: Timeout was reached[0m
+Dec 13 17:51:17 localhost.localdomain xdg-desktop-por[2540]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mNo skeleton to export[0m
+Dec 13 17:51:17 localhost.localdomain /usr/libexec/gdm-wayland-session[2606]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdiscover_other_daemon: 1[0m
+Dec 13 17:51:17 localhost.localdomain /usr/libexec/gdm-wayland-session[2215]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2215]: [session uid=103 pid=2215 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'[0m
+Dec 13 17:51:51 localhost.localdomain /usr/libexec/gdm-wayland-session[2283]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mdbus-daemon[2283]: Failed to activate service 'org.a11y.atspi.Registry': timed out (service_start_timeout=120000ms)[0m
+JR_WAYLAND_FAILED_GREETER_CONTEXT {"user": "Debian-gdm", "uid": 103, "source": {"pid": 2291, "name": "Xwayland", "executable": "/usr/bin/Xwayland"}, "environment": {"DBUS_SESSION_BUS_ADDRESS": "unix:path=/tmp/dbus-eM8eb6YaS3,guid=e3a20fe6d8e3466f371088186b1edab3", "XDG_RUNTIME_DIR": "/run/user/103", "DISPLAY": ":1024", "XAUTHORITY": "/run/user/103/.mutter-Xwaylandauth.9OR6Z3", "WAYLAND_DISPLAY": "wayland-0", "DCONF_PROFILE": "Debian-gdm", "XDG_CURRENT_DESKTOP": "GNOME-Greeter:GNOME", "XDG_SESSION_TYPE": "wayland", "XDG_SESSION_CLASS": "greeter", "XDG_DATA_DIRS": "/usr/share/gdm/greeter:/usr/share:/usr/local/share/:/usr/share/", "LANG": "C.UTF-8"}}
+
+[0;1;39m[0;1;31m[0;1;39mIntegrated GPU /dev/dri/card0 selected as primary[0m
+[0;1;39m[0;1;31m[0;1;39mUsing public X11 display :1024, (using :1025 for managed services)[0m
+[0;1;39m[0;1;31m[0;1;39mUsing Wayland display name 'wayland-0'[0m
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[0;1;39m[0;1;31m[0;1;39mUnset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.[0m
+[0;1;39m[0;1;31m[0;1;39mExtension dash-to-dock@micxgx.gmail.com already installed in /usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com. /usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com will not be loaded[0m
+[0;1;39m[0;1;31m[0;1;39mExtension user-theme@gnome-shell-extensions.gcampax.github.com already installed in /usr/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com. /usr/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com will not be loaded[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to parse saved session file: Failed to open file “/var/lib/gdm3/.config/mutter/sessions/10cf440dc560db4ae0179718353868313600000004790000.ms”: No such file or directory[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)[0m
+[0;1;39m[0;1;31m[0;1;39mWill monitor session c1[0m
+[0;1;39m[0;1;31m[0;1;39mError looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered[0m
+[0;1;39m[0;1;31m[0;1;39mGDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)[0m
+[0;1;39m[0;1;31m[0;1;39mRegistering session with GDM[0m
+[0;1;39m[0;1;31m[0;1;39mError connecting to the screencast service[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;39m[0;1;31m[0;1;39mRunning GNOME Shell (using mutter 48.7) as a Wayland display server[0m
+[0;1;39m[0;1;31m[0;1;39mEnabling experimental feature 'scale-monitor-framebuffer'[0m
+[0;1;39m[0;1;31m[0;1;39mEnabling experimental feature 'xwayland-native-scaling'[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;39m[0;1;31m[0;1;39mThread 'KMS thread' will be using high priority scheduling[0m
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: NEEDS EXTENSION: falling back to kms_swrast
+[0;1;39m[0;1;31m[0;1;39mAdded device '/dev/dri/card0' (virtio_gpu) using atomic mode setting.[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated[0m
+[0;1;39m[0;1;31m[0;1;39mCreated gbm renderer for '/dev/dri/card0'[0m
+[0;1;39m[0;1;31m[0;1;39mIntegrated GPU /dev/dri/card0 selected as primary[0m
+[0;1;39m[0;1;31m[0;1;39mUsing public X11 display :0, (using :1 for managed services)[0m
+[0;1;39m[0;1;31m[0;1;39mUsing Wayland display name 'wayland-0'[0m
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[0;1;39m[0;1;31m[0;1;39mUnset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mCould not issue 'GetUnit' systemd call[0m
+[0;1;39m[0;1;31m[0;1;39mError loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to register client: GDBus.Error:org.gnome.SessionManager.AlreadyRegistered: Unable to register client[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mUnable to register client with session manager[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)[0m
+[0;1;39m[0;1;31m[0;1;39mWill monitor session 2[0m
+[0;1;39m[0;1;31m[0;1;39mError looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation[0m
+[0;1;39m[0;1;31m[0;1;39mError connecting to the screencast service[0m
+[0;1;39m[0;1;31m[0;1;39mloading user theme: /usr/share/themes/Yaru-dark/gnome-shell/gnome-shell.css[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered[0m
+[0;1;39m[0;1;31m[0;1;39mGDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 38 with keysym 38 (keycode 11).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 38 with keysym 38 (keycode 11).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 36 with keysym 36 (keycode f).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 37 with keysym 37 (keycode 10).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 31 with keysym 31 (keycode a).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 34 with keysym 34 (keycode d).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 39 with keysym 39 (keycode 12).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 35 with keysym 35 (keycode e).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 36 with keysym 36 (keycode f).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 34 with keysym 34 (keycode d).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 33 with keysym 33 (keycode c).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 33 with keysym 33 (keycode c).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 32 with keysym 32 (keycode b).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 35 with keysym 35 (keycode e).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 39 with keysym 39 (keycode 12).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 37 with keysym 37 (keycode 10).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 32 with keysym 32 (keycode b).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 31 with keysym 31 (keycode a).[0m
+[0;1;39m[0;1;31m[0;1;39mGNOME Shell started at Sun Dec 13 2026 17:43:04 GMT+0000 (Coordinated Universal Time)[0m
+[0;1;39m[0;1;31m[0;1;39mRegistering session with GDM[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185msurface_state_changed: assertion 'wl_window->has_last_sent_configuration' failed[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mInvalid sequence for VSYNC frame info[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;39m[0;1;31m[0;1;39mloading user theme: /usr/share/themes/Yaru-dark/gnome-shell/gnome-shell.css[0m
+[0;1;39m[0;1;31m[0;1;39mError loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 39 with keysym 39 (keycode 12).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 39 with keysym 39 (keycode 12).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 32 with keysym 32 (keycode b).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 31 with keysym 31 (keycode a).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 34 with keysym 34 (keycode d).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 33 with keysym 33 (keycode c).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 35 with keysym 35 (keycode e).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 31 with keysym 31 (keycode a).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 36 with keysym 36 (keycode f).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 32 with keysym 32 (keycode b).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 38 with keysym 38 (keycode 11).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 37 with keysym 37 (keycode 10).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 35 with keysym 35 (keycode e).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 33 with keysym 33 (keycode c).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 34 with keysym 34 (keycode d).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 38 with keysym 38 (keycode 11).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 37 with keysym 37 (keycode 10).[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOverwriting existing binding of keysym 36 with keysym 36 (keycode f).[0m
+[0;1;39m[0;1;31m[0;1;39mShutting down GNOME Shell[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185m(../src/core/meta-context.c:596):meta_context_terminate: runtime check failed: (priv->state == META_CONTEXT_STATE_RUNNING)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mg_main_loop_is_running: assertion 'loop != NULL' failed[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185m(../src/core/meta-context.c:597):meta_context_terminate: runtime check failed: (g_main_loop_is_running (priv->main_loop))[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mg_main_loop_quit: assertion 'loop != NULL' failed[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_status_brightness_BrightnessItem (0xaaaada39a810), has been already disposed — impossible to set any property on it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76d48 i   resource:///org/gnome/shell/ui/status/brightness.js:49 (2c5efb83c8d0 @ 89)
+#1   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/status/brightness.js:26 (2c5efb83c7e0 @ 12)
+#2   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOwner of volume monitor org.gtk.vfs.AfcVolumeMonitor disconnected from the bus; removing drives/volumes/mounts[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOwner of volume monitor org.gtk.vfs.GoaVolumeMonitor disconnected from the bus; removing drives/volumes/mounts[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOwner of volume monitor org.gtk.vfs.MTPVolumeMonitor disconnected from the bus; removing drives/volumes/mounts[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOwner of volume monitor org.gtk.vfs.GPhoto2VolumeMonitor disconnected from the bus; removing drives/volumes/mounts[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mOwner of volume monitor org.gtk.vfs.UDisks2VolumeMonitor disconnected from the bus; removing drives/volumes/mounts[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_status_backgroundApps_BackgroundAppsToggle (0xaaaadb365970), has been already disposed — impossible to set any property on it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76df8 i   resource:///org/gnome/shell/ui/status/backgroundApps.js:197 (2c5efb84c100 @ 163)
+#1   aaaad5d76d48 i   resource:///org/gnome/shell/ui/status/backgroundApps.js:201 (2c5efb84c150 @ 34)
+#2   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/status/backgroundApps.js:164 (2c5efb845f60 @ 12)
+#3   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject St.BoxLayout (0xaaaadb3894b0), has been already disposed — impossible to access it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   fffff2430ba0 b   resource:///org/gnome/shell/ui/popupMenu.js:966 (2b45c6012510 @ 22)
+#1   fffff2430c60 b   resource:///org/gnome/shell/ui/popupMenu.js:984 (2b45c60126a0 @ 23)
+#2   aaaad5d76d48 i   resource:///org/gnome/shell/ui/status/backgroundApps.js:208 (2c5efb84c150 @ 107)
+#3   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/status/backgroundApps.js:164 (2c5efb845f60 @ 12)
+#4   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_popupMenu_PopupMenuItem (0xaaaadb384ba0), has been already disposed — impossible to set any property on it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76d48 i   resource:///org/gnome/shell/ui/status/backgroundApps.js:244 (2c5efb84c150 @ 340)
+#1   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/status/backgroundApps.js:164 (2c5efb845f60 @ 12)
+#2   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_dateMenu_EventsSection (0xaaaad87ce190), has been already disposed — impossible to set any property on it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76d70 i   resource:///org/gnome/shell/ui/dateMenu.js:326 (2c5efb84ca60 @ 49)
+#1   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/dateMenu.js:322 (2c5efb84c9c0 @ 238)
+#2   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_dateMenu_EventsSection (0xaaaad87ce190), has been already disposed — impossible to set any property on it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76d70 i   resource:///org/gnome/shell/ui/dateMenu.js:327 (2c5efb84ca60 @ 70)
+#1   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/dateMenu.js:322 (2c5efb84c9c0 @ 238)
+#2   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_dateMenu_WorldClocksSection (0xaaaad91526b0), has been already disposed — impossible to set any property on it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/dateMenu.js:386 (2c5efb84cba0 @ 55)
+#1   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mInvalid work id 1: Error: Invalid work id 1
+
+Stack trace:
+  queueDeferredWork@resource:///org/gnome/shell/ui/main.js:999:18
+  _queueRedisplay@resource:///org/gnome/shell/ui/dash.js:487:14
+  _init/<@resource:///org/gnome/shell/ui/dash.js:388:18
+  _initializeUI/<@resource:///org/gnome/shell/ui/main.js:273:14
+  [0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_search_ListSearchResults (0xaaaadc969230), has been already disposed — impossible to access it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76df8 i   resource:///org/gnome/shell/ui/search.js:662 (2b45c608d330 @ 97)
+#1   aaaad5d76d70 i   resource:///org/gnome/shell/ui/search.js:639 (2b45c608d290 @ 15)
+#2   fffff2430720 I   self-hosted:160 (3b7a6b597fb0 @ 245)
+#3   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/search.js:638 (2b45c608d1f0 @ 63)
+#4   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_search_ListSearchResults (0xaaaad9536900), has been already disposed — impossible to access it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76df8 i   resource:///org/gnome/shell/ui/search.js:662 (2b45c608d330 @ 97)
+#1   aaaad5d76d70 i   resource:///org/gnome/shell/ui/search.js:639 (2b45c608d290 @ 15)
+#2   fffff2430720 I   self-hosted:160 (3b7a6b597fb0 @ 245)
+#3   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/search.js:638 (2b45c608d1f0 @ 63)
+#4   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_search_ListSearchResults (0xaaaadcbed630), has been already disposed — impossible to access it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   aaaad5d76df8 i   resource:///org/gnome/shell/ui/search.js:662 (2b45c608d330 @ 97)
+#1   aaaad5d76d70 i   resource:///org/gnome/shell/ui/search.js:639 (2b45c608d290 @ 15)
+#2   fffff2430720 I   self-hosted:160 (3b7a6b597fb0 @ 245)
+#3   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/search.js:638 (2b45c608d1f0 @ 63)
+#4   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_search_MaxWidthBox (0xaaaad937fe00), has been already disposed — impossible to access it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   fffff242f5c0 b   resource:///org/gnome/shell/ui/search.js:783 (2b45c608d650 @ 216)
+#1   fffff242fd40 b   resource:///org/gnome/shell/ui/search.js:654 (2b45c608d2e0 @ 122)
+#2   fffff2430720 b   self-hosted:160 (3b7a6b597fb0 @ 245)
+#3   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/search.js:643 (2b45c608d1f0 @ 138)
+#4   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_search_MaxWidthBox (0xaaaad937fe00), has been already disposed — impossible to access it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   fffff2430560 b   resource:///org/gnome/shell/ui/search.js:783 (2b45c608d650 @ 216)
+#1   fffff2430620 b   resource:///org/gnome/shell/ui/search.js:654 (2b45c608d2e0 @ 122)
+#2   fffff2430720 b   self-hosted:160 (3b7a6b597fb0 @ 245)
+#3   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/search.js:643 (2b45c608d1f0 @ 138)
+#4   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mObject .Gjs_ui_search_MaxWidthBox (0xaaaad937fe00), has been already disposed — impossible to access it. This might be caused by the object having been destroyed from C code using something such as destroy(), dispose(), or remove() vfuncs.
+== Stack trace for context 0xaaaad5c81ca0 ==
+#0   fffff2430560 b   resource:///org/gnome/shell/ui/search.js:783 (2b45c608d650 @ 216)
+#1   fffff2430620 b   resource:///org/gnome/shell/ui/search.js:654 (2b45c608d2e0 @ 122)
+#2   fffff2430720 b   self-hosted:160 (3b7a6b597fb0 @ 245)
+#3   aaaad5d76cc8 i   resource:///org/gnome/shell/ui/search.js:643 (2b45c608d1f0 @ 138)
+#4   aaaad5d76c28 i   resource:///org/gnome/shell/ui/main.js:273 (3b7a6b5c94c0 @ 119)[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mInvalid work id 2: Error: Invalid work id 2
+
+Stack trace:
+  queueDeferredWork@resource:///org/gnome/shell/ui/main.js:999:18
+  _init/<@resource:///org/gnome/shell/ui/appDisplay.js:1361:18
+  _initializeUI/<@resource:///org/gnome/shell/ui/main.js:273:14
+  [0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mAttempting to call back into JSAPI during the sweeping phase of GC. This is most likely caused by not destroying a Clutter actor or Gtk+ widget with ::destroy signals connected, but can also be caused by using the destroy(), dispose(), or remove() vfuncs. Because it would crash the application, it has been blocked and the JS callback not invoked.
+== Stack trace for context 0xaaaad5c81ca0 ==
+The offending signal was destroy on Gjs_ui_search_ListSearchResults 0xaaaad914a000.[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mAttempting to call back into JSAPI during the sweeping phase of GC. This is most likely caused by not destroying a Clutter actor or Gtk+ widget with ::destroy signals connected, but can also be caused by using the destroy(), dispose(), or remove() vfuncs. Because it would crash the application, it has been blocked and the JS callback not invoked.
+== Stack trace for context 0xaaaad5c81ca0 ==
+The offending signal was destroy on Gjs_ui_search_ListSearchResults 0xaaaad9324920.[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mAttempting to call back into JSAPI during the sweeping phase of GC. This is most likely caused by not destroying a Clutter actor or Gtk+ widget with ::destroy signals connected, but can also be caused by using the destroy(), dispose(), or remove() vfuncs. Because it would crash the application, it has been blocked and the JS callback not invoked.
+== Stack trace for context 0xaaaad5c81ca0 ==
+The offending signal was destroy on Gjs_ui_search_ListSearchResults 0xaaaadd422660.[0m
+[0;1;39m[0;1;31m[0;1;39mRunning GNOME Shell (using mutter 48.7) as a Wayland display server[0m
+[0;1;39m[0;1;31m[0;1;39mEnabling experimental feature 'scale-monitor-framebuffer'[0m
+[0;1;39m[0;1;31m[0;1;39mEnabling experimental feature 'xwayland-native-scaling'[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;39m[0;1;31m[0;1;39mThread 'KMS thread' will be using high priority scheduling[0m
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: NEEDS EXTENSION: falling back to kms_swrast
+[0;1;39m[0;1;31m[0;1;39mAdded device '/dev/dri/card0' (virtio_gpu) using atomic mode setting.[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated[0m
+[0;1;39m[0;1;31m[0;1;39mCreated gbm renderer for '/dev/dri/card0'[0m
+[0;1;39m[0;1;31m[0;1;39mIntegrated GPU /dev/dri/card0 selected as primary[0m
+[0;1;39m[0;1;31m[0;1;39mUsing public X11 display :1024, (using :1025 for managed services)[0m
+[0;1;39m[0;1;31m[0;1;39mUsing Wayland display name 'wayland-0'[0m
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mCouldn't register with accessibility bus: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.[0m
+[0;1;39m[0;1;31m[0;1;39mUnset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.[0m
+[0;1;39m[0;1;31m[0;1;39mExtension dash-to-dock@micxgx.gmail.com already installed in /usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com. /usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com will not be loaded[0m
+[0;1;39m[0;1;31m[0;1;39mExtension user-theme@gnome-shell-extensions.gcampax.github.com already installed in /usr/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com. /usr/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com will not be loaded[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to parse saved session file: Failed to open file “/var/lib/gdm3/.config/mutter/sessions/1085c823e44df5a335179718418182089700000022160000.ms”: No such file or directory[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)[0m
+[0;1;39m[0;1;31m[0;1;39mWill monitor session c2[0m
+[0;1;39m[0;1;31m[0;1;39mError looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mAT-SPI: Could not obtain desktop path or name
+[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered[0m
+[0;1;39m[0;1;31m[0;1;39mGDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files[0m
+[0;1;39m[0;1;31m[0;1;39mFailed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)[0m
+[0;1;39m[0;1;31m[0;1;39mRegistering session with GDM[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185mFailed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185matk-bridge: GetRegisteredEvents returned message with unknown signature[0m
+[0;1;38:5:185m[0;1;39m[0;1;38:5:185matk-bridge: get_device_events_reply: unknown signature[0m
+Traceback (most recent call last):
+  File [35m"/usr/bin/qemu-wayland020.py"[0m, line [35m145[0m, in [35m<module>[0m
+    [31mwait[0m[1;31m(lambda:widget('user'),'native GDM after logout')[0m
+    [31m~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/bin/qemu-wayland020.py"[0m, line [35m22[0m, in [35mwait[0m
+    raise RuntimeError('Timed out: '+label)
+[1;35mRuntimeError[0m: [35mTimed out: native GDM after logout[0m
+[  842.267019] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  842.297672] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  842.382481] systemd-journald[253]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  842.468861] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  842.533488] systemd-shutdown[1]: Process 2753 (plymouthd-fd-es) has been marked to be excluded from killing. It is running from the root file system, and thus likely to block re-mounting of the root file system to read-only. Please consider moving it into an initrd file system instead.
+[  842.540081] systemd-shutdown[1]: Unmounting file systems.
+[  842.551731] (sd-umount)[2754]: Unmounting '/run/credentials/systemd-journald.service'.
+[  842.564750] (sd-remount)[2755]: Remounting '/' read-only with options ''.
+[  842.651424] EXT4-fs (vda): re-mounted ab3a0d89-493d-403d-8ab6-4365db8fcf82 ro.
+[  842.695875] systemd-shutdown[1]: All filesystems unmounted.
+[  842.696252] systemd-shutdown[1]: Deactivating swaps.
+[  842.697141] systemd-shutdown[1]: All swaps deactivated.
+[  842.697421] systemd-shutdown[1]: Detaching loop devices.
+[  842.748975] systemd-shutdown[1]: All loop devices detached.
+[  842.749343] systemd-shutdown[1]: Stopping MD devices.
+[  842.751467] systemd-shutdown[1]: All MD devices stopped.
+[  842.751777] systemd-shutdown[1]: Detaching DM devices.
+[  842.753336] systemd-shutdown[1]: All DM devices detached.
+[  842.753629] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  842.760339] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  842.767951] systemd-shutdown[1]: Powering off.
+[  842.771502] reboot: Power down
