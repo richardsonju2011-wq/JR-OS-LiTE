@@ -1,5 +1,11 @@
 # Project memory
 
+## Guarded ext4 installer image qualified — 2026-12-12
+
+5afe407/run49047726593/job150869100818 PASSED actual ext4 regular-file format/read-only fsck, strict whole-ISO byte-identical repeat, all four BIOS/UEFI CD/virtual-USB boots, native live-maintenance conditions/inactive units, no swap/unrelated mounts, unchanged sentinel/media SHA, normal machine identity and natural shutdown. All four original logs contain JR_LIVE_FILESYSTEM_MAINTENANCE_GATED. Withheld ISO SHA256 6a7fc507dc44593f539914934b496fb18f19e555174f52beedb04b67482370a2. Originals/provenance preserved under hardware/build020-evidence/5afe407-49047726593/live-media-x86/. Both architecture component suites 49047722421 passed. Full-install workflow/generator/boot-check/regression now pin only this qualified source; actual installation retry is next, not yet passed.
+
+Preserve earlier unguarded ext4 image qualification 6a24137/49046684489/job150865682335, SHA9f37b0a7552a164b59e3057efa94ba9ab4c6ffb03e6e955c92e443156c9ec033. Do not use it instead of the guarded input. Native before/after KPMCore proof 49046682256 remains valid. Source audit found legacy cron entries skip systemd; scrub udev rule only hides snapshots and does not execute maintenance. No extra speculative template/global masks adopted. Installed maintenance defaults preserved by marker removal. RC1 incomplete; actual installed boot/login/EFI/retry and other acceptance gates still open; Android off; physical binaries withheld; $0.
+
 ## Native ext4 capability proved; live-only maintenance gate — 2026-12-12
 
 Actual compiled KPMCore/Polkit probe 6a24137/run49046682256/job150865673954 PASSED both main and worker-thread command/output/regex checks. Before installing e2fsprogs, actual ext4 create/check support was false; after signed installation both became true. Original before/after JSON and provenance preserved. This proves a required dependency repair; it is not an installation pass. Full 6a24137 changed-image run49046684489 remains active and is preserved, not cancelled.

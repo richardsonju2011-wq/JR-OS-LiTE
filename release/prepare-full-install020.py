@@ -33,7 +33,7 @@ text = text.replace(needle, '    -cdrom /installer-iso/JR-OS-LiTE-x86_64.iso ' +
 needle = 'test ! -e "$work/installer-target.img"'
 assert text.count(needle) == 1
 text = text.replace(needle, '''test -f /installer-iso/JR-OS-LiTE-x86_64.iso
-printf '%s  %s\\n' e8b2c7ad75ad1b6aa269e4f933984e029b4df149cca4a9d68ac7c81d8dc5e1c7 /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
+printf '%s  %s\\n' 6a7fc507dc44593f539914934b496fb18f19e555174f52beedb04b67482370a2 /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
 ''' + needle)
 needle = 'sha256sum -c "$work/installer-target-SHA256SUMS"'
 assert text.count(needle) == 1
@@ -82,7 +82,7 @@ text = text.replace(needle, """                    if installer_error and not wi
 probe.write_text(text, encoding='utf-8', newline='\n')
 scope = json.loads((reports / 'fixture-scope.json').read_text(encoding='utf-8'))
 scope.update(scope='Actual native x86 installation to disposable 16 GiB disk; BIOS/installed GDM boot attempted. Human desktop login remains a separate open gate.',
-             actual_install_attempt=True, qualified_source_iso_sha256='e8b2c7ad75ad1b6aa269e4f933984e029b4df149cca4a9d68ac7c81d8dc5e1c7',
+             actual_install_attempt=True, qualified_source_iso_sha256='6a7fc507dc44593f539914934b496fb18f19e555174f52beedb04b67482370a2',
              generated_test_sha256=hashlib.sha256(test.read_bytes()).hexdigest(),
              generated_driver_sha256=hashlib.sha256(driver.read_bytes()).hexdigest(),
              qa_instrumented_target_only=True, publish_binary=False)
