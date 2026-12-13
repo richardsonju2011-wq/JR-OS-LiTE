@@ -1,5 +1,12 @@
 # Build 020 RC1 roadmap
 
+## Repaired EFI loader image qualified — 2026-12-13
+
+4846286/run49111285029/job151071408042 PASSED exact whole-ISO repeat, ext4/FAT32 construction checks and all four BIOS/UEFI CD/virtual-USB boots, maintenance/isolation/hash checks and natural shutdown. Original reports preserved. New withheld ISO9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996; package/source inventory hashes unchanged. Four full-install checks repinned. Next actual firmware=uefi retry must verify native vendor+fallback loaders, installed boots/authentication/cold persistence/fsck; not passed by image-only tests.
+
+Separate Wayland fixture is ready for native ARM64/AMD64 GDM login, actual user Wayland/Settings and native lock controls using guarded guest keyboard. Product default registration/persistence still open. Preserve successful current-source ARM image49088339109 and all earlier native BIOS/desktop tests; no unchanged ARM/kernel rebuild. RC1 incomplete, Android off, $0, binaries withheld.
+
+
 ## Native Wayland qualification fixture prepared — 2026-12-13
 
 Confirmed product registration gap: build-rootfs diverts upstream X/Wayland entries and registers only the JR X11 selector. Do not claim default GNOME Wayland qualified. Before changing existing product/session routing, add separate ARM64/AMD64 fixture: unchanged product runtime, private GNOME Wayland entry, ordinary native GDM defaults with no autologin/Wayland-disable override, actual PAM negative/positive login, logind Type=wayland/current-PID GNOME protocol/socket checks, real native Settings accessible window and negative/positive native lock authentication, natural shutdown/fsck.

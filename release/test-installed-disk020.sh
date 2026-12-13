@@ -88,5 +88,5 @@ subprocess.run(['dd','if='+str(image),'of='+str(output),'bs=4M','skip='+str(p['s
                 'count='+str(p['size']*512),'iflag=skip_bytes,count_bytes','conv=sparse','status=none'],check=True)
 PY
 e2fsck -fn "$work/installed-root-check.ext4" 2>&1 | tee /evidence/installed-fsck.log
-printf '%s  %s\n' c599731526f233610bf808907c98de6c516826da2ca5164b9c120c44cd76e834 /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
+printf '%s  %s\n' 9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996 /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
 printf '%s\n' 'Actual installed firmware/GRUB/GDM/account/fsck gate passed. Instrumented virtual disk only; explicitly selected Xorg JR Lite native password login qualified; cold restart authenticated; default Wayland/session, EFI, guest-initiated reboot, failure/retry and physical qualification remain open.' > /evidence/installed-qualification.txt

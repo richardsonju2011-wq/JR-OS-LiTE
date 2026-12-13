@@ -57,7 +57,7 @@ text=text.replace(needle,firmware_setup+needle)
 needle = 'test ! -e "$work/installer-target.img"'
 assert text.count(needle) == 1
 text = text.replace(needle, '''test -f /installer-iso/JR-OS-LiTE-x86_64.iso
-printf '%s  %s\\n' c599731526f233610bf808907c98de6c516826da2ca5164b9c120c44cd76e834 /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
+printf '%s  %s\\n' 9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996 /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
 ''' + needle)
 needle = 'sha256sum -c "$work/installer-target-SHA256SUMS"'
 assert text.count(needle) == 1
@@ -106,7 +106,7 @@ text = text.replace(needle, """                    if installer_error and not wi
 probe.write_text(text, encoding='utf-8', newline='\n')
 scope = json.loads((reports / 'fixture-scope.json').read_text(encoding='utf-8'))
 scope.update(scope='Actual native x86 installation to disposable 16 GiB disk; BIOS/installed GDM boot and explicit Xorg JR session native password login attempted; no pass inferred by fixture generation.',
-             actual_install_attempt=True, virtual_firmware=firmware, secure_boot_qualified=False, qualified_source_iso_sha256='c599731526f233610bf808907c98de6c516826da2ca5164b9c120c44cd76e834',
+             actual_install_attempt=True, virtual_firmware=firmware, secure_boot_qualified=False, qualified_source_iso_sha256='9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996',
              generated_test_sha256=hashlib.sha256(test.read_bytes()).hexdigest(),
              generated_driver_sha256=hashlib.sha256(driver.read_bytes()).hexdigest(),
              qa_instrumented_target_only=True, publish_binary=False)

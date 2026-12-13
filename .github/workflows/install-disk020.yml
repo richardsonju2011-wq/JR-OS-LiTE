@@ -31,7 +31,7 @@ jobs:
           builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_LIVE_INSTALLER=calamares "$BASE" bash /input/release/build-live-amd64.sh > "$RUNNER_TEMP/frames/full-source-assembly.log" 2>&1
-          printf '%s  %s\n' c599731526f233610bf808907c98de6c516826da2ca5164b9c120c44cd76e834 "$RUNNER_TEMP/rootfs/JR-OS-LiTE-x86_64.iso" | sha256sum -c -
+          printf '%s  %s\n' 9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996 "$RUNNER_TEMP/rootfs/JR-OS-LiTE-x86_64.iso" | sha256sum -c -
       - name: Run real GUI final confirmation and disposable disk installation
         run: |
           set -euo pipefail
