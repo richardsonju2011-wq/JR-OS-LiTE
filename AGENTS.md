@@ -1,5 +1,9 @@
 # JR OS Lite development
 
+## Secure Boot dispatch registration checkpoint
+
+f6eb060 published and both architecture component49120486768 PASSED. Initial new secureboot-live020 dispatch returned HTTP404 because workflow had not been registered on this non-default branch; no job started. Add push-path registration with job guarded workflow_dispatch (push skips expensive qualification), then normal push, verify exact source/regression and dispatch once. EFI49118594819/job151094500970 still active, do not duplicate. Product default Wayland/board installer/physical gates remain open. $0, Android off, binaries withheld.
+
 ## Wayland owned-preference and AMD visual PASS; Secure Boot component prepared
 
 ed5040a/run49118608273 PASSED ARM64/job151094544570 and AMD64/job151094544870. Native wrong/correct GDM login, actual Wayland session/socket/Settings, ordinary-user native AccountsService SetXSession/SetSession/SetSessionType with readback, inactive Openbox absence, native lock negative/positive authentication and natural shutdown/fsck passed. AMD single virtio-vga adapter fixes the blank dual-GPU recording; genuine 1920x1080 Settings/lock PNG ZIP docs/screenshots/build020-wayland-amd64-settings-lock.zip preserves originals/hashes. Product default routing/persistence and candidate-kernel Wayland are separate, still open.

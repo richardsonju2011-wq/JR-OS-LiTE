@@ -1,10 +1,14 @@
 name: Qualify isolated signed live boot and unsigned kernel rejection
 on:
   workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/secureboot-live020.yml]
 permissions:
   contents: read
 jobs:
   secureboot-live:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
