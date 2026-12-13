@@ -1,5 +1,12 @@
 # Build 020 RC1 acceptance and installer formats
 
+## Native installer package cleanup diagnosis — 2026-12-13
+
+Actual installation49069283764/job150938852200 on3482571 FAILED at the later native packages job. The original GUI error reports apt-get --purge -q -y remove live-boot live-config live-config-systemd live-tools calamares calamares-settings-debian exit100. Actual unpacking/ext4/confirmation and the previous bootloader-config stage advanced; this is not completed installation or installed boot qualification. Original reports and genuine PNG178 are preserved in hardware/build020-evidence/3482571-49069283764/calamares-full-disk/.
+
+Targeted diagnostic49071424120 onad3afa2 reconstructs the matching package stage and simulates the exact native cleanup using unchanged APT policy. It avoids repeating QEMU/full ISO boot qualification; actual APT output is required before selecting a repair. Preserve already-qualified ISO761b9cba and prior ARM/software evidence. Installed password login, EFI/recovery, remaining release/security/update gates and primary Obiwan installer/firmware/physical gates remain open. RC1 incomplete; Android off; binaries withheld; $0.
+
+
 ## Offline-GRUB source image qualified — 2026-12-13
 
 15d0cfc/run49067661025/job150933687564 PASSED actual full ISO byte-identical repeat, real ext4 tool preflight, all four BIOS/UEFI CD/virtual-USB boots, native live-maintenance gating, unchanged sentinel/media hashes and natural shutdown. Both architecture component suites49067640971 passed. Original reports/PNGs preserved under hardware/build020-evidence/15d0cfc-49067661025/live-media-x86/. Exact withheld ISO SHA761b9cba47ee80f0980bedcc5a097f190d6486bb5bec44dd07c75a94e985609d; package inventory hash remains2c7d5d3760a69ad6364255a1a9cfdc04f4f0e6d87fcb668443bf6fc8774e8317. Native offline hook is not yet installation-qualified; full-install workflow/generator/boot-check/regression now pin this source for the next actual attempt. Preserve older6a7fc507 image results separately, no duplicate image/kernel qualification.

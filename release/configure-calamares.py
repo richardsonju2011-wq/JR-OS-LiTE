@@ -62,8 +62,8 @@ def configure(root,divert=False):
         'efiBootMgr':'/usr/lib/jr-installer/efi-readonly','installEFIFallback':True})
     config('modules/welcome.conf',{'requirements':{'requiredStorage':12.0,'requiredRam':2.0,
         'check':['storage','ram','power','root'],'required':['storage','ram','root']}})
-    config('modules/packages.conf',{'backend':'apt','operations':[{'remove':['live-boot','live-config',
-        'live-config-systemd','live-tools','calamares','calamares-settings-debian']}]})
+    config('modules/packages.conf',{'backend':'apt','operations':[{'remove':['live-boot','live-boot-initramfs-tools',
+        'calamares','calamares-settings-debian']}]})
     config('modules/shellprocess.conf',{'dontChroot':False,'timeout':30,'script':[
         'cp -- /usr/share/jr-installer/upstream-jr-welcome.desktop /usr/share/applications/jr-welcome.desktop',
         'rm -f -- /usr/share/applications/jr-install-system.desktop /usr/share/applications/jr-live-welcome.desktop /usr/share/jr-installer/live-mode /usr/share/jr-installer/welcome.py /etc/systemd/system/graphical.target.wants/jr-live-self-test.service /etc/systemd/system/jr-live-self-test.service /etc/systemd/system/graphical.target.wants/jr-live-diagnostics.service /etc/systemd/system/jr-live-diagnostics.service /etc/systemd/system/graphical.target.wants/jr-live-splash-handoff.service /etc/systemd/system/jr-live-splash-handoff.service /usr/bin/jr-live-splash-handoff.py']})

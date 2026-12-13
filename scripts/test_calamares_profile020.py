@@ -56,6 +56,12 @@ class CalamaresProfileTests(unittest.TestCase):
             self.assertIn('--no-nvram --removable',wrapper)
             self.assertIn('--force) continue',wrapper)
             self.assertEqual((root/'usr/share/jr-installer/upstream-jr-welcome.desktop').read_text(),'original JR launcher')
+            packages=json.loads((root/'etc/calamares/modules/packages.conf').read_text())
+            # Native APT fails100 on absent live-config names in this minimal
+            # image. Remove the actual installed live hooks, not Debian's
+            # unrelated generic live-image package list; no autoremove/force.
+            self.assertEqual(packages,{'backend':'apt','operations':[{'remove':[
+                'live-boot','live-boot-initramfs-tools','calamares','calamares-settings-debian']}]})
             cleanup=json.loads((root/'etc/calamares/modules/shellprocess.conf').read_text())
             self.assertFalse(cleanup['dontChroot']);self.assertIn('live-mode',cleanup['script'][1])
             for unit in ('e2scrub_all.timer','e2scrub_all.service','e2scrub_reap.service'):
