@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Active repaired EFI image qualification
+
+**49111285029** active on exact **484628681d4a231530474da3d11ddc54288e0901**, after both architecture regression49110937918 PASSED. Repair only EFI loader wrapper conflict; retain --no-nvram and native Calamares fallback, require identical vendor/fallback PE files. On completion import JOB live-media-x86, obtain new hash, repin four full-install checks and then retry firmware=uefi once after verified push. Oldc599 source pin is not valid for changed wrapper. Preserve current ARM qualification49088339109; its deployed runtime/kernel/DT sources were not changed by this EFI-only repair. Genuine ARM GNOME1920x1080 screenshot packaged docs/screenshots/build020-current-arm64-gnome.zip (QEMU, not physical/Wayland). No other qualification repeat. $0, Android off, RC1 incomplete.
+
+
 ## Overnight ARM PASS; confirmed EFI loader repair — 2026-12-13
 
 ARM d239436/run49088339109/job150998925856 PASSED current-source payload identity, unchanged kernel/config/systemd guards, actual same-build Lite and GNOME/security/fsck, clean board FIT/GPT composition, exact isolated DT and tested-kernel extraction, IMG/BIN byte identity. Originals preserved. Withheld ARM IMG/BIN SHA570faf5094576faafb4367a324b7a244eb3cb1a30a4d245c7af5747b3b0de5fb; FIT50207b3214c943e4a0ae32d6bd317c842774c9cdbf05c7176d68ba0bdacb9e5d; isolated DT unchanged3d9482a3. Generic ARM QEMU and offline board composition are not physical boot, firmware acceptance, Recovery Utility writing or native board-installer qualification. Android ARM remains unresolved.
