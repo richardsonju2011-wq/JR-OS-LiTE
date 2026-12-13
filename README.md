@@ -1,5 +1,9 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+## Corrected BARLA boot diagnostics active
+
+Component49164223246 PASSED ARM64/AMD64; barla-diagnostics020 run49164413790 active on exactacdedd4, dispatched once. It reuses retained ISO by authenticated asset ID (old private tag route404 repaired) and requires real new initramfs/media/text-stays-on/isolation checks before private diagnostic staging. No public publication or physical boot/root-cause claim. Owner local checksum/DD result/physical stage data pending. Original EFI/ARM/source-audit successes preserved, no unrelated rebuild, no physical/security modifications, Android off, no Build021, $0. Exact next steps/guards in AGENTS.md; stop while awaiting CI.
+
 ## BARLA diagnostic download repaired — original failure preserved
 
 4afda8a component49163664556 PASSED both architectures. Diagnostic49163830373/job151238654445 FAILED before any image construction/VM tests: gh release download tag lookup returned release not found for private draft. No build/boot pass inferred. Provider log and SHA provenance retained hardware/build020-evidence/4afda8a-49163830373/barla-boot-diagnostics/ (no artifact existed). Confirmed with authorized owner read: draft480712057 is readable, retained original ISO asset876031796 has SHA9898bab7, but /releases/tags/build-020-developer-preview-1 returns404 even to owner. This is draft/tag routing, not evidence of missing bytes or need to rebuild the original OS.
