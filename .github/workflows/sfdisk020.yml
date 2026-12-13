@@ -1,10 +1,14 @@
 name: Probe matching native partition backend on disposable regular files
 on:
   workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/sfdisk020.yml]
 permissions:
   contents: read
 jobs:
   backend:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
