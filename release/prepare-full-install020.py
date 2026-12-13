@@ -31,6 +31,7 @@ assert text.count(needle) == 1
 text = text.replace(needle, '''touch "$root/etc/jr-test-installer-full"
 install -m 0644 /product/release/calamares-full-install020.py "$root/usr/bin/calamares_full_install020.py"
 install -m 0644 /product/release/installed-gdm020.py "$root/usr/bin/installed-gdm020.py"
+install -m 0644 /product/release/installed-auth020.py "$root/usr/bin/installed-auth020.py"
 install -m 0644 /product/release/capture-kpm020.py "$root/usr/bin/capture_kpm020.py"
 install -m 0644 /product/release/prepare-squashfs-source020.py "$root/usr/bin/prepare_squashfs_source020.py"
 ''' + needle)
@@ -88,7 +89,7 @@ text = text.replace(needle, """                    if installer_error and not wi
 """ + needle)
 probe.write_text(text, encoding='utf-8', newline='\n')
 scope = json.loads((reports / 'fixture-scope.json').read_text(encoding='utf-8'))
-scope.update(scope='Actual native x86 installation to disposable 16 GiB disk; BIOS/installed GDM boot attempted. Human desktop login remains a separate open gate.',
+scope.update(scope='Actual native x86 installation to disposable 16 GiB disk; BIOS/installed GDM boot and explicit Xorg JR session native password login attempted; no pass inferred by fixture generation.',
              actual_install_attempt=True, qualified_source_iso_sha256='3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a',
              generated_test_sha256=hashlib.sha256(test.read_bytes()).hexdigest(),
              generated_driver_sha256=hashlib.sha256(driver.read_bytes()).hexdigest(),

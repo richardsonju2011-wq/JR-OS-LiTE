@@ -16,9 +16,11 @@ JR_CAPTURE_SUBDIR=installer-copied JR_CAPTURE_INTERVAL=3 timeout 600 \
     -machine q35 -cpu max -accel tcg -smp 2 -m 3072 -boot c -no-reboot \
     -vnc 127.0.0.1:0 -serial stdio -monitor none -nic none \
     -device virtio-gpu-pci,xres=1920,yres=1080 \
+    -fw_cfg "name=opt/jr-test-password,file=$work/root/root/jr-ci-password" \
     -drive "file=$image,format=raw,if=virtio" | tee /evidence/installer-copied/boot.log
 tr -d '\r' < /evidence/installer-copied/boot.log | grep -Fx JR_ACTUAL_INSTALLED_GDM_ACCOUNT_READY
 ! grep -q JR_ACTUAL_INSTALLED_GDM_ACCOUNT_FAILED /evidence/installer-copied/boot.log
+tr -d '\r' < /evidence/installer-copied/boot.log | grep -Fx JR_ACTUAL_INSTALLED_PASSWORD_LOGIN_PASSED
 sha256sum "$image" > /evidence/installed-target-after-boot-SHA256SUMS
 python3 - <<'PY'
 import json
@@ -27,6 +29,11 @@ text=Path('/evidence/boot.log').read_text(errors='replace')
 record=json.JSONDecoder().raw_decode(text.split('JR_NATIVE_INSTALL_RESULT ',1)[1].lstrip())[0]
 assert record['actual_native_installation'] is True
 Path('/evidence/actual-install-result.json').write_text(json.dumps(record,indent=2)+'\n')
+Path('/evidence/installed-auth-result.json').write_text(json.dumps({
+ 'native_wrong_password_rejected':True,'native_correct_password_desktop':True,
+ 'session':'explicitly selected JR Lite Xorg','automatic_login':False,
+ 'production_default_wayland_qualified':False,'physical_hardware':False},indent=2)+'\n')
+
 PY
 sfdisk --json "$image" > /evidence/installed-partitions.json
 python3 - "$image" "$work/installed-root-check.ext4" <<'PY'
@@ -44,4 +51,4 @@ subprocess.run(['dd','if='+str(image),'of='+str(output),'bs=4M','skip='+str(p['s
 PY
 e2fsck -fn "$work/installed-root-check.ext4" 2>&1 | tee /evidence/installed-fsck.log
 printf '%s  %s\n' 3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
-printf '%s\n' 'Actual installed BIOS/GRUB/GDM/account/fsck gate passed. Instrumented virtual disk only; human desktop login, EFI, failure/retry and physical qualification remain open.' > /evidence/installed-qualification.txt
+printf '%s\n' 'Actual installed BIOS/GRUB/GDM/account/fsck gate passed. Instrumented virtual disk only; explicitly selected Xorg JR Lite native password login qualified; default Wayland/session, EFI, reboot, failure/retry and physical qualification remain open.' > /evidence/installed-qualification.txt

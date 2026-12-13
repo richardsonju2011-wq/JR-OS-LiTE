@@ -1,5 +1,10 @@
 # Build 020 RC1 acceptance and installer formats
 
+## Next installed authentication gate prepared
+
+Preserve first native install/BIOS-GDM/account/fsck pass49075815420. Fixture now attempts real visible greeter, native PAM wrong-password rejection, correct-password login, official JR selector and actual Lite desktop readiness. Private QEMU fw_cfg carries random source credential as root-only volatile data, never an installed password file or log/argument. Explicit JR session preference through AccountsService; Xorg and packaged greeter accessibility test fragment only in private target copy. This does not qualify production default Wayland/session selection. No PAM/Polkit/automatic-login or kernel changes. Three targeted fixture regressions and shell syntax pass. Product ISO3ffcbcd9 unchanged; do not repeat image/kernel tests. Dispatch full-install once after published source; preserve all results accurately.
+
+
 ## First actual native installation PASS — 2026-12-13
 
 5dd3f8f/run49075815420/job150959473703 PASSED actual native GUI confirmation/disk installation, exact installed JR/kernel file identities, BIOS/GRUB boot from only installed disk, GDM/graphical.target service and password-account/no-autologin assertions, normal shutdown and read-only ext4 fsck. Source SquashFS769622016 bytes; actual installed used1831079936 bytes on16GiB target. This differs from historical2.49GB regular-file copy test. Private QA observer added after install; no disk binaries published. Original reports/PNGs preserved; actual Finish screenshot160 archived in docs/screenshots/build020-dec13-native-install-completed.zip with hashes/provenance.

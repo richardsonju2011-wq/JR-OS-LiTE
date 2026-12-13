@@ -1,7 +1,5 @@
-"""Private virtual-test observer, never part of the distributable image.
-
-This first disk-boot gate proves GDM/account/product startup, not human desktop
-login. It deliberately does not provision an account or bypass authentication.
+"""Private QEMU installed-service checks followed by native password UI test.
+Never distributed. No account creation, automatic login or PAM policy changes.
 """
 import configparser
 from pathlib import Path
@@ -35,7 +33,8 @@ try:
     assert '<false>' in automatic,'Installed account unexpectedly permits automatic login'
     assert Path('/usr/share/jr-os-lite/shell.py').is_file()
     print('JR_ACTUAL_INSTALLED_GDM_ACCOUNT_READY', flush=True)
-    time.sleep(10)  # Preserve an actual installed-system screenshot.
+    from installed_auth020 import qualify
+    qualify()
 except Exception:
     traceback.print_exc()
     print('JR_ACTUAL_INSTALLED_GDM_ACCOUNT_FAILED', flush=True)

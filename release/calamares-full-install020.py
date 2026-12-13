@@ -150,6 +150,23 @@ def install(call, widgets, activate, wait, running, target, live, password):
         directory = installed / 'usr/local/lib/jr-qa'
         directory.mkdir(parents=True, exist_ok=False)
         shutil.copyfile('/usr/bin/installed-gdm020.py', directory / 'installed-gdm020.py')
+        shutil.copyfile('/usr/bin/installed-auth020.py', directory / 'installed_auth020.py')
+        helper=Path('/usr/bin/qemu-user-command.py').read_text()
+        (directory/'qemu-user-command.py').write_text(helper.replace("'jr-test'", "'jr-target'"))
+        shutil.copyfile('/usr/bin/qemu-gdm-widget.py', directory/'qemu-gdm-widget.py')
+        shutil.copyfile('/usr/bin/xdotool', installed/'usr/bin/xdotool')
+        for library in Path('/usr/lib/x86_64-linux-gnu').glob('libxdo.so*'):
+            shutil.copyfile(library,installed/'usr/lib/x86_64-linux-gnu'/library.name)
+        # Supported Xorg/a11y observation only in this private target copy.
+        # Preserve all PAM, locking, autologin and packaged dconf locks.
+        import configparser
+        gdm=installed/'etc/gdm3/daemon.conf'
+        settings=configparser.ConfigParser();settings.optionxform=str;settings.read(gdm)
+        if not settings.has_section('daemon'):settings.add_section('daemon')
+        settings.set('daemon','WaylandEnable','false')
+        with gdm.open('w') as stream:settings.write(stream)
+        (installed/'usr/share/gdm/dconf/99-jr-accessibility-test').write_text('[org/gnome/desktop/interface]\ntoolkit-accessibility=true\n')
+
         unit = installed / 'etc/systemd/system/jr-installed-qualification.service'
         unit.write_text('[Unit]\nAfter=gdm.service\n[Service]\nType=simple\nExecStart=/usr/bin/python3 -B /usr/local/lib/jr-qa/installed-gdm020.py\nNoNewPrivileges=yes\nStandardOutput=tty\nStandardError=tty\nTTYPath=/dev/ttyS0\n[Install]\nWantedBy=graphical.target\n')
         subprocess.run(['systemctl', '--root=' + str(installed), 'enable', unit.name], check=True)
