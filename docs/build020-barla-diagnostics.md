@@ -40,6 +40,11 @@ No physical write is performed by the development workflow.
 
 First photograph the text diagnostic screen, especially these markers:
 
+Before booting, check that the **filename contains `BARLA-Diagnostic`** and that
+GRUB offers **BARLA text diagnostics** as its first entry. A menu starting with
+**Try JR OS Lite** belongs to the original preview. Disconnect other JR live
+media so identical live-volume labels cannot select the wrong USB filesystem.
+
 | Last marker | Observed boundary; not an automatic root-cause conclusion |
 | --- | --- |
 | `init-top` | Initramfs execution started. |
@@ -63,3 +68,11 @@ Actual physical compatibility and the root cause remain unqualified until these
 results are obtained. Prior VM/EFI successes remain valid only for their tested
 scope. The new image must pass its own VM boot/isolation checks before private
 diagnostic staging; it is not a public RC1 release.
+
+The original849,463,296-byte ISO has now been locally SHA-256 verified by the
+owner. Download corruption is ruled out for that file, but physical USB write
+integrity is separate. Etcher's writer-process failure is not, by itself, proof
+of an ISO structural defect. Diagnostic qualification includes GPT primary/backup
+header and table CRCs, nonoverlapping ranges, ISO9660 bounds/label, El Torito
+checksum/BIOS/EFI entries, matching EFI partition extents, read-only FAT checks,
+and actual raw virtual-USB boot. These do not certify Etcher or a physical USB.
