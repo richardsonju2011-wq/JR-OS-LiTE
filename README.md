@@ -1,5 +1,12 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+## First actual native installation PASS — 2026-12-13
+
+5dd3f8f/run49075815420/job150959473703 PASSED actual native GUI confirmation/disk installation, exact installed JR/kernel file identities, BIOS/GRUB boot from only installed disk, GDM/graphical.target service and password-account/no-autologin assertions, normal shutdown and read-only ext4 fsck. Source SquashFS769622016 bytes; actual installed used1831079936 bytes on16GiB target. This differs from historical2.49GB regular-file copy test. Private QA observer added after install; no disk binaries published. Original reports/PNGs preserved; actual Finish screenshot160 archived in docs/screenshots/build020-dec13-native-install-completed.zip with hashes/provenance.
+
+Installed frames are black at the early service-ready observer; do NOT claim visible greeter or desktop authentication. Next gate: actual GDM UI readiness, negative/positive native password authentication, JR session, reboot/EFI/recovery. Primary Obiwan board-specific installer/latest image/firmware/Recovery Utility/physical qualification and remaining RC1 release/security/update gates remain open. Product ISO3ffcbcd9 unchanged. Android off; RC1 incomplete; $0; no Build021.
+
+
 ## Credential fixture qualified; actual retry active
 
 Native actual-generator test5dd3f8f/run49075699317/job150959103829 PASSED100 distinct high-entropy mixed-class private credentials through matching snapshot cracklib; weak input still rejected and no policy/account changes. Original job log/provenance preserved. Full native installation **49075815420** IN PROGRESS on exact **5dd3f8f77d28e5b4e18eef3976829c32eaaad1c3**. Product image unchanged3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a; no duplicate image/kernel qualification. Check sparsely, import completed JOB calamares-full-disk, diagnose only actual failures. No installation/installed boot/authentication pass inferred. $0, RC1 incomplete, Android off, physical binaries withheld, Build021 deferred.
