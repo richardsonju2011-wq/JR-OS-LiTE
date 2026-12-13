@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Active EFI and Wayland runtime gates
+
+**49113128765** native EFI retry and **49113144924** dual-architecture Wayland runtime test active on exact **977be3feb3205ba66e4097caa14938bad9ed40b3**, after both Linux component suites49112804911 PASSED. Distinct gates, no duplicates. EFI uses qualified9898bab7 image; Wayland uses private marked-QEMU native keyboard/PAM/lock/protocol/Settings checks, no product routing claim. Capture completed original artifacts before repair. Separate secureboot-assets020 probe ready: signed Debian package/PE/copyright inventory only, not chain/boot success and not a Chromebook vboot solution. No kernel/Android/physical changes, $0, RC1 incomplete.
+
+
 ## Repaired EFI loader image qualified — 2026-12-13
 
 4846286/run49111285029/job151071408042 PASSED exact whole-ISO repeat, ext4/FAT32 construction checks and all four BIOS/UEFI CD/virtual-USB boots, maintenance/isolation/hash checks and natural shutdown. Original reports preserved. New withheld ISO9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996; package/source inventory hashes unchanged. Four full-install checks repinned. Next actual firmware=uefi retry must verify native vendor+fallback loaders, installed boots/authentication/cold persistence/fsck; not passed by image-only tests.

@@ -1,0 +1,52 @@
+name: Inspect trusted Debian Secure Boot assets without boot or installation claims
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/secureboot-assets020.yml]
+permissions:
+  contents: read
+jobs:
+  assets:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download authenticated packages and inspect PE signatures and licenses
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/evidence"
+          docker run --rm -v "$RUNNER_TEMP/evidence:/evidence" debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d bash -eu -c '
+            export DEBIAN_FRONTEND=noninteractive
+            printf "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie main\ndeb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20261211T000000Z/ trixie-security main\n" > /etc/apt/sources.list.d/jr-snapshot.list
+            rm /etc/apt/sources.list.d/debian.sources
+            apt-get update
+            apt-get install -y --no-install-recommends sbsigntool binutils
+            apt-cache show shim-signed grub-efi-amd64-signed ovmf > /evidence/package-metadata.txt
+            apt-get --download-only install -y --no-install-recommends shim-signed grub-efi-amd64-signed ovmf
+            mkdir /tmp/assets
+            for package in /var/cache/apt/archives/*.deb; do
+              dpkg-deb --extract "$package" /tmp/assets
+              sha256sum "$package" >> /evidence/package-SHA256SUMS
+            done
+            find /tmp/assets/usr/lib -type f -name "*.efi*" -print > /evidence/efi-paths.txt
+            while IFS= read -r file; do
+              printf "File: %s\n" "$file" >> /evidence/pe-signatures.log
+              sha256sum "$file" >> /evidence/efi-SHA256SUMS
+              sbverify --list "$file" >> /evidence/pe-signatures.log 2>&1
+            done < /evidence/efi-paths.txt
+            find /tmp/assets/usr/share/OVMF -type f -print > /evidence/ovmf-paths.txt
+            for package in shim-signed grub-efi-amd64-signed ovmf; do
+              file=/tmp/assets/usr/share/doc/$package/copyright
+              test -f "$file"
+              cp "$file" /evidence/$package-copyright.txt
+            done
+            printf "%s\n" "Authenticated-package/signature metadata only. No trust-chain verification, boot, installer or hardware qualification; no binary publication." > /evidence/scope.txt' 2>&1 | tee "$RUNNER_TEMP/evidence/assets.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: secureboot-assets-reports-only
+          path: ${{ runner.temp }}/evidence/
