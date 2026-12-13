@@ -1,5 +1,12 @@
 # JR OS Lite development
 
+## EFI native installation/boots passed; final host checker missing
+
+977be3f/run49113128765/job151077270586 overall FAILED after actual native EFI installation, identical vendor/fallback PE validation, two installed UEFI boots, native PAM wrong/correct login/JR Lite desktop and cold-restart identity/preferences/user-file checks PASSED. Original reports/PNGs/host job log preserved. Last traceback is host FileNotFoundError fsck.fat, not an OS boot or authentication failure. Actual ESP/root final filesystem validation remains unqualified; do not label the overall job passed.
+
+Fixture host lacked dosfstools although product/guest already contains it. Add host dependency, absolute /usr/sbin/fsck.fat and fail-fast executable check before fixture construction; four local fixture regressions passed. Source ISO9898bab7/kernel unchanged, no image/kernel replay. Original private target/check images were not retained/uploaded, so complete fresh native installation is necessary to obtain real final filesystem evidence; hashes cannot substitute. Wayland49115339173 remains active independently. No security/confirmation changes, Android off, $0, RC1 incomplete.
+
+
 ## Current active runtime qualification
 
 Wayland retry **49115339173** on exact **3510e2cff4f7ef6bdab80958fc7fe48c0f080054**, after both architecture regression49114970174 PASSED. Type=simple observer/serial error capture repaired; native PAM, actual Wayland/Settings/lock/fsck assertions unchanged, product default registration still unqualified. Prior49113144924 failed both architectures and is preserved. EFI **49113128765** remains active on977be3f using qualified9898bab7 source. No duplicates/image/kernel replay. Secure Boot asset inventory49113520595 preserved; only signatures/metadata, not verified boot chain. On completion import original job artifacts first, diagnose actual errors, publish normally. $0, Android off, RC1 incomplete, physical binaries withheld.

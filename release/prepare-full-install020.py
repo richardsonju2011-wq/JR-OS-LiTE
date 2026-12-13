@@ -28,7 +28,9 @@ assert text.count(credential) == 1
 text = text.replace(credential, "python3 -c 'import secrets; print(\"Jr!\"+secrets.token_urlsafe(24)+\"7zA#\")'")
 package_line = 'apt-get install -y --no-install-recommends "$emulator_package" "$kernel_package" '
 assert text.count(package_line) == 1
-text = text.replace(package_line, package_line + 'fdisk ovmf ')
+text = text.replace(package_line, package_line + 'fdisk ovmf dosfstools ')
+assert text.count('work=$(mktemp -d)')==1
+text=text.replace('work=$(mktemp -d)','test -x /usr/sbin/fsck.fat\nwork=$(mktemp -d)')
 needle = 'cp /usr/bin/xdotool "$root/usr/bin/"\n'
 assert text.count(needle) == 1
 text = text.replace(needle, '''touch "$root/etc/jr-test-installer-full"

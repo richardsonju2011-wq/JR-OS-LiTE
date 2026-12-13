@@ -84,6 +84,8 @@ class FullFixtureTests(unittest.TestCase):
             self.assertIn('min(iface.get_character_count(),16384)', probe)
             script = (fixture / 'debian/test-qemu.sh').read_text()
             self.assertIn('JR_NATIVE_FULL_DISK_INSTALL_SOURCE_PHASE_PASSED', script)
+            self.assertIn('fdisk ovmf dosfstools',script)
+            self.assertLess(script.index('test -x /usr/sbin/fsck.fat'),script.index('work=$(mktemp -d)'))
             self.assertIn('secrets.token_urlsafe(24)', script)
             self.assertNotIn('secrets.token_hex(16)', script)
             actual=(ROOT/'release/calamares-full-install020.py').read_text()
@@ -109,7 +111,7 @@ class FullFixtureTests(unittest.TestCase):
             self.assertIn('for capture in installer-copied installer-restarted',boot_auth)
             self.assertIn('readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd',boot_auth)
             self.assertIn("table['label']=='gpt'",boot_auth)
-            self.assertIn("'fsck.fat','-n'",boot_auth)
+            self.assertIn("'/usr/sbin/fsck.fat','-n'",boot_auth)
             self.assertIn("'virtual_firmware':firmware",actual)
 
             self.assertIn("first['boot_id']!=second['boot_id']",boot_auth)

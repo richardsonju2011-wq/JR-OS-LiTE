@@ -81,7 +81,7 @@ if os.environ.get('JR_INSTALL_FIRMWARE','bios')=='uefi':
     fat=output.with_suffix('.fat32');assert not fat.exists()
     subprocess.run(['dd','if='+str(image),'of='+str(fat),'bs=4M','skip='+str(esp['start']*512),
                     'count='+str(esp['size']*512),'iflag=skip_bytes,count_bytes','conv=sparse','status=none'],check=True)
-    result=subprocess.run(['fsck.fat','-n',str(fat)],check=True,text=True,capture_output=True)
+    result=subprocess.run(['/usr/sbin/fsck.fat','-n',str(fat)],check=True,text=True,capture_output=True)
     Path('/evidence/installed-esp-fsck.log').write_text(result.stdout+result.stderr)
 p=roots[0]
 subprocess.run(['dd','if='+str(image),'of='+str(output),'bs=4M','skip='+str(p['start']*512),

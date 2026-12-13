@@ -1,5 +1,12 @@
 # Build log
 
+## EFI native installation/boots passed; final host checker missing
+
+977be3f/run49113128765/job151077270586 overall FAILED after actual native EFI installation, identical vendor/fallback PE validation, two installed UEFI boots, native PAM wrong/correct login/JR Lite desktop and cold-restart identity/preferences/user-file checks PASSED. Original reports/PNGs/host job log preserved. Last traceback is host FileNotFoundError fsck.fat, not an OS boot or authentication failure. Actual ESP/root final filesystem validation remains unqualified; do not label the overall job passed.
+
+Fixture host lacked dosfstools although product/guest already contains it. Add host dependency, absolute /usr/sbin/fsck.fat and fail-fast executable check before fixture construction; four local fixture regressions passed. Source ISO9898bab7/kernel unchanged, no image/kernel replay. Original private target/check images were not retained/uploaded, so complete fresh native installation is necessary to obtain real final filesystem evidence; hashes cannot substitute. Wayland49115339173 remains active independently. No security/confirmation changes, Android off, $0, RC1 incomplete.
+
+
 ## Wayland observer failure preserved and repaired
 
 977be3f/run49113144924 failed both ARM64/job151077313670 and AMD64/job151077313890. Originals/screenshots preserved. Guest native input device was registered; no authentication/Wayland pass inferred. New observer inherited Type=oneshot under graphical.target while waiting for greeter/session, and its output stayed in journald rather than serial artifacts. This prevented useful error evidence and coupled target completion to observer exit.
