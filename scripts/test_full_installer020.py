@@ -67,7 +67,7 @@ class FullFixtureTests(unittest.TestCase):
             self.assertIn('JR_NATIVE_FULL_DISK_INSTALL_SOURCE_PHASE_PASSED', script)
             self.assertIn('root=UUID=$fixture_root_uuid', script)
             self.assertIn('-cdrom /installer-iso/JR-OS-LiTE-x86_64.iso', script)
-            self.assertIn('6a7fc507dc44593f539914934b496fb18f19e555174f52beedb04b67482370a2', script)
+            self.assertIn('761b9cba47ee80f0980bedcc5a097f190d6486bb5bec44dd07c75a94e985609d', script)
             self.assertNotIn('sha256sum -c "$work/installer-target-SHA256SUMS"', script)
             self.assertIn('blank-target-SHA256SUMS', script)
             self.assertIn('test-installed-disk020.sh', script)
