@@ -1,0 +1,31 @@
+name: Diagnose native installer package cleanup offline
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/installer-cleanup020.yml]
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BASE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce actual package cleanup with unchanged protected policy
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/evidence"
+          builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -v "$RUNNER_TEMP/evidence:/evidence" -e JR_LIVE_INSTALLER=calamares "$BASE" bash /input/release/probe-installer-cleanup020.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-cleanup-reports-only
+          path: ${{ runner.temp }}/evidence/

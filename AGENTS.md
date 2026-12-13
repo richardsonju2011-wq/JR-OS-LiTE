@@ -12,9 +12,9 @@ Target: Obiwan Rev 3 / Skywalker, MT8189 ARM64, SKU `0x20003`, FW_CONFIG `0x4240
 
 Publish verified source/evidence normally to the repair branch and verify remote accessibility. This linked workspace currently has detached HEAD; use a normal non-force HEAD:refs/heads/build-020-qualification-fix push after checking remote ancestry, not an absent local branch ref. Maintain PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, KNOWN_ISSUES.md and README.md. Record real passes/failures/skips/simulations/untested scope. Never infer bootability/hardware compatibility from an image hash or a process PID, or present mockups as OS screenshots. Do not declare Stable without physical validation.
 
-## Active actual installation qualification
+## Actual installation failure — package cleanup diagnosis next
 
-Run **49069283764** is IN PROGRESS on exact published **3482571b78f11ec69fb94815ba56c29f3d2ddff6**. Dispatch verified; no duplicate. Uses qualified ISO761b9cba…5609d. Next check sparsely, import completed job with .jr-tools/import_runtime.py JOB calamares-full-disk. No installation/installed boot/authentication pass inferred. Preserve active job through usage reset.
+Run49069283764/job150938852200 on3482571 FAILED later at native packages job: apt-get --purge -q -y remove live-boot live-config live-config-systemd live-tools calamares calamares-settings-debian returned100. Exact actual screenshot178 preserved. Previous GRUB hook no longer blocks progression; no installed completion/boot/authentication pass. Originals imported hardware/build020-evidence/3482571-49069283764/calamares-full-disk/. New targeted installer-cleanup020.yml diagnostic reconstructs matching package stage only, then simulates unchanged native cleanup and preserves actual APT error/protected policy. No product repair selected until error proven. Dispatch after verified push; preserve successful image/kernel tests, no duplicate full-install run. $0, RC1 incomplete.
 
 ## Qualified offline-GRUB image â€” next actual installation
 
