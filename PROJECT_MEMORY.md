@@ -1,5 +1,12 @@
 # Project memory
 
+## Trusted Secure Boot asset inventory — 2026-12-13
+
+0f768dc/run49113520595/job151078505055 completed authenticated Debian snapshot download and PE/copyright inspection. Signed shim and Debian-signed GRUB/gcd assets and pre-enrolled OVMF test variables are available from trusted repositories; original metadata, paths, SHA256 and licenses preserved under hardware/build020-evidence/0f768dc-49113520595/secureboot-assets/. Unsigned monolithic assets are also present and correctly reported. sbverify --list can exit0 for an unsigned file; inspection exit status is NOT cryptographic verification or a Secure Boot pass.
+
+Remaining: integrate/test a complete firmware-to-shim-to-GRUB-to-kernel chain, actual SecureBoot=1/SetupMode=0 and negative rejection checks, then signed installed fallback chain without NVRAM writes. No binary released or kernel signing-policy change. This x86 UEFI work does not establish Chromebook Depthcharge/vboot acceptance; board firmware policy after reset remains unknown. EFI49113128765 and Wayland49113144924 continue independently; no duplicate dispatch. $0, RC1 incomplete, Android off.
+
+
 ## Repaired EFI loader image qualified — 2026-12-13
 
 4846286/run49111285029/job151071408042 PASSED exact whole-ISO repeat, ext4/FAT32 construction checks and all four BIOS/UEFI CD/virtual-USB boots, maintenance/isolation/hash checks and natural shutdown. Original reports preserved. New withheld ISO9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996; package/source inventory hashes unchanged. Four full-install checks repinned. Next actual firmware=uefi retry must verify native vendor+fallback loaders, installed boots/authentication/cold persistence/fsck; not passed by image-only tests.
