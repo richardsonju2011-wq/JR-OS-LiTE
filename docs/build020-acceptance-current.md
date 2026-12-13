@@ -1,5 +1,10 @@
 # Build 020 RC1 acceptance and installer formats
 
+## Actual cleanup repair qualified — 2026-12-13
+
+1e0b047/run49072077461/job150947730860 PASSED actual native APT removal/maintainer scripts after simulation. Only installed live-boot, live-boot-initramfs-tools, calamares and calamares-settings-debian removed; all protected versions/states and exact APT compatibility policy unchanged. Originals preserved under hardware/build020-evidence/1e0b047-49072077461/installer-cleanup/. Root cause proven by original diagnostic49071424120: absent live-config/live-config-systemd caused APT100. Five local profile regressions pass. Changed-image qualification dispatched on1e0b047; obtain new SHA before repinning/repeating actual full installation. No full installation/installed boot/authentication pass inferred. Primary Obiwan ARM installer and physical gates remain open. Android off; $0; RC1 incomplete.
+
+
 ## Native installer package cleanup diagnosis — 2026-12-13
 
 Actual installation49069283764/job150938852200 on3482571 FAILED at the later native packages job. The original GUI error reports apt-get --purge -q -y remove live-boot live-config live-config-systemd live-tools calamares calamares-settings-debian exit100. Actual unpacking/ext4/confirmation and the previous bootloader-config stage advanced; this is not completed installation or installed boot qualification. Original reports and genuine PNG178 are preserved in hardware/build020-evidence/3482571-49069283764/calamares-full-disk/.
