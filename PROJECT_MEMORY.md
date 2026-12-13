@@ -1,5 +1,12 @@
 # Project memory
 
+## Installed cold restart PASS; EFI installation active — 2026-12-13
+
+828dd19/run49084482848/job150986681143 PASSED actual native disk installation and two authenticated JR Lite boots of the same virtual installed disk. Actual boot IDs differ, machine ID/account remain stable, Lite preference and user-owned sentinel persist. Native wrong-password rejection/correct login each boot, no autologin, natural poweroff and final ext4 fsck passed. This is cold power-cycle qualification; guest-initiated reboot is not claimed. Old ISO3ffcbcd9 evidence preserved separately.
+
+EFI installation49087426741 active on exact29842fc after both architecture component49087136191 PASSED, using qualified new ISOc5997315. Do not duplicate or infer EFI/Secure Boot success. Current AGENTS shortened with full previous bytes archived/hash protected, retaining owner/deferred specifications. Primary Obiwan and all outstanding software/physical gates remain documented; RC1 incomplete, Android off, $0, binaries withheld.
+
+
 ## FAT32-ready image qualified; EFI native installation gate prepared
 
  c597ea2/run49085433125/job150989672955 PASSED real ext4/FAT32 regular-file preflights, exact whole-ISO repeat, all four BIOS/UEFI CD/virtual-USB boots, live maintenance/isolation/hash checks and natural shutdown. Original evidence preserved. New withheld ISO SHA256 c599731526f233610bf808907c98de6c516826da2ca5164b9c120c44cd76e834; package inventory68c19336ec882162fdbba53ed540c114fd5e269b2fec8046330cd263c5916153. Four full-install pins updated. Prior3ffcbcd9 evidence remains valid only for older product.
