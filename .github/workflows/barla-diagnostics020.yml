@@ -1,0 +1,74 @@
+name: Build and qualify read-only BARLA boot-stage diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/barla-diagnostics020.yml]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reuse exact retained private preview (no OS recompilation)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/original" "$RUNNER_TEMP/diagnostics" "$RUNNER_TEMP/evidence"
+          gh release download build-020-developer-preview-1 --pattern JR-OS-LiTE-x86_64-Developer-Preview.iso --dir "$RUNNER_TEMP/original"
+          printf '%s  %s\n' 9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996 "$RUNNER_TEMP/original/JR-OS-LiTE-x86_64-Developer-Preview.iso" | sha256sum -c -
+      - name: Inspect initramfs, instrument stages and test actual media
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/original:/source:ro" -v "$RUNNER_TEMP/diagnostics:/out" -v "$RUNNER_TEMP/evidence:/evidence" debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d bash -eu -c '
+            export DEBIAN_FRONTEND=noninteractive
+            rm /etc/apt/sources.list.d/debian.sources
+            printf "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie main\ndeb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20261211T000000Z/ trixie-security main\n" > /etc/apt/sources.list
+            apt-get update
+            apt-get install -y --no-install-recommends python3 python3-pil qemu-system-x86 ovmf e2fsprogs initramfs-tools-core xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin grub-common mtools faketime
+            python3 -B /input/release/build-barla-diagnostics020.py /source/JR-OS-LiTE-x86_64-Developer-Preview.iso /out/build /input
+            ln /out/build/JR-OS-LiTE-x86_64-BARLA-Diagnostic.iso /out/JR-OS-LiTE-x86_64.iso
+            ln /out/build/JR-OS-LiTE-x86_64-BARLA-Diagnostic.iso /out/JR-OS-LiTE-x86_64-BARLA-Diagnostic.iso
+            cp /out/build/diagnostic-build.json /out/build/*initramfs-files.txt /evidence/
+            python3 -B /input/release/test-live-amd64.py
+            for log in /evidence/bios-cdrom.log /evidence/bios-usb.log /evidence/uefi-cdrom.log /evidence/uefi-usb.log; do
+              grep -q "JR_BARLA_STAGE init-top" "$log"
+              grep -q "JR_BARLA_STAGE init-bottom" "$log"
+              grep -q "JR_BARLA_STAGE systemd-observer-started" "$log"
+            done
+            python3 -B /input/release/test-barla-text020.py' 2>&1 | tee "$RUNNER_TEMP/evidence/diagnostic-host.log"
+      - name: Stage qualified diagnostics privately, preserve original assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/diagnostic-release"
+          mkdir "$stage"
+          cp --reflink=auto "$RUNNER_TEMP/diagnostics/build/JR-OS-LiTE-x86_64-BARLA-Diagnostic.iso" "$stage/"
+          cp "$RUNNER_TEMP/evidence/diagnostic-build.json" "$stage/BARLA-diagnostic-build.json"
+          cp docs/build020-barla-diagnostics.md "$stage/README-BARLA-Diagnostic.md"
+          git archive --format=tar.gz --output="$stage/BARLA-diagnostic-source.tar.gz" HEAD release/build-barla-diagnostics020.py release/boottrace020.sh release/test-barla-text020.py release/master-live-iso.sh docs/build020-barla-diagnostics.md .github/workflows/barla-diagnostics020.yml
+          tar -czf "$stage/BARLA-diagnostic-VM-evidence.tar.gz" -C "$RUNNER_TEMP/evidence" .
+          (cd "$stage" && sha256sum ./* > BARLA-diagnostic-SHA256SUMS)
+          mapfile -d '' assets < <(find "$stage" -maxdepth 1 -type f -print0)
+          python3 -B release/upload-preview020.py "${assets[@]}" > "$RUNNER_TEMP/evidence/diagnostic-draft-assets.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: barla-boot-diagnostics-reports-only
+          path: |
+            ${{ runner.temp }}/evidence/*.json
+            ${{ runner.temp }}/evidence/*.log
+            ${{ runner.temp }}/evidence/*.png
+            ${{ runner.temp }}/evidence/*initramfs-files.txt
+            ${{ runner.temp }}/diagnostics/build/diagnostic-SHA256SUMS

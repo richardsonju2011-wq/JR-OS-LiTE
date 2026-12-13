@@ -1,0 +1,39 @@
+{
+  "device": "AMD BARLA Chromebook",
+  "firmware": "existing MrChromebox full UEFI",
+  "tested_image": "JR-OS-LiTE-x86_64-Developer-Preview.iso",
+  "expected_release_sha256": "9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996",
+  "local_download_sha256_verified": false,
+  "owner_reported": {
+    "grub_starts": true,
+    "kernel": "6.12.121 Debian amd64",
+    "usb_mass_storage_detected": true,
+    "bluetooth": "Realtek detected",
+    "internal_storage": "29.1 GiB eMMC detected; no writes authorized",
+    "normal_boot": "black screen/blinking cursor, remains powered",
+    "console_switch": "Ctrl+Alt+F2 unresponsive",
+    "last_visible_lines": [
+      "[66.670460] PDLOG P0 Disconnected",
+      "[66.676541] PDLOG P1 Disconnected"
+    ],
+    "modified_parameter_timing_seconds": 62.55,
+    "nomodeset_did_not_resolve": true,
+    "removing_serial_console_did_not_resolve": true,
+    "initial_usb_write": "Rufus ISO mode",
+    "latest_dd_mode_result": "pending",
+    "old_virtual_diagnostics": "eventual complete poweroff reported"
+  },
+  "established_root_cause": null,
+  "pdlog_causality_established": false,
+  "publication_on_hold": true,
+  "physical_boot_qualified": false,
+  "matching_upstream_source_sha256": {
+    "live-boot_20250815~deb13u1.tar.xz": "31a47bd59f10b522b221ea4646383e9f30886455764f3436bc402b72c69864a7",
+    "initramfs-tools_0.148.4.tar.xz": "31f3f47244afdf3490e0cbd4ad9b8f9beff35b8a072e322c2b648e31f68c4f1f"
+  },
+  "source_findings": [
+    "live-boot find_livefs retries up to60 times with1-second sleeps; timing alone is not diagnosis",
+    "original jr-live-self-test intentionally powers off after successful checks; poweroff alone is not crash/pass evidence",
+    "matching initramfs-tools executes init-top/init-premount/live hooks/init-bottom before switching root"
+  ]
+}
