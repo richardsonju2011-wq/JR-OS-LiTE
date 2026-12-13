@@ -27,6 +27,23 @@ jobs:
             apt-get install -y --no-install-recommends fdisk python3
             test "$(dpkg-query -W -f="\${Version}" fdisk)" = 2.41.5-0+deb13u1
             python3 -B /input/release/probe-sfdisk020.py' 2>&1 | tee "$RUNNER_TEMP/evidence/backend.log"
+      - name: Compile and exercise actual native KPMCore read-only command path
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/evidence:/evidence" debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d bash -eu -c '
+            export DEBIAN_FRONTEND=noninteractive
+            printf "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie main\ndeb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20261211T000000Z/ trixie-security main\n" > /etc/apt/sources.list.d/debian.sources.list
+            rm /etc/apt/sources.list.d/debian.sources
+            apt-get update
+            apt-get install -y --no-install-recommends fdisk libkpmcore-dev qt6-base-dev g++ pkg-config dbus dbus-bin polkitd
+            test "$(dpkg-query -W -f="\${Version}" libkpmcore12)" = 24.12.3-2
+            g++ -std=c++17 -Wall -Wextra -Werror -I/usr/include/kpmcore /input/release/probe-kpm020.cpp -o /tmp/probe-kpm $(pkg-config --cflags --libs Qt6Core Qt6DBus) -lkpmcore
+            mkdir -p /run/dbus
+            dbus-daemon --system --fork
+            /usr/lib/polkit-1/polkitd --no-debug > /evidence/probe-polkit.log 2>&1 &
+            timeout 60 /tmp/probe-kpm > /evidence/kpm-native-probe-before.json
+            apt-get install -y --no-install-recommends e2fsprogs
+            timeout 60 /tmp/probe-kpm --require-ext4 > /evidence/kpm-native-probe-after.json' 2>&1 | tee "$RUNNER_TEMP/evidence/kpm-native.log"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

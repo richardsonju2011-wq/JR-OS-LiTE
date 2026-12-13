@@ -34,10 +34,11 @@ printf 'MODULES=most\n' > root/etc/initramfs-tools/conf.d/jr-live
 printf '\nvirtio_gpu\n' >> root/etc/initramfs-tools/modules
 chroot root apt-get "${apt_options[@]}" install -y --no-install-recommends live-boot initramfs-tools kmod linux-base
 if [ "${JR_LIVE_INSTALLER:-none}" = calamares ]; then
-    chroot root apt-get "${apt_options[@]}" install -y --no-install-recommends dbus-x11 cracklib-runtime wamerican calamares calamares-settings-debian \
+    chroot root apt-get "${apt_options[@]}" install -y --no-install-recommends dbus-x11 e2fsprogs cracklib-runtime wamerican calamares calamares-settings-debian \
         grub2-common grub-pc-bin grub-efi-amd64-bin efibootmgr squashfs-tools
     chroot root update-cracklib
     chroot root python3 -B - < /input/release/check-password-dictionary020.py > /out/password-dictionary.json
+    chroot root python3 -B - < /input/release/check-filesystem-tools020.py > /out/filesystem-tools.json
     python3 -B /input/release/configure-calamares.py "$PWD/root" > /out/native-installer-profile.json
     install -m 0644 /input/release/live-welcome.py root/usr/share/jr-installer/welcome.py
 fi
