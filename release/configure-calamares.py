@@ -29,7 +29,7 @@ def configure(root,divert=False):
         path.write_text(data,encoding='utf-8',newline='\n');path.chmod(mode)
     def config(name,data):write('etc/calamares/'+name,json.dumps(data,indent=2)+'\n')
     config('settings.conf',{
-        'modules-search':['local',modules,'/usr/lib/calamares/modules'],
+        'modules-search':['/etc/calamares/modules','local',modules,'/usr/lib/calamares/modules'],
         'oem-setup':False,'disable-cancel':False,'disable-cancel-during-exec':False,
         'quit-at-end':False,'prompt-install':True,'dont-chroot':False,'branding':'jr',
         'sequence':[{'show':['welcome','locale','keyboard','partition','users','summary']},
@@ -41,6 +41,18 @@ def configure(root,divert=False):
     # The Debian unsafe-I/O and hardware-clock/source-remount steps are not
     # used. Keep runtime signed sources, compatibility pins and fsync behavior.
     config('modules/unpackfs.conf',{'unpack':[{'source':'/run/live/medium/live/filesystem.squashfs','sourcefs':'squashfs','destination':''}]})
+    # Debian's helper expects an ISO package pool and installs grub-pc online.
+    # Our native GRUB binaries are already staged from the signed snapshot.
+    # Keep the real grubcfg/bootloader jobs; replace only that pool-specific hook.
+    config('modules/bootloader-config/module.desc',{'type':'job','name':'bootloader-config',
+        'interface':'process','command':'/usr/lib/jr-installer/check-offline-bootloader020',
+        'timeout':600})
+    preflight=Path(__file__).with_name('check-offline-bootloader020.py').read_text(encoding='utf-8')
+    write('usr/lib/jr-installer/check-offline-bootloader020.py',preflight)
+    write('usr/lib/jr-installer/check-offline-bootloader020',
+          '#!/bin/sh\nexec /usr/bin/python3 -s -E -B /usr/lib/jr-installer/check-offline-bootloader020.py\n',0o755)
+    if not (root/'etc/default/grub').exists():
+        write('etc/default/grub','GRUB_DEFAULT=0\nGRUB_TIMEOUT=5\nGRUB_DISTRIBUTOR="JR OS Lite"\nGRUB_CMDLINE_LINUX_DEFAULT="quiet splash"\nGRUB_CMDLINE_LINUX=""\nGRUB_DISABLE_OS_PROBER=true\n')
     config('modules/partition.conf',{'efi':{'mountPoint':'/boot/efi','recommendedSize':'512MiB','minimumSize':'300MiB'},
         'initialPartitioningChoice':'none','initialSwapChoice':'none','userSwapChoices':['none'],
         'defaultFileSystemType':'ext4','allowManualPartitioning':False})

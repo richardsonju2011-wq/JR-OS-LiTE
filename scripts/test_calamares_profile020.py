@@ -7,6 +7,21 @@ spec=importlib.util.spec_from_file_location('jr_calamares',ROOT/'release/configu
 profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
 
 class CalamaresProfileTests(unittest.TestCase):
+    def test_offline_grub_inputs_fail_closed_without_relaxing_probing_guard(self):
+        spec=importlib.util.spec_from_file_location('offline_grub',ROOT/'release/check-offline-bootloader020.py')
+        helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.tree(root);profile.configure(root)
+            with self.assertRaisesRegex(ValueError,'Missing offline bootloader input'):
+                helper.check_files(root,False)
+            for name in ('usr/sbin/grub-install','usr/sbin/grub-mkconfig',
+                         'usr/lib/grub/i386-pc/modinfo.sh','usr/lib/grub/x86_64-efi/modinfo.sh'):
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('fixture only')
+            self.assertEqual(helper.check_files(root,False),'i386-pc')
+            self.assertEqual(helper.check_files(root,True),'x86_64-efi')
+            (root/'etc/default/grub.d/99-jr-no-prober.cfg').write_text('GRUB_DISABLE_OS_PROBER=false\n')
+            with self.assertRaisesRegex(ValueError,'probing protection differs'):
+                helper.check_files(root,False)
     def tree(self,root,active='auth_admin'):
         for name in ['usr/bin','usr/sbin','usr/lib/x86_64-linux-gnu/calamares/modules','usr/share/polkit-1/actions','usr/share/applications']:
             (root/name).mkdir(parents=True,exist_ok=True)
@@ -23,6 +38,7 @@ class CalamaresProfileTests(unittest.TestCase):
             self.assertFalse(result['virtual_install_qualified'])
             settings=json.loads((root/'etc/calamares/settings.conf').read_text())
             self.assertTrue(settings['prompt-install'])
+            self.assertEqual(settings['modules-search'][0],'/etc/calamares/modules')
             branding=json.loads((root/'etc/calamares/branding/jr/branding.desc').read_text())
             self.assertEqual(branding['slideshow'],['jr.svg'])
             for asset in list(branding['images'].values())+branding['slideshow']:
@@ -31,6 +47,11 @@ class CalamaresProfileTests(unittest.TestCase):
             self.assertIn('SidebarBackground',branding['style'])
             jobs=settings['sequence'][1]['exec']
             self.assertNotIn('dpkg-unsafe-io',jobs);self.assertNotIn('hwclock',jobs)
+            self.assertLess(jobs.index('bootloader-config'),jobs.index('grubcfg'))
+            self.assertIn('bootloader',jobs)
+            hook=json.loads((root/'etc/calamares/modules/bootloader-config/module.desc').read_text())
+            self.assertEqual(hook['command'],'/usr/lib/jr-installer/check-offline-bootloader020')
+            self.assertNotIn('calamares-bootloader-config',hook['command'])
             wrapper=(root/'usr/lib/jr-installer/grub-install').read_text()
             self.assertIn('--no-nvram --removable',wrapper)
             self.assertIn('--force) continue',wrapper)

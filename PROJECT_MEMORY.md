@@ -1,5 +1,11 @@
 # Project memory
 
+## Native unpacking passed; offline GRUB hook repair — 2026-12-12
+
+Existing 97ac3c8/run49051785004/job150882328483 completed FAILED. Actual matching-module loading/read-only SquashFS source mount, native authentication/confirmation, target ext4 creation/mount and unpacking advanced successfully. Later Debian13.0.13 bootloader-config helper attempted apt-get install grub-pc and failed; original PNG201 and source helper confirm it assumes a Debian live package pool. It also re-enables os-prober, inappropriate for this live isolation profile. Originals/PNG180 actual26% progress preserved under hardware/build020-evidence/97ac3c8-49051785004/; screenshots-only ZIP docs/screenshots/build020-dec12-native-unpack-progress.zip explicitly labels the failed scope. No installed boot/authentication pass.
+
+Replace only the pool-specific process hook using an explicit first-priority /etc/calamares/modules descriptor and a real fail-closed offline GRUB input check. Preserve native grubcfg and bootloader jobs, existing protected package policy, native authentication/final confirmation and no-NVRAM wrapper. Check unique root-owned native Calamares target mount, staged GRUB tools/platform modules/probing guard and native grub-install --version. Create normal GRUB defaults only if missing; preserve existing defaults. Encrypted/LVM targets fail closed pending separate initramfs qualification, with no plaintext fallback. Ten targeted local profile/fixture regressions passed. Changed product image must pass repeat/four-way boot and yield a new hash before full-install repinning; current6a7fc507 hash remains qualified only for the older source. ARM kernel/DT/Android unchanged; primary Obiwan software/physical gates remain open. RC1 incomplete, Android off, binaries withheld, $0.
+
 Low-usage checkpoint: guarded ext4 image49047726593 PASSED; actual full-install49051785004/job150882328483 remains IN PROGRESS at the GUI installation step on97ac3c8. No final installation/boot/authentication pass claimed. No duplicate build dispatched. Existing evidence preserved; shortened AGENTS plus byte-preserved continuity archive record exact next tasks. Leave remote CI running; no Build021; $0.
 
 ## Actual ext4 creation passed; direct-kernel SquashFS prerequisite repaired — 2026-12-12
