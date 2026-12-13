@@ -1,5 +1,9 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+## Preview recovery dispatched after owner-authorized draft creation
+
+Owner credentials successfully created exact frozen tag and private draft480712057. Component49150571660 PASSED both architectures; recovery49150750505 active on exact4da07d6. It tests upload permission before construction, recreates necessary ephemeral ISO/source files against preserved audit identities and verifies every remote asset; no repeated VM/kernel/installer qualification. No public ISO yet. After complete successful asset review, public experimental prerelease publication is already authorized; exact finalization/verification steps are in AGENTS.md. Original980-package/642-source audit and EFI/ARM passes preserved. Stop waiting/polling; Android off, no physical changes/Build021, RC1 incomplete, $0.
+
 ## Preview publishing403 recovered with authorized owner credentials
 
 49143911939/job151175013183 FAILED ONLY draft creation HTTP403 Resource not accessible by integration; Actions token already had Contents:write. Exact ISO reconstruction, locked-account/live-storage safety,980 package copyrights,2054 corresponding source files covering642 source packages (including embedded sources), packaging and checksums PASSED. Original5-file artifact archive SHA b6147d3cf04e1ec73fafa7a7b3aedca6939bfd0f161a3f367596f405f09f6ada imported under hardware/build020-evidence/0bacf83-49143911939/developer-preview-audit/. Audit SHA5f1a0eaf7818eb2ae45781125c494158f387f2bb90f02e59a9dbaf086730e592; safety SHAc81c012b56aa01a1b4bd5ead75bd0087a128cfa4e3e16474fbe31e22c65157f4; ISO9898bab7 exact.
