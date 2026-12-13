@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Active final-checker EFI / owned-preference Wayland gates
+
+**49118594819** EFI retry and **49118608273** ARM64/AMD64 Wayland display/normal-user preference test active on exact **ed5040aa6f30abf8475827f7e9fd0205ba2482bf**, after both architecture regression49118259315 PASSED. Do not duplicate. EFI source9898bab7 unchanged; host dosfstools/absolute fsck/fail-fast guard fixed, previous run already passed install/two authenticated boots but final fsck unqualified. Wayland prior native login/lock functional passes49115339173 preserved; new test fixes duplicate AMD virtual GPU and tests real ordinary-user AccountsService authorization before production routing. Product Wayland registration/persistence and AMD visual proof still pending. Native ARM Settings/lock PNG ZIP published. Firmware read-only state question sent to owner; no answer/permission assumed. $0, Android off, RC1 incomplete, binaries withheld.
+
+
 ## Native Wayland functional PASS; visual/default integration remains open
 
 3510e2c/run49115339173 PASSED AMD64/job151084233815 and ARM64/job151084234114 actual native GDM negative/positive password login, logind user Type=wayland/current-PID GNOME startup, real Wayland socket/Settings accessible frame, native lock wrong-password rejection/correct unlock, natural shutdown/fsck. Observer Type=simple resolved startup blocking. Original reports/PNGs preserved; genuine ARM Settings/lock1920x1080 ZIP docs/screenshots/build020-wayland-arm64-settings-lock.zip includes hashes. No production default registration, candidate-kernel Wayland or physical hardware pass inferred.
