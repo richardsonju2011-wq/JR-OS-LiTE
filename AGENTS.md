@@ -1,78 +1,83 @@
-# JR OS Lite development
+# JR OS Lite development
 
-## Owner instructions and scope
+## Confirmed cleanup repair pending targeted execution
 
-Continue Build 020 RC1 from the existing checkout and repair branch `build-020-qualification-fix`. Do not restart, initialize a repository, discard local work, force-push, overwrite remote history, or begin Build 021 before RC1 software acceptance passes. Preserve original `build-020` at `ecb42614d77c6b06c545d0e52e67036dfcabfb5b`.
+002a124 repairs exact reproduced APT100: live-config/live-config-systemd are absent from the actual image/index. Cleanup now removes only installed live-boot, live-boot-initramfs-tools, calamares and calamares-settings-debian. Five profile regressions passed. Targeted installer-cleanup workflow now executes real removal after simulation and verifies protected package versions/status/policy unchanged. Dispatch once, then qualify changed ISO hash/repeat/boot and actual installation only after targeted success. No force/autoremove/policy changes. Old image hash is not valid for changed configuration. $0, RC1 incomplete.
 
-Conserve usage: read this short checkpoint first, then only relevant continuity/evidence. Batch independent checks, use local scripts for repetition, avoid redundant analysis/builds and repeat tests only when affected by a change or demonstrated failure. Continue autonomously where authorized. Spend $0; do not buy credits/services or install ThinkPad system dependencies without approval.
-
-Do not modify Chromebook firmware, settings/security protections or physical disks/internal UFS. Do not bypass permissions, device management or automatic approval. No kernel source/config, overlay source or Android runtime code changes in this pass. Android remains disabled at startup; preserve existing x86 functionality. Keep physical boot binaries withheld until all applicable gates pass.
-
-Target: Obiwan Rev 3 / Skywalker, MT8189 ARM64, SKU `0x20003`, FW_CONFIG `0x42400000`. Preserve standard keyboard/RT5682S/RT1019P overlays and isolation of UFS `112b0000.ufshci` (`ufshcd-mtk`). Firmware permissions after reset are unknown. Do not use crossystem/flashrom probing; earlier diagnostics unexpectedly invoked flashrom.
-
-Publish verified source/evidence normally to the repair branch and verify remote accessibility. This linked workspace currently has detached HEAD; use a normal non-force HEAD:refs/heads/build-020-qualification-fix push after checking remote ancestry, not an absent local branch ref. Maintain PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, KNOWN_ISSUES.md and README.md. Record real passes/failures/skips/simulations/untested scope. Never infer bootability/hardware compatibility from an image hash or a process PID, or present mockups as OS screenshots. Do not declare Stable without physical validation.
-
-## Actual installation failure � package cleanup diagnosis next
-
-Run49069283764/job150938852200 on3482571 FAILED later at native packages job: apt-get --purge -q -y remove live-boot live-config live-config-systemd live-tools calamares calamares-settings-debian returned100. Exact actual screenshot178 preserved. Previous GRUB hook no longer blocks progression; no installed completion/boot/authentication pass. Originals imported hardware/build020-evidence/3482571-49069283764/calamares-full-disk/. New targeted installer-cleanup020.yml diagnostic reconstructs matching package stage only, then simulates unchanged native cleanup and preserves actual APT error/protected policy. No product repair selected until error proven. Dispatch after verified push; preserve successful image/kernel tests, no duplicate full-install run. $0, RC1 incomplete.
-
-## Qualified offline-GRUB image — next actual installation
-
-15d0cfc/run49067661025/job150933687564 PASSED exact ISO repeat, actual ext4 tool preflight, all four BIOS/UEFI CD/virtual-USB boots, native maintenance gating/isolation, unchanged sentinel/media hashes and natural shutdown. Both component architectures49067640971 passed. Original evidence imported. Exact withheld SHA761b9cba47ee80f0980bedcc5a097f190d6486bb5bec44dd07c75a94e985609d now pins workflow/generator/installed-boot-check/regression. Next: after verified completed push, dispatch actual install once, verify its commit, preserve actual outcome. New native offline hook and installed boot/authentication are not passed yet. Do not repeat unchanged image/kernel tests. RC1 incomplete, primary ARM board installer/firmware/physical gates remain open, Android off, $0.
-
-## Current owner resume and confirmed bootloader blocker
-
-Owner authorizes continued autonomous RC1 work across allowance reset; old low-usage stop notes are historical. Keep reasoning/tool use lean, no repeated CI polling, no Build021 until RC1 acceptance, $0. Source checkpoint275fa08 resumed. Completed run49051785004/job150882328483 FAILED later at Debian bootloader-config helper after actual SquashFS source preflight, native confirmation, ext4 creation/mount and unpacking advanced. Original PNG201 shows apt-get install grub-pc unavailable; exact Debian13.0.13 helper assumes a live package pool and re-enables os-prober. Original evidence and genuine progress/error PNGs imported; no installed boot/authentication pass.
-
-Active changed-image qualification: run49067661025 on15d0cfc; both architecture component suites49067640971 PASSED. Do not dispatch a duplicate or use old6a7fc507 source pin for the changed product.
-
-Narrow product repair replaces only that pool-specific process hook with a root-owned, fail-closed offline-input preflight. Explicit /etc/calamares/modules search first ensures descriptor precedence. Existing signed-repository GRUB binaries, native grubcfg/bootloader jobs, protected APT policy, confirmation/authentication and no-NVRAM wrapper retained. Missing defaults created; existing defaults preserved. Encrypted/LVM targets rejected pending separate qualification, no plaintext fallback. Ten local targeted regressions pass; runtime pending. Next: qualify changed Calamares ISO repeat/four-way boot, preserve new actual hash, repin full-install workflow/generator/boot-check/test, then run installation once. Do not dispatch full-install with old6a7fc507 pin against changed product. No unchanged ARM kernel/browser/desktop replay. Primary Obiwan image/backend/firmware/Recovery Utility/physical gates still open; $0. Read-only source audit from6217e5b found no kernel/overlay/Debian build-script changes; only6 conditional live-installer dispatch lines in shell.py and an unused cache-audit helper differ among runtime-side files. This is source comparison, not latest ARM image/installer or physical qualification.
-
-## Current checkpoint — inspect existing CI before building
-
-Published implementation: `15d0cfc8023e06bea8d77523d784c7acfdcdd08f`; confirm HEAD/remote. Latest completed full-install run: **49051785004**, FAILED at pool-specific GRUB helper; original reports/PNGs preserved. See current repair above. RC1 incomplete; $0 spent.
-
-- **Qualified source ISO**: 5afe407/run49047726593/job150869100818 passed actual ext4 regular-file format/fsck, full byte-identical ISO repeat, all four BIOS/UEFI CD/virtual-USB boots, native live-maintenance conditions, unchanged sentinel/media SHA, machine identity and natural shutdown. Exact SHA256 `6a7fc507dc44593f539914934b496fb18f19e555174f52beedb04b67482370a2`, pinned in workflow/generator/boot-check/test. Binaries withheld. Do not rerun unchanged image/kernel gates.
-- **Confirmed required-dependency repair**: e2fsprogs was absent. Compiled native KPMCore main/worker probe 6a24137/49046682256 proved ext4 create/check false before signed installation, true after; output/parser valid throughout. Real installer 4d0c7c5/49049524984/job150874960402 then successfully created/formatted/mounted the virtual ext4 target, but overall FAILED at unpackfs because the direct-kernel fixture had not loaded SquashFS.
-- **Current fixture repair**: ordinary matching packaged loop/squashfs modules, real /proc/filesystems support and actual read-only loop mount of the qualified source before destructive confirmation. No kernel/config/policy changes or validation bypass. Stock modules already copied; kmod already present, now explicit. Five targeted local fixture regressions passed. Runtime SquashFS preflight passed at49051785004; later offline-GRUB hook failure remains. Installed boot/authentication not passed.
-- **Storage isolation**: live-marker conditions gate e2scrub_all.timer/service and e2scrub_reap.service; native skipped/inactive checks passed all four image boots. Installer removes marker, preserving installed maintenance. Exact package cron skips systemd; udev rule hides scrub snapshots, not a maintenance trigger. Preserve actual native authentication and explicit final confirmation.
-- **Preserved other evidence**: mandatory review fixes; native GNOME/Lite switching/locking/account setup; App Center/browser native transactions; Firefox reboot 48906637857 and Chromium reboot 48977079574 on both architectures. Actual 2,485,125,120-byte GUI copy/cancel/retry/hash/boot/reboot/fsck at 6217e5b/48903291452 is a **regular-file copier**, not disk installation.
-- **ARM research image**: frozen6217e5b product/new actual kernel, Lite/GNOME/security/fsck, visible GNOME1920x1080 and offline FIT/GPT/DT/tested-kernel/IMG-BIN identity passed 9c80379/48985559929. Preserve keyboard/audio/UFS isolation. Latest-source identity, firmware/Recovery Utility/physical hardware remain separate gates; no kernel rebuild unless actually affected.
-- Original failed GUI runs and genuine screenshots/checksum provenance remain under hardware/build020-evidence/. Screenshots ZIP build020-dec12-password-validated.zip SHA256 `b6cfbd70cf6b35ccbbedde30cf9272a3e466a2c31f394d445e5bd8035c9d7a4f`. Never publish private installer-source/target images: CI credentials/autologin/QA observers are not distributable.
-
-## Exact continuation tasks
-
-1. Check the current changed-image qualification before any new dispatch; preserve its new hash and only then repin full-install sources. Run49051785004/job150882328483 is completed FAILED and already imported. Helper validates original artifact SHA, keeps original reports/selected PNGs only. Do not infer installation/boot from PID, hash or a partial stage. Mark passes/failures/cancellations/skips precisely.
-2. Resolve only demonstrated failures. After actual installation passes, qualify real installed password login/JR desktop, reboot/UEFI, interrupted installation/recovery and filesystem integrity. Keep native PAM/Polkit, package verification, kernel protections and confirmation. ARM board-specific installer backend is not implemented; do not substitute generic GRUB for Depthcharge.
-3. Complete remaining software gates in docs/build020-acceptance-current.md: actual manual upgrades/failure recovery/protected compatibility packages, source/license inventories, final source/image identity/reproducibility, x86 Secure Boot chain, final performance/stability/live-account integration. Historical rootfs AppStream cache divergence remains unresolved despite later exact repeat passes; no cache normalization/deletion adopted.
-4. Preserve existing screenshots, capture genuine new UI where relevant, update continuity files, publish normally and verify remote. Wait for push completion **before dispatch** and verify run SHA; stale pre-push dispatch49049457996 was cancelled after checking wrong commit, never counted as a pass.
-5. Physical gates remain: reset firmware policy/authorized external boot, actual Recovery Utility writer/readback, hardware UFS isolation/peripherals/power/thermal/recovery. No crossystem/flashrom. No physical writes or settings changes authorized. Installation/recovery instructions: docs/build020-installation-and-recovery.md. No release of unqualified binaries or Stable claim.
-
-## Continuity archive
-
-The full pre-shortening AGENTS notes are preserved byte-for-byte at `docs/continuity/AGENTS-build020-through-97ac3c8.md` (SHA256 095e0161cea4c5db2903d1f427f4d6a795f46bb6e479d4713acb4d4267b197be). Earlier archive `docs/continuity/AGENTS-build020-through-0c83f48.md` remains untouched (SHA25649837b426fa86c50c7a2e48360aa2e10807e2b68186bc3a7a07983d91639fc61). Archive pending/low-usage notes are historical, superseded by current owner resume. Read only relevant evidence; conserve usage.
-
-## Deferred Build 021 — JR IconKit (owner requirements)
-
-Do not implement Build 021 until Build 020 RC1 software qualification passes. Saving this specification does not qualify RC1, authorize physical Chromebook changes, or release boot binaries. Continue existing Build 020 qualification first; preserve all verified features, evidence and security protections.
-
-Implement a complete customizable iOS/macOS-inspired icon system shared by JR LiTE Mode and JR Desktop Mode:
-
-- JR Glass: rounded-square icons with glass highlights and gradients.
-- JR Mac: macOS-inspired application, folder, storage and system icons.
-- JR Classic: standard Linux icons.
-- Automatic: adapt to current light/dark appearance.
-
-Research compatible open-source packs including WhiteSur, MacTahoe and other available macOS/iOS-inspired themes. Reuse assets where appropriate to conserve time and usage. Verify redistribution licenses for the actual selected assets and preserve licenses/attribution. Do not redistribute unauthorized proprietary Apple assets. Theme names or repository licensing alone do not establish provenance for every bundled asset.
-
-Add Settings → Personalization → Icons: theme selection, genuine live icon previews, light/dark/automatic appearance, accent-colored icons, adjustable size, restore defaults, preferences persisted across reboot. Apply changes immediately without reboot.
-
-Integrate with both JR desktops, GNOME, launcher, taskbar/dock, file manager, App Center, Settings, desktop shortcuts, installed Linux applications and Android applications when Android is enabled. Create original JR-branded system-application icons; provide appropriate unsupported-application fallbacks. Android remains disabled at startup and existing runtime protections remain intact.
-
-LiTE uses lightweight static SVG/PNG assets with minimal CPU/GPU/RAM overhead. Normal Desktop may offer richer glass visuals while preserving responsiveness. Support ARM64 and AMD64, with all icons available offline. Test actual theme switching, persistence, compatibility, accessibility, rendering and measured performance on both architectures; do not infer results from previews or asset generation alone.
-
-Work autonomously through implementation/testing/repairs after the RC1 gate passes. Avoid unnecessary builds, repeated analysis and file reads. Budget $0; no purchases or additional credits. This queued feature must not interrupt Build 020 RC1 qualification.
-
-## Additional deferred Build 021 owner requirements
-
-After RC1 software acceptance passes, owner authorizes Build 021 JR IconKit (existing specification) and JR Wallpaper Engine. Research .tendies package format/provenance and safe importing; support compatible animations, layers/depth effects, static fallback and battery saving. Handle absent Apple MercuryPoster assets gracefully; do not bundle proprietary Apple assets. Native GNOME and Personalization integration required. Treat imported packages as untrusted data: no arbitrary code execution or extraction outside the destination. No implementation before RC1 gates pass. Maintain $0 and hardware/security restrictions.
+
+## Owner instructions and scope
+
+Continue Build 020 RC1 from the existing checkout and repair branch `build-020-qualification-fix`. Do not restart, initialize a repository, discard local work, force-push, overwrite remote history, or begin Build 021 before RC1 software acceptance passes. Preserve original `build-020` at `ecb42614d77c6b06c545d0e52e67036dfcabfb5b`.
+
+Conserve usage: read this short checkpoint first, then only relevant continuity/evidence. Batch independent checks, use local scripts for repetition, avoid redundant analysis/builds and repeat tests only when affected by a change or demonstrated failure. Continue autonomously where authorized. Spend $0; do not buy credits/services or install ThinkPad system dependencies without approval.
+
+Do not modify Chromebook firmware, settings/security protections or physical disks/internal UFS. Do not bypass permissions, device management or automatic approval. No kernel source/config, overlay source or Android runtime code changes in this pass. Android remains disabled at startup; preserve existing x86 functionality. Keep physical boot binaries withheld until all applicable gates pass.
+
+Target: Obiwan Rev 3 / Skywalker, MT8189 ARM64, SKU `0x20003`, FW_CONFIG `0x42400000`. Preserve standard keyboard/RT5682S/RT1019P overlays and isolation of UFS `112b0000.ufshci` (`ufshcd-mtk`). Firmware permissions after reset are unknown. Do not use crossystem/flashrom probing; earlier diagnostics unexpectedly invoked flashrom.
+
+Publish verified source/evidence normally to the repair branch and verify remote accessibility. This linked workspace currently has detached HEAD; use a normal non-force HEAD:refs/heads/build-020-qualification-fix push after checking remote ancestry, not an absent local branch ref. Maintain PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, KNOWN_ISSUES.md and README.md. Record real passes/failures/skips/simulations/untested scope. Never infer bootability/hardware compatibility from an image hash or a process PID, or present mockups as OS screenshots. Do not declare Stable without physical validation.
+
+## Actual installation failure — package cleanup diagnosis next
+
+Run49069283764/job150938852200 on3482571 FAILED later at native packages job: apt-get --purge -q -y remove live-boot live-config live-config-systemd live-tools calamares calamares-settings-debian returned100. Exact actual screenshot178 preserved. Previous GRUB hook no longer blocks progression; no installed completion/boot/authentication pass. Originals imported hardware/build020-evidence/3482571-49069283764/calamares-full-disk/. New targeted installer-cleanup020.yml diagnostic reconstructs matching package stage only, then simulates unchanged native cleanup and preserves actual APT error/protected policy. No product repair selected until error proven. Dispatch after verified push; preserve successful image/kernel tests, no duplicate full-install run. $0, RC1 incomplete.
+
+## Qualified offline-GRUB image — next actual installation
+
+15d0cfc/run49067661025/job150933687564 PASSED exact ISO repeat, actual ext4 tool preflight, all four BIOS/UEFI CD/virtual-USB boots, native maintenance gating/isolation, unchanged sentinel/media hashes and natural shutdown. Both component architectures49067640971 passed. Original evidence imported. Exact withheld SHA761b9cba47ee80f0980bedcc5a097f190d6486bb5bec44dd07c75a94e985609d now pins workflow/generator/installed-boot-check/regression. Next: after verified completed push, dispatch actual install once, verify its commit, preserve actual outcome. New native offline hook and installed boot/authentication are not passed yet. Do not repeat unchanged image/kernel tests. RC1 incomplete, primary ARM board installer/firmware/physical gates remain open, Android off, $0.
+
+## Current owner resume and confirmed bootloader blocker
+
+Owner authorizes continued autonomous RC1 work across allowance reset; old low-usage stop notes are historical. Keep reasoning/tool use lean, no repeated CI polling, no Build021 until RC1 acceptance, $0. Source checkpoint275fa08 resumed. Completed run49051785004/job150882328483 FAILED later at Debian bootloader-config helper after actual SquashFS source preflight, native confirmation, ext4 creation/mount and unpacking advanced. Original PNG201 shows apt-get install grub-pc unavailable; exact Debian13.0.13 helper assumes a live package pool and re-enables os-prober. Original evidence and genuine progress/error PNGs imported; no installed boot/authentication pass.
+
+Active changed-image qualification: run49067661025 on15d0cfc; both architecture component suites49067640971 PASSED. Do not dispatch a duplicate or use old6a7fc507 source pin for the changed product.
+
+Narrow product repair replaces only that pool-specific process hook with a root-owned, fail-closed offline-input preflight. Explicit /etc/calamares/modules search first ensures descriptor precedence. Existing signed-repository GRUB binaries, native grubcfg/bootloader jobs, protected APT policy, confirmation/authentication and no-NVRAM wrapper retained. Missing defaults created; existing defaults preserved. Encrypted/LVM targets rejected pending separate qualification, no plaintext fallback. Ten local targeted regressions pass; runtime pending. Next: qualify changed Calamares ISO repeat/four-way boot, preserve new actual hash, repin full-install workflow/generator/boot-check/test, then run installation once. Do not dispatch full-install with old6a7fc507 pin against changed product. No unchanged ARM kernel/browser/desktop replay. Primary Obiwan image/backend/firmware/Recovery Utility/physical gates still open; $0. Read-only source audit from6217e5b found no kernel/overlay/Debian build-script changes; only6 conditional live-installer dispatch lines in shell.py and an unused cache-audit helper differ among runtime-side files. This is source comparison, not latest ARM image/installer or physical qualification.
+
+## Current checkpoint — inspect existing CI before building
+
+Published implementation: `15d0cfc8023e06bea8d77523d784c7acfdcdd08f`; confirm HEAD/remote. Latest completed full-install run: **49051785004**, FAILED at pool-specific GRUB helper; original reports/PNGs preserved. See current repair above. RC1 incomplete; $0 spent.
+
+- **Qualified source ISO**: 5afe407/run49047726593/job150869100818 passed actual ext4 regular-file format/fsck, full byte-identical ISO repeat, all four BIOS/UEFI CD/virtual-USB boots, native live-maintenance conditions, unchanged sentinel/media SHA, machine identity and natural shutdown. Exact SHA256 `6a7fc507dc44593f539914934b496fb18f19e555174f52beedb04b67482370a2`, pinned in workflow/generator/boot-check/test. Binaries withheld. Do not rerun unchanged image/kernel gates.
+- **Confirmed required-dependency repair**: e2fsprogs was absent. Compiled native KPMCore main/worker probe 6a24137/49046682256 proved ext4 create/check false before signed installation, true after; output/parser valid throughout. Real installer 4d0c7c5/49049524984/job150874960402 then successfully created/formatted/mounted the virtual ext4 target, but overall FAILED at unpackfs because the direct-kernel fixture had not loaded SquashFS.
+- **Current fixture repair**: ordinary matching packaged loop/squashfs modules, real /proc/filesystems support and actual read-only loop mount of the qualified source before destructive confirmation. No kernel/config/policy changes or validation bypass. Stock modules already copied; kmod already present, now explicit. Five targeted local fixture regressions passed. Runtime SquashFS preflight passed at49051785004; later offline-GRUB hook failure remains. Installed boot/authentication not passed.
+- **Storage isolation**: live-marker conditions gate e2scrub_all.timer/service and e2scrub_reap.service; native skipped/inactive checks passed all four image boots. Installer removes marker, preserving installed maintenance. Exact package cron skips systemd; udev rule hides scrub snapshots, not a maintenance trigger. Preserve actual native authentication and explicit final confirmation.
+- **Preserved other evidence**: mandatory review fixes; native GNOME/Lite switching/locking/account setup; App Center/browser native transactions; Firefox reboot 48906637857 and Chromium reboot 48977079574 on both architectures. Actual 2,485,125,120-byte GUI copy/cancel/retry/hash/boot/reboot/fsck at 6217e5b/48903291452 is a **regular-file copier**, not disk installation.
+- **ARM research image**: frozen6217e5b product/new actual kernel, Lite/GNOME/security/fsck, visible GNOME1920x1080 and offline FIT/GPT/DT/tested-kernel/IMG-BIN identity passed 9c80379/48985559929. Preserve keyboard/audio/UFS isolation. Latest-source identity, firmware/Recovery Utility/physical hardware remain separate gates; no kernel rebuild unless actually affected.
+- Original failed GUI runs and genuine screenshots/checksum provenance remain under hardware/build020-evidence/. Screenshots ZIP build020-dec12-password-validated.zip SHA256 `b6cfbd70cf6b35ccbbedde30cf9272a3e466a2c31f394d445e5bd8035c9d7a4f`. Never publish private installer-source/target images: CI credentials/autologin/QA observers are not distributable.
+
+## Exact continuation tasks
+
+1. Check the current changed-image qualification before any new dispatch; preserve its new hash and only then repin full-install sources. Run49051785004/job150882328483 is completed FAILED and already imported. Helper validates original artifact SHA, keeps original reports/selected PNGs only. Do not infer installation/boot from PID, hash or a partial stage. Mark passes/failures/cancellations/skips precisely.
+2. Resolve only demonstrated failures. After actual installation passes, qualify real installed password login/JR desktop, reboot/UEFI, interrupted installation/recovery and filesystem integrity. Keep native PAM/Polkit, package verification, kernel protections and confirmation. ARM board-specific installer backend is not implemented; do not substitute generic GRUB for Depthcharge.
+3. Complete remaining software gates in docs/build020-acceptance-current.md: actual manual upgrades/failure recovery/protected compatibility packages, source/license inventories, final source/image identity/reproducibility, x86 Secure Boot chain, final performance/stability/live-account integration. Historical rootfs AppStream cache divergence remains unresolved despite later exact repeat passes; no cache normalization/deletion adopted.
+4. Preserve existing screenshots, capture genuine new UI where relevant, update continuity files, publish normally and verify remote. Wait for push completion **before dispatch** and verify run SHA; stale pre-push dispatch49049457996 was cancelled after checking wrong commit, never counted as a pass.
+5. Physical gates remain: reset firmware policy/authorized external boot, actual Recovery Utility writer/readback, hardware UFS isolation/peripherals/power/thermal/recovery. No crossystem/flashrom. No physical writes or settings changes authorized. Installation/recovery instructions: docs/build020-installation-and-recovery.md. No release of unqualified binaries or Stable claim.
+
+## Continuity archive
+
+The full pre-shortening AGENTS notes are preserved byte-for-byte at `docs/continuity/AGENTS-build020-through-97ac3c8.md` (SHA256 095e0161cea4c5db2903d1f427f4d6a795f46bb6e479d4713acb4d4267b197be). Earlier archive `docs/continuity/AGENTS-build020-through-0c83f48.md` remains untouched (SHA25649837b426fa86c50c7a2e48360aa2e10807e2b68186bc3a7a07983d91639fc61). Archive pending/low-usage notes are historical, superseded by current owner resume. Read only relevant evidence; conserve usage.
+
+## Deferred Build 021 — JR IconKit (owner requirements)
+
+Do not implement Build 021 until Build 020 RC1 software qualification passes. Saving this specification does not qualify RC1, authorize physical Chromebook changes, or release boot binaries. Continue existing Build 020 qualification first; preserve all verified features, evidence and security protections.
+
+Implement a complete customizable iOS/macOS-inspired icon system shared by JR LiTE Mode and JR Desktop Mode:
+
+- JR Glass: rounded-square icons with glass highlights and gradients.
+- JR Mac: macOS-inspired application, folder, storage and system icons.
+- JR Classic: standard Linux icons.
+- Automatic: adapt to current light/dark appearance.
+
+Research compatible open-source packs including WhiteSur, MacTahoe and other available macOS/iOS-inspired themes. Reuse assets where appropriate to conserve time and usage. Verify redistribution licenses for the actual selected assets and preserve licenses/attribution. Do not redistribute unauthorized proprietary Apple assets. Theme names or repository licensing alone do not establish provenance for every bundled asset.
+
+Add Settings → Personalization → Icons: theme selection, genuine live icon previews, light/dark/automatic appearance, accent-colored icons, adjustable size, restore defaults, preferences persisted across reboot. Apply changes immediately without reboot.
+
+Integrate with both JR desktops, GNOME, launcher, taskbar/dock, file manager, App Center, Settings, desktop shortcuts, installed Linux applications and Android applications when Android is enabled. Create original JR-branded system-application icons; provide appropriate unsupported-application fallbacks. Android remains disabled at startup and existing runtime protections remain intact.
+
+LiTE uses lightweight static SVG/PNG assets with minimal CPU/GPU/RAM overhead. Normal Desktop may offer richer glass visuals while preserving responsiveness. Support ARM64 and AMD64, with all icons available offline. Test actual theme switching, persistence, compatibility, accessibility, rendering and measured performance on both architectures; do not infer results from previews or asset generation alone.
+
+Work autonomously through implementation/testing/repairs after the RC1 gate passes. Avoid unnecessary builds, repeated analysis and file reads. Budget $0; no purchases or additional credits. This queued feature must not interrupt Build 020 RC1 qualification.
+
+## Additional deferred Build 021 owner requirements
+
+After RC1 software acceptance passes, owner authorizes Build 021 JR IconKit (existing specification) and JR Wallpaper Engine. Research .tendies package format/provenance and safe importing; support compatible animations, layers/depth effects, static fallback and battery saving. Handle absent Apple MercuryPoster assets gracefully; do not bundle proprietary Apple assets. Native GNOME and Personalization integration required. Treat imported packages as untrusted data: no arbitrary code execution or extraction outside the destination. No implementation before RC1 gates pass. Maintain $0 and hardware/security restrictions.
