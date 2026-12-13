@@ -37,6 +37,10 @@ class CalamaresProfileTests(unittest.TestCase):
             self.assertEqual((root/'usr/share/jr-installer/upstream-jr-welcome.desktop').read_text(),'original JR launcher')
             cleanup=json.loads((root/'etc/calamares/modules/shellprocess.conf').read_text())
             self.assertFalse(cleanup['dontChroot']);self.assertIn('live-mode',cleanup['script'][1])
+            for unit in ('e2scrub_all.timer','e2scrub_all.service','e2scrub_reap.service'):
+                guard=root/('etc/systemd/system/'+unit+'.d/20-jr-live-storage.conf')
+                self.assertEqual(guard.read_text(),'[Unit]\nConditionPathExists=!/usr/share/jr-installer/live-mode\n')
+                self.assertFalse((root/('etc/systemd/system/'+unit)).exists())
     def test_missing_native_bus_helper_rejected_before_configuration_write(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);self.tree(root)

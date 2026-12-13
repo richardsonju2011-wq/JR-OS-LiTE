@@ -15,6 +15,19 @@ systemctl is-active --quiet graphical.target
 test "$(swapon --noheadings --show | wc -l)" -eq 0
 ! findmnt -rn -S /dev/vda | grep -q .
 ! findmnt -rn -S /dev/vda1 | grep -q .
+if [ -f /usr/share/jr-installer/live-mode ]; then
+    for unit in e2scrub_all.timer e2scrub_all.service e2scrub_reap.service; do
+        guard="/etc/systemd/system/$unit.d/20-jr-live-storage.conf"
+        test -f "$guard"
+        grep -qx 'ConditionPathExists=!/usr/share/jr-installer/live-mode' "$guard"
+        # Explicitly exercise the installed native condition in this disposable
+        # live VM. Missing guards fail before any service start is attempted.
+        systemctl start "$unit"
+        test "$(systemctl show -p ConditionResult --value "$unit")" = no
+        ! systemctl is-active --quiet "$unit"
+    done
+    echo JR_LIVE_FILESYSTEM_MAINTENANCE_GATED
+fi
 # Let the native GDM display settle before the recorder captures it.
 sleep 30
 systemctl is-active --quiet gdm

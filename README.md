@@ -1,5 +1,11 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+## Native ext4 capability proved; live-only maintenance gate — 2026-12-12
+
+Actual compiled KPMCore/Polkit probe 6a24137/run49046682256/job150865673954 PASSED both main and worker-thread command/output/regex checks. Before installing e2fsprogs, actual ext4 create/check support was false; after signed installation both became true. Original before/after JSON and provenance preserved. This proves a required dependency repair; it is not an installation pass. Full 6a24137 changed-image run49046684489 remains active and is preserved, not cancelled.
+
+Review of newly added e2fsprogs maintenance units found persistent all-filesystem scrubbing and boot snapshot cleanup. Add native ConditionPathExists=!/usr/share/jr-installer/live-mode drop-ins for e2scrub_all.timer/service and e2scrub_reap.service. Live boot qualification explicitly starts these units only after checking exact guard presence, requires ConditionResult=no and inactive units, and retains unrelated-disk/media SHA checks. The existing installer removes the live marker, so installed maintenance keeps package defaults; no global masking or weakened filesystem checks. Four staged-profile regressions and Bash syntax passed locally. These storage-isolation guards change the live image, so a separate affected repeat/four-way boot run is required before repinning full-install source. No unnecessary kernel/browser/session replay. RC1 incomplete, Android off, binaries withheld, $0.
+
 ## Restore required ext4 construction tools — 2026-12-12
 
 0f9c281/run49043896409/job150856511025 FAILED actual installation again, but the scoped native helper capture succeeded. Decoded original replies prove sfdisk created /dev/vdb1 with exit0, success=true and parser-compatible output. A partx range warning occurred on the earlier empty table, before creation; no evidence justifies weakening that check or the parser. Original artifact SHA72eb652a16d14076c8350b852bd849e3e75f5de8187fddad2db0e68374631c9f imported; decoded-native-helper-replies.json is explicitly derived, originals retained.

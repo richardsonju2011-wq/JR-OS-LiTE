@@ -1,5 +1,11 @@
 # Build 020 RC1 acceptance and installer formats
 
+## Native ext4 capability proved; live-only maintenance gate — 2026-12-12
+
+Actual compiled KPMCore/Polkit probe 6a24137/run49046682256/job150865673954 PASSED both main and worker-thread command/output/regex checks. Before installing e2fsprogs, actual ext4 create/check support was false; after signed installation both became true. Original before/after JSON and provenance preserved. This proves a required dependency repair; it is not an installation pass. Full 6a24137 changed-image run49046684489 remains active and is preserved, not cancelled.
+
+Review of newly added e2fsprogs maintenance units found persistent all-filesystem scrubbing and boot snapshot cleanup. Add native ConditionPathExists=!/usr/share/jr-installer/live-mode drop-ins for e2scrub_all.timer/service and e2scrub_reap.service. Live boot qualification explicitly starts these units only after checking exact guard presence, requires ConditionResult=no and inactive units, and retains unrelated-disk/media SHA checks. The existing installer removes the live marker, so installed maintenance keeps package defaults; no global masking or weakened filesystem checks. Four staged-profile regressions and Bash syntax passed locally. These storage-isolation guards change the live image, so a separate affected repeat/four-way boot run is required before repinning full-install source. No unnecessary kernel/browser/session replay. RC1 incomplete, Android off, binaries withheld, $0.
+
 **RC1 remains incomplete. Boot binaries are withheld; $0 spent.** This is the
 current gate index. Chronological failures and original evidence remain in Git,
 BUILD_LOG.md and hardware/build020-evidence/; old pending notes are not current

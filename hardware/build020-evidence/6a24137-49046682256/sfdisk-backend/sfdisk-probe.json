@@ -1,0 +1,56 @@
+{
+  "physical_devices_accessed": false,
+  "sfdisk_version": "sfdisk from util-linux 2.41.5",
+  "records": [
+    {
+      "merged": false,
+      "exit_code": 0,
+      "stdout": "Checking that no-one is using this disk right now ... OK\n\nDisk /tmp/jr-sfdisk-3majej31/separate.img: 16 MiB, 16777216 bytes, 32768 sectors\nUnits: sectors of 1 * 512 = 512 bytes\nSector size (logical/physical): 512 bytes / 512 bytes\nI/O size (minimum/optimal): 512 bytes / 512 bytes\nDisklabel type: dos\nDisk identifier: 0x4eda0e77\n\nOld situation:\n\n/tmp/jr-sfdisk-3majej31/separate.img2: Created a new partition 1 of type 'Linux' and of size 15 MiB.\n/tmp/jr-sfdisk-3majej31/separate.img2: \nNew situation:\nDisklabel type: dos\nDisk identifier: 0x4eda0e77\n\nDevice                                Boot Start   End Sectors Size Id Type\n/tmp/jr-sfdisk-3majej31/separate.img1       2048 32767   30720  15M 83 Linux\n\nThe partition table has been altered.\n",
+      "stderr": "",
+      "upstream_parser_match": true,
+      "actual_partition_table": {
+        "partitiontable": {
+          "label": "dos",
+          "id": "0x4eda0e77",
+          "device": "/tmp/jr-sfdisk-3majej31/separate.img",
+          "unit": "sectors",
+          "sectorsize": 512,
+          "partitions": [
+            {
+              "node": "/tmp/jr-sfdisk-3majej31/separate.img1",
+              "start": 2048,
+              "size": 30720,
+              "type": "83"
+            }
+          ]
+        }
+      },
+      "image_sha256": "0ee2d2908a3d36431b9943e1c0df8c6bfd730d9a5486c9c983c3fb7df9ed2b0f"
+    },
+    {
+      "merged": true,
+      "exit_code": 0,
+      "stdout": "Checking that no-one is using this disk right now ... OK\n\nDisk /tmp/jr-sfdisk-3majej31/merged.img: 16 MiB, 16777216 bytes, 32768 sectors\nUnits: sectors of 1 * 512 = 512 bytes\nSector size (logical/physical): 512 bytes / 512 bytes\nI/O size (minimum/optimal): 512 bytes / 512 bytes\nDisklabel type: dos\nDisk identifier: 0xa9b65da5\n\nOld situation:\n\n/tmp/jr-sfdisk-3majej31/merged.img2: Created a new partition 1 of type 'Linux' and of size 15 MiB.\n/tmp/jr-sfdisk-3majej31/merged.img2: \nNew situation:\nDisklabel type: dos\nDisk identifier: 0xa9b65da5\n\nDevice                              Boot Start   End Sectors Size Id Type\n/tmp/jr-sfdisk-3majej31/merged.img1       2048 32767   30720  15M 83 Linux\n\nThe partition table has been altered.\n",
+      "stderr": null,
+      "upstream_parser_match": true,
+      "actual_partition_table": {
+        "partitiontable": {
+          "label": "dos",
+          "id": "0xa9b65da5",
+          "device": "/tmp/jr-sfdisk-3majej31/merged.img",
+          "unit": "sectors",
+          "sectorsize": 512,
+          "partitions": [
+            {
+              "node": "/tmp/jr-sfdisk-3majej31/merged.img1",
+              "start": 2048,
+              "size": 30720,
+              "type": "83"
+            }
+          ]
+        }
+      },
+      "image_sha256": "9e4eb722655bc69ec313cb97ad0dca8f9c5ea8cf4c94258aae0ba6ae024e5291"
+    }
+  ]
+}

@@ -83,6 +83,13 @@ exec /usr/sbin/grub-install "${args[@]}"
     write('usr/lib/jr-installer/efi-readonly','#!/bin/sh\n[ "$#" -eq 0 ] || { echo "JR installer refuses EFI variable writes" >&2; exit 1; }\nexec /usr/bin/efibootmgr\n',0o755)
     # Never mount unrelated filesystems for OS discovery in live mode.
     write('etc/default/grub.d/99-jr-no-prober.cfg','GRUB_DISABLE_OS_PROBER=true\n')
+    # e2fsprogs is required for installation, but its automatic all-filesystem
+    # maintenance must not inspect unrelated storage from a live session.
+    # The marker is removed by the existing installed-system cleanup below;
+    # ordinary installed maintenance therefore retains the package defaults.
+    for unit in ('e2scrub_all.timer','e2scrub_all.service','e2scrub_reap.service'):
+        write('etc/systemd/system/'+unit+'.d/20-jr-live-storage.conf',
+              '[Unit]\nConditionPathExists=!/usr/share/jr-installer/live-mode\n')
     if divert:
         upstream=root/'usr/bin/os-prober'
         if upstream.is_symlink() or not upstream.is_file():raise ValueError('Unexpected OS-prober executable')
