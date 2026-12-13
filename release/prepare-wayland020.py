@@ -18,7 +18,7 @@ stage=r'''touch "$root/etc/jr-test-wayland"
 install -m 0644 /product/release/qemu-wayland020.py "$root/usr/bin/qemu-wayland020.py"
 install -m 0644 /product/release/qemu-keyboard020.py "$root/usr/bin/qemu_keyboard020.py"
 mkdir -p "$root/etc/systemd/system/qemu-desktop-check.service.d"
-printf '[Service]\nExecStart=\nExecStart=/usr/bin/python3 -B /usr/bin/qemu-wayland020.py\n' > "$root/etc/systemd/system/qemu-desktop-check.service.d/wayland.conf"
+printf '[Service]\nType=simple\nExecStart=\nExecStart=/usr/bin/python3 -B /usr/bin/qemu-wayland020.py\nStandardOutput=tty\nStandardError=tty\nTTYPath=/dev/%s\n' "$serial" > "$root/etc/systemd/system/qemu-desktop-check.service.d/wayland.conf"
 printf '[org/gnome/desktop/interface]\ntoolkit-accessibility=true\n' > "$root/usr/share/gdm/dconf/99-jr-accessibility-test"
 '''
 s=s.replace(needle,stage+needle)

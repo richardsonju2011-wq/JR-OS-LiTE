@@ -1,5 +1,12 @@
 # Build 020 RC1 acceptance and installer formats
 
+## Wayland observer failure preserved and repaired
+
+977be3f/run49113144924 failed both ARM64/job151077313670 and AMD64/job151077313890. Originals/screenshots preserved. Guest native input device was registered; no authentication/Wayland pass inferred. New observer inherited Type=oneshot under graphical.target while waiting for greeter/session, and its output stayed in journald rather than serial artifacts. This prevented useful error evidence and coupled target completion to observer exit.
+
+Fixture-only correction uses Type=simple, requires actual system graphical.target active, routes stdout/stderr to architecture serial TTY and records phase/probe failures without secrets. All native PAM wrong/correct login, real Wayland type/socket/current-PID startup, native Settings, lock negative/positive and fsck requirements retained; no deadline increase, policy/kernel change or default-product routing claim. Three structural regressions pass; actual retry required. EFI49113128765 remains running independently. Preserve current ARM image49088339109 and qualified x86 image9898bab7; no image/kernel repeats. $0, Android off, RC1 incomplete.
+
+
 ## Trusted Secure Boot asset inventory — 2026-12-13
 
 0f768dc/run49113520595/job151078505055 completed authenticated Debian snapshot download and PE/copyright inspection. Signed shim and Debian-signed GRUB/gcd assets and pre-enrolled OVMF test variables are available from trusted repositories; original metadata, paths, SHA256 and licenses preserved under hardware/build020-evidence/0f768dc-49113520595/secureboot-assets/. Unsigned monolithic assets are also present and correctly reported. sbverify --list can exit0 for an unsigned file; inspection exit status is NOT cryptographic verification or a Secure Boot pass.

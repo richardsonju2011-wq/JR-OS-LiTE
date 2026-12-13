@@ -25,6 +25,7 @@ keyboard=None
 try:
     from qemu_keyboard020 import Keyboard
     keyboard=Keyboard()
+    wait(lambda:subprocess.run(['systemctl','is-active','--quiet','graphical.target']).returncode==0,'system graphical target without observer blockage')
     uid=pwd.getpwnam('jr-test').pw_uid
     config=configparser.ConfigParser();config.read('/etc/gdm3/daemon.conf')
     assert not config.getboolean('daemon','AutomaticLoginEnable',fallback=False)
@@ -34,8 +35,10 @@ try:
         r=call('python3','-B','/usr/bin/qemu-gdm-widget.py',kind,'jr-test',greeter=greeter,check=False,timeout=60)
         return json.loads(r.stdout) if r.returncode==0 else None
     point=wait(lambda:widget('user'),'native GDM account')
+    print('JR_WAYLAND_NATIVE_GDM_ACCOUNT_READY',flush=True)
     keyboard.key('enter')
     wait(lambda:widget('password'),'native password prompt')
+    print('JR_WAYLAND_NATIVE_PASSWORD_PROMPT_READY',flush=True)
     def rejected():
         return subprocess.check_output(['journalctl','-b','--no-pager','-o','cat'],text=True,timeout=15).count('pam_unix(gdm-password:auth): authentication failure')
     before=rejected()
@@ -48,8 +51,13 @@ try:
     keyboard.select_all()
     keyboard.type(password)
     keyboard.key('enter')
+    probe_errors=set()
     def ready():
-        return subprocess.run(['python3','-B','/usr/bin/qemu-session-switch.py','--probe-gnome-ready'],capture_output=True,timeout=60).returncode==0
+        r=subprocess.run(['python3','-B','/usr/bin/qemu-session-switch.py','--probe-gnome-ready'],capture_output=True,text=True,timeout=60)
+        detail=(r.returncode,(r.stdout+r.stderr)[-1500:])
+        if r.returncode and detail not in probe_errors:
+            print('JR_WAYLAND_GNOME_READY_PROBE',*detail,flush=True);probe_errors.add(detail)
+        return r.returncode==0
     wait(ready,'native current-PID GNOME startup and session protocol')
     sessions=[]
     for row in subprocess.check_output(['loginctl','list-sessions','--no-legend'],text=True,timeout=15).splitlines():
