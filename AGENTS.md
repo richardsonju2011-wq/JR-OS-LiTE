@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Active cold-restart qualification and independent EFI prerequisite probe
+
+**49084482848** IN PROGRESS on exact **828dd19b81d1ab9701dde1a951dba9a03082c6bc**, after both architecture component run49084216594 PASSED. No duplicate. It installs once, authenticates on two real boots of the same private disk, checks stable identity/user file/mode preference and final fsck. Preserve prior actual password/desktop pass49081230098. Independent efi-tools020 diagnostic is ready: compile matching native KPMCore FAT32 before/after signed dosfstools, actual96MiB regular-file format/fsck, no physical devices or product changes. ISO inventory confirmed dosfstools absent; do not attempt EFI installation before its prerequisite is qualified/integrated. Current ISO3ffcbcd9 unchanged. $0, RC1 incomplete, primary ARM/default Wayland/firmware/recovery and remaining gates still open.
+
+
 ## Installed cold-restart gate prepared
 
 Preserve native installed authentication/desktop/fsck pass49081230098 and both-architecture component49080958257. New fixture boots the same installed disk twice with natural poweroff between, requiring actual PAM negative/positive login and JR desktop on both boots, different kernel boot IDs, stable machine/account identity, persisted Lite preference and user-owned sentinel. This is a cold power-cycle gate, not a guest-initiated systemctl reboot claim. Strict natural shutdown handling remains unchanged; capture allowlist adds only installer-restarted. Three local fixture regressions and shell syntax passed. Product image3ffcbcd9 unchanged; no image/kernel repeats. Next await existing Linux regressions then dispatch one full install/cold-restart workflow. RC1 remains incomplete, Android off, $0.
