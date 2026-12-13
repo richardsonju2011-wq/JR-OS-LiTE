@@ -23,6 +23,17 @@ printf '[org/gnome/desktop/interface]\ntoolkit-accessibility=true\n' > "$root/us
 '''
 s=s.replace(needle,stage+needle)
 s+='\ntr -d "\\r" < "$work/boot.log" | grep -Fx JR_GNOME_WAYLAND_AUTHENTICATED\n! grep -q JR_GNOME_WAYLAND_FAILED \"$work/boot.log\"\ne2fsck -fn "$work/root.ext4"\n'
+gpu='-device virtio-gpu-pci,xres=1920,yres=1080'
+assert s.count(gpu)==1
+s=s.replace(gpu,'"${wayland_gpu_args[@]}"')
+setup='''case "$arch" in
+ amd64) wayland_gpu_args=(-vga none -device virtio-vga,xres=1920,yres=1080) ;;
+ arm64) wayland_gpu_args=(-device virtio-gpu-pci,xres=1920,yres=1080) ;;
+ *) exit 1 ;;
+esac
+'''
+assert s.count('work=$(mktemp -d)')==1
+s=s.replace('work=$(mktemp -d)',setup+'work=$(mktemp -d)')
 p.write_text(s,newline='\n')
 p=destination/'debian/qemu-user-command.py';s=p.read_text()
 old="if b'DISPLAY' not in values or b'XAUTHORITY' not in values:"

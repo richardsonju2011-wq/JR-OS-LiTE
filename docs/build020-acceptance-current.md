@@ -1,5 +1,12 @@
 # Build 020 RC1 acceptance and installer formats
 
+## Native Wayland functional PASS; visual/default integration remains open
+
+3510e2c/run49115339173 PASSED AMD64/job151084233815 and ARM64/job151084234114 actual native GDM negative/positive password login, logind user Type=wayland/current-PID GNOME startup, real Wayland socket/Settings accessible frame, native lock wrong-password rejection/correct unlock, natural shutdown/fsck. Observer Type=simple resolved startup blocking. Original reports/PNGs preserved; genuine ARM Settings/lock1920x1080 ZIP docs/screenshots/build020-wayland-arm64-settings-lock.zip includes hashes. No production default registration, candidate-kernel Wayland or physical hardware pass inferred.
+
+AMD captures lack visible GNOME UI despite native functional checks; kernel reports default bochs VGA primary in addition to explicit VirtIO. Next fixture uses one AMD virtio-vga adapter with default VGA disabled, leaves ARM GPU unchanged, and adds actual ordinary-user AccountsService preference changes through native user scope before product routing changes. No root setters/permissive policy; inactive Openbox must stay stopped. Three targeted local regressions passed. Existing authenticated ARM/AMD Wayland results preserved; AMD visual and normal-user preference authorization remain unqualified until new results. EFI host-checker dependency fixed separately; image9898bab7 unchanged, no kernel/image replay. $0, Android off, RC1 incomplete.
+
+
 ## EFI native installation/boots passed; final host checker missing
 
 977be3f/run49113128765/job151077270586 overall FAILED after actual native EFI installation, identical vendor/fallback PE validation, two installed UEFI boots, native PAM wrong/correct login/JR Lite desktop and cold-restart identity/preferences/user-file checks PASSED. Original reports/PNGs/host job log preserved. Last traceback is host FileNotFoundError fsck.fat, not an OS boot or authentication failure. Actual ESP/root final filesystem validation remains unqualified; do not label the overall job passed.

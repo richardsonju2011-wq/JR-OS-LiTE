@@ -73,6 +73,20 @@ try:
     assert display and '/' not in display,'Missing native Wayland display'
     info=(Path('/run/user')/str(uid)/display).stat()
     assert stat.S_ISSOCK(info.st_mode) and info.st_uid==uid
+    # Exercise ordinary own-user preferences through unchanged native policy.
+    # No root SetSession calls or authorization rules substitute for this.
+    account_path='/org/freedesktop/Accounts/User'+str(uid)
+    for session,kind in [('jr-os-lite','x11'),('jr-gnome','wayland')]:
+        for method,value in [('SetXSession',session),('SetSession',session),('SetSessionType',kind)]:
+            call('--user-scope','gdbus','call','--system','--dest','org.freedesktop.Accounts',
+                '--object-path',account_path,'--method','org.freedesktop.Accounts.User.'+method,value)
+        for key,value in [('Session',session),('XSession',session),('SessionType',kind)]:
+            reply=call('--user-scope','gdbus','call','--system','--dest','org.freedesktop.Accounts',
+                '--object-path',account_path,'--method','org.freedesktop.DBus.Properties.Get',
+                'org.freedesktop.Accounts.User',key).stdout.strip()
+            assert reply=="(<'"+value+"'>,)",'Native session preference was not persisted'
+        assert subprocess.run(['pgrep','-u',str(uid),'-x','openbox'],capture_output=True).returncode!=0
+    print('JR_WAYLAND_OWN_SESSION_PREFERENCE_AUTHORIZED',flush=True)
     call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
     call('systemd-run','--user','--collect','--no-block','--unit=jr-wayland-settings','gnome-control-center','appearance')
     def settings():
@@ -98,7 +112,7 @@ try:
     assert ready(),'Native Wayland GNOME did not remain ready after unlock'
     print('JR_WAYLAND_NATIVE_LOCK_NEGATIVE_POSITIVE_PASSED',flush=True)
     print('JR_WAYLAND_RUNTIME',json.dumps({'uid':uid,'session':sessions[0],
-        'native_wayland_socket':display,'native_settings_ui':True,'native_lock_negative_positive':True,'automatic_login':False,
+        'native_wayland_socket':display,'native_own_session_preferences':True,'native_settings_ui':True,'native_lock_negative_positive':True,'automatic_login':False,
         'product_default_registration_qualified':False,'physical_hardware':False}),flush=True)
     print('JR_GNOME_WAYLAND_AUTHENTICATED',flush=True)
     print('JR_DEBIAN_DESKTOP_READY',flush=True)

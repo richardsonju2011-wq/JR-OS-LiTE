@@ -23,6 +23,8 @@ class WaylandTests(unittest.TestCase):
    self.assertIn('StandardOutput=tty',script)
    self.assertIn('TTYPath=/dev/%s',script)
    self.assertIn('e2fsck -fn',script)
+   self.assertIn('amd64) wayland_gpu_args=(-vga none -device virtio-vga',script)
+   self.assertIn('arm64) wayland_gpu_args=(-device virtio-gpu-pci',script)
    modified=(base/'fixture/debian/qemu-user-command.py').read_text();ast.parse(modified)
    self.assertIn("'WAYLAND_DISPLAY'",modified)
    scope=json.loads((base/'reports/scope.json').read_text())
@@ -38,6 +40,8 @@ class WaylandTests(unittest.TestCase):
   self.assertIn('pam_unix(gdm-password:auth): authentication failure',source)
   self.assertIn("w.get('role') in ('frame','window')",source)
   self.assertNotIn('chpasswd',source)
+  self.assertIn("call('--user-scope','gdbus'",source)
+  self.assertIn('JR_WAYLAND_OWN_SESSION_PREFERENCE_AUTHORIZED',source)
  def test_virtual_keyboard_rejects_non_qemu_before_input_access(self):
   spec=importlib.util.spec_from_file_location('qa_keyboard',ROOT/'release/qemu-keyboard020.py')
   module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
