@@ -12,6 +12,10 @@ Target: Obiwan Rev 3 / Skywalker, MT8189 ARM64, SKU `0x20003`, FW_CONFIG `0x4240
 
 Publish verified source/evidence normally to the repair branch and verify remote accessibility. This linked workspace currently has detached HEAD; use a normal non-force HEAD:refs/heads/build-020-qualification-fix push after checking remote ancestry, not an absent local branch ref. Maintain PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, KNOWN_ISSUES.md and README.md. Record real passes/failures/skips/simulations/untested scope. Never infer bootability/hardware compatibility from an image hash or a process PID, or present mockups as OS screenshots. Do not declare Stable without physical validation.
 
+## Active actual installation qualification
+
+Run **49069283764** is IN PROGRESS on exact published **3482571b78f11ec69fb94815ba56c29f3d2ddff6**. Dispatch verified; no duplicate. Uses qualified ISO761b9cba…5609d. Next check sparsely, import completed job with .jr-tools/import_runtime.py JOB calamares-full-disk. No installation/installed boot/authentication pass inferred. Preserve active job through usage reset.
+
 ## Qualified offline-GRUB image â€” next actual installation
 
 15d0cfc/run49067661025/job150933687564 PASSED exact ISO repeat, actual ext4 tool preflight, all four BIOS/UEFI CD/virtual-USB boots, native maintenance gating/isolation, unchanged sentinel/media hashes and natural shutdown. Both component architectures49067640971 passed. Original evidence imported. Exact withheld SHA761b9cba47ee80f0980bedcc5a097f190d6486bb5bec44dd07c75a94e985609d now pins workflow/generator/installed-boot-check/regression. Next: after verified completed push, dispatch actual install once, verify its commit, preserve actual outcome. New native offline hook and installed boot/authentication are not passed yet. Do not repeat unchanged image/kernel tests. RC1 incomplete, primary ARM board installer/firmware/physical gates remain open, Android off, $0.
