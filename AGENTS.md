@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Current active input-tool repair qualification
+
+**49081230098** active on exact published **fc20505a86fc15107520374ace184d39ac62557f**, after both ARM64/AMD64 component suites **49080958257 PASSED**. Single full-install/password-login retry; no duplicate. Fix preserves xdotool executable mode with copy2, asserts execute bits/dependencies and reports actual display-probe errors. Prior49078162868 failed private display probe but genuine PNG065 confirms installed GDM/account visible. Native password login still not passed. Preserve first actual install/BIOS-GDM/account/fsck49075815420 and unchanged image3ffcbcd9. On completion import JOB calamares-full-disk and diagnose actual outcome. $0, RC1 incomplete, primary ARM and remaining gates open.
+
+
 ## Installed visible greeter confirmed; input-tool fixture repair
 
 301b81d/run49078162868/job150966876022 completed native installation and BIOS/GRUB/GDM/account checks, then FAILED at display-probe automation. Genuine installed PNG065 visibly shows GDM with JR Target Test. No password-authentication pass. Private fixture copied xdotool with copyfile (new file0644), losing execute permission. Narrow repair uses copy2, asserts executable bits and native chroot ldd dependencies before boot. Display-probe errors now reported once without passwords. No deadline/authentication/product/kernel change; ISO3ffcbcd9 unchanged. Three targeted local fixture regressions PASSED. Originals preserved. Continue actual password gate; preserve earlier full install/fsck pass49075815420; no boot image/kernel replay. RC1 incomplete, Android off, $0, physical gates remain.
