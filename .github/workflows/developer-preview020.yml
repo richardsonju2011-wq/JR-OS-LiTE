@@ -1,0 +1,85 @@
+name: Audit and stage frozen x86 Developer Preview (draft only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/developer-preview020.yml]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    env:
+      BASE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 176372a6771300a7cc103e2461b891fa7dc0bd20
+          path: frozen-source
+          persist-credentials: false
+      - name: Reconstruct exact previously qualified image without runtime changes
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/evidence"
+          source="$PWD/frozen-source"
+          builder=$(bash "$source/debian/prepare-rootfs-builder.sh" "$BASE")
+          docker run --rm -v "$source:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$source:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_LIVE_INSTALLER=calamares "$BASE" bash /input/release/build-live-amd64.sh > "$RUNNER_TEMP/evidence/assembly.log" 2>&1
+          printf '%s  %s\n' 9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996 "$RUNNER_TEMP/rootfs/JR-OS-LiTE-x86_64.iso" | sha256sum -c -
+      - name: Audit live safety, all copyrights and complete corresponding sources
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/preview-parent"
+          docker run --rm -e JR_OUTPUT_UID="$(id -u)" -e JR_OUTPUT_GID="$(id -g)" -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/preview-parent:/stage-parent" "$BASE" bash -eu -c '
+            export DEBIAN_FRONTEND=noninteractive
+            rm /etc/apt/sources.list.d/debian.sources
+            for stamp in 20261130T000000Z 20261211T000000Z; do
+              printf "deb-src [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s/ trixie main\ndeb-src [check-valid-until=no] http://snapshot.debian.org/archive/debian/%s/ trixie-updates main\ndeb-src [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/%s/ trixie-security main\n" "$stamp" "$stamp" "$stamp" >> /etc/apt/sources.list
+            done
+            printf "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie main\ndeb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20261211T000000Z/ trixie-security main\n" >> /etc/apt/sources.list
+            apt-get update
+            apt-get install -y --no-install-recommends python3
+            python3 -B /input/release/preview-audit020.py /out/live-work/root /out/JR-OS-LiTE-x86_64.iso /out/iso-packages.tsv /stage-parent/preview
+            chown -R "$JR_OUTPUT_UID:$JR_OUTPUT_GID" /stage-parent/preview' 2>&1 | tee "$RUNNER_TEMP/evidence/preview-audit.log"
+      - name: Package frozen source, original evidence and checksums
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/preview-parent/preview"
+          cp --reflink=auto "$RUNNER_TEMP/rootfs/JR-OS-LiTE-x86_64.iso" "$stage/JR-OS-LiTE-x86_64-Developer-Preview.iso"
+          git -C frozen-source archive --format=tar.gz --output="$stage/JR-frozen-source-176372a.tar.gz" HEAD
+          git archive --format=tar.gz --output="$stage/preview-audit-tooling.tar.gz" HEAD release/preview-audit020.py docs/build020-developer-preview.md .github/workflows/developer-preview020.yml
+          cp docs/build020-developer-preview.md "$stage/README-Developer-Preview.md"
+          cp "$RUNNER_TEMP/rootfs/iso-packages.tsv" "$stage/"
+          tar -czf "$stage/qualified-vm-evidence.tar.gz" hardware/build020-evidence/4846286-49111285029/live-media-x86 hardware/build020-evidence/a84743f-49121762276/calamares-full-disk
+          cp "$RUNNER_TEMP/evidence/preview-audit.log" "$stage/"
+          find "$stage" -maxdepth 1 -type f -size +2000M -print -quit | (! grep .)
+          (cd "$stage" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Stage owner-only draft (public publication requires audit review)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=build-020-developer-preview-1
+          if gh release view "$tag" >/dev/null 2>&1; then echo 'Existing release preserved; refusing replacement'; exit 1; fi
+          gh release create "$tag" --target 176372a6771300a7cc103e2461b891fa7dc0bd20 --draft --prerelease --title 'JR OS Lite Build 020 Developer Preview — experimental live testing' --notes-file docs/build020-developer-preview.md
+          mapfile -d '' assets < <(find "$RUNNER_TEMP/preview-parent/preview" -maxdepth 1 -type f -print0)
+          gh release upload "$tag" "${assets[@]}"
+          gh release view "$tag" --json isDraft,isPrerelease,assets > "$RUNNER_TEMP/evidence/draft-release.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: developer-preview-audit-reports-only
+          path: |
+            ${{ runner.temp }}/evidence/*.log
+            ${{ runner.temp }}/evidence/*.json
+            ${{ runner.temp }}/preview-parent/preview/preview-safety.json
+            ${{ runner.temp }}/preview-parent/preview/source-license-audit.json
+            ${{ runner.temp }}/preview-parent/preview/SHA256SUMS
