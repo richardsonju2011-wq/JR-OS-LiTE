@@ -36,7 +36,8 @@ jobs:
             while IFS= read -r file; do
               printf "File: %s\n" "$file" >> /evidence/pe-signatures.log
               sha256sum "$file" >> /evidence/efi-SHA256SUMS
-              sbverify --list "$file" >> /evidence/pe-signatures.log 2>&1
+              if sbverify --list "$file" >> /evidence/pe-signatures.log 2>&1; then status=0; else status=$?; fi
+              printf "Inspection exit: %s\n" "$status" >> /evidence/pe-signatures.log
             done < /evidence/efi-paths.txt
             find /tmp/assets/usr/share/OVMF -type f -print > /evidence/ovmf-paths.txt
             for package in shim-signed grub-efi-amd64-signed ovmf; do
