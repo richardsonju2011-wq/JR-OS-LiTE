@@ -1,5 +1,12 @@
 # Build log
 
+## Installed native password desktop PASS — 2026-12-13
+
+fc20505/run49081230098/job150976504905 PASSED native installation, BIOS/GRUB boot from installed disk only, visible GDM target account, actual PAM wrong-password rejection and correct-password login, official JR selector, real JR Lite Xorg desktop, no simultaneous user GNOME, no autologin, natural shutdown and read-only filesystem integrity. Original reports/PNGs preserved; genuine installed first-setup/desktop screenshot047 in docs/screenshots/build020-dec13-installed-password-desktop.zip with hashes. Both architecture component suites49080958257 passed. Actual source image3ffcbcd9 unchanged.
+
+Scope: private target Xorg/accessibility observer and explicitly selected official JR session, not production default Wayland/session or physical hardware. Next qualify restart/password-login/persisted desktop preference on the same installed disk, then EFI/recovery and remaining RC1 gates. Actual ISO inventory lacks dosfstools, an identified EFI filesystem prerequisite requiring targeted native qualification before EFI installation. Primary Obiwan board backend/firmware/Recovery Utility/physical and security/update/release gates remain open. No Android/kernel/firmware changes, Android off, binaries withheld, $0, RC1 incomplete.
+
+
 ## Installed visible greeter confirmed; input-tool fixture repair
 
 301b81d/run49078162868/job150966876022 completed native installation and BIOS/GRUB/GDM/account checks, then FAILED at display-probe automation. Genuine installed PNG065 visibly shows GDM with JR Target Test. No password-authentication pass. Private fixture copied xdotool with copyfile (new file0644), losing execute permission. Narrow repair uses copy2, asserts executable bits and native chroot ldd dependencies before boot. Display-probe errors now reported once without passwords. No deadline/authentication/product/kernel change; ISO3ffcbcd9 unchanged. Three targeted local fixture regressions PASSED. Originals preserved. Continue actual password gate; preserve earlier full install/fsck pass49075815420; no boot image/kernel replay. RC1 incomplete, Android off, $0, physical gates remain.

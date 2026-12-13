@@ -1,5 +1,12 @@
 # JR OS Lite development
 
+## Installed native password desktop PASS — 2026-12-13
+
+fc20505/run49081230098/job150976504905 PASSED native installation, BIOS/GRUB boot from installed disk only, visible GDM target account, actual PAM wrong-password rejection and correct-password login, official JR selector, real JR Lite Xorg desktop, no simultaneous user GNOME, no autologin, natural shutdown and read-only filesystem integrity. Original reports/PNGs preserved; genuine installed first-setup/desktop screenshot047 in docs/screenshots/build020-dec13-installed-password-desktop.zip with hashes. Both architecture component suites49080958257 passed. Actual source image3ffcbcd9 unchanged.
+
+Scope: private target Xorg/accessibility observer and explicitly selected official JR session, not production default Wayland/session or physical hardware. Next qualify restart/password-login/persisted desktop preference on the same installed disk, then EFI/recovery and remaining RC1 gates. Actual ISO inventory lacks dosfstools, an identified EFI filesystem prerequisite requiring targeted native qualification before EFI installation. Primary Obiwan board backend/firmware/Recovery Utility/physical and security/update/release gates remain open. No Android/kernel/firmware changes, Android off, binaries withheld, $0, RC1 incomplete.
+
+
 ## Current active input-tool repair qualification
 
 **49081230098** active on exact published **fc20505a86fc15107520374ace184d39ac62557f**, after both ARM64/AMD64 component suites **49080958257 PASSED**. Single full-install/password-login retry; no duplicate. Fix preserves xdotool executable mode with copy2, asserts execute bits/dependencies and reports actual display-probe errors. Prior49078162868 failed private display probe but genuine PNG065 confirms installed GDM/account visible. Native password login still not passed. Preserve first actual install/BIOS-GDM/account/fsck49075815420 and unchanged image3ffcbcd9. On completion import JOB calamares-full-disk and diagnose actual outcome. $0, RC1 incomplete, primary ARM and remaining gates open.
