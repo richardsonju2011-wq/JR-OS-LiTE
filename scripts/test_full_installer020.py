@@ -6,11 +6,23 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import importlib.util
+import io
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class FullFixtureTests(unittest.TestCase):
+    def test_native_reply_capture_is_bounded_and_drains_excess(self):
+        spec = importlib.util.spec_from_file_location('capture', ROOT / 'release/capture-kpm020.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        source = io.BytesIO(b'x' * 100000)
+        target = io.BytesIO()
+        module.drain(source, target)
+        self.assertEqual(target.getvalue(), b'x' * 65536)
+        self.assertEqual(source.tell(), 100000)
+
     def test_actual_native_confirmation_label_is_matched_without_case_folding(self):
         # Actual 7976bcd/49023135966 PNG 160: Qt's final dialog exports
         # "Install Now", distinct from the main-page "Install" button.

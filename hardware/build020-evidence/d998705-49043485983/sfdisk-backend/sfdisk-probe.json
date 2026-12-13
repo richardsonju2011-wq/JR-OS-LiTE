@@ -1,0 +1,56 @@
+{
+  "physical_devices_accessed": false,
+  "sfdisk_version": "sfdisk from util-linux 2.41.5",
+  "records": [
+    {
+      "merged": false,
+      "exit_code": 0,
+      "stdout": "Checking that no-one is using this disk right now ... OK\n\nDisk /tmp/jr-sfdisk-he24urln/separate.img: 16 MiB, 16777216 bytes, 32768 sectors\nUnits: sectors of 1 * 512 = 512 bytes\nSector size (logical/physical): 512 bytes / 512 bytes\nI/O size (minimum/optimal): 512 bytes / 512 bytes\nDisklabel type: dos\nDisk identifier: 0xf90ef4ef\n\nOld situation:\n\n/tmp/jr-sfdisk-he24urln/separate.img2: Created a new partition 1 of type 'Linux' and of size 15 MiB.\n/tmp/jr-sfdisk-he24urln/separate.img2: \nNew situation:\nDisklabel type: dos\nDisk identifier: 0xf90ef4ef\n\nDevice                                Boot Start   End Sectors Size Id Type\n/tmp/jr-sfdisk-he24urln/separate.img1       2048 32767   30720  15M 83 Linux\n\nThe partition table has been altered.\n",
+      "stderr": "",
+      "upstream_parser_match": true,
+      "actual_partition_table": {
+        "partitiontable": {
+          "label": "dos",
+          "id": "0xf90ef4ef",
+          "device": "/tmp/jr-sfdisk-he24urln/separate.img",
+          "unit": "sectors",
+          "sectorsize": 512,
+          "partitions": [
+            {
+              "node": "/tmp/jr-sfdisk-he24urln/separate.img1",
+              "start": 2048,
+              "size": 30720,
+              "type": "83"
+            }
+          ]
+        }
+      },
+      "image_sha256": "2101064a1a5e665b851095a166fac61bb4982cea3ff7a64c5f7a85c97f2ed255"
+    },
+    {
+      "merged": true,
+      "exit_code": 0,
+      "stdout": "Checking that no-one is using this disk right now ... OK\n\nDisk /tmp/jr-sfdisk-he24urln/merged.img: 16 MiB, 16777216 bytes, 32768 sectors\nUnits: sectors of 1 * 512 = 512 bytes\nSector size (logical/physical): 512 bytes / 512 bytes\nI/O size (minimum/optimal): 512 bytes / 512 bytes\nDisklabel type: dos\nDisk identifier: 0x120c556b\n\nOld situation:\n\n/tmp/jr-sfdisk-he24urln/merged.img2: Created a new partition 1 of type 'Linux' and of size 15 MiB.\n/tmp/jr-sfdisk-he24urln/merged.img2: \nNew situation:\nDisklabel type: dos\nDisk identifier: 0x120c556b\n\nDevice                              Boot Start   End Sectors Size Id Type\n/tmp/jr-sfdisk-he24urln/merged.img1       2048 32767   30720  15M 83 Linux\n\nThe partition table has been altered.\n",
+      "stderr": null,
+      "upstream_parser_match": true,
+      "actual_partition_table": {
+        "partitiontable": {
+          "label": "dos",
+          "id": "0x120c556b",
+          "device": "/tmp/jr-sfdisk-he24urln/merged.img",
+          "unit": "sectors",
+          "sectorsize": 512,
+          "partitions": [
+            {
+              "node": "/tmp/jr-sfdisk-he24urln/merged.img1",
+              "start": 2048,
+              "size": 30720,
+              "type": "83"
+            }
+          ]
+        }
+      },
+      "image_sha256": "0f78b6bec5da041f257836a900b841c2da6fbeb562436107162fdc17213257e1"
+    }
+  ]
+}

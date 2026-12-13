@@ -85,20 +85,25 @@ def install(call, widgets, activate, wait, running, target, live, password):
     activate(button('Install'))
     confirmation = button('Install Now')
     assert any(w['role'] in ('dialog', 'alert') for w in page()), 'No native final confirmation dialog'
-    activate(confirmation)
-    print('JR_NATIVE_FINAL_INSTALL_CONFIRMATION_ACCEPTED', flush=True)
     def finished():
         current = page()
         if any('installation failed' in w['name'].lower() for w in current):
             try:
-                print('JR_NATIVE_INSTALL_FAILURE_DETAILS', json.dumps(widgets('--installer-error')), flush=True)
+                details = widgets('--installer-error')
+                print('JR_NATIVE_INSTALL_FAILURE_DETAILS', json.dumps([
+                    {key: w[key] for key in ('name', 'role', 'error_text') if key in w}
+                    for w in details if w['role'] in ('dialog', 'label', 'text')]), flush=True)
             except Exception as error:
                 print('JR_NATIVE_INSTALL_FAILURE_DETAILS_UNAVAILABLE', type(error).__name__, flush=True)
             raise RuntimeError('Actual native installer reported installation failure')
         controls = [w for w in current if w['name'].replace('&', '') in ('Done', 'Finish')
                     and w['role'] in ('button', 'push button') and w['enabled']]
         return (current, controls[0]) if len(controls) == 1 else None
-    final, done = wait(finished, 'actual native disk installation completion', seconds=900)
+    from capture_kpm020 import Capture
+    with Capture():
+        activate(confirmation)
+        print('JR_NATIVE_FINAL_INSTALL_CONFIRMATION_ACCEPTED', flush=True)
+        final, done = wait(finished, 'actual native disk installation completion', seconds=900)
     for field in final:
         if field['role'] == 'check box' and any(s in field['name'].lower() for s in ('reboot', 'restart')) and field['checked']:
             activate(field)
