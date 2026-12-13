@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Current active runtime qualification
+
+Wayland retry **49115339173** on exact **3510e2cff4f7ef6bdab80958fc7fe48c0f080054**, after both architecture regression49114970174 PASSED. Type=simple observer/serial error capture repaired; native PAM, actual Wayland/Settings/lock/fsck assertions unchanged, product default registration still unqualified. Prior49113144924 failed both architectures and is preserved. EFI **49113128765** remains active on977be3f using qualified9898bab7 source. No duplicates/image/kernel replay. Secure Boot asset inventory49113520595 preserved; only signatures/metadata, not verified boot chain. On completion import original job artifacts first, diagnose actual errors, publish normally. $0, Android off, RC1 incomplete, physical binaries withheld.
+
+
 ## Wayland observer failure preserved and repaired
 
 977be3f/run49113144924 failed both ARM64/job151077313670 and AMD64/job151077313890. Originals/screenshots preserved. Guest native input device was registered; no authentication/Wayland pass inferred. New observer inherited Type=oneshot under graphical.target while waiting for greeter/session, and its output stayed in journald rather than serial artifacts. This prevented useful error evidence and coupled target completion to observer exit.
