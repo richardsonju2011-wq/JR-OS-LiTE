@@ -12,9 +12,9 @@ def configure(root,divert=False):
     if root==Path('/') or not (root/'usr/bin/calamares').is_file():raise ValueError('Expected a staged installer tree')
     launcher=root/'usr/bin/dbus-launch'
     if not launcher.is_file() or launcher.is_symlink():raise ValueError('Missing native D-Bus X11 helper')
-    for name in ('mke2fs', 'e2fsck', 'resize2fs'):
+    for name in ('mke2fs', 'e2fsck', 'resize2fs', 'mkfs.fat', 'fsck.fat'):
         tool=root/'usr/sbin'/name
-        if not tool.is_file() or tool.is_symlink():raise ValueError('Missing native ext4 tool: '+name)
+        if not tool.is_file() or tool.is_symlink():raise ValueError('Missing native filesystem tool: '+name)
     modules='/usr/lib/x86_64-linux-gnu/calamares/modules'
     if not (root/modules.lstrip('/')).is_dir():raise ValueError('Only native amd64 installation is supported by this profile')
     policy=root/'usr/share/polkit-1/actions/com.github.calamares.calamares.policy'

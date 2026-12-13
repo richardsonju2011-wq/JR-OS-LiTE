@@ -1,5 +1,12 @@
 # JR OS Lite development
 
+## Native EFI filesystem prerequisite qualified and integrated
+
+Targeted a357aa8/run49084891441/job150987952480 PASSED actual matching KPMCore FAT32 support before/after signed dosfstools4.2-1.2: create/check false before, true after in main/worker threads, plus actual96MiB regular-file FAT32 format/read-only fsck. Required normal packaged D-Bus/Polkit services; earlier missing-socket diagnostic preserved as FAILED. No permissive policy. Actual ISO inventory confirmed dosfstools absent.
+
+Integrate dosfstools into Calamares product/private fixture, require native mkfs.fat/fsck.fat before configuration, and extend real construction regular-file preflight to FAT32. Five profile, two fixture and three full-fixture regressions pass. This changes the image: qualify new exact repeat/boot hash before repinning full-install. Do NOT dispatch new full-install using old3ffcbcd9 with changed product. Active cold-restart49084482848 remains valid on frozen828dd19 old product and must be left running. EFI installation/boot and Secure Boot remain unqualified. No ARM/DT/kernel/Android changes; primary Obiwan gates remain open; RC1 incomplete; $0.
+
+
 Independent EFI tool probe49084602510/job150987072110 compiled successfully but FAILED its after-install capability assertion because native KPMCore helper had no system D-Bus/Polkit service. Before/after false with explicit missing-socket errors; not proof dosfstools is ineffective. Originals preserved. Repair diagnostic to run normal packaged D-Bus/Polkit like earlier qualified KPMCore probe; no permissive rules or product changes. Cold-restart49084482848 remains active independently; do not duplicate.
 
 

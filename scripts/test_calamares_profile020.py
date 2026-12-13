@@ -27,7 +27,7 @@ class CalamaresProfileTests(unittest.TestCase):
             (root/name).mkdir(parents=True,exist_ok=True)
         (root/'usr/bin/calamares').write_text('fixture only; never executed')
         (root/'usr/bin/dbus-launch').write_text('fixture only; never executed')
-        for name in ('mke2fs','e2fsck','resize2fs'):
+        for name in ('mke2fs','e2fsck','resize2fs','mkfs.fat','fsck.fat'):
             (root/'usr/sbin'/name).write_text('fixture only; never executed')
         (root/'usr/share/applications/jr-welcome.desktop').write_text('original JR launcher')
         (root/'usr/share/polkit-1/actions/com.github.calamares.calamares.policy').write_text('<policyconfig><action id="com.github.calamares.calamares.pkexec.run"><defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>'+active+'</allow_active></defaults><annotate key="org.freedesktop.policykit.exec.path">/usr/bin/calamares</annotate></action></policyconfig>')
@@ -76,11 +76,11 @@ class CalamaresProfileTests(unittest.TestCase):
                 profile.configure(root)
             self.assertFalse((root/'etc/calamares/settings.conf').exists())
     def test_missing_ext4_tool_rejected_before_configuration_write(self):
-        for name in ('mke2fs','e2fsck','resize2fs'):
+        for name in ('mke2fs','e2fsck','resize2fs','mkfs.fat','fsck.fat'):
             with self.subTest(tool=name),tempfile.TemporaryDirectory() as directory:
                 root=Path(directory);self.tree(root)
                 (root/'usr/sbin'/name).unlink()
-                with self.assertRaisesRegex(ValueError,'Missing native ext4 tool'):
+                with self.assertRaisesRegex(ValueError,'Missing native filesystem tool'):
                     profile.configure(root)
                 self.assertFalse((root/'etc/calamares/settings.conf').exists())
     def test_weaker_native_policy_rejected_before_configuration_write(self):

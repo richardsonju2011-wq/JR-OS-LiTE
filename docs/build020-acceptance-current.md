@@ -1,5 +1,12 @@
 # Build 020 RC1 acceptance and installer formats
 
+## Native EFI filesystem prerequisite qualified and integrated
+
+Targeted a357aa8/run49084891441/job150987952480 PASSED actual matching KPMCore FAT32 support before/after signed dosfstools4.2-1.2: create/check false before, true after in main/worker threads, plus actual96MiB regular-file FAT32 format/read-only fsck. Required normal packaged D-Bus/Polkit services; earlier missing-socket diagnostic preserved as FAILED. No permissive policy. Actual ISO inventory confirmed dosfstools absent.
+
+Integrate dosfstools into Calamares product/private fixture, require native mkfs.fat/fsck.fat before configuration, and extend real construction regular-file preflight to FAT32. Five profile, two fixture and three full-fixture regressions pass. This changes the image: qualify new exact repeat/boot hash before repinning full-install. Do NOT dispatch new full-install using old3ffcbcd9 with changed product. Active cold-restart49084482848 remains valid on frozen828dd19 old product and must be left running. EFI installation/boot and Secure Boot remain unqualified. No ARM/DT/kernel/Android changes; primary Obiwan gates remain open; RC1 incomplete; $0.
+
+
 ## Installed cold-restart gate prepared
 
 Preserve native installed authentication/desktop/fsck pass49081230098 and both-architecture component49080958257. New fixture boots the same installed disk twice with natural poweroff between, requiring actual PAM negative/positive login and JR desktop on both boots, different kernel boot IDs, stable machine/account identity, persisted Lite preference and user-owned sentinel. This is a cold power-cycle gate, not a guest-initiated systemctl reboot claim. Strict natural shutdown handling remains unchanged; capture allowlist adds only installer-restarted. Three local fixture regressions and shell syntax passed. Product image3ffcbcd9 unchanged; no image/kernel repeats. Next await existing Linux regressions then dispatch one full install/cold-restart workflow. RC1 remains incomplete, Android off, $0.
