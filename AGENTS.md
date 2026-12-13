@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Active current-source ARM qualification
+
+**49088339109** IN PROGRESS on exact **d23943603fc48df62f4e533defcdd0203e29d38a**, after both architecture component49088039746 PASSED. Mandatory Lite+GNOME/security/fsck and unchanged kernel/config/systemd/isolated-DT guards before composition; reports only. Do not duplicate. Dispatch succeeded but the first listing was briefly empty, causing local monitor IndexError; existing run was then located and verified, no second dispatch. EFI49087426741 remains independently active on29842fc. Import ARM completed job as obiwan-current-source-composition (add ignored helper allowlist), EFI as calamares-full-disk. Android off, $0, RC1 incomplete, all physical/release gates preserved.
+
+
 ## Current-source Obiwan qualification prepared — 2026-12-13
 
 Primary ARM target: existing clean research composition uses frozen6217e5b. Add separate current-source workflow, preserving original frozen workflow/manifest and all earlier evidence. Require exact unchanged kernel source/config/tooling Git tree87a1bd1b215713b9c17499ca21a91cc525c3d8b4 before compilation; preserve exact four qualified config/reference/systemd binary hashes and compare every deployed JR Python runtime member to current checkout. A changed rootfs explicitly does NOT inherit historical runtime passes. Both real same-build Lite and GNOME/security/fsck are mandatory before clean FIT/GPT/IMG composition, with exact isolated DT and tested-kernel extraction guards, reports only.
