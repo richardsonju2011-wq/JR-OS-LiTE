@@ -1,5 +1,8 @@
 # JR OS Lite development
 
+Independent EFI tool probe49084602510/job150987072110 compiled successfully but FAILED its after-install capability assertion because native KPMCore helper had no system D-Bus/Polkit service. Before/after false with explicit missing-socket errors; not proof dosfstools is ineffective. Originals preserved. Repair diagnostic to run normal packaged D-Bus/Polkit like earlier qualified KPMCore probe; no permissive rules or product changes. Cold-restart49084482848 remains active independently; do not duplicate.
+
+
 ## Active cold-restart qualification and independent EFI prerequisite probe
 
 **49084482848** IN PROGRESS on exact **828dd19b81d1ab9701dde1a951dba9a03082c6bc**, after both architecture component run49084216594 PASSED. No duplicate. It installs once, authenticates on two real boots of the same private disk, checks stable identity/user file/mode preference and final fsck. Preserve prior actual password/desktop pass49081230098. Independent efi-tools020 diagnostic is ready: compile matching native KPMCore FAT32 before/after signed dosfstools, actual96MiB regular-file format/fsck, no physical devices or product changes. ISO inventory confirmed dosfstools absent; do not attempt EFI installation before its prerequisite is qualified/integrated. Current ISO3ffcbcd9 unchanged. $0, RC1 incomplete, primary ARM/default Wayland/firmware/recovery and remaining gates still open.

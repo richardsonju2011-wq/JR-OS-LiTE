@@ -24,9 +24,13 @@ jobs:
             printf "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie main\n" > /etc/apt/sources.list.d/jr-snapshot.list
             rm /etc/apt/sources.list.d/debian.sources
             apt-get update
-            apt-get install -y --no-install-recommends libkpmcore-dev qt6-base-dev g++ pkg-config
+            apt-get install -y --no-install-recommends libkpmcore-dev qt6-base-dev g++ pkg-config dbus dbus-bin polkitd
             test "$(dpkg-query -W -f="\${Version}" libkpmcore12)" = 24.12.3-2
             g++ -std=c++17 -Wall -Wextra -Werror -I/usr/include/kpmcore /input/release/probe-fat32-kpm020.cpp -o /tmp/probe-fat32 $(pkg-config --cflags --libs Qt6Core) -lkpmcore
+            mkdir -p /run/dbus
+            dbus-daemon --system --fork
+            /usr/lib/polkit-1/polkitd --no-debug > /evidence/native-polkit.log 2>&1 &
+            dbus-send --system --dest=org.freedesktop.PolicyKit1 --print-reply --reply-timeout=5000 /org/freedesktop/PolicyKit1 org.freedesktop.DBus.Peer.Ping
             /tmp/probe-fat32 > /evidence/fat32-before.json
             apt-get install -y --no-install-recommends dosfstools
             /tmp/probe-fat32 --require-fat32 > /evidence/fat32-after.json
