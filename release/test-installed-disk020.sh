@@ -43,5 +43,5 @@ subprocess.run(['dd','if='+str(image),'of='+str(output),'bs=4M','skip='+str(p['s
                 'count='+str(p['size']*512),'iflag=skip_bytes,count_bytes','conv=sparse','status=none'],check=True)
 PY
 e2fsck -fn "$work/installed-root-check.ext4" 2>&1 | tee /evidence/installed-fsck.log
-printf '%s  %s\n' 761b9cba47ee80f0980bedcc5a097f190d6486bb5bec44dd07c75a94e985609d /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
+printf '%s  %s\n' 3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a /installer-iso/JR-OS-LiTE-x86_64.iso | sha256sum -c -
 printf '%s\n' 'Actual installed BIOS/GRUB/GDM/account/fsck gate passed. Instrumented virtual disk only; human desktop login, EFI, failure/retry and physical qualification remain open.' > /evidence/installed-qualification.txt

@@ -1,5 +1,10 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+## Cleanup-repaired image qualified — 2026-12-13
+
+1e0b047/run49072603440/job150949396096 PASSED exact whole-ISO repeat and all four BIOS/UEFI CD/virtual-USB boots, live maintenance guards, sentinel/media preservation and natural shutdown. Original evidence imported. New withheld ISO SHA256 3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a; package/source inventory hashes unchanged. Four full-install pins now use this exact source. Native cleanup separately passed actual APT removal/protected-state preservation49072077461. Next full-install retry only after verified push; no installed boot/authentication pass yet. RC1 incomplete; Obiwan installer/firmware/physical qualification remains separate; Android off; $0.
+
+
 ## Actual cleanup repair qualified — 2026-12-13
 
 1e0b047/run49072077461/job150947730860 PASSED actual native APT removal/maintainer scripts after simulation. Only installed live-boot, live-boot-initramfs-tools, calamares and calamares-settings-debian removed; all protected versions/states and exact APT compatibility policy unchanged. Originals preserved under hardware/build020-evidence/1e0b047-49072077461/installer-cleanup/. Root cause proven by original diagnostic49071424120: absent live-config/live-config-systemd caused APT100. Five local profile regressions pass. Changed-image qualification dispatched on1e0b047; obtain new SHA before repinning/repeating actual full installation. No full installation/installed boot/authentication pass inferred. Primary Obiwan ARM installer and physical gates remain open. Android off; $0; RC1 incomplete.
