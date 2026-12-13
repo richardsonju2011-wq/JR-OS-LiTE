@@ -30,6 +30,7 @@ class SecureBootPrototypeTests(unittest.TestCase):
   self.assertNotIn('boot /live/unsigned',text)
   workflow=(ROOT/'.github/workflows/secureboot-live020.yml').read_text()
   self.assertIn('apt-get download shim-signed grub-efi-amd64-signed',workflow)
+  self.assertIn('shim-helpers-amd64-signed shim-signed-common',workflow)
   self.assertIn('176372a6771300a7cc103e2461b891fa7dc0bd20',workflow)
   self.assertNotIn('privileged',workflow)
 if __name__=='__main__':unittest.main()

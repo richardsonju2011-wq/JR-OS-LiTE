@@ -102,12 +102,13 @@ for unused in range(3000):
             continue
         states=item.get_state_set()
         role_name=item.get_role_name()
-        if (store_only and not diagnostic and item.get_role() not in (Atspi.Role.APPLICATION,Atspi.Role.DESKTOP_FRAME)
+        if ((store_only or installer_only) and not diagnostic and item.get_role() not in (Atspi.Role.APPLICATION,Atspi.Role.DESKTOP_FRAME)
                 and not states.contains(Atspi.StateType.SHOWING)):
             # GtkStack keeps hidden catalog/details pages in its tree. Reading
             # those descendants can exceed the ARM probe bound while the
             # current search page is already visible. Act only on the mapped
-            # store UI, retaining desktop/application roots for traversal.
+            # store/installer UI, retaining desktop/application roots. Qt also
+            # retains hidden wizard pages while its installation worker runs.
             inspection['unshown_pruned']+=1
             continue
         keep=(not (controls_only or passwords_only) or role_name in ('button','push button','password text','text',

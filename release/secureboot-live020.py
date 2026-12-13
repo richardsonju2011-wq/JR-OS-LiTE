@@ -40,7 +40,7 @@ def prepare(base,assets,work,evidence):
     for name,(member,expected) in ASSETS.items():
         path=assets/member;signed_asset(path,expected);shutil.copy2(path,boot/name)
     licenses=work/'licenses';licenses.mkdir()
-    for name in ('shim-signed','grub-efi-amd64-signed'):
+    for name in ('shim-signed','grub-efi-amd64-signed','shim-helpers-amd64-signed'):
         shutil.copy2(assets/'usr/share/doc'/name/'copyright',licenses/(name+'-copyright.txt'))
     squash=work/'source.squashfs'
     run(['xorriso','-osirrox','on','-indev',base,'-extract','/live/filesystem.squashfs',squash])

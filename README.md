@@ -1,5 +1,11 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+## EFI observer and Secure Boot package failure preserved; targeted repairs
+
+ed5040a/EFI49118594819/job151094500970 FAILED before installation completion: bounded read-only --installer AT-SPI probe exceeded40 seconds while native UI screenshots progressed from partition flags1% to mounting3%. Exact original reports/PNGs preserved under hardware/build020-evidence/ed5040a-49118594819/. No native install/boot/fsck pass inferred. Prune unshown Qt installer wizard descendants and retry only read-only TimeoutExpired while native installer still exists, within unchanged900-second overall completion deadline. Real native failure/installer exit still fails; final Finish, authentication and fsck assertions unchanged. Five full-fixture and two GUI-fixture regressions passed locally. Installer workflow freezes qualified product176372a/ISO9898bab7 while current fixture tests the repair; it does not qualify the newer Wayland payload.
+
+SecureBoot99ad73a/49120796395/job151101415414 FAILED before boot: download-only request omitted dependency shim-helpers-amd64-signed providing pinned mmx64.efi.signed. Add explicit signed helper and common license package downloads; retain asset hashes and signature/lockdown assertions. Original host reports preserved; no Secure Boot pass inferred. Three focused component tests and two unaffected Firefox observer tests passed locally. Product f8e7c91 component49121243515 PASSED both Linux architectures; automatic ARM desktop49121243528 and freshly dispatched dual-architecture product Wayland/switch test remain active. Do not duplicate; locate run by exact f8e7c91 SHA. Android off, $0, RC1 incomplete, binary release blocked.
+
 ## Product Wayland routing and repeated-switch qualification prepared
 
 Register genuine jr-wayland.desktop from the existing GNOME launcher; jr-os-lite remains alphabetically first for a new account. JR selector/setup now use the signed-in user native AccountsService setters with exact property readback before local preference commit; errors retain the current session, root cannot choose another account. A GNOME choice in the X11 first-login chooser returns to GDM for a real Wayland login instead of trying to convert an X11 child into Wayland. Explicit existing X11 GNOME fixture entry remains usable. No PAM/Polkit/autologin/locking changes.

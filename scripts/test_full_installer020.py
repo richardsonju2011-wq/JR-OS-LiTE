@@ -9,11 +9,26 @@ import unittest
 import importlib.util
 import io
 import os
+from unittest.mock import Mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class FullFixtureTests(unittest.TestCase):
+    def test_busy_native_ui_retry_is_read_only_bounded_and_never_a_pass(self):
+        spec=importlib.util.spec_from_file_location('full_install',ROOT/'release/calamares-full-install020.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        page=Mock(side_effect=subprocess.TimeoutExpired(['read-only-observer'],40))
+        self.assertIsNone(module.installation_page(page,lambda:True))
+        with self.assertRaisesRegex(RuntimeError,'exited'):module.installation_page(page,lambda:False)
+        expected=[{'name':'Done','role':'button','enabled':True}]
+        self.assertEqual(module.installation_page(lambda:expected,lambda:True),expected)
+        with self.assertRaisesRegex(ValueError,'native failure'):
+            module.installation_page(Mock(side_effect=ValueError('native failure')),lambda:True)
+        probe=(ROOT/'debian/qemu-accessible-widgets.py').read_text()
+        self.assertIn('(store_only or installer_only) and not diagnostic',probe)
+        source=(ROOT/'release/calamares-full-install020.py').read_text()
+        self.assertIn("wait(finished, 'actual native disk installation completion', seconds=900)",source)
     def test_firmware_mode_is_explicit_and_invalid_modes_make_no_fixture(self):
         with tempfile.TemporaryDirectory() as directory:
             base=Path(directory);env=dict(os.environ,JR_INSTALL_FIRMWARE='uefi')

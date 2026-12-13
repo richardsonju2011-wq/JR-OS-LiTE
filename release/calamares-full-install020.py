@@ -7,6 +7,15 @@ import subprocess
 import time
 
 
+def installation_page(page,running):
+    """A bounded read-only observer timeout is not an installer transaction exit."""
+    try:return page()
+    except subprocess.TimeoutExpired:
+        if not running():raise RuntimeError('Native installer exited during status observation')
+        print('JR_NATIVE_INSTALL_READ_ONLY_PROBE_TIMEOUT_RETRY_WITHIN_EXISTING_DEADLINE',flush=True)
+        return None
+
+
 def install(call, widgets, activate, wait, running, target, live, password):
     assert Path('/etc/jr-test-installer-full').is_file()
     assert subprocess.check_output(['systemd-detect-virt'], text=True).strip() == 'qemu'
@@ -101,7 +110,8 @@ def install(call, widgets, activate, wait, running, target, live, password):
     confirmation = button('Install Now')
     assert any(w['role'] in ('dialog', 'alert') for w in page()), 'No native final confirmation dialog'
     def finished():
-        current = page()
+        current = installation_page(page,running)
+        if current is None:return None
         if any('installation failed' in w['name'].lower() for w in current):
             try:
                 details = widgets('--installer-error')
