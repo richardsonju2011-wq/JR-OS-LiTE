@@ -26,6 +26,7 @@ text = text.replace(needle, '''touch "$root/etc/jr-test-installer-full"
 install -m 0644 /product/release/calamares-full-install020.py "$root/usr/bin/calamares_full_install020.py"
 install -m 0644 /product/release/installed-gdm020.py "$root/usr/bin/installed-gdm020.py"
 install -m 0644 /product/release/capture-kpm020.py "$root/usr/bin/capture_kpm020.py"
+install -m 0644 /product/release/prepare-squashfs-source020.py "$root/usr/bin/prepare_squashfs_source020.py"
 ''' + needle)
 needle = '    -kernel "$kernel" "${boot_initrd[@]}" '
 assert text.count(needle) == 1

@@ -18,6 +18,8 @@ def install(call, widgets, activate, wait, running, target, live, password):
     subprocess.run(['mount', '-o', 'ro,nodev,nosuid,noexec', str(cd), str(medium)], check=True)
     source = medium / 'live/filesystem.squashfs'
     assert source.is_file()
+    from prepare_squashfs_source020 import prepare
+    prepare(source)
 
     def page():
         return widgets('--installer')
