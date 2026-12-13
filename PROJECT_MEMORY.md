@@ -1,5 +1,10 @@
 # Project memory
 
+## Credential fixture qualified; actual retry active
+
+Native actual-generator test5dd3f8f/run49075699317/job150959103829 PASSED100 distinct high-entropy mixed-class private credentials through matching snapshot cracklib; weak input still rejected and no policy/account changes. Original job log/provenance preserved. Full native installation **49075815420** IN PROGRESS on exact **5dd3f8f77d28e5b4e18eef3976829c32eaaad1c3**. Product image unchanged3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a; no duplicate image/kernel qualification. Check sparsely, import completed JOB calamares-full-disk, diagnose only actual failures. No installation/installed boot/authentication pass inferred. $0, RC1 incomplete, Android off, physical binaries withheld, Build021 deferred.
+
+
 ## Native test credential rejection — 2026-12-13
 
 Full retry49073828670/job150953216959 on d97e70f FAILED before installation at native Users Next. Actual PNG147 reports password too simplistic/systematic; weak-input rejection passed. No target installation/installed boot pass. Original evidence preserved. Fixture-only repair generates 192-bit random URL-safe input with mixed-class prefix/suffix instead of random hexadecimal alone, prechecks the actual private credential with native FascistCheck before UI, and uses existing native-auth typing pace80ms. No credentials logged, no public fixed password, no policy change. Three local fixture regressions pass. Cheap targeted actual-generator/native-dictionary workflow precedes full install; product ISO3ffcbcd9 unchanged, no image/kernel repeat needed.
