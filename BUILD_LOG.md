@@ -1,5 +1,11 @@
 # Build log
 
+## Wayland owned-preference and AMD visual PASS; Secure Boot component prepared
+
+ed5040a/run49118608273 PASSED ARM64/job151094544570 and AMD64/job151094544870. Native wrong/correct GDM login, actual Wayland session/socket/Settings, ordinary-user native AccountsService SetXSession/SetSession/SetSessionType with readback, inactive Openbox absence, native lock negative/positive authentication and natural shutdown/fsck passed. AMD single virtio-vga adapter fixes the blank dual-GPU recording; genuine 1920x1080 Settings/lock PNG ZIP docs/screenshots/build020-wayland-amd64-settings-lock.zip preserves originals/hashes. Product default routing/persistence and candidate-kernel Wayland are separate, still open.
+
+Separate Secure Boot component prototype uses the unchanged qualified9898bab7 ISO from frozen176372a source, authenticated pinned signed Debian shim/gcd/MokManager, factory-enrolled private OVMF variables, actual SecureBoot/SetupMode/lockdown assertions and official unsigned Debian kernel rejection. No product/kernel/firmware change or keys enrolled. Three local input/boundary tests plus three Wayland tests passed; runtime workflow not yet dispatched/passed. Reports only; no signed installed chain, production, physical or release qualification inferred. EFI49118594819 remains active; do not duplicate. Android off, $0, RC1 incomplete, binaries withheld.
+
 ## Native Wayland functional PASS; visual/default integration remains open
 
 3510e2c/run49115339173 PASSED AMD64/job151084233815 and ARM64/job151084234114 actual native GDM negative/positive password login, logind user Type=wayland/current-PID GNOME startup, real Wayland socket/Settings accessible frame, native lock wrong-password rejection/correct unlock, natural shutdown/fsck. Observer Type=simple resolved startup blocking. Original reports/PNGs preserved; genuine ARM Settings/lock1920x1080 ZIP docs/screenshots/build020-wayland-arm64-settings-lock.zip includes hashes. No production default registration, candidate-kernel Wayland or physical hardware pass inferred.

@@ -1,5 +1,11 @@
 # JR OS Lite development
 
+## Wayland owned-preference and AMD visual PASS; Secure Boot component prepared
+
+ed5040a/run49118608273 PASSED ARM64/job151094544570 and AMD64/job151094544870. Native wrong/correct GDM login, actual Wayland session/socket/Settings, ordinary-user native AccountsService SetXSession/SetSession/SetSessionType with readback, inactive Openbox absence, native lock negative/positive authentication and natural shutdown/fsck passed. AMD single virtio-vga adapter fixes the blank dual-GPU recording; genuine 1920x1080 Settings/lock PNG ZIP docs/screenshots/build020-wayland-amd64-settings-lock.zip preserves originals/hashes. Product default routing/persistence and candidate-kernel Wayland are separate, still open.
+
+Separate Secure Boot component prototype uses the unchanged qualified9898bab7 ISO from frozen176372a source, authenticated pinned signed Debian shim/gcd/MokManager, factory-enrolled private OVMF variables, actual SecureBoot/SetupMode/lockdown assertions and official unsigned Debian kernel rejection. No product/kernel/firmware change or keys enrolled. Three local input/boundary tests plus three Wayland tests passed; runtime workflow not yet dispatched/passed. Reports only; no signed installed chain, production, physical or release qualification inferred. EFI49118594819 remains active; do not duplicate. Android off, $0, RC1 incomplete, binaries withheld.
+
 ## Active final-checker EFI / owned-preference Wayland gates
 
 **49118594819** EFI retry and **49118608273** ARM64/AMD64 Wayland display/normal-user preference test active on exact **ed5040aa6f30abf8475827f7e9fd0205ba2482bf**, after both architecture regression49118259315 PASSED. Do not duplicate. EFI source9898bab7 unchanged; host dosfstools/absolute fsck/fail-fast guard fixed, previous run already passed install/two authenticated boots but final fsck unqualified. Wayland prior native login/lock functional passes49115339173 preserved; new test fixes duplicate AMD virtual GPU and tests real ordinary-user AccountsService authorization before production routing. Product Wayland registration/persistence and AMD visual proof still pending. Native ARM Settings/lock PNG ZIP published. Firmware read-only state question sent to owner; no answer/permission assumed. $0, Android off, RC1 incomplete, binaries withheld.

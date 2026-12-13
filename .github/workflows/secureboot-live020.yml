@@ -1,0 +1,56 @@
+name: Qualify isolated signed live boot and unsigned kernel rejection
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  secureboot-live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 176372a6771300a7cc103e2461b891fa7dc0bd20
+          path: frozen-source
+          persist-credentials: false
+      - name: Reconstruct exact qualified unchanged base for separate prototype
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/evidence"
+          source="$PWD/frozen-source"
+          builder=$(bash "$source/debian/prepare-rootfs-builder.sh" "$BASE")
+          docker run --rm -v "$source:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          docker run --rm -v "$source:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_LIVE_INSTALLER=calamares "$BASE" bash /input/release/build-live-amd64.sh > "$RUNNER_TEMP/evidence/source-assembly.log" 2>&1
+          printf '%s  %s\n' 9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996 "$RUNNER_TEMP/rootfs/JR-OS-LiTE-x86_64.iso" | sha256sum -c -
+      - name: Test factory-enrolled virtual firmware without changing product or physical firmware
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/evidence:/evidence" "$BASE" bash -eu -c '
+            export DEBIAN_FRONTEND=noninteractive
+            printf "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie main\ndeb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20261211T000000Z/ trixie-security main\n" > /etc/apt/sources.list.d/jr-snapshot.list
+            rm /etc/apt/sources.list.d/debian.sources
+            apt-get update
+            apt-get install -y --no-install-recommends python3 python3-pil qemu-system-x86 ovmf xorriso mtools dosfstools e2fsprogs squashfs-tools faketime sbsigntool
+            mkdir /tmp/downloads /tmp/assets
+            cd /tmp/downloads
+            apt-get download shim-signed grub-efi-amd64-signed linux-image-6.12.121+deb13-amd64-unsigned
+            for package in ./*.deb; do
+              dpkg-deb --extract "$package" /tmp/assets
+              sha256sum "$package" >> /evidence/package-SHA256SUMS
+            done
+            python3 -B /input/release/secureboot-live020.py prepare --base /out/JR-OS-LiTE-x86_64.iso --assets /tmp/assets --work /tmp/sb --evidence /evidence
+            python3 -B /input/release/secureboot-live020.py boot --work /tmp/sb --evidence /evidence' 2>&1 | tee "$RUNNER_TEMP/evidence/secureboot-host.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: secureboot-live-reports-only
+          path: |
+            ${{ runner.temp }}/evidence/*.json
+            ${{ runner.temp }}/evidence/*.log
+            ${{ runner.temp }}/evidence/*.png
+            ${{ runner.temp }}/evidence/*SHA256SUMS
