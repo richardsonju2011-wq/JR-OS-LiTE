@@ -1,5 +1,6 @@
 """Preview fail-closed account/storage guards; no VM or hardware claim."""
 import importlib.util,tempfile,unittest
+from unittest.mock import patch
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('preview',ROOT/'release/preview-audit020.py')
@@ -28,9 +29,31 @@ class PreviewTests(unittest.TestCase):
    with self.assertRaises(ValueError):module.root_file(root,'../outside')
  def test_draft_only_and_exact_frozen_input(self):
   text=(ROOT/'.github/workflows/developer-preview020.yml').read_text()
-  self.assertIn('--draft --prerelease',text)
+  self.assertIn('Verify owner-created draft',text)
   self.assertIn(module.SHA,text)
   self.assertNotIn('--clobber',text)
-  self.assertIn('Existing release preserved',text)
+  self.assertIn('upload-preview020.py',text)
   self.assertIn('Built-Using',(ROOT/'release/preview-audit020.py').read_text())
+ def test_reused_audit_rejects_changed_package_before_downloading(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d)/'root';root.mkdir()
+   license=root/'usr/share/doc/example/copyright';license.parent.mkdir(parents=True);license.write_text('License')
+   status=root/'var/lib/dpkg/status';status.parent.mkdir(parents=True);status.write_text('Package: example\n')
+   inventory=Path(d)/'packages.tsv';inventory.write_text('example\t1\texample\t1\n')
+   with patch.object(module.subprocess,'run') as download:
+    with self.assertRaisesRegex(ValueError,'package/copyright identity'):
+     module.collect(root,inventory,Path(d)/'stage',{'packages':[],'source_files':[]})
+    download.assert_not_called()
+ def test_draft_upload_never_overwrites_or_publishes(self):
+  spec=importlib.util.spec_from_file_location('upload',ROOT/'release/upload-preview020.py')
+  upload=importlib.util.module_from_spec(spec);spec.loader.exec_module(upload)
+  value={'id':upload.RELEASE,'tag_name':upload.TAG,'draft':True,'prerelease':True,'assets':[]}
+  upload.validate_release(value)
+  with self.assertRaises(ValueError):upload.validate_release(dict(value,draft=False))
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/'asset';p.write_bytes(b'new')
+   value['assets']=[{'name':'asset','digest':'sha256:'+'0'*64,'size':3,'state':'uploaded'}]
+   with patch.object(upload,'api',side_effect=[value,{'object':{'sha':upload.FROZEN}}]),patch.object(upload.subprocess,'run') as remote:
+    with self.assertRaisesRegex(ValueError,'refusing overwrite'):upload.upload([p])
+    remote.assert_not_called()
 if __name__=='__main__':unittest.main()

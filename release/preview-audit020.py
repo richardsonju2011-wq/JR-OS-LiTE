@@ -5,6 +5,8 @@ No bootability inference, device writes, account changes or public publication.
 import argparse,configparser,hashlib,json,os,re,shutil,subprocess,tarfile,tempfile
 from pathlib import Path
 SHA='9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996'
+AUDIT_SHA='5f1a0eaf7818eb2ae45781125c494158f387f2bb90f02e59a9dbaf086730e592'
+SAFETY_SHA='c81c012b56aa01a1b4bd5ead75bd0087a128cfa4e3e16474fbe31e22c65157f4'
 
 def digest(path):
     if path.is_symlink() or not path.is_file():raise ValueError('Regular file required')
@@ -55,7 +57,7 @@ def root_file(root,relative):
         else:return current
     raise ValueError('Image symlink loop')
 
-def collect(root,inventory,out):
+def collect(root,inventory,out,expected=None):
     if out.exists():raise FileExistsError('New staging directory required')
     out.mkdir();copyrights=out/'copyrights';copyrights.mkdir()
     sources=set();packages=[]
@@ -78,6 +80,9 @@ def collect(root,inventory,out):
                     match=re.fullmatch(r'\s*([a-z0-9][a-z0-9+.-]*)\s*\(=\s*([A-Za-z0-9.+:~_-]+)\)\s*',member)
                     if not match:raise ValueError('Unrecognized embedded source identity')
                     sources.add(match.groups())
+    if expected is not None:
+        if packages!=expected['packages']:raise ValueError('Reconstructed package/copyright identity changed')
+        if sources!={(r['source'],r['version']) for r in expected['source_files']}:raise ValueError('Reconstructed source coverage changed')
     records=[];bundle=None;size=0;number=0
     try:
         for index,(source,version) in enumerate(sorted(sources)):
@@ -86,6 +91,10 @@ def collect(root,inventory,out):
                 subprocess.run(['apt-get','--download-only','--only-source','source',source+'='+version],cwd=d,check=True)
                 files=sorted(Path(d).iterdir())
                 if not any(p.suffix=='.dsc' for p in files):raise ValueError('No corresponding source descriptor')
+                if expected is not None:
+                    wanted={r['file']:r['sha256'] for r in expected['source_files'] if (r['source'],r['version'])==(source,version)}
+                    actual={p.name:digest(p) for p in files}
+                    if actual!=wanted:raise ValueError('Reconstructed corresponding-source bytes changed: '+source)
                 total=sum(p.stat().st_size for p in files if p.is_file())
                 if total>1500*1024**2:raise ValueError('Source package exceeds release asset budget')
                 if bundle is None or size+total>1500*1024**2:
@@ -102,13 +111,21 @@ def collect(root,inventory,out):
         archive.add(copyrights,arcname='copyrights')
         archive.add(root/'usr/share/common-licenses',arcname='common-licenses')
     result={'all_package_copyrights_retained':True,'all_corresponding_sources_downloaded':True,'packages':packages,'source_files':records}
+    if expected is not None:result['qualification_reused_from_audit_sha256']=AUDIT_SHA
     (out/'source-license-audit.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
 if __name__=='__main__':
     if not Path('/.dockerenv').is_file():raise PermissionError('Disposable Linux container required')
-    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('iso',type=Path);p.add_argument('inventory',type=Path);p.add_argument('out',type=Path)
+    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('iso',type=Path);p.add_argument('inventory',type=Path);p.add_argument('out',type=Path);p.add_argument('--reuse-audit',type=Path)
     a=p.parse_args()
     if digest(a.iso)!=SHA:raise ValueError('Image differs from qualified frozen preview input')
-    state=safety(a.root);collect(a.root,a.inventory,a.out)
+    if a.reuse_audit:
+        if digest(a.reuse_audit/'source-license-audit.json')!=AUDIT_SHA or digest(a.reuse_audit/'preview-safety.json')!=SAFETY_SHA:raise ValueError('Original qualification evidence differs')
+        expected=json.loads((a.reuse_audit/'source-license-audit.json').read_text())
+        original=json.loads((a.reuse_audit/'preview-safety.json').read_text())
+        if original['source_iso_sha256']!=SHA or not expected['all_package_copyrights_retained'] or not expected['all_corresponding_sources_downloaded']:raise ValueError('Invalid original qualification')
+        state=original['audit']
+    else:state=safety(a.root);expected=None
+    collect(a.root,a.inventory,a.out,expected)
     (a.out/'preview-safety.json').write_text(json.dumps({'source_iso_sha256':SHA,'audit':state,'physical_hardware_verified':False,'secure_boot_qualified':False,'rc1_complete':False},indent=2)+'\n')
