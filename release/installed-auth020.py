@@ -38,7 +38,14 @@ def qualify():
   subprocess.run(['gdbus','call','--system','--dest','org.freedesktop.Accounts',
       '--object-path','/org/freedesktop/Accounts/User'+str(uid),'--method',
       'org.freedesktop.Accounts.User.'+method,value],check=True,capture_output=True,timeout=15)
- wait(lambda:call('xdotool','getdisplaygeometry',greeter=True,check=False).returncode==0,'actual installed greeter display')
+ reported=set()
+ def display():
+  r=call('xdotool','getdisplaygeometry',greeter=True,check=False)
+  if r.returncode and (r.returncode,r.stderr) not in reported:
+   print('JR_INSTALLED_GREETER_DISPLAY_PROBE',r.returncode,r.stderr[-1200:],flush=True)
+   reported.add((r.returncode,r.stderr))
+  return r.returncode==0
+ wait(display,'actual installed greeter display')
  assert call('gsettings','get','org.gnome.desktop.interface','toolkit-accessibility',greeter=True).stdout.strip()=='true'
  def widget(kind):
   r=call('python3','-B',str(QA/'qemu-gdm-widget.py'),kind,'JR Target Test',greeter=True,check=False,timeout=60)

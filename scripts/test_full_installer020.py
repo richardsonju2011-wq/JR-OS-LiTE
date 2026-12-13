@@ -69,6 +69,10 @@ class FullFixtureTests(unittest.TestCase):
             self.assertNotIn('secrets.token_hex(16)', script)
             actual=(ROOT/'release/calamares-full-install020.py').read_text()
             self.assertIn('check(password.encode()', actual)
+            self.assertIn("shutil.copy2('/usr/bin/xdotool'",actual)
+            self.assertIn("stat().st_mode & 0o111",actual)
+            self.assertIn("'ldd','/usr/bin/xdotool'",actual)
+
             self.assertLess(actual.index('check(password.encode()'),actual.index('def enter('))
             self.assertIn("'--delay', '80'", actual)
 

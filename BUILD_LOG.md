@@ -1,5 +1,10 @@
 # Build log
 
+## Installed visible greeter confirmed; input-tool fixture repair
+
+301b81d/run49078162868/job150966876022 completed native installation and BIOS/GRUB/GDM/account checks, then FAILED at display-probe automation. Genuine installed PNG065 visibly shows GDM with JR Target Test. No password-authentication pass. Private fixture copied xdotool with copyfile (new file0644), losing execute permission. Narrow repair uses copy2, asserts executable bits and native chroot ldd dependencies before boot. Display-probe errors now reported once without passwords. No deadline/authentication/product/kernel change; ISO3ffcbcd9 unchanged. Three targeted local fixture regressions PASSED. Originals preserved. Continue actual password gate; preserve earlier full install/fsck pass49075815420; no boot image/kernel replay. RC1 incomplete, Android off, $0, physical gates remain.
+
+
 ## Next installed authentication gate prepared
 
 Preserve first native install/BIOS-GDM/account/fsck pass49075815420. Fixture now attempts real visible greeter, native PAM wrong-password rejection, correct-password login, official JR selector and actual Lite desktop readiness. Private QEMU fw_cfg carries random source credential as root-only volatile data, never an installed password file or log/argument. Explicit JR session preference through AccountsService; Xorg and packaged greeter accessibility test fragment only in private target copy. This does not qualify production default Wayland/session selection. No PAM/Polkit/automatic-login or kernel changes. Three targeted fixture regressions and shell syntax pass. Product ISO3ffcbcd9 unchanged; do not repeat image/kernel tests. Dispatch full-install once after published source; preserve all results accurately.

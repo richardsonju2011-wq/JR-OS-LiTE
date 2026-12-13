@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Installed visible greeter confirmed; input-tool fixture repair
+
+301b81d/run49078162868/job150966876022 completed native installation and BIOS/GRUB/GDM/account checks, then FAILED at display-probe automation. Genuine installed PNG065 visibly shows GDM with JR Target Test. No password-authentication pass. Private fixture copied xdotool with copyfile (new file0644), losing execute permission. Narrow repair uses copy2, asserts executable bits and native chroot ldd dependencies before boot. Display-probe errors now reported once without passwords. No deadline/authentication/product/kernel change; ISO3ffcbcd9 unchanged. Three targeted local fixture regressions PASSED. Originals preserved. Continue actual password gate; preserve earlier full install/fsck pass49075815420; no boot image/kernel replay. RC1 incomplete, Android off, $0, physical gates remain.
+
+
 ## Active installed password-login qualification
 
 **49078162868** IN PROGRESS on exact published **301b81dfe942cbfd437a8216c24fb958ffa29697**. Do not duplicate/cancel. First actual installation/BIOS-GDM/account/fsck49075815420 already passed and preserved. This new run adds private installed Xorg/a11y native wrong/correct-password authentication and genuine JR Lite desktop. Product ISO3ffcbcd9 unchanged, no image/kernel repeat. On completion import JOB calamares-full-disk; inspect actual error or native success markers and screenshots. No authentication/visible greeter pass inferred. $0; primary ARM/default Wayland/EFI/reboot/recovery and other RC1 gates remain open.

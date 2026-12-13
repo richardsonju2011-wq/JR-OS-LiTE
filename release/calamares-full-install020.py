@@ -154,9 +154,12 @@ def install(call, widgets, activate, wait, running, target, live, password):
         helper=Path('/usr/bin/qemu-user-command.py').read_text()
         (directory/'qemu-user-command.py').write_text(helper.replace("'jr-test'", "'jr-target'"))
         shutil.copyfile('/usr/bin/qemu-gdm-widget.py', directory/'qemu-gdm-widget.py')
-        shutil.copyfile('/usr/bin/xdotool', installed/'usr/bin/xdotool')
+        shutil.copy2('/usr/bin/xdotool', installed/'usr/bin/xdotool')
+        assert (installed/'usr/bin/xdotool').stat().st_mode & 0o111
         for library in Path('/usr/lib/x86_64-linux-gnu').glob('libxdo.so*'):
             shutil.copyfile(library,installed/'usr/lib/x86_64-linux-gnu'/library.name)
+        linked=subprocess.check_output(['chroot',str(installed),'ldd','/usr/bin/xdotool'],text=True,timeout=15)
+        assert 'not found' not in linked,'Private installed input-tool dependency missing'
         # Supported Xorg/a11y observation only in this private target copy.
         # Preserve all PAM, locking, autologin and packaged dconf locks.
         import configparser
