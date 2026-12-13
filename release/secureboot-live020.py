@@ -76,10 +76,12 @@ print('JR_NATIVE_SECUREBOOT_STATE',json.dumps(values),flush=True)
     for name in ASSETS:run(['mcopy','-m','-i',fat,boot/name,'::EFI/BOOT/'+name],True)
     positive=work/'signed-private.iso'
     identity=str(uuid.uuid5(uuid.NAMESPACE_URL,BASE_SHA+'-signed-live-prototype'))
-    run(['xorriso','-indev',base,'-outdev',positive,'-boot_image','any','replay',
+    # Replay after mappings: its GPT/El Torito extents must describe the new
+    # larger FAT payload, not the imported image's original partition ranges.
+    run(['xorriso','-indev',base,'-outdev',positive,
         '-map',fat,'/efi.img','-map',modified,'/live/filesystem.squashfs',
         '-map',boot,'/EFI/BOOT','-map',licenses,'/licenses/secureboot',
-        '-boot_image','any','gpt_disk_guid='+identity,'-volume_date','all_file_dates','2026113000000000'],True)
+        '-boot_image','any','replay','-boot_image','any','gpt_disk_guid='+identity,'-volume_date','all_file_dates','2026113000000000'],True)
     unsigned=assets/'boot/vmlinuz-6.12.121+deb13-amd64'
     # The downloaded -unsigned package is a separate official negative input.
     listed=subprocess.check_output(['sbverify','--list',str(unsigned)],text=True,stderr=subprocess.STDOUT)
@@ -102,8 +104,9 @@ menuentry 'Unsigned kernel rejection test' {
 }
 """)
     negative=work/'unsigned-negative.iso'
-    run(['xorriso','-indev',positive,'-outdev',negative,'-boot_image','any','replay',
-        '-map',unsigned,'/live/unsigned-vmlinuz','-map',cfg,'/boot/grub/grub.cfg'],True)
+    run(['xorriso','-indev',positive,'-outdev',negative,
+        '-map',unsigned,'/live/unsigned-vmlinuz','-map',cfg,'/boot/grub/grub.cfg',
+        '-boot_image','any','replay'],True)
     if digest(base)!=BASE_SHA:raise ValueError('Original source changed')
     (evidence/'signed-prototype-inputs.json').write_text(json.dumps({'source_iso_sha256':BASE_SHA,
         'positive_iso_sha256':digest(positive),'negative_iso_sha256':digest(negative),

@@ -31,8 +31,14 @@ try:
     assert not config.getboolean('daemon','AutomaticLoginEnable',fallback=False)
     assert config.get('daemon','WaylandEnable',fallback='true').lower()!='false'
     password=Path('/root/jr-ci-password').read_text().strip()
+    widget_errors=set()
     def widget(kind,greeter=True):
         r=call('python3','-B','/usr/bin/qemu-gdm-widget.py',kind,'jr-test',greeter=greeter,check=False,timeout=60)
+        if r.returncode:
+            detail=(kind,greeter,r.returncode,(r.stderr+r.stdout)[-1800:])
+            if detail not in widget_errors and len(widget_errors)<12:
+                print('JR_WAYLAND_WIDGET_OBSERVER_FAILURE',json.dumps(detail),flush=True)
+                widget_errors.add(detail)
         return json.loads(r.stdout) if r.returncode==0 else None
     point=wait(lambda:widget('user'),'native GDM account')
     print('JR_WAYLAND_NATIVE_GDM_ACCOUNT_READY',flush=True)
@@ -173,6 +179,12 @@ except Exception:
     traceback.print_exc()
     print('JR_GNOME_WAYLAND_FAILED',flush=True)
     subprocess.run(['journalctl','-b','-n','100','--no-pager'])
+    # Capture the actual new greeter context/registry failure, rather than
+    # discarding libatspi stderr and misdiagnosing a visible GDM as absent.
+    context=call('--describe',greeter=True,check=False)
+    print('JR_WAYLAND_FAILED_GREETER_CONTEXT',context.stdout[-5000:],flush=True)
+    subprocess.run(['journalctl','-b','--no-pager','-o','cat','-n','160',
+                    '_COMM=at-spi2-registr','_COMM=at-spi-bus-laun','_COMM=gnome-shell'])
     raise
 finally:
     try:

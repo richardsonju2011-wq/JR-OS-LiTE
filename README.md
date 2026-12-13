@@ -1,5 +1,17 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+## EFI and ARM passes preserved; two failures isolated
+
+Latest five checked runs all COMPLETED; no old jobs remain active. EFI49121762276/job151104471639 on a84743f PASSED actual native EFI installation, matching vendor/fallback loader checks, two installed wrong/correct-password JR Lite boots with distinct boot IDs/persisted identity/home/preferences, natural shutdown and final read-only ext4/FAT32 fsck. Exact frozen176372a/ISO9898bab7 only, not new installed/default Wayland or Secure Boot. Original result JSON/PNGs/logs/checksums imported. Do not repeat this pass unless affected.
+
+ARM reproducibility/desktop49121243528/job151102819628 (f8e7c91) and49121680811/job151104202104 (a84743f) PASSED; originals imported. Latest rootfs SHA256 fd85d66abf1d5fae8f33e57d74dc7530c45e9d45747e578785a9aabb0da0ce1a. These are packaged-kernel QEMU Lite/repeated-rootfs passes, not new board IMG, Wayland switching, Android ARM or physical evidence.
+
+SecureBoot49121767336/job151104487837 FAILED before boot: GPT partitions1/2 overlap80 blocks when replay preceded replacing EFI/FAT data. xorriso documents replay AFTER file mappings. Move replay after all maps for positive/negative prototype; add order regression. No partition validation/signature check removed. Runtime remains unqualified.
+
+Wayland49121473796 FAILED ARM64/job151103543638 and AMD64/job151103543910 after native login, product own-user preferences and native negative/positive lock tests passed. After first logout, actual screenshot shows native GDM username screen; accessibility registry activation times out and observer children trap in GLib. Existing widget helper discarded stderr, so 'native GDM after logout' timeout alone did not prove GDM absent. Preserve all originals; add bounded/deduplicated failed-widget stderr, actual new-greeter context and registry/compositor journal diagnostics before any production lifecycle repair. This is diagnostic instrumentation, NOT a claimed root-cause fix. No deadline increase/auth bypass/root session setters or assertion weakening.
+
+Four Secure Boot fixture tests and three Wayland fixture tests PASSED locally. Next publish, require Linux component gate, dispatch at most one secureboot-live020 and one wayland020; no EFI/ARM repeat. Stop when CI waiting is the only work. Owner authorizes separate x86 ISO release after ALL applicable x86 gates pass, without waiting for unrelated ARM physical gates; this does not waive installed/default Wayland, signed live/installed chain, recovery/update/source/license/performance or final identity requirements. No ISO release yet; no Build021, $0, Android off, Chromebook physical protections unchanged.
+
 ## Maximum-efficiency checkpoint
 
 Implementation a84743f; both architecture component49121680873 PASSED. Single latest CI check found EFI49121762276, signed-live49121767336, product Wayland/switch49121473796 and ARM repeat/desktop49121243528/49121680811 all still running; leave them active, no duplicates/polling. Exact source scopes, next diagnostics and all remaining gates are in AGENTS.md and consolidated docs/build020-acceptance-current.md. Original acceptance index archived with SHA256 fa4f1ea6d157397d0fa8dbd8e180ddb50de8629168001f64d9ebc18112b871ed. Publish checkpoint and stop spending usage waiting. No physical changes or binary release; Android off, ARM Android unresolved, RC1 incomplete, Build021 deferred, expenditure$0.

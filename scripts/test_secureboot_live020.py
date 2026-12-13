@@ -1,11 +1,21 @@
 """Prototype input/qualification boundaries; not a Secure Boot runtime pass."""
-import importlib.util,tempfile,unittest
+import ast,importlib.util,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('secureboot_live',ROOT/'release/secureboot-live020.py')
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 class SecureBootPrototypeTests(unittest.TestCase):
+ def test_boot_metadata_replayed_after_all_file_mappings(self):
+  tree=ast.parse((ROOT/'release/secureboot-live020.py').read_text())
+  count=0
+  for node in ast.walk(tree):
+   if not isinstance(node,ast.List):continue
+   words=[x.value if isinstance(x,ast.Constant) and isinstance(x.value,str) else None for x in node.elts]
+   if words and words[0]=='xorriso' and 'replay' in words:
+    self.assertGreater(words.index('replay'),max(i for i,x in enumerate(words) if x=='-map'))
+    count+=1
+  self.assertEqual(count,2)
  def test_unqualified_source_rejected_before_any_construction(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);source=root/'source';source.write_bytes(b'unqualified')

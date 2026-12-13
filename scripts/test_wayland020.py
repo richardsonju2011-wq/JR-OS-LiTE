@@ -47,6 +47,8 @@ class WaylandTests(unittest.TestCase):
   self.assertIn("for mode in ('lite','gnome','lite','gnome')",source)
   self.assertIn('save_login_selection',source)
   self.assertIn('No actual logout/login boundary',source)
+  self.assertIn('JR_WAYLAND_WIDGET_OBSERVER_FAILURE',source)
+  self.assertIn('JR_WAYLAND_FAILED_GREETER_CONTEXT',source)
  def test_virtual_keyboard_rejects_non_qemu_before_input_access(self):
   spec=importlib.util.spec_from_file_location('qa_keyboard',ROOT/'release/qemu-keyboard020.py')
   module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
