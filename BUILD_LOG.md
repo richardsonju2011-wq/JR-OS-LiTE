@@ -1,5 +1,7 @@
 # Build log
 
+Low-usage checkpoint: guarded ext4 image49047726593 PASSED; actual full-install49051785004/job150882328483 remains IN PROGRESS at the GUI installation step on97ac3c8. No final installation/boot/authentication pass claimed. No duplicate build dispatched. Existing evidence preserved; shortened AGENTS plus byte-preserved continuity archive record exact next tasks. Leave remote CI running; no Build021; $0.
+
 ## Actual ext4 creation passed; direct-kernel SquashFS prerequisite repaired — 2026-12-12
 
 Correct 4d0c7c5/run49049524984/job150874960402 FAILED later at native unpackfs. Real confirmation, /dev/vdb1 creation, actual ext4 format and r/w mount passed, demonstrating the e2fsprogs repair in the installer. Genuine PNG155 says SquashFS source filesystem is not supported by the current kernel; upstream Calamares3.3.14 checks /proc/filesystems before mounting. This private direct-kernel fixture had not loaded SquashFS, while the qualified live ISO boots from it. Matching packaged kernel modules are already copied by test-qemu.sh; kmod34.2-2 is present. Do not change kernel config or bypass filesystem checks.
