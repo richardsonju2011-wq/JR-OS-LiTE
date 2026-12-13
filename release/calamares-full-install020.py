@@ -20,6 +20,9 @@ def install(call, widgets, activate, wait, running, target, live, password):
     if check(password.encode(), b'/var/cache/cracklib/cracklib_dict'):
         raise RuntimeError('Private fixture credential rejected by native dictionary before UI')
     print('JR_NATIVE_PRIVATE_CREDENTIAL_DICTIONARY_ACCEPTED', flush=True)
+    firmware=Path('/etc/jr-test-install-firmware').read_text().strip()
+    assert firmware in ('bios','uefi')
+    assert Path('/sys/firmware/efi').is_dir()==(firmware=='uefi'),'Private source firmware mismatch'
     medium = Path('/run/live/medium')
     medium.mkdir(parents=True, exist_ok=True)
     assert not medium.is_mount()
@@ -129,6 +132,17 @@ def install(call, widgets, activate, wait, running, target, live, password):
     subprocess.run(['mount', parts[0]['name'], str(installed)], check=True)
     try:
         verified = {}
+        if firmware=='uefi':
+            esps=[p for p in block['blockdevices'][0].get('children',[]) if p['type']=='part' and p['fstype']=='vfat']
+            assert len(esps)==1 and not any(esps[0].get('mountpoints') or [])
+            esp=Path('/run/jr-installed-esp-check');esp.mkdir(exist_ok=False)
+            subprocess.run(['mount','-o','ro,nodev,nosuid,noexec',esps[0]['name'],str(esp)],check=True)
+            try:
+                fallback=esp/'EFI/BOOT/BOOTX64.EFI'
+                data=fallback.read_bytes();assert data[:2]==b'MZ','Missing native removable EFI loader'
+                verified['esp/EFI/BOOT/BOOTX64.EFI']=hashlib.sha256(data).hexdigest()
+            finally:subprocess.run(['umount',str(esp)],check=True)
+
         for name in ('shell.py', 'desktop_mode.py', 'installer.py', 'app_center.py', 'package_policy.py'):
             member = 'usr/share/jr-os-lite/' + name
             expected = hashlib.sha256(subprocess.check_output(['unsquashfs', '-cat', str(source), member])).hexdigest()
@@ -149,6 +163,7 @@ def install(call, widgets, activate, wait, running, target, live, password):
         # distribute this instrumented test disk as a release artifact.
         directory = installed / 'usr/local/lib/jr-qa'
         directory.mkdir(parents=True, exist_ok=False)
+        (directory/'virtual-firmware').write_text(firmware+'\n')
         shutil.copyfile('/usr/bin/installed-gdm020.py', directory / 'installed-gdm020.py')
         shutil.copyfile('/usr/bin/installed-auth020.py', directory / 'installed_auth020.py')
         helper=Path('/usr/bin/qemu-user-command.py').read_text()
@@ -176,7 +191,7 @@ def install(call, widgets, activate, wait, running, target, live, password):
         values=subprocess.check_output(['df','-B1','--output=size,used,avail',str(installed)],text=True).splitlines()[-1].split()
         usage=dict(zip(('total_bytes','used_bytes','available_bytes'),map(int,values)))
         Path('/run/jr-native-install-result.json').write_text(json.dumps({'actual_native_installation': True,
-            'target': str(target), 'verified_product_files': verified, 'source_squashfs_bytes': source.stat().st_size, 'actual_target_filesystem_usage': usage,
+            'target': str(target), 'virtual_firmware':firmware,'secure_boot_qualified':False,'verified_product_files': verified, 'source_squashfs_bytes': source.stat().st_size, 'actual_target_filesystem_usage': usage,
             'qa_observer_added_after_install': True, 'desktop_login_qualified': False,
             'physical_target': False, 'publish_binary': False}, indent=2) + '\n')
     finally:

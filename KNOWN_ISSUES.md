@@ -1,5 +1,12 @@
 # Known issues
 
+## FAT32-ready image qualified; EFI native installation gate prepared
+
+ c597ea2/run49085433125/job150989672955 PASSED real ext4/FAT32 regular-file preflights, exact whole-ISO repeat, all four BIOS/UEFI CD/virtual-USB boots, live maintenance/isolation/hash checks and natural shutdown. Original evidence preserved. New withheld ISO SHA256 c599731526f233610bf808907c98de6c516826da2ca5164b9c120c44cd76e834; package inventory68c19336ec882162fdbba53ed540c114fd5e269b2fec8046330cd263c5916153. Four full-install pins updated. Prior3ffcbcd9 evidence remains valid only for older product.
+
+Next private workflow accepts explicit bios/uefi mode; UEFI uses only readonly OVMF code, native firmware detection, native GUI confirmation, GPT/ESP and removable EFI loader checks, two actual installed authenticated boots and read-only ext4/FAT32 fsck. No firmware-variable writes authorized or generic GRUB on Obiwan; invalid board modes fail before fixture creation. Four targeted fixture regressions/shell syntax passed. EFI installation and Secure Boot not passed yet. Cold restart49084482848 remains active on frozen828dd19, no duplicate. Product changes only dosfstools/prerequisite guards already qualified; no kernel/DT/Android code changes. Primary Obiwan and remaining RC1 gates remain open; $0, Android off, binaries withheld.
+
+
 ## Native EFI filesystem prerequisite qualified and integrated
 
 Targeted a357aa8/run49084891441/job150987952480 PASSED actual matching KPMCore FAT32 support before/after signed dosfstools4.2-1.2: create/check false before, true after in main/worker threads, plus actual96MiB regular-file FAT32 format/read-only fsck. Required normal packaged D-Bus/Polkit services; earlier missing-socket diagnostic preserved as FAILED. No permissive policy. Actual ISO inventory confirmed dosfstools absent.

@@ -8,11 +8,30 @@ import tempfile
 import unittest
 import importlib.util
 import io
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class FullFixtureTests(unittest.TestCase):
+    def test_firmware_mode_is_explicit_and_invalid_modes_make_no_fixture(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory);env=dict(os.environ,JR_INSTALL_FIRMWARE='uefi')
+            subprocess.run([sys.executable,'-B',str(ROOT/'release/prepare-full-install020.py'),
+                str(ROOT),str(base/'fixture'),str(base/'reports')],check=True,env=env)
+            scope=json.loads((base/'reports/fixture-scope.json').read_text())
+            self.assertEqual(scope['virtual_firmware'],'uefi')
+            self.assertFalse(scope['secure_boot_qualified'])
+            script=(base/'fixture/debian/test-qemu.sh').read_text()
+            self.assertIn('"${install_firmware_args[@]}"',script)
+            self.assertIn('readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd',script)
+            self.assertIn('jr-test-install-firmware',script)
+            env['JR_INSTALL_FIRMWARE']='obiwan'
+            result=subprocess.run([sys.executable,'-B',str(ROOT/'release/prepare-full-install020.py'),
+                str(ROOT),str(base/'invalid'),str(base/'invalid-reports')],env=env,capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertFalse((base/'invalid').exists())
+
     def test_native_reply_capture_is_bounded_and_drains_excess(self):
         spec = importlib.util.spec_from_file_location('capture', ROOT / 'release/capture-kpm020.py')
         module = importlib.util.module_from_spec(spec)
@@ -78,7 +97,7 @@ class FullFixtureTests(unittest.TestCase):
 
             self.assertIn('root=UUID=$fixture_root_uuid', script)
             self.assertIn('-cdrom /installer-iso/JR-OS-LiTE-x86_64.iso', script)
-            self.assertIn('3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a', script)
+            self.assertIn('c599731526f233610bf808907c98de6c516826da2ca5164b9c120c44cd76e834', script)
             self.assertNotIn('sha256sum -c "$work/installer-target-SHA256SUMS"', script)
             self.assertIn('blank-target-SHA256SUMS', script)
             self.assertIn('test-installed-disk020.sh', script)
@@ -88,6 +107,11 @@ class FullFixtureTests(unittest.TestCase):
             self.assertIn('name=opt/jr-test-password,file=$work/root/root/jr-ci-password',boot_auth)
             self.assertIn('grep -Fx JR_ACTUAL_INSTALLED_PASSWORD_LOGIN_PASSED',boot_auth)
             self.assertIn('for capture in installer-copied installer-restarted',boot_auth)
+            self.assertIn('readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd',boot_auth)
+            self.assertIn("table['label']=='gpt'",boot_auth)
+            self.assertIn("'fsck.fat','-n'",boot_auth)
+            self.assertIn("'virtual_firmware':firmware",actual)
+
             self.assertIn("first['boot_id']!=second['boot_id']",boot_auth)
             self.assertIn("second['previous_mode']==second['selected_mode']=='lite'",boot_auth)
             self.assertIn("second['sentinel_preexisted'] is True",boot_auth)

@@ -1,6 +1,12 @@
-name: Qualify actual native disk installation and installed BIOS password login
+name: Qualify actual native disk installation and installed firmware/password login
 on:
   workflow_dispatch:
+    inputs:
+      firmware:
+        description: Virtual firmware installation path (Secure Boot remains separately gated)
+        type: choice
+        options: [bios, uefi]
+        default: bios
   push:
     branches: [build-020-qualification-fix]
     paths: [.github/workflows/install-disk020.yml]
@@ -12,6 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
+      JR_INSTALL_FIRMWARE: ${{ inputs.firmware || 'bios' }}
       BASE: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
     steps:
       - uses: actions/checkout@v4
@@ -24,13 +31,13 @@ jobs:
           builder=$(bash debian/prepare-rootfs-builder.sh "$BASE")
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=amd64 -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
           docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_LIVE_INSTALLER=calamares "$BASE" bash /input/release/build-live-amd64.sh > "$RUNNER_TEMP/frames/full-source-assembly.log" 2>&1
-          printf '%s  %s\n' 3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a "$RUNNER_TEMP/rootfs/JR-OS-LiTE-x86_64.iso" | sha256sum -c -
+          printf '%s  %s\n' c599731526f233610bf808907c98de6c516826da2ca5164b9c120c44cd76e834 "$RUNNER_TEMP/rootfs/JR-OS-LiTE-x86_64.iso" | sha256sum -c -
       - name: Run real GUI final confirmation and disposable disk installation
         run: |
           set -euo pipefail
           python3 -B release/prepare-full-install020.py "$PWD" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/scope"
           bash -n "$RUNNER_TEMP/fixture/debian/test-qemu.sh"
-          docker run --rm -v "$RUNNER_TEMP/fixture:/input:ro" -v "$PWD:/product:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/rootfs:/installer-iso:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_APP_CENTER=1 "$BASE" bash /input/debian/test-qemu.sh
+          docker run --rm -v "$RUNNER_TEMP/fixture:/input:ro" -v "$PWD:/product:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/rootfs:/installer-iso:ro" -v "$RUNNER_TEMP/frames:/evidence" -e JR_TEST_APP_CENTER=1 -e JR_INSTALL_FIRMWARE "$BASE" bash /input/debian/test-qemu.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:

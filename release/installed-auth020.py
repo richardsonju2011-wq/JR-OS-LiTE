@@ -26,6 +26,8 @@ def wait(probe,label,seconds=150):
 
 def qualify():
  assert subprocess.check_output(['systemd-detect-virt'],text=True).strip()=='qemu'
+ firmware=(QA/'virtual-firmware').read_text().strip()
+ assert Path('/sys/firmware/efi').is_dir()==(firmware=='uefi')
  uid=int(subprocess.check_output(['id','-u','jr-target']))
  preference=Path('/home/jr-target/.config/jr-os-lite/desktop-mode.json')
  previous=json.loads(preference.read_text())['mode'] if preference.exists() else None
@@ -96,7 +98,7 @@ def qualify():
  print('JR_INSTALLED_AUTH_IDENTITY',json.dumps({
   'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
   'machine_id':Path('/etc/machine-id').read_text().strip(),
-  'uid':uid,'previous_mode':previous,'sentinel_preexisted':existed,
+  'virtual_firmware':firmware,'secure_boot_qualified':False,'uid':uid,'previous_mode':previous,'sentinel_preexisted':existed,
   'selected_mode':record['mode']}),flush=True)
  print('JR_ACTUAL_INSTALLED_PASSWORD_LOGIN_PASSED',flush=True)
  time.sleep(12)
