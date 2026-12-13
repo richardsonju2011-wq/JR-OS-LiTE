@@ -24,7 +24,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/original" "$RUNNER_TEMP/diagnostics" "$RUNNER_TEMP/evidence"
-          gh release download build-020-developer-preview-1 --pattern JR-OS-LiTE-x86_64-Developer-Preview.iso --dir "$RUNNER_TEMP/original"
+          gh api repos/richardsonju2011-wq/JR-OS-LiTE/releases/480712057 > "$RUNNER_TEMP/evidence/original-draft.json"
+          asset=$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["draft"] and r["id"]==480712057; a=[a for a in r["assets"] if a["name"]=="JR-OS-LiTE-x86_64-Developer-Preview.iso"]; assert len(a)==1 and a[0]["state"]=="uploaded" and a[0]["digest"]=="sha256:9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996"; print(a[0]["id"])' "$RUNNER_TEMP/evidence/original-draft.json")
+          gh api -H 'Accept: application/octet-stream' "repos/richardsonju2011-wq/JR-OS-LiTE/releases/assets/$asset" > "$RUNNER_TEMP/original/JR-OS-LiTE-x86_64-Developer-Preview.iso"
           printf '%s  %s\n' 9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996 "$RUNNER_TEMP/original/JR-OS-LiTE-x86_64-Developer-Preview.iso" | sha256sum -c -
       - name: Inspect initramfs, instrument stages and test actual media
         run: |

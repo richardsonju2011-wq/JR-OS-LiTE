@@ -35,4 +35,10 @@ class BarlaDiagnosticsTests(unittest.TestCase):
   for protected in ('etc/shadow','etc/pam.d/gdm-password','20-jr-live-storage.conf','Original initramfs driver/firmware member lost'):
    self.assertIn(protected,builder)
   self.assertIn('DefaultDependencies=no',builder);self.assertIn('Type=simple',builder)
+ def test_retained_private_iso_uses_release_id_and_validates_digest(self):
+  workflow=(ROOT/'.github/workflows/barla-diagnostics020.yml').read_text()
+  self.assertIn('releases/480712057',workflow)
+  self.assertIn('application/octet-stream',workflow)
+  self.assertIn(module.BASE_SHA,workflow)
+  self.assertNotIn('gh release download',workflow)
 if __name__=='__main__':unittest.main()

@@ -1,5 +1,11 @@
 # Known issues
 
+## BARLA diagnostic download repaired — original failure preserved
+
+4afda8a component49163664556 PASSED both architectures. Diagnostic49163830373/job151238654445 FAILED before any image construction/VM tests: gh release download tag lookup returned release not found for private draft. No build/boot pass inferred. Provider log and SHA provenance retained hardware/build020-evidence/4afda8a-49163830373/barla-boot-diagnostics/ (no artifact existed). Confirmed with authorized owner read: draft480712057 is readable, retained original ISO asset876031796 has SHA9898bab7, but /releases/tags/build-020-developer-preview-1 returns404 even to owner. This is draft/tag routing, not evidence of missing bytes or need to rebuild the original OS.
+
+Workflow now reads exact release ID, requires private draft + unique uploaded ISO + expected API digest, streams asset ID with application/octet-stream then verifies whole-file SHA before constructing diagnostics. New focused regression added;4 diagnostic tests pass. Reuse prior kernel/source/EFI/ARM/preview audits; no public publication, no physical/security changes. Recovery49150750505 successful reports also imported/preserved. Next dispatch corrected diagnostic job once after verified push/component gate; no duplicate active diagnostic run. Must obtain actual diagnostic VM passes/private asset and physical stage logs before claiming/fixing root cause. Owner local download hash and latest DD-mode result still pending. Android off, Build021 deferred, $0.
+
 ## URGENT physical BARLA boot failure — publication held
 
 Owner reports original9898bab7 preview GRUB/kernel6.12.121 start, USB/Realtek Bluetooth/internal29.1GiB eMMC detected, normal black/blinking screen around62–66s, Ctrl+Alt+F2 unavailable. PDLOG disconnects are last visible messages, NOT a proven cause. Local downloaded ISO hash remains unverified. Initial Rufus ISO mode failed; latest DD-mode result pending (do NOT claim DD also failed). nomodeset/removing serial did not resolve. Old virtual-diagnostics entry eventually powered off; source proves it intentionally powers off after checks, so that alone is neither a crash nor hardware pass. Facts preserved in hardware/build020-barla-physical-report.json.
