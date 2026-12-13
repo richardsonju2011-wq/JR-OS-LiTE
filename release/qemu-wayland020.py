@@ -1,0 +1,110 @@
+"""Native password login and genuine Wayland protocol/UI checks in QEMU only."""
+import configparser,json,pwd,stat,subprocess,time,traceback
+from pathlib import Path
+
+if subprocess.check_output(['systemd-detect-virt'],text=True).strip()!='qemu' or not Path('/etc/jr-test-wayland').is_file():
+    raise PermissionError('Private QEMU Wayland fixture required')
+
+def call(*args,greeter=False,check=True,input=None,timeout=20):
+    r=subprocess.run(['python3','-B','/usr/bin/qemu-user-command.py',
+        *(['--greeter'] if greeter else []),*args],input=input,text=True,capture_output=True,timeout=timeout)
+    if check and r.returncode:raise RuntimeError('Native probe failed: '+args[0]+' '+r.stderr[-1200:])
+    return r
+
+def wait(probe,label,seconds=150):
+    end=time.monotonic()+seconds
+    while time.monotonic()<end:
+        try:
+            result=probe()
+            if result:return result
+        except (OSError,subprocess.SubprocessError):pass
+        time.sleep(2)
+    raise RuntimeError('Timed out: '+label)
+
+keyboard=None
+try:
+    from qemu_keyboard020 import Keyboard
+    keyboard=Keyboard()
+    uid=pwd.getpwnam('jr-test').pw_uid
+    config=configparser.ConfigParser();config.read('/etc/gdm3/daemon.conf')
+    assert not config.getboolean('daemon','AutomaticLoginEnable',fallback=False)
+    assert config.get('daemon','WaylandEnable',fallback='true').lower()!='false'
+    password=Path('/root/jr-ci-password').read_text().strip()
+    def widget(kind,greeter=True):
+        r=call('python3','-B','/usr/bin/qemu-gdm-widget.py',kind,'jr-test',greeter=greeter,check=False,timeout=60)
+        return json.loads(r.stdout) if r.returncode==0 else None
+    point=wait(lambda:widget('user'),'native GDM account')
+    keyboard.key('enter')
+    wait(lambda:widget('password'),'native password prompt')
+    def rejected():
+        return subprocess.check_output(['journalctl','-b','--no-pager','-o','cat'],text=True,timeout=15).count('pam_unix(gdm-password:auth): authentication failure')
+    before=rejected()
+    keyboard.type('invalid-'+password)
+    keyboard.key('enter')
+    wait(lambda:rejected()>before,'native wrong-password rejection',seconds=40)
+    wait(lambda:widget('password'),'focused native password field after rejection')
+    assert subprocess.run(['pgrep','-u',str(uid),'-x','gnome-shell'],capture_output=True).returncode!=0
+    print('JR_WAYLAND_NATIVE_WRONG_PASSWORD_REJECTED',flush=True)
+    keyboard.select_all()
+    keyboard.type(password)
+    keyboard.key('enter')
+    def ready():
+        return subprocess.run(['python3','-B','/usr/bin/qemu-session-switch.py','--probe-gnome-ready'],capture_output=True,timeout=60).returncode==0
+    wait(ready,'native current-PID GNOME startup and session protocol')
+    sessions=[]
+    for row in subprocess.check_output(['loginctl','list-sessions','--no-legend'],text=True,timeout=15).splitlines():
+        identifier=row.split()[0]
+        text=subprocess.check_output(['loginctl','show-session',identifier,'-p','User','-p','Type','-p','Class'],text=True,timeout=15)
+        values=dict(line.split('=',1) for line in text.splitlines() if '=' in line)
+        if values.get('User')==str(uid) and values.get('Class')=='user':sessions.append(values)
+    assert len(sessions)==1 and sessions[0]['Type']=='wayland','GNOME silently fell back to X11'
+    assert subprocess.run(['pgrep','-u',str(uid),'-x','openbox'],capture_output=True).returncode!=0
+    env=call('systemctl','--user','show-environment').stdout
+    values=dict(line.split('=',1) for line in env.splitlines() if '=' in line)
+    display=values.get('WAYLAND_DISPLAY','')
+    assert display and '/' not in display,'Missing native Wayland display'
+    info=(Path('/run/user')/str(uid)/display).stat()
+    assert stat.S_ISSOCK(info.st_mode) and info.st_uid==uid
+    call('gsettings','set','org.gnome.desktop.interface','toolkit-accessibility','true')
+    call('systemd-run','--user','--collect','--no-block','--unit=jr-wayland-settings','gnome-control-center','appearance')
+    def settings():
+        r=call('python3','-B','/usr/bin/qemu-accessible-widgets.py',check=False,timeout=60)
+        if r.returncode:return False
+        return any(w.get('name')=='Settings' and w.get('role') in ('frame','window') for w in json.loads(r.stdout))
+    wait(settings,'actual native Settings accessible window')
+    time.sleep(6)
+    def locked():
+        return 'true' in call('gdbus','call','--session','--dest','org.gnome.ScreenSaver',
+            '--object-path','/org/gnome/ScreenSaver','--method','org.gnome.ScreenSaver.GetActive').stdout
+    call('gdbus','call','--session','--dest','org.gnome.ScreenSaver',
+        '--object-path','/org/gnome/ScreenSaver','--method','org.gnome.ScreenSaver.Lock')
+    wait(locked,'native Wayland lock activation')
+    keyboard.key('space')
+    wait(lambda:widget('password',greeter=False),'focused native Wayland unlock prompt')
+    before=rejected();keyboard.type('invalid-'+password);keyboard.key('enter')
+    wait(lambda:rejected()>before,'native Wayland lock PAM rejection',seconds=40)
+    assert locked(),'Incorrect password unlocked Wayland session'
+    wait(lambda:widget('password',greeter=False),'focused lock prompt after rejection')
+    keyboard.select_all();keyboard.type(password);keyboard.key('enter')
+    wait(lambda:not locked(),'correct-password native Wayland unlock')
+    assert ready(),'Native Wayland GNOME did not remain ready after unlock'
+    print('JR_WAYLAND_NATIVE_LOCK_NEGATIVE_POSITIVE_PASSED',flush=True)
+    print('JR_WAYLAND_RUNTIME',json.dumps({'uid':uid,'session':sessions[0],
+        'native_wayland_socket':display,'native_settings_ui':True,'native_lock_negative_positive':True,'automatic_login':False,
+        'product_default_registration_qualified':False,'physical_hardware':False}),flush=True)
+    print('JR_GNOME_WAYLAND_AUTHENTICATED',flush=True)
+    print('JR_DEBIAN_DESKTOP_READY',flush=True)
+    time.sleep(12)
+except Exception:
+    traceback.print_exc()
+    print('JR_GNOME_WAYLAND_FAILED',flush=True)
+    subprocess.run(['journalctl','-b','-n','100','--no-pager'])
+    raise
+finally:
+    try:
+        if keyboard is not None:keyboard.close()
+    except Exception:
+        print('JR_GNOME_WAYLAND_FAILED',flush=True)
+        raise
+    finally:
+        subprocess.run(['systemctl','poweroff'])

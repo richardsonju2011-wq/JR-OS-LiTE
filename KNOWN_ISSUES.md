@@ -1,5 +1,12 @@
 # Known issues
 
+## Native Wayland qualification fixture prepared — 2026-12-13
+
+Confirmed product registration gap: build-rootfs diverts upstream X/Wayland entries and registers only the JR X11 selector. Do not claim default GNOME Wayland qualified. Before changing existing product/session routing, add separate ARM64/AMD64 fixture: unchanged product runtime, private GNOME Wayland entry, ordinary native GDM defaults with no autologin/Wayland-disable override, actual PAM negative/positive login, logind Type=wayland/current-PID GNOME protocol/socket checks, real native Settings accessible window and negative/positive native lock authentication, natural shutdown/fsck.
+
+Guest-only uinput keyboard uses ordinary matching packaged module, requires marked QEMU before any device access and verifies exact virtual input device; passwords remain in memory and normal PAM dialogs. No privileged unlock, PAM/Polkit changes, kernel source/config changes or host input access. Private probe copies add Wayland display context and focused/enabled password readiness. Three structural regressions and generated shell syntax passed; no runtime pass yet. Product entry/default persistence and candidate-kernel/hardware Wayland remain separate gates. Existing EFI repaired-image49111285029 continues independently, no duplicate. $0, Android off, RC1 incomplete.
+
+
 ## Overnight ARM PASS; confirmed EFI loader repair — 2026-12-13
 
 ARM d239436/run49088339109/job150998925856 PASSED current-source payload identity, unchanged kernel/config/systemd guards, actual same-build Lite and GNOME/security/fsck, clean board FIT/GPT composition, exact isolated DT and tested-kernel extraction, IMG/BIN byte identity. Originals preserved. Withheld ARM IMG/BIN SHA570faf5094576faafb4367a324b7a244eb3cb1a30a4d245c7af5747b3b0de5fb; FIT50207b3214c943e4a0ae32d6bd317c842774c9cdbf05c7176d68ba0bdacb9e5d; isolated DT unchanged3d9482a3. Generic ARM QEMU and offline board composition are not physical boot, firmware acceptance, Recovery Utility writing or native board-installer qualification. Android ARM remains unresolved.

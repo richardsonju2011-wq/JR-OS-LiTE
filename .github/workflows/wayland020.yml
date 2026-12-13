@@ -1,0 +1,49 @@
+name: Qualify native authenticated GNOME Wayland without product changes
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/wayland020.yml]
+permissions:
+  contents: read
+jobs:
+  wayland:
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+            base: debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            base: debian@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build unchanged product and separate native-authentication fixture
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rootfs" "$RUNNER_TEMP/evidence"
+          builder=$(bash debian/prepare-rootfs-builder.sh '${{ matrix.base }}')
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/rootfs:/out" -e JR_BUILD_ARCH=${{ matrix.arch }} -e JR_DEBIAN_SNAPSHOT=20261130T000000Z "$builder" bash /input/debian/build-rootfs.sh
+          python3 -B release/prepare-wayland020.py "$PWD" "$RUNNER_TEMP/fixture" "$RUNNER_TEMP/scope"
+          bash -n "$RUNNER_TEMP/fixture/debian/test-qemu.sh"
+      - name: Require native PAM login, actual Wayland, native Settings and clean filesystem
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$RUNNER_TEMP/fixture:/input:ro" -v "$PWD:/product:ro" -v "$RUNNER_TEMP/rootfs:/out:ro" -v "$RUNNER_TEMP/evidence:/evidence" -e JR_TEST_MODE=gnome -e JR_TEST_FIRST_USER=0 '${{ matrix.base }}' bash /input/debian/test-qemu.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayland-${{ matrix.arch }}-reports-only
+          path: |
+            ${{ runner.temp }}/evidence/*.png
+            ${{ runner.temp }}/evidence/*.log
+            ${{ runner.temp }}/evidence/*.tsv
+            ${{ runner.temp }}/evidence/*SHA256SUMS
+            ${{ runner.temp }}/scope/*.json

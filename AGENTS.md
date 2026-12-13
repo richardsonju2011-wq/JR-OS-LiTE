@@ -1,5 +1,12 @@
 # JR OS Lite development
 
+## Native Wayland qualification fixture prepared — 2026-12-13
+
+Confirmed product registration gap: build-rootfs diverts upstream X/Wayland entries and registers only the JR X11 selector. Do not claim default GNOME Wayland qualified. Before changing existing product/session routing, add separate ARM64/AMD64 fixture: unchanged product runtime, private GNOME Wayland entry, ordinary native GDM defaults with no autologin/Wayland-disable override, actual PAM negative/positive login, logind Type=wayland/current-PID GNOME protocol/socket checks, real native Settings accessible window and negative/positive native lock authentication, natural shutdown/fsck.
+
+Guest-only uinput keyboard uses ordinary matching packaged module, requires marked QEMU before any device access and verifies exact virtual input device; passwords remain in memory and normal PAM dialogs. No privileged unlock, PAM/Polkit changes, kernel source/config changes or host input access. Private probe copies add Wayland display context and focused/enabled password readiness. Three structural regressions and generated shell syntax passed; no runtime pass yet. Product entry/default persistence and candidate-kernel/hardware Wayland remain separate gates. Existing EFI repaired-image49111285029 continues independently, no duplicate. $0, Android off, RC1 incomplete.
+
+
 ## Active repaired EFI image qualification
 
 **49111285029** active on exact **484628681d4a231530474da3d11ddc54288e0901**, after both architecture regression49110937918 PASSED. Repair only EFI loader wrapper conflict; retain --no-nvram and native Calamares fallback, require identical vendor/fallback PE files. On completion import JOB live-media-x86, obtain new hash, repin four full-install checks and then retry firmware=uefi once after verified push. Oldc599 source pin is not valid for changed wrapper. Preserve current ARM qualification49088339109; its deployed runtime/kernel/DT sources were not changed by this EFI-only repair. Genuine ARM GNOME1920x1080 screenshot packaged docs/screenshots/build020-current-arm64-gnome.zip (QEMU, not physical/Wayland). No other qualification repeat. $0, Android off, RC1 incomplete.
