@@ -1,0 +1,30 @@
+name: Probe matching native partition backend on disposable regular files
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probe actual signed Debian backend without OS or device access
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/evidence"
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/evidence:/evidence" debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d bash -eu -c '
+            export DEBIAN_FRONTEND=noninteractive
+            printf "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie main\ndeb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20261211T000000Z/ trixie-security main\n" > /etc/apt/sources.list.d/debian.sources.list
+            rm /etc/apt/sources.list.d/debian.sources
+            apt-get update
+            apt-get install -y --no-install-recommends fdisk python3
+            test "$(dpkg-query -W -f="\${Version}" fdisk)" = 2.41.5-0+deb13u1
+            python3 -B /input/release/probe-sfdisk020.py' 2>&1 | tee "$RUNNER_TEMP/evidence/backend.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sfdisk-backend-reports-only
+          path: ${{ runner.temp }}/evidence/

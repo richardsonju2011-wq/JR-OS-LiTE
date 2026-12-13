@@ -2,7 +2,7 @@
 
 ## Owner instructions and scope
 
-Continue Build 020 RC1 from the existing checkout and repair branch `build-020-qualification-fix`. Do not restart, initialize a repository, discard local work, force-push, overwrite remote history, or begin Build 021. Preserve original `build-020` at `ecb42614d77c6b06c545d0e52e67036dfcabfb5b`.
+Continue Build 020 RC1 from the existing checkout and repair branch `build-020-qualification-fix`. Do not restart, initialize a repository, discard local work, force-push, overwrite remote history, or begin Build 021 before RC1 software acceptance passes. Preserve original `build-020` at `ecb42614d77c6b06c545d0e52e67036dfcabfb5b`.
 
 Conserve usage: read this short checkpoint first, then only relevant continuity/evidence. Batch independent checks, use local scripts for repetition, avoid redundant analysis/builds and repeat tests only when affected by a change or demonstrated failure. Continue autonomously where authorized. Spend $0; do not buy credits/services or install ThinkPad system dependencies without approval.
 
@@ -11,6 +11,10 @@ Do not modify Chromebook firmware, settings/security protections or physical dis
 Target: Obiwan Rev 3 / Skywalker, MT8189 ARM64, SKU `0x20003`, FW_CONFIG `0x42400000`. Preserve standard keyboard/RT5682S/RT1019P overlays and isolation of UFS `112b0000.ufshci` (`ufshcd-mtk`). Firmware permissions after reset are unknown. Do not use crossystem/flashrom probing; earlier diagnostics unexpectedly invoked flashrom.
 
 Publish verified source/evidence normally to the repair branch and verify remote accessibility. This linked workspace currently has detached HEAD; use a normal non-force HEAD:refs/heads/build-020-qualification-fix push after checking remote ancestry, not an absent local branch ref. Maintain PROJECT_MEMORY.md, BUILD_LOG.md, ROADMAP.md, KNOWN_ISSUES.md and README.md. Record real passes/failures/skips/simulations/untested scope. Never infer bootability/hardware compatibility from an image hash or a process PID, or present mockups as OS screenshots. Do not declare Stable without physical validation.
+
+## Current partition-backend investigation
+
+015a7ca native run49041282128/job150848044525 reproduced the same post-confirmation partition failure. Original artifact SHA99e60f5e9c1917571a8a5bb698a89210ad2aea1315a3e84a30a54ebbe547ad12 imported under hardware/build020-evidence/015a7ca-49041282128/. Diagnostic Qt widget has no exported Text interface, so no error_text was captured: metadata is not the backend stderr. Do not dispatch another unchanged full GUI run. Matching upstream KPMCore 24.12.3 parses sfdisk output with Created a new partition (digits); its helper discards most environment and defaults to merged channels. New manual sfdisk020.yml performs a real matching Debian fdisk 2.41.5-0+deb13u1 append/parser experiment on new 16 MiB regular files in a nonprivileged disposable container. No OS build, physical device access, product/policy/kernel changes or simulated install. Probe pending; diagnose actual result before selecting repair. RC1 remains incomplete; $0.
 
 ## Active resume — owner usage reset
 
