@@ -1,5 +1,12 @@
 # Build log
 
+## Current-source Obiwan qualification prepared — 2026-12-13
+
+Primary ARM target: existing clean research composition uses frozen6217e5b. Add separate current-source workflow, preserving original frozen workflow/manifest and all earlier evidence. Require exact unchanged kernel source/config/tooling Git tree87a1bd1b215713b9c17499ca21a91cc525c3d8b4 before compilation; preserve exact four qualified config/reference/systemd binary hashes and compare every deployed JR Python runtime member to current checkout. A changed rootfs explicitly does NOT inherit historical runtime passes. Both real same-build Lite and GNOME/security/fsck are mandatory before clean FIT/GPT/IMG composition, with exact isolated DT and tested-kernel extraction guards, reports only.
+
+No matching distributable kernel/module binaries/private signing key were retained from the earlier ephemeral job; hashes alone cannot compose a current image. Use existing compiler cache, same unchanged source/config and a fresh per-build private certificate, followed by actual runtime qualification. No private key upload/reuse, no source/kernel/DT/Android changes, no physical release or firmware acceptance claim. Two new structural regression tests plus original frozen-plan guard pass; ARM64/AMD64 Linux regression added before costly dispatch. Board-specific external installer and physical policy/writer/UFS/peripheral gates remain open. EFI49087426741 continues independently. $0, RC1 incomplete.
+
+
 ## Installed cold restart PASS; EFI installation active — 2026-12-13
 
 828dd19/run49084482848/job150986681143 PASSED actual native disk installation and two authenticated JR Lite boots of the same virtual installed disk. Actual boot IDs differ, machine ID/account remain stable, Lite preference and user-owned sentinel persist. Native wrong-password rejection/correct login each boot, no autologin, natural poweroff and final ext4 fsck passed. This is cold power-cycle qualification; guest-initiated reboot is not claimed. Old ISO3ffcbcd9 evidence preserved separately.

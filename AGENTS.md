@@ -1,5 +1,12 @@
 # JR OS Lite development
 
+## Current-source Obiwan qualification prepared — 2026-12-13
+
+Primary ARM target: existing clean research composition uses frozen6217e5b. Add separate current-source workflow, preserving original frozen workflow/manifest and all earlier evidence. Require exact unchanged kernel source/config/tooling Git tree87a1bd1b215713b9c17499ca21a91cc525c3d8b4 before compilation; preserve exact four qualified config/reference/systemd binary hashes and compare every deployed JR Python runtime member to current checkout. A changed rootfs explicitly does NOT inherit historical runtime passes. Both real same-build Lite and GNOME/security/fsck are mandatory before clean FIT/GPT/IMG composition, with exact isolated DT and tested-kernel extraction guards, reports only.
+
+No matching distributable kernel/module binaries/private signing key were retained from the earlier ephemeral job; hashes alone cannot compose a current image. Use existing compiler cache, same unchanged source/config and a fresh per-build private certificate, followed by actual runtime qualification. No private key upload/reuse, no source/kernel/DT/Android changes, no physical release or firmware acceptance claim. Two new structural regression tests plus original frozen-plan guard pass; ARM64/AMD64 Linux regression added before costly dispatch. Board-specific external installer and physical policy/writer/UFS/peripheral gates remain open. EFI49087426741 continues independently. $0, RC1 incomplete.
+
+
 ## Owner instructions and scope
 
 Continue Build 020 RC1 from the existing checkout and repair branch `build-020-qualification-fix`. Do not restart, initialize a repository, discard local work, force-push, overwrite remote history, or begin Build 021 before RC1 software acceptance passes. Preserve original `build-020` at `ecb42614d77c6b06c545d0e52e67036dfcabfb5b`.
