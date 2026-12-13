@@ -17,6 +17,12 @@ subprocess.run([sys.executable, '-B', str(source / 'release/prepare-calamares-ui
                 str(source), str(destination), str(reports), '--disk-preflight'], check=True)
 test = destination / 'debian/test-qemu.sh'
 text = test.read_text(encoding='utf-8')
+# The ordinary fixture's hexadecimal secret can fail native cracklib's
+# systematic-input rule. Preserve entropy, add character classes; never
+# change native policy or substitute a public test password.
+credential = "python3 -c 'import secrets; print(secrets.token_hex(16))'"
+assert text.count(credential) == 1
+text = text.replace(credential, "python3 -c 'import secrets; print(\"Jr!\"+secrets.token_urlsafe(24)+\"7zA#\")'")
 package_line = 'apt-get install -y --no-install-recommends "$emulator_package" "$kernel_package" '
 assert text.count(package_line) == 1
 text = text.replace(package_line, package_line + 'fdisk ')

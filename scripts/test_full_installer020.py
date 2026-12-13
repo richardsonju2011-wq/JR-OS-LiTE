@@ -65,6 +65,13 @@ class FullFixtureTests(unittest.TestCase):
             self.assertIn('min(iface.get_character_count(),16384)', probe)
             script = (fixture / 'debian/test-qemu.sh').read_text()
             self.assertIn('JR_NATIVE_FULL_DISK_INSTALL_SOURCE_PHASE_PASSED', script)
+            self.assertIn('secrets.token_urlsafe(24)', script)
+            self.assertNotIn('secrets.token_hex(16)', script)
+            actual=(ROOT/'release/calamares-full-install020.py').read_text()
+            self.assertIn('check(password.encode()', actual)
+            self.assertLess(actual.index('check(password.encode()'),actual.index('def enter('))
+            self.assertIn("'--delay', '80'", actual)
+
             self.assertIn('root=UUID=$fixture_root_uuid', script)
             self.assertIn('-cdrom /installer-iso/JR-OS-LiTE-x86_64.iso', script)
             self.assertIn('3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a', script)

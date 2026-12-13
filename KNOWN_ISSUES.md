@@ -1,5 +1,10 @@
 # Known issues
 
+## Native test credential rejection — 2026-12-13
+
+Full retry49073828670/job150953216959 on d97e70f FAILED before installation at native Users Next. Actual PNG147 reports password too simplistic/systematic; weak-input rejection passed. No target installation/installed boot pass. Original evidence preserved. Fixture-only repair generates 192-bit random URL-safe input with mixed-class prefix/suffix instead of random hexadecimal alone, prechecks the actual private credential with native FascistCheck before UI, and uses existing native-auth typing pace80ms. No credentials logged, no public fixed password, no policy change. Three local fixture regressions pass. Cheap targeted actual-generator/native-dictionary workflow precedes full install; product ISO3ffcbcd9 unchanged, no image/kernel repeat needed.
+
+
 ## Cleanup-repaired image qualified — 2026-12-13
 
 1e0b047/run49072603440/job150949396096 PASSED exact whole-ISO repeat and all four BIOS/UEFI CD/virtual-USB boots, live maintenance guards, sentinel/media preservation and natural shutdown. Original evidence imported. New withheld ISO SHA256 3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a; package/source inventory hashes unchanged. Four full-install pins now use this exact source. Native cleanup separately passed actual APT removal/protected-state preservation49072077461. Next full-install retry only after verified push; no installed boot/authentication pass yet. RC1 incomplete; Obiwan installer/firmware/physical qualification remains separate; Android off; $0.

@@ -10,6 +10,16 @@ import time
 def install(call, widgets, activate, wait, running, target, live, password):
     assert Path('/etc/jr-test-installer-full').is_file()
     assert subprocess.check_output(['systemd-detect-virt'], text=True).strip() == 'qemu'
+    # Check the actual private credential, not merely the public construction
+    # probe. Never print it or change password/account policy.
+    import ctypes
+    library = ctypes.CDLL('libcrack.so.2')
+    check = library.FascistCheck
+    check.argtypes = (ctypes.c_char_p, ctypes.c_char_p)
+    check.restype = ctypes.c_char_p
+    if check(password.encode(), b'/var/cache/cracklib/cracklib_dict'):
+        raise RuntimeError('Private fixture credential rejected by native dictionary before UI')
+    print('JR_NATIVE_PRIVATE_CREDENTIAL_DICTIONARY_ACCEPTED', flush=True)
     medium = Path('/run/live/medium')
     medium.mkdir(parents=True, exist_ok=True)
     assert not medium.is_mount()
@@ -55,7 +65,7 @@ def install(call, widgets, activate, wait, running, target, live, password):
     def enter(field, value):
         call('python3', '-B', '/usr/bin/qemu-accessible-widgets.py', '--focus', input=json.dumps(field))
         call('xdotool', 'key', 'ctrl+a')
-        call('xdotool', 'type', '--clearmodifiers', '--file', '-', input=value)
+        call('xdotool', 'type', '--delay', '80', '--clearmodifiers', '--file', '-', input=value)
     for index, value in enumerate(('JR Target Test', 'jr-target', 'jr-installed')):
         current, unused = wait(user_fields, 'fresh native account fields')
         enter(current[index], value)

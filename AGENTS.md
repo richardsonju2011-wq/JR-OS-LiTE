@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Native test credential rejection — 2026-12-13
+
+Full retry49073828670/job150953216959 on d97e70f FAILED before installation at native Users Next. Actual PNG147 reports password too simplistic/systematic; weak-input rejection passed. No target installation/installed boot pass. Original evidence preserved. Fixture-only repair generates 192-bit random URL-safe input with mixed-class prefix/suffix instead of random hexadecimal alone, prechecks the actual private credential with native FascistCheck before UI, and uses existing native-auth typing pace80ms. No credentials logged, no public fixed password, no policy change. Three local fixture regressions pass. Cheap targeted actual-generator/native-dictionary workflow precedes full install; product ISO3ffcbcd9 unchanged, no image/kernel repeat needed.
+
+
 ## Active full native installation retry
 
 **49073828670** IN PROGRESS on exact published **d97e70fdd180f2341014e5d53d388430f4131431**. Qualified source ISO **3ffcbcd91864d179aa135bb2573b20b8fface32e901dcdd9e6394c17169ded3a** pinned in all four fixture/workflow checks. No duplicate dispatch. On completion import JOB calamares-full-disk; inspect native completion then actual BIOS/GRUB/GDM/account/fsck independently. Human password login/desktop, EFI/recovery, primary ARM installer/firmware/physical and remaining acceptance gates still open. Preserve passing cleanup49072077461 and changed-image49072603440; no repeat unless affected. $0, Android off, Build021 deferred.
