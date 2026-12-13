@@ -1,5 +1,12 @@
 # JR OS Lite development
 
+## Overnight ARM PASS; confirmed EFI loader repair — 2026-12-13
+
+ARM d239436/run49088339109/job150998925856 PASSED current-source payload identity, unchanged kernel/config/systemd guards, actual same-build Lite and GNOME/security/fsck, clean board FIT/GPT composition, exact isolated DT and tested-kernel extraction, IMG/BIN byte identity. Originals preserved. Withheld ARM IMG/BIN SHA570faf5094576faafb4367a324b7a244eb3cb1a30a4d245c7af5747b3b0de5fb; FIT50207b3214c943e4a0ae32d6bd317c842774c9cdbf05c7176d68ba0bdacb9e5d; isolated DT unchanged3d9482a3. Generic ARM QEMU and offline board composition are not physical boot, firmware acceptance, Recovery Utility writing or native board-installer qualification. Android ARM remains unresolved.
+
+EFI29842fc/run49087426741/job150996081616 FAILED after actual EFI-mode source startup and native installation advanced. Exact native traceback: Calamares fallback-copy expected /boot/efi/EFI/debian/grubx64.efi, absent because our wrapper appended --removable (GRUB created only fallback). Repair retains --no-nvram, lets native GRUB create vendor loader and native Calamares perform configured fallback copy. Keep installEFIFallback=true; strengthen installed ESP checks to require byte-identical PE vendor/fallback loaders. No authentication/storage/signing policy relaxation. Five profile and four full-fixture local regressions passed. Changed image needs new checksum/repeat/boot qualification before full EFI retry; oldc599 pin is not valid for changed wrapper. Do not repeat ARM kernel/unchanged gates. $0, RC1 incomplete, Android off, physical binaries withheld.
+
+
 ## Active current-source ARM qualification
 
 **49088339109** IN PROGRESS on exact **d23943603fc48df62f4e533defcdd0203e29d38a**, after both architecture component49088039746 PASSED. Mandatory Lite+GNOME/security/fsck and unchanged kernel/config/systemd/isolated-DT guards before composition; reports only. Do not duplicate. Dispatch succeeded but the first listing was briefly empty, causing local monitor IndexError; existing run was then located and verified, no second dispatch. EFI49087426741 remains independently active on29842fc. Import ARM completed job as obiwan-current-source-composition (add ignored helper allowlist), EFI as calamares-full-disk. Android off, $0, RC1 incomplete, all physical/release gates preserved.

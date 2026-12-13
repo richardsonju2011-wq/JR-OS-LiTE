@@ -89,7 +89,7 @@ for arg in "$@"; do
     case "$arg" in --force) continue;; --target=*efi) efi=true;; esac
     args+=("$arg")
 done
-if "$efi"; then args+=(--no-nvram --removable); fi
+if "$efi"; then args+=(--no-nvram); fi
 exec /usr/sbin/grub-install "${args[@]}"
 ''',0o755)
     write('usr/lib/jr-installer/efi-readonly','#!/bin/sh\n[ "$#" -eq 0 ] || { echo "JR installer refuses EFI variable writes" >&2; exit 1; }\nexec /usr/bin/efibootmgr\n',0o755)

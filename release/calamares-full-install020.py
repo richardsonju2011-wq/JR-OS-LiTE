@@ -138,8 +138,11 @@ def install(call, widgets, activate, wait, running, target, live, password):
             esp=Path('/run/jr-installed-esp-check');esp.mkdir(exist_ok=False)
             subprocess.run(['mount','-o','ro,nodev,nosuid,noexec',esps[0]['name'],str(esp)],check=True)
             try:
+                vendor=esp/'EFI/debian/grubx64.efi'
+                assert vendor.read_bytes()[:2]==b'MZ','Missing native vendor EFI loader'
                 fallback=esp/'EFI/BOOT/BOOTX64.EFI'
                 data=fallback.read_bytes();assert data[:2]==b'MZ','Missing native removable EFI loader'
+                assert data==vendor.read_bytes(),'Native vendor/fallback EFI loaders differ'
                 verified['esp/EFI/BOOT/BOOTX64.EFI']=hashlib.sha256(data).hexdigest()
             finally:subprocess.run(['umount',str(esp)],check=True)
 

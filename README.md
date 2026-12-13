@@ -1,5 +1,12 @@
 # JR OS Lite · Build 020 RC1 (incomplete)
 
+## Overnight ARM PASS; confirmed EFI loader repair — 2026-12-13
+
+ARM d239436/run49088339109/job150998925856 PASSED current-source payload identity, unchanged kernel/config/systemd guards, actual same-build Lite and GNOME/security/fsck, clean board FIT/GPT composition, exact isolated DT and tested-kernel extraction, IMG/BIN byte identity. Originals preserved. Withheld ARM IMG/BIN SHA570faf5094576faafb4367a324b7a244eb3cb1a30a4d245c7af5747b3b0de5fb; FIT50207b3214c943e4a0ae32d6bd317c842774c9cdbf05c7176d68ba0bdacb9e5d; isolated DT unchanged3d9482a3. Generic ARM QEMU and offline board composition are not physical boot, firmware acceptance, Recovery Utility writing or native board-installer qualification. Android ARM remains unresolved.
+
+EFI29842fc/run49087426741/job150996081616 FAILED after actual EFI-mode source startup and native installation advanced. Exact native traceback: Calamares fallback-copy expected /boot/efi/EFI/debian/grubx64.efi, absent because our wrapper appended --removable (GRUB created only fallback). Repair retains --no-nvram, lets native GRUB create vendor loader and native Calamares perform configured fallback copy. Keep installEFIFallback=true; strengthen installed ESP checks to require byte-identical PE vendor/fallback loaders. No authentication/storage/signing policy relaxation. Five profile and four full-fixture local regressions passed. Changed image needs new checksum/repeat/boot qualification before full EFI retry; oldc599 pin is not valid for changed wrapper. Do not repeat ARM kernel/unchanged gates. $0, RC1 incomplete, Android off, physical binaries withheld.
+
+
 ## Current-source Obiwan qualification prepared — 2026-12-13
 
 Primary ARM target: existing clean research composition uses frozen6217e5b. Add separate current-source workflow, preserving original frozen workflow/manifest and all earlier evidence. Require exact unchanged kernel source/config/tooling Git tree87a1bd1b215713b9c17499ca21a91cc525c3d8b4 before compilation; preserve exact four qualified config/reference/systemd binary hashes and compare every deployed JR Python runtime member to current checkout. A changed rootfs explicitly does NOT inherit historical runtime passes. Both real same-build Lite and GNOME/security/fsck are mandatory before clean FIT/GPT/IMG composition, with exact isolated DT and tested-kernel extraction guards, reports only.
