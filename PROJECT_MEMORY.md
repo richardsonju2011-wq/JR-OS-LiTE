@@ -1,5 +1,9 @@
 # Project memory
 
+## Focused qualification resumed from91acc86
+
+Both Linux architecture component suites PASSED. Dispatched once Wayland49140817607 and SecureBoot49140825750 on exact91acc869b46605beca617a43b712a171bcb3b9ac; both IN PROGRESS at last check. No EFI/ARM/kernel repeat. Wayland diagnostics must establish the real new-greeter registry failure before a lifecycle fix; Secure Boot must demonstrate real GPT/boot/signature results. All existing successes/evidence preserved. Owner's BARLA/MrChromebox UEFI is available for future physical live testing, unverified and without authorization to change firmware/security or write disks. Separate qualified x86 release may precede unrelated ARM hardware validation; x86 gates still apply. Stop while awaiting CI, no polling, no binary release/Build021, Android off, $0. Exact next steps in AGENTS.md.
+
 ## EFI and ARM passes preserved; two failures isolated
 
 Latest five checked runs all COMPLETED; no old jobs remain active. EFI49121762276/job151104471639 on a84743f PASSED actual native EFI installation, matching vendor/fallback loader checks, two installed wrong/correct-password JR Lite boots with distinct boot IDs/persisted identity/home/preferences, natural shutdown and final read-only ext4/FAT32 fsck. Exact frozen176372a/ISO9898bab7 only, not new installed/default Wayland or Secure Boot. Original result JSON/PNGs/logs/checksums imported. Do not repeat this pass unless affected.

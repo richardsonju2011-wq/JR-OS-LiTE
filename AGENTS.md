@@ -1,5 +1,14 @@
 # JR OS Lite development
 
+## Active focused qualification — 91acc86 continuation
+
+Both architecture component runs49140502203 (eac4885) and49140590154 (91acc86) PASSED. Verified remote HEAD91acc869b46605beca617a43b712a171bcb3b9ac and no existing active/duplicate workflow_dispatch runs before dispatching exactly once:
+
+- Wayland49140817607 IN PROGRESS on exact91acc86, ARM64+AMD64. Existing failed GDM-after-logout screenshots show native username screen; registry activation stalls, widget stderr was discarded. This run captures bounded real widget stderr/new-greeter context/registry logs with unchanged native PAM/lock/accessibility/session-type/four-switch/shutdown/fsck assertions. Diagnostic instrumentation is not a claimed lifecycle fix. Import both completed jobs as wayland-arm64/wayland-amd64; identify actual registry/D-Bus error before production edits.
+- Secure Boot49140825750 IN PROGRESS on exact91acc86. Tests corrected replay-after-file-mappings order against prior GPT80-block overlap, then actual factory-enrolled virtual SecureBoot/lockdown/signed CD+USB boot and unsigned-kernel rejection. Import completed job as secureboot-live. No signing check, GPT guard or auth relaxation; no installer-chain/release pass inferred.
+
+No EFI/ARM/rootfs/kernel repeat. Preserve EFI49121762276 and ARM49121243528/49121680811 successful original evidence. Runtime changes/new image identity still require applicable current-source checks. Stop now because CI results are the only remaining actionable input; do not continuously poll. Owner has AMD BARLA Chromebook with existing MrChromebox UEFI for eventual physical live testing; availability is NOT authorization for firmware/security changes or physical disk writes, and no BARLA compatibility pass exists. Separate x86 release authorized only after all applicable x86 acceptance gates; unrelated Obiwan hardware gates need not delay it. No ISO published, no Build021, Android off, $0.
+
 ## Stop-point: waiting only for component CI
 
 Published and remotely verified eac4885813437c000108b4a0b297a207c582f88d. Automatic dual-architecture component run49140502203 IN PROGRESS at the single post-push check. No targeted runtime reruns dispatched yet; no old five qualification jobs remain active. Seven focused local fixture tests passed. Preserve all imported EFI/ARM successes and both original failures.
