@@ -1,5 +1,11 @@
 # JR OS Lite development
 
+## Stop-point: waiting only for component CI
+
+Published and remotely verified eac4885813437c000108b4a0b297a207c582f88d. Automatic dual-architecture component run49140502203 IN PROGRESS at the single post-push check. No targeted runtime reruns dispatched yet; no old five qualification jobs remain active. Seven focused local fixture tests passed. Preserve all imported EFI/ARM successes and both original failures.
+
+After component49140502203 passes, dispatch secureboot-live020.yml and wayland020.yml once each on the verified repair-branch HEAD (subsequent checkpoint-only docs changes do not change tested code). Check for existing workflow_dispatch runs first and record exact SHA/run IDs. No EFI install, ARM rootfs or kernel repeat. Secure Boot order fix still needs actual GPT/boot proof; Wayland change only adds missing diagnostics, so inspect native registry/compositor stderr/context before choosing a real lifecycle repair. Do not call Wayland resolved or publish an ISO. Owner specifically allows stopping when only CI waiting remains; stop now, $0, Android off, RC1 incomplete, Build021 deferred.
+
 ## EFI and ARM passes preserved; two failures isolated
 
 Latest five checked runs all COMPLETED; no old jobs remain active. EFI49121762276/job151104471639 on a84743f PASSED actual native EFI installation, matching vendor/fallback loader checks, two installed wrong/correct-password JR Lite boots with distinct boot IDs/persisted identity/home/preferences, natural shutdown and final read-only ext4/FAT32 fsck. Exact frozen176372a/ISO9898bab7 only, not new installed/default Wayland or Secure Boot. Original result JSON/PNGs/logs/checksums imported. Do not repeat this pass unless affected.
