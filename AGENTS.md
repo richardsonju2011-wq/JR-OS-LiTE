@@ -1,5 +1,10 @@
 # JR OS Lite development
 
+## Active installed password-login qualification
+
+**49078162868** IN PROGRESS on exact published **301b81dfe942cbfd437a8216c24fb958ffa29697**. Do not duplicate/cancel. First actual installation/BIOS-GDM/account/fsck49075815420 already passed and preserved. This new run adds private installed Xorg/a11y native wrong/correct-password authentication and genuine JR Lite desktop. Product ISO3ffcbcd9 unchanged, no image/kernel repeat. On completion import JOB calamares-full-disk; inspect actual error or native success markers and screenshots. No authentication/visible greeter pass inferred. $0; primary ARM/default Wayland/EFI/reboot/recovery and other RC1 gates remain open.
+
+
 ## Next installed authentication gate prepared
 
 Preserve first native install/BIOS-GDM/account/fsck pass49075815420. Fixture now attempts real visible greeter, native PAM wrong-password rejection, correct-password login, official JR selector and actual Lite desktop readiness. Private QEMU fw_cfg carries random source credential as root-only volatile data, never an installed password file or log/argument. Explicit JR session preference through AccountsService; Xorg and packaged greeter accessibility test fragment only in private target copy. This does not qualify production default Wayland/session selection. No PAM/Polkit/automatic-login or kernel changes. Three targeted fixture regressions and shell syntax pass. Product ISO3ffcbcd9 unchanged; do not repeat image/kernel tests. Dispatch full-install once after published source; preserve all results accurately.
