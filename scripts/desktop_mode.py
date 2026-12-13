@@ -9,6 +9,8 @@ import subprocess
 import tkinter as tk
 
 SESSIONS = {'lite':'jr-lite', 'gnome':'jr-gnome'}
+NATIVE_SESSIONS = {'lite':('jr-os-lite','x11'), 'gnome':('jr-wayland','wayland')}
+WAYLAND_ENTRY = Path('/usr/share/wayland-sessions/jr-wayland.desktop')
 
 
 def selected(home=None):
@@ -21,20 +23,21 @@ def selected(home=None):
     try:parser.read(home/'.dmrc')
     except configparser.Error:return None
     value=parser.get('Desktop','Session',fallback='')
-    return next((mode for mode,session in SESSIONS.items() if session==value),None)
+    return next((mode for mode,session in SESSIONS.items()
+                 if value in (session,NATIVE_SESSIONS[mode][0])),None)
 
 
-def remember(mode,home=None):
+def remember(mode,home=None,*,session='jr-os-lite'):
     if mode not in SESSIONS: raise ValueError('Unknown JR desktop mode')
+    if session not in ('jr-os-lite',NATIVE_SESSIONS[mode][0]):raise ValueError('Wrong desktop session')
     home=home or Path.home()
     path=home/'.dmrc'
     if path.is_symlink(): raise ValueError('Refusing symbolic-link login preferences')
     parser=configparser.ConfigParser()
     parser.read(path)
     if not parser.has_section('Desktop'): parser.add_section('Desktop')
-    # The display manager always starts JR's chooser. The mode itself belongs
-    # in our independent preference file, not a disposable CI session ID.
-    parser.set('Desktop','Session','jr-os-lite')
+    # Keep the independent preference even when GDM rewrites its session file.
+    parser.set('Desktop','Session',session)
     import tempfile
     descriptor,name=tempfile.mkstemp(prefix='.jr-mode-',dir=home)
     try:
@@ -52,6 +55,30 @@ def remember(mode,home=None):
         if os.path.exists(name): os.unlink(name)
 
 
+def save_login_selection(mode,home=None):
+    """Save only this signed-in user's native GDM preference; no root helper."""
+    if mode not in NATIVE_SESSIONS:raise ValueError('Unknown JR desktop mode')
+    if not WAYLAND_ENTRY.is_file():
+        # Older images and development previews retain the existing chooser.
+        remember(mode,home)
+        return
+    if os.name!='posix' or os.getuid()==0:
+        raise RuntimeError('Select the desktop as the signed-in JR user')
+    session,kind=NATIVE_SESSIONS[mode]
+    base=['/usr/bin/gdbus','call','--system','--dest','org.freedesktop.Accounts',
+          '--object-path',f'/org/freedesktop/Accounts/User{os.getuid()}','--method']
+    def invoke(method,*values):
+        result=subprocess.run([*base,method,*values],capture_output=True,text=True,timeout=30)
+        if result.returncode:raise RuntimeError('Unable to save login desktop: '+result.stderr.strip())
+        return result.stdout.strip()
+    for method,value in [('SetXSession',session),('SetSession',session),('SetSessionType',kind)]:
+        invoke('org.freedesktop.Accounts.User.'+method,value)
+    for key,value in [('Session',session),('XSession',session),('SessionType',kind)]:
+        if invoke('org.freedesktop.DBus.Properties.Get','org.freedesktop.Accounts.User',key)!="(<'"+value+"'>,)":
+            raise RuntimeError('Login desktop preference did not persist; remain signed in and retry')
+    remember(mode,home,session=session)
+
+
 def choose(first=False):
     root=tk.Tk(); root.title('JR desktop mode'); root.configure(bg='#101923')
     root.geometry('610x390')
@@ -65,7 +92,12 @@ def choose(first=False):
              'Both modes share your files and applications.\nSave your work before logging out to switch modes.',
              bg='#101923',fg='#e6f2f4',justify='left').pack(pady=12)
     def select(mode):
-        remember(mode); result.append(mode); root.destroy()
+        from tkinter import messagebox
+        try:save_login_selection(mode)
+        except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as error:
+            messagebox.showerror('Desktop selection',str(error),parent=root)
+            return
+        result.append(mode); root.destroy()
     previous=selected()
     root.bind('<Return>',lambda event:select(previous or 'lite'))
     for mode,text in [('lite','JR Lite — optimized Openbox'),('gnome','JR Desktop — GNOME / Yaru')]:
@@ -84,7 +116,16 @@ def main():
     if args.launch:
         mode=mode or choose(first=selected() is None)
         if not mode:return
-        remember(mode)
+        # A display manager must start Wayland before Mutter is launched.
+        # An already-running X11 chooser cannot convert itself into Wayland.
+        if not args.mode and mode=='gnome' and WAYLAND_ENTRY.is_file() and os.environ.get('XDG_SESSION_TYPE')!='wayland':
+            from tkinter import messagebox
+            prompt=tk.Tk();prompt.withdraw()
+            messagebox.showinfo('JR Desktop selected',
+                'GNOME Wayland is selected. Sign in again to start it. No reboot is needed.',parent=prompt)
+            prompt.destroy()
+            return
+        remember(mode,session=NATIVE_SESSIONS[mode][0] if WAYLAND_ENTRY.is_file() else 'jr-os-lite')
         runtime=os.environ.get('XDG_RUNTIME_DIR')
         if runtime:
             import tempfile

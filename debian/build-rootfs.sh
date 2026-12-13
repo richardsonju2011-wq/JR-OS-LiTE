@@ -58,6 +58,10 @@ for directory in xsessions wayland-sessions; do
     done
 done
 install -m 0644 /input/debian/jr-os-lite.desktop /usr/share/xsessions/
+# Keep jr-os-lite alphabetically first for an account with no saved session.
+# GDM's native session type, rather than an X11 child, starts GNOME Wayland.
+install -d /usr/share/wayland-sessions
+install -m 0644 /input/debian/jr-gnome.desktop /usr/share/wayland-sessions/jr-wayland.desktop
 # GDM is required for GNOME's authenticated lock screen. Production never
 # enables autologin; the QEMU harness configures that only in its disposable copy.
 printf '/usr/sbin/gdm3\n' > /etc/X11/default-display-manager

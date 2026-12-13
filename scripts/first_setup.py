@@ -18,7 +18,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from app_center import BROWSERS
-from desktop_mode import remember, selected
+from desktop_mode import remember, selected, save_login_selection
 from package_policy import verify_installed_policy
 
 BG, FG, ACCENT = '#101923', '#e6f2f4', '#61ddca'
@@ -120,7 +120,7 @@ def apply_preferences(values,home=None):
         if f'<{desired}>' not in account_property('AutomaticLogin'):
             raise RuntimeError('Login change was not applied; authorization may have been cancelled')
         applied.append('authenticated login policy')
-        remember(values.desktop,home)
+        save_login_selection(values.desktop,home)
         applied.append('desktop selection')
     except Exception:
         save_preferences(values,complete=False,applied=applied,home=home)

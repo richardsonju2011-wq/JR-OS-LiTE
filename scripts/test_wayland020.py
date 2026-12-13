@@ -17,6 +17,8 @@ class WaylandTests(unittest.TestCase):
    self.assertNotIn('PreferredDisplayServer',active)
    self.assertIn('qemu_keyboard020.py',script)
    self.assertIn('SessionType=wayland',script)
+   self.assertIn('wayland wayland >',script)
+   self.assertIn('cmp /product/debian/jr-gnome.desktop',script)
    self.assertIn('JR_GNOME_WAYLAND_AUTHENTICATED',script)
    self.assertIn('qemu-wayland020.py',script)
    self.assertIn('Type=simple',script)
@@ -42,6 +44,9 @@ class WaylandTests(unittest.TestCase):
   self.assertNotIn('chpasswd',source)
   self.assertIn("call('--user-scope','gdbus'",source)
   self.assertIn('JR_WAYLAND_OWN_SESSION_PREFERENCE_AUTHORIZED',source)
+  self.assertIn("for mode in ('lite','gnome','lite','gnome')",source)
+  self.assertIn('save_login_selection',source)
+  self.assertIn('No actual logout/login boundary',source)
  def test_virtual_keyboard_rejects_non_qemu_before_input_access(self):
   spec=importlib.util.spec_from_file_location('qa_keyboard',ROOT/'release/qemu-keyboard020.py')
   module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)

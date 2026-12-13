@@ -76,10 +76,11 @@ try:
     # Exercise ordinary own-user preferences through unchanged native policy.
     # No root SetSession calls or authorization rules substitute for this.
     account_path='/org/freedesktop/Accounts/User'+str(uid)
-    for session,kind in [('jr-os-lite','x11'),('jr-gnome','wayland')]:
-        for method,value in [('SetXSession',session),('SetSession',session),('SetSessionType',kind)]:
-            call('--user-scope','gdbus','call','--system','--dest','org.freedesktop.Accounts',
-                '--object-path',account_path,'--method','org.freedesktop.Accounts.User.'+method,value)
+    def select_mode(mode):
+        call('--user-scope','python3','-B','-c',
+            "import sys;sys.path.insert(0,'/usr/share/jr-os-lite');from desktop_mode import save_login_selection;save_login_selection("+repr(mode)+")")
+    for mode,session,kind in [('lite','jr-os-lite','x11'),('gnome','jr-wayland','wayland')]:
+        select_mode(mode)
         for key,value in [('Session',session),('XSession',session),('SessionType',kind)]:
             reply=call('--user-scope','gdbus','call','--system','--dest','org.freedesktop.Accounts',
                 '--object-path',account_path,'--method','org.freedesktop.DBus.Properties.Get',
@@ -111,9 +112,60 @@ try:
     wait(lambda:not locked(),'correct-password native Wayland unlock')
     assert ready(),'Native Wayland GNOME did not remain ready after unlock'
     print('JR_WAYLAND_NATIVE_LOCK_NEGATIVE_POSITIVE_PASSED',flush=True)
+    # Exercise product preferences and real GDM boundaries, not two simultaneous
+    # desktops or privileged AccountsService substitutions.
+    boot_id=Path('/proc/sys/kernel/random/boot_id').read_text()
+    sentinel=Path('/home/jr-test/.local/share/jr-wayland-switch-sentinel')
+    call('--user-scope','python3','-B','-c',
+         "from pathlib import Path;p=Path.home()/'.local/share/jr-wayland-switch-sentinel';p.parent.mkdir(parents=True,exist_ok=True);p.write_text('Shared JR session data\\n')")
+    def active(name):
+        return subprocess.run(['pgrep','-u',str(uid),'-x',name],capture_output=True,timeout=10).returncode==0
+    def session_identity(expected):
+        found=[]
+        for row in subprocess.check_output(['loginctl','list-sessions','--no-legend'],text=True,timeout=15).splitlines():
+            identifier=row.split()[0]
+            data=subprocess.check_output(['loginctl','show-session',identifier,'-p','User','-p','Class','-p','Type'],text=True,timeout=15)
+            entry=dict(line.split('=',1) for line in data.splitlines() if '=' in line)
+            if entry.get('User')==str(uid) and entry.get('Class')=='user':found.append((identifier,entry.get('Type')))
+        if len(found)!=1 or found[0][1]!=expected:return None
+        return found[0][0]
+    identities={wait(lambda:session_identity('wayland'),'initial Wayland identity')}
+    previous='gnome'
+    for mode in ('lite','gnome','lite','gnome'):
+        select_mode(mode)
+        if previous=='gnome':call('--user-scope','gnome-session-quit','--logout','--no-prompt',check=False)
+        else:call('--user-scope','openbox','--exit',check=False)
+        wait(lambda:not active('gnome-shell') and not active('openbox'),'inactive desktop compositors exit')
+        wait(lambda:widget('user'),'native GDM after logout')
+        keyboard.key('enter');wait(lambda:widget('password'),'next native password prompt')
+        keyboard.type(password);keyboard.key('enter')
+        if mode=='lite':
+            def chooser():
+                r=call('xdotool','search','--name','^JR desktop mode$',check=False)
+                if r.returncode:return False
+                call('xdotool','windowfocus','--sync',r.stdout.splitlines()[0])
+                return True
+            wait(chooser,'actual remembered Lite chooser');keyboard.key('enter')
+            wait(lambda:active('openbox') and not active('gnome-shell'),'exclusive Lite desktop')
+            wait(lambda:call('systemctl','--user','is-active','jr-desktop.service',check=False).stdout.strip()=='active','JR Lite shell service')
+            leftovers=subprocess.run(['pgrep','-u',str(uid),'-f','gnome-session-binary|/gsd-|localsearch'],capture_output=True,text=True,timeout=10)
+            assert leftovers.returncode!=0,'Inactive GNOME services survived logout: '+leftovers.stdout
+        else:
+            wait(ready,'current-PID GNOME Wayland after Lite logout')
+            assert not active('openbox') and not active('xss-lock'),'Inactive Lite desktop survived logout'
+        identity=wait(lambda:session_identity('x11' if mode=='lite' else 'wayland'),'new native session type')
+        assert identity not in identities,'No actual logout/login boundary'
+        identities.add(identity)
+        assert sentinel.read_text()=='Shared JR session data\n' and sentinel.stat().st_uid==uid
+        assert Path('/proc/sys/kernel/random/boot_id').read_text()==boot_id,'Session switch rebooted'
+        record=json.loads(Path('/home/jr-test/.config/jr-os-lite/desktop-mode.json').read_text())
+        assert record['mode']==mode,'Selection lost across native login'
+        print('JR_NATIVE_WAYLAND_LITE_SWITCH',json.dumps({'from':previous,'to':mode,'type':'x11' if mode=='lite' else 'wayland','new_session':True,'shared_home':True,'same_boot':True}),flush=True)
+        previous=mode
     print('JR_WAYLAND_RUNTIME',json.dumps({'uid':uid,'session':sessions[0],
         'native_wayland_socket':display,'native_own_session_preferences':True,'native_settings_ui':True,'native_lock_negative_positive':True,'automatic_login':False,
-        'product_default_registration_qualified':False,'physical_hardware':False}),flush=True)
+        'product_wayland_entry_qualified':True,'repeated_native_switches':4,
+        'default_new_account_route_qualified':False,'physical_hardware':False}),flush=True)
     print('JR_GNOME_WAYLAND_AUTHENTICATED',flush=True)
     print('JR_DEBIAN_DESKTOP_READY',flush=True)
     time.sleep(12)

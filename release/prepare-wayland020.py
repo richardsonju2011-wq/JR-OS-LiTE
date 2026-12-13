@@ -10,7 +10,10 @@ old='WaylandEnable=false\nAutomaticLoginEnable=true\nAutomaticLogin=jr-test\nRem
 assert s.count(old)==1
 s=s.replace(old,'RemoteLoginEnable=false')
 needle='install -d "$root/var/lib/AccountsService/users"'
-s=s.replace(needle,needle+'\ninstall -d "$root/usr/share/wayland-sessions"\ninstall -m 0644 /input/debian/jr-gnome.desktop "$root/usr/share/wayland-sessions/jr-gnome.desktop"')
+# Use the product's actual registered Wayland entry, not a fixture replacement.
+s=s.replace(needle,needle+'\ntest -f "$root/usr/share/wayland-sessions/jr-wayland.desktop"\ncmp /product/debian/jr-gnome.desktop "$root/usr/share/wayland-sessions/jr-wayland.desktop"')
+s=s.replace('"${JR_TEST_MODE:-lite}" "${JR_TEST_MODE:-lite}" > "$root/var/lib/AccountsService/users/jr-test"',
+            'wayland wayland > "$root/var/lib/AccountsService/users/jr-test"')
 s=s.replace('SystemAccount=false\\n', 'SessionType=wayland\\nSystemAccount=false\\n',1)
 needle='systemctl --root="$root" enable qemu-desktop-check.service'
 assert s.count(needle)==1
@@ -48,5 +51,6 @@ s=s.replace(needle,"if showing and matches and (sys.argv[1]!='password' or (item
 ast.parse(s);p.write_text(s,newline='\n')
 (reports/'scope.json').write_text(json.dumps({'private_fixture':True,'native_authentication_required':True,
  'greeter_preference':'unchanged native default; no Wayland disabling','user_session_required':'wayland',
- 'product_registration_qualified':False,'kernel':'packaged QEMU test kernel; not physical MT8189',
+ 'product_registration_qualified':False,'default_new_account_route_qualified':False,
+ 'product_entry_under_test':'jr-wayland; no fixture replacement','kernel':'packaged QEMU test kernel; not physical MT8189',
  'original_test_script_sha256':hashlib.sha256((source/'debian/test-qemu.sh').read_bytes()).hexdigest()},indent=2)+'\n')

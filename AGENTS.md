@@ -1,5 +1,13 @@
 # JR OS Lite development
 
+## Product Wayland routing and repeated-switch qualification prepared
+
+Register genuine jr-wayland.desktop from the existing GNOME launcher; jr-os-lite remains alphabetically first for a new account. JR selector/setup now use the signed-in user native AccountsService setters with exact property readback before local preference commit; errors retain the current session, root cannot choose another account. A GNOME choice in the X11 first-login chooser returns to GDM for a real Wayland login instead of trying to convert an X11 child into Wayland. Explicit existing X11 GNOME fixture entry remains usable. No PAM/Polkit/autologin/locking changes.
+
+Targeted Wayland fixture now requires byte-identical product entry (no replacement), tests the actual product preference function, then four real GNOME-Wayland/Lite-X11 transitions through normal password GDM login. Require different session IDs, same boot/shared user-owned sentinel, persisted selection and inactive compositor/service cleanup. Local mode/backend/fixture/manifest/external-root tests passed (GUI/POSIX-only cases explicitly skipped on Windows); Linux CI and real runtime tests required before claiming this feature works.
+
+This changes deployed runtime/rootfs: earlier ARM image570faf50 and x86 ISO9898bab7 passes are preserved for their exact prior source, NOT inherited by this new payload. Do not rebuild image/kernel before targeted session gate passes. Existing EFI49118594819 and SecureBoot49120796395 stay active on their frozen checked-out source; no duplicates. Secure Boot component99ad73a dispatched after component49120658854 PASSED; reports only. Primary board installer/firmware/writer/physical/Android ARM gates remain open. Android off, $0, RC1 incomplete, binaries withheld.
+
 ## Secure Boot dispatch registration checkpoint
 
 f6eb060 published and both architecture component49120486768 PASSED. Initial new secureboot-live020 dispatch returned HTTP404 because workflow had not been registered on this non-default branch; no job started. Add push-path registration with job guarded workflow_dispatch (push skips expensive qualification), then normal push, verify exact source/regression and dispatch once. EFI49118594819/job151094500970 still active, do not duplicate. Product default Wayland/board installer/physical gates remain open. $0, Android off, binaries withheld.

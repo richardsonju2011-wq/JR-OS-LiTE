@@ -1,5 +1,13 @@
 # Build log
 
+## Product Wayland routing and repeated-switch qualification prepared
+
+Register genuine jr-wayland.desktop from the existing GNOME launcher; jr-os-lite remains alphabetically first for a new account. JR selector/setup now use the signed-in user native AccountsService setters with exact property readback before local preference commit; errors retain the current session, root cannot choose another account. A GNOME choice in the X11 first-login chooser returns to GDM for a real Wayland login instead of trying to convert an X11 child into Wayland. Explicit existing X11 GNOME fixture entry remains usable. No PAM/Polkit/autologin/locking changes.
+
+Targeted Wayland fixture now requires byte-identical product entry (no replacement), tests the actual product preference function, then four real GNOME-Wayland/Lite-X11 transitions through normal password GDM login. Require different session IDs, same boot/shared user-owned sentinel, persisted selection and inactive compositor/service cleanup. Local mode/backend/fixture/manifest/external-root tests passed (GUI/POSIX-only cases explicitly skipped on Windows); Linux CI and real runtime tests required before claiming this feature works.
+
+This changes deployed runtime/rootfs: earlier ARM image570faf50 and x86 ISO9898bab7 passes are preserved for their exact prior source, NOT inherited by this new payload. Do not rebuild image/kernel before targeted session gate passes. Existing EFI49118594819 and SecureBoot49120796395 stay active on their frozen checked-out source; no duplicates. Secure Boot component99ad73a dispatched after component49120658854 PASSED; reports only. Primary board installer/firmware/writer/physical/Android ARM gates remain open. Android off, $0, RC1 incomplete, binaries withheld.
+
 ## Wayland owned-preference and AMD visual PASS; Secure Boot component prepared
 
 ed5040a/run49118608273 PASSED ARM64/job151094544570 and AMD64/job151094544870. Native wrong/correct GDM login, actual Wayland session/socket/Settings, ordinary-user native AccountsService SetXSession/SetSession/SetSessionType with readback, inactive Openbox absence, native lock negative/positive authentication and natural shutdown/fsck passed. AMD single virtio-vga adapter fixes the blank dual-GPU recording; genuine 1920x1080 Settings/lock PNG ZIP docs/screenshots/build020-wayland-amd64-settings-lock.zip preserves originals/hashes. Product default routing/persistence and candidate-kernel Wayland are separate, still open.
