@@ -56,6 +56,7 @@ jobs:
               grep -q "JR_BARLA_STAGE init-bottom" "$log"
               grep -q "JR_BARLA_STAGE systemd-observer-started" "$log"
             done
+            ln /out/JR-OS-LiTE-x86_64-BARLA-Graphics.iso /out/JR-OS-LiTE-x86_64-BARLA-Diagnostic.iso
             python3 -B /input/release/test-barla-text020.py' 2>&1 | tee "$RUNNER_TEMP/evidence/diagnostic-host.log"
       - name: Stage qualified diagnostics privately, preserve original assets
         env:

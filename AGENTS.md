@@ -1,3 +1,7 @@
+## Graphics construction/media PASS; final fixture filename repaired
+
+49193418944/job151333700628 onf6008e4 FAILED only text fixture old-filename lookup after actual graphics image construction, firmware/initramfs checks, protected kernel/config/auth/storage hashes, GPT/FAT and four BIOS/UEFI CD/rawUSB tests PASSED. Originals34 files/artifact16709373096 preserved. Ephemeral ISO98479c12 was not staged; no downloadable bytes claimed. Reviewed Debian package AMD copyright permits unmodified binary redistribution with notice/license retained. Workflow adds hard-link alias for unchanged text fixture; no product/source image change. Corrected single run needed because ephemeral ISO not retained; preserve exact earlier four-media scope, do not call prior text/staging passed.
+
 ## Active BARLA graphics qualification — resume without duplicate build
 
 Corrected source f6008e4, component49193417125 PASSED Linux validation. Single targeted image run49193418944/job151333700628 remains IN PROGRESS at image construction/media qualification; leave running, do not duplicate. Reuses original preview9898bab7, adds pinned authenticated AMD firmware offline and read-only DRM binding/connector tracing. Earlier failed run49193150343 originals preserved; failure was chroot DNS before image creation, corrected by container-side authenticated download/offline dpkg. Seven targeted local tests PASS. No physical graphical success or completed new ISO inferred.

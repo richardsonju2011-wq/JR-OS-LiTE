@@ -48,6 +48,7 @@ class BarlaDiagnosticsTests(unittest.TestCase):
   self.assertIn('check-hybrid-iso020.py',workflow)
   self.assertIn('test-live-amd64.py',workflow)
   self.assertIn('test-barla-text020.py',workflow)
+  self.assertIn('ln /out/JR-OS-LiTE-x86_64-BARLA-Graphics.iso /out/JR-OS-LiTE-x86_64-BARLA-Diagnostic.iso',workflow)
   observer=(ROOT/'release/boottrace020.sh').read_text()
   self.assertIn('/sys/class/drm/card[0-9]',observer)
   self.assertIn('/sys/class/drm/card*-*/status',observer)
