@@ -1,3 +1,7 @@
+## Latest active BARLA graphics run 49194558956
+
+Source c05d4d0, targeted tests7 PASS. Corrected filename fixture job is in_progress; do not duplicate. Previous four media boot passes/firmware/license/protected-file evidence retained under f6008e4-49193418944; full new ISO/text/staging still required. Next inspect this exact run once completed, import barla-graphics reports, then .jr-tools/fetch-barla-graphics.py for local verified ISO. Public hold, physical graphics unverified, Android off, $0. Supersedes older active-run headings below.
+
 ## Graphics construction/media PASS; final fixture filename repaired
 
 49193418944/job151333700628 onf6008e4 FAILED only text fixture old-filename lookup after actual graphics image construction, firmware/initramfs checks, protected kernel/config/auth/storage hashes, GPT/FAT and four BIOS/UEFI CD/rawUSB tests PASSED. Originals34 files/artifact16709373096 preserved. Ephemeral ISO98479c12 was not staged; no downloadable bytes claimed. Reviewed Debian package AMD copyright permits unmodified binary redistribution with notice/license retained. Workflow adds hard-link alias for unchanged text fixture; no product/source image change. Corrected single run needed because ephemeral ISO not retained; preserve exact earlier four-media scope, do not call prior text/staging passed.

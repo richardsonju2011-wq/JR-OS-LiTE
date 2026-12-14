@@ -1,3 +1,7 @@
+## Latest active BARLA graphics run 49194558956
+
+Source c05d4d0, targeted tests7 PASS. Corrected filename fixture job is in_progress; do not duplicate. Previous four media boot passes/firmware/license/protected-file evidence retained under f6008e4-49193418944; full new ISO/text/staging still required. Next inspect this exact run once completed, import barla-graphics reports, then .jr-tools/fetch-barla-graphics.py for local verified ISO. Public hold, physical graphics unverified, Android off, $0. Supersedes older active-run headings below.
+
 ## Active BARLA graphics qualification — resume without duplicate build
 
 Corrected source f6008e4, component49193417125 PASSED Linux validation. Single targeted image run49193418944/job151333700628 remains IN PROGRESS at image construction/media qualification; leave running, do not duplicate. Reuses original preview9898bab7, adds pinned authenticated AMD firmware offline and read-only DRM binding/connector tracing. Earlier failed run49193150343 originals preserved; failure was chroot DNS before image creation, corrected by container-side authenticated download/offline dpkg. Seven targeted local tests PASS. No physical graphical success or completed new ISO inferred.
