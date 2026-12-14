@@ -25,10 +25,15 @@ for pause in 0 10 20 30 30 30; do
         grep -E '^(usb_storage|uas|xhci|ehci|mmc|sdhci|amdgpu|cros_ec|i8042|atkbd|snd|sof)' /proc/modules || true
         printf 'Framebuffer:\n'
         for node in /sys/class/graphics/fb*/name; do [ ! -f "$node" ] || cat "$node"; done
+        printf 'DRM devices, bound drivers and connector status:\n'
+        for node in /sys/class/drm/card[0-9]; do
+            [ ! -e "$node" ] || { printf '%s driver=' "$node"; readlink -f "$node/device/driver"; cat "$node/device/vendor" "$node/device/device" 2>/dev/null; }
+        done
+        for node in /sys/class/drm/card*-*/status; do [ ! -f "$node" ] || { printf '%s ' "$node"; cat "$node"; }; done
         printf 'Display/login processes (no arguments or input contents):\n'
         ps -eo pid,stat,comm | grep -E 'gdm|gnome|Xorg|Xwayland|plymouth' || true
         printf 'Recent kernel display/audio/firmware/probe messages:\n'
-        dmesg 2>/dev/null | grep -Ei 'amdgpu.*(firmware|fail|error)|firmware.*(fail|error)|drm.*(fail|error)|(snd|sof|acp|audio|probe).*(error|fail|defer)' | tail -n 20 || true
+        dmesg 2>/dev/null | grep -Ei 'amdgpu|drm|fbcon|firmware.*(fail|error)|drm.*(fail|error)|(snd|sof|acp|audio|probe).*(error|fail|defer)' | tail -n 20 || true
         printf 'Recent display-manager status:\n'
         timeout 5 journalctl -b -u gdm -u jr-live-splash-handoff --no-pager -o cat -n 8 || true
     } > /run/jr-boottrace-snapshot.txt 2>&1

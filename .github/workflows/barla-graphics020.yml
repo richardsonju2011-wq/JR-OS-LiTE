@@ -1,0 +1,87 @@
+name: Qualify BARLA AMD firmware graphics candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [build-020-qualification-fix]
+    paths: [.github/workflows/barla-graphics020.yml]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reuse exact retained private preview (no OS recompilation)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/original" "$RUNNER_TEMP/diagnostics" "$RUNNER_TEMP/evidence"
+          printf '%s\n' '{"release_id":480712057,"diagnostic_staging_only":true,"public_release":false}' > "$RUNNER_TEMP/evidence/BARLA-graphics-staging-preflight.json"
+          python3 -B release/upload-preview020.py "$RUNNER_TEMP/evidence/BARLA-graphics-staging-preflight.json" > "$RUNNER_TEMP/evidence/staging-preflight.json"
+          gh api repos/richardsonju2011-wq/JR-OS-LiTE/releases/480712057 > "$RUNNER_TEMP/evidence/original-draft.json"
+          asset=$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["draft"] and r["id"]==480712057; a=[a for a in r["assets"] if a["name"]=="JR-OS-LiTE-x86_64-Developer-Preview.iso"]; assert len(a)==1 and a[0]["state"]=="uploaded" and a[0]["digest"]=="sha256:9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996"; print(a[0]["id"])' "$RUNNER_TEMP/evidence/original-draft.json")
+          gh api -H 'Accept: application/octet-stream' "repos/richardsonju2011-wq/JR-OS-LiTE/releases/assets/$asset" > "$RUNNER_TEMP/original/JR-OS-LiTE-x86_64-Developer-Preview.iso"
+          printf '%s  %s\n' 9898bab74ee99b58c5f3057f989cf329c89e487dc184bf694385079fb5701996 "$RUNNER_TEMP/original/JR-OS-LiTE-x86_64-Developer-Preview.iso" | sha256sum -c -
+      - name: Inspect initramfs, instrument stages and test actual media
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/input:ro" -v "$RUNNER_TEMP/original:/source:ro" -v "$RUNNER_TEMP/diagnostics:/out" -v "$RUNNER_TEMP/evidence:/evidence" debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d bash -eu -c '
+            export DEBIAN_FRONTEND=noninteractive
+            rm /etc/apt/sources.list.d/debian.sources
+            printf "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie main\ndeb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20261211T000000Z/ trixie-security main\n" > /etc/apt/sources.list
+            apt-get update
+            apt-get install -y --no-install-recommends python3 python3-pil qemu-system-x86 ovmf e2fsprogs dosfstools initramfs-tools-core xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin grub-common mtools faketime
+            python3 -B /input/release/check-hybrid-iso020.py /source/JR-OS-LiTE-x86_64-Developer-Preview.iso --esp-output /tmp/original-esp.img > /evidence/original-iso-structure.json
+            fsck.fat -n /tmp/original-esp.img > /evidence/original-esp-fsck.log
+            xorriso -indev /source/JR-OS-LiTE-x86_64-Developer-Preview.iso -report_el_torito plain -report_system_area plain > /evidence/original-native-structure.log 2>&1
+            JR_BARLA_GRAPHICS=1 python3 -B /input/release/build-barla-diagnostics020.py /source/JR-OS-LiTE-x86_64-Developer-Preview.iso /out/build /input
+            python3 -B /input/release/check-hybrid-iso020.py /out/build/JR-OS-LiTE-x86_64-BARLA-Graphics.iso --esp-output /tmp/diagnostic-esp.img > /evidence/diagnostic-iso-structure.json
+            fsck.fat -n /tmp/diagnostic-esp.img > /evidence/diagnostic-esp-fsck.log
+            xorriso -indev /out/build/JR-OS-LiTE-x86_64-BARLA-Graphics.iso -report_el_torito plain -report_system_area plain > /evidence/diagnostic-native-structure.log 2>&1
+            ln /out/build/JR-OS-LiTE-x86_64-BARLA-Graphics.iso /out/JR-OS-LiTE-x86_64.iso
+            ln /out/build/JR-OS-LiTE-x86_64-BARLA-Graphics.iso /out/JR-OS-LiTE-x86_64-BARLA-Graphics.iso
+            cp /out/build/AMD-firmware-copyright.txt /out/build/AMD-firmware-SHA256SUMS.txt /out/build/graphics-packages.txt /evidence/
+            cp /out/build/diagnostic-build.json /out/build/*initramfs-files.txt /evidence/
+            python3 -B /input/release/test-live-amd64.py
+            for log in /evidence/bios-cdrom.log /evidence/bios-usb.log /evidence/uefi-cdrom.log /evidence/uefi-usb.log; do
+              grep -q "JR_BARLA_STAGE init-top" "$log"
+              grep -q "JR_BARLA_STAGE init-bottom" "$log"
+              grep -q "JR_BARLA_STAGE systemd-observer-started" "$log"
+            done
+            python3 -B /input/release/test-barla-text020.py' 2>&1 | tee "$RUNNER_TEMP/evidence/diagnostic-host.log"
+      - name: Stage qualified diagnostics privately, preserve original assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/diagnostic-release"
+          mkdir "$stage"
+          cp --reflink=auto "$RUNNER_TEMP/diagnostics/build/JR-OS-LiTE-x86_64-BARLA-Graphics.iso" "$stage/"
+          cp "$RUNNER_TEMP/evidence/diagnostic-build.json" "$stage/BARLA-graphics-build.json"
+          cp "$RUNNER_TEMP/evidence/BARLA-graphics-staging-preflight.json" "$stage/"
+          cp docs/build020-barla-graphics.md "$stage/README-BARLA-Graphics.md"
+          git archive --format=tar.gz --output="$stage/BARLA-graphics-source.tar.gz" HEAD release/build-barla-diagnostics020.py release/boottrace020.sh release/test-barla-text020.py release/check-hybrid-iso020.py scripts/inspect_image.py release/master-live-iso.sh docs/build020-barla-graphics.md .github/workflows/barla-graphics020.yml
+          tar -czf "$stage/BARLA-graphics-VM-evidence.tar.gz" -C "$RUNNER_TEMP/evidence" .
+          (cd "$stage" && sha256sum ./* > BARLA-graphics-SHA256SUMS)
+          mapfile -d '' assets < <(find "$stage" -maxdepth 1 -type f -print0)
+          python3 -B release/upload-preview020.py "${assets[@]}" > "$RUNNER_TEMP/evidence/diagnostic-draft-assets.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: barla-graphics-reports-only
+          path: |
+            ${{ runner.temp }}/evidence/*.json
+            ${{ runner.temp }}/evidence/*.log
+            ${{ runner.temp }}/evidence/*.txt
+            ${{ runner.temp }}/evidence/*.png
+            ${{ runner.temp }}/evidence/*initramfs-files.txt
+            ${{ runner.temp }}/diagnostics/build/diagnostic-SHA256SUMS

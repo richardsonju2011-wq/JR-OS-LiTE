@@ -35,6 +35,20 @@ class BarlaDiagnosticsTests(unittest.TestCase):
   for protected in ('etc/shadow','etc/pam.d/gdm-password','20-jr-live-storage.conf','Original initramfs driver/firmware member lost'):
    self.assertIn(protected,builder)
   self.assertIn('DefaultDependencies=no',builder);self.assertIn('Type=simple',builder)
+ def test_graphics_candidate_preserves_security_and_requires_firmware_inventory(self):
+  builder=(ROOT/'release/build-barla-diagnostics020.py').read_text()
+  self.assertIn('firmware-amd-graphics=20250410-2',builder)
+  self.assertIn('Firmware redistribution license missing',builder)
+  self.assertIn('AMD-firmware-SHA256SUMS.txt',builder)
+  self.assertNotIn('--allow-unauthenticated',builder)
+  workflow=(ROOT/'.github/workflows/barla-graphics020.yml').read_text()
+  self.assertIn('JR_BARLA_GRAPHICS=1',workflow)
+  self.assertIn('check-hybrid-iso020.py',workflow)
+  self.assertIn('test-live-amd64.py',workflow)
+  self.assertIn('test-barla-text020.py',workflow)
+  observer=(ROOT/'release/boottrace020.sh').read_text()
+  self.assertIn('/sys/class/drm/card[0-9]',observer)
+  self.assertIn('/sys/class/drm/card*-*/status',observer)
  def test_retained_private_iso_uses_release_id_and_validates_digest(self):
   workflow=(ROOT/'.github/workflows/barla-diagnostics020.yml').read_text()
   self.assertIn('releases/480712057',workflow)

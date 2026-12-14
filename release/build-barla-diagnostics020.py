@@ -42,6 +42,25 @@ def menus():
     for name,cmd in cases:text+=f"menuentry '{name}' {{\n linux /live/vmlinuz {cmd}\n initrd /live/initrd\n}}\n"
     return text
 
+
+def add_graphics_firmware(root,out):
+    """Authenticated Debian package; no kernel, policy or host installation."""
+    source=root/'etc/apt/sources.list.d/jr-barla-firmware.list'
+    source.write_text('deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie non-free-firmware\n')
+    try:
+        run('chroot',root,'apt-get','update')
+        run('chroot',root,'apt-get','install','-y','--no-install-recommends','firmware-amd-graphics=20250410-2')
+    finally:
+        source.unlink(missing_ok=True)
+    copyright=root/'usr/share/doc/firmware-amd-graphics/copyright'
+    if not copyright.is_file():raise ValueError('Firmware redistribution license missing')
+    shutil.copyfile(copyright,out/'AMD-firmware-copyright.txt')
+    firmware=root/'usr/lib/firmware/amdgpu'
+    files=sorted(p for p in firmware.rglob('*') if p.is_file())
+    if not files:raise ValueError('AMD firmware installation empty')
+    (out/'AMD-firmware-SHA256SUMS.txt').write_text(''.join(digest(p)+'  '+str(p.relative_to(root))+'\n' for p in files))
+    (out/'graphics-packages.txt').write_text(subprocess.check_output(['chroot',str(root),'dpkg-query','-W','-f=${Package} ${Version}\n','firmware-amd-graphics','libgl1-mesa-dri','xserver-xorg-core'],text=True))
+
 def build(source,out,tools):
     if not Path('/.dockerenv').is_file() or os.geteuid()!=0:raise PermissionError('Disposable Linux build container only')
     if source.is_symlink() or not source.is_file() or digest(source)!=BASE_SHA:raise ValueError('Exact original preview required')
@@ -56,6 +75,8 @@ def build(source,out,tools):
     protected=['etc/shadow','etc/gdm3/daemon.conf','etc/pam.d/gdm-password','usr/share/glib-2.0/schemas/99-jr-live.gschema.override']
     protected += ['etc/systemd/system/'+u+'.d/20-jr-live-storage.conf' for u in ('e2scrub_all.timer','e2scrub_all.service','e2scrub_reap.service')]
     guards={p:digest(root/p) for p in protected}
+    graphics=os.environ.get('JR_BARLA_GRAPHICS')=='1'
+    if graphics:add_graphics_firmware(root,out)
     before=subprocess.check_output(['lsinitramfs',str(out/'original.initrd')],text=True)
     (out/'original-initramfs-files.txt').write_text(before)
     stages=('init-top','init-premount','live-top','live-premount','live-bottom','init-bottom')
@@ -78,10 +99,10 @@ def build(source,out,tools):
     if digest(config)!=CONFIG_SHA or digest(tree/'live/vmlinuz')!=KERNEL_SHA:raise ValueError('Kernel/config changed')
     run('mksquashfs',root,tree/'live/filesystem.squashfs','-noappend','-comp','zstd','-Xcompression-level','6','-processors','2','-mem','256M','-all-time','1796083200','-mkfs-time','1796083200')
     (tree/'boot/grub/grub.cfg').write_text(menus())
-    image=out/'JR-OS-LiTE-x86_64-BARLA-Diagnostic.iso'
+    image=out/('JR-OS-LiTE-x86_64-BARLA-Graphics.iso' if graphics else 'JR-OS-LiTE-x86_64-BARLA-Diagnostic.iso')
     run('bash',tools/'release/master-live-iso.sh',tree,image,'60b6830b-1128-558e-9d42-b9185885dc3d')
     audit={'original_sha256':BASE_SHA,'diagnostic_sha256':digest(image),'kernel_sha256':KERNEL_SHA,'config_sha256':CONFIG_SHA,'protected_files_unchanged':guards,
-      'initramfs_stages':list(stages),'automatic_shutdown_on_physical_diagnostic_entries':False,'physical_boot_fixed':False,'physical_hardware_qualified':False,
+      'initramfs_stages':list(stages),'automatic_shutdown_on_physical_diagnostic_entries':False,'physical_boot_fixed':False,'physical_hardware_qualified':False,'amd_firmware_added':graphics,
       'original_initramfs_driver_firmware_members_preserved':True,
       'amdgpu_firmware_files':len(list((root/'usr/lib/firmware/amdgpu').glob('*'))),'initramfs_driver_members':[l for l in after.splitlines() if any(s in l for s in ('usb-storage.ko','xhci-pci.ko','sd_mod.ko','squashfs.ko','isofs.ko','vfat.ko','overlay.ko','amdgpu.ko','sdhci','cros_ec'))]}
     (out/'diagnostic-build.json').write_text(json.dumps(audit,indent=2)+'\n')
