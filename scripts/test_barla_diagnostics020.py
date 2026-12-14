@@ -41,6 +41,8 @@ class BarlaDiagnosticsTests(unittest.TestCase):
   self.assertIn('Firmware redistribution license missing',builder)
   self.assertIn('AMD-firmware-SHA256SUMS.txt',builder)
   self.assertNotIn('--allow-unauthenticated',builder)
+  self.assertIn("run('chroot',root,'dpkg','--install'",builder)
+  self.assertNotIn("run('chroot',root,'apt-get'",builder)
   workflow=(ROOT/'.github/workflows/barla-graphics020.yml').read_text()
   self.assertIn('JR_BARLA_GRAPHICS=1',workflow)
   self.assertIn('check-hybrid-iso020.py',workflow)

@@ -45,13 +45,19 @@ def menus():
 
 def add_graphics_firmware(root,out):
     """Authenticated Debian package; no kernel, policy or host installation."""
-    source=root/'etc/apt/sources.list.d/jr-barla-firmware.list'
+    source=Path('/etc/apt/sources.list.d/jr-barla-firmware.list')
     source.write_text('deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261211T000000Z/ trixie non-free-firmware\n')
     try:
-        run('chroot',root,'apt-get','update')
-        run('chroot',root,'apt-get','install','-y','--no-install-recommends','firmware-amd-graphics=20250410-2')
+        run('apt-get','-o','APT::Update::Error-Mode=any','update')
+        subprocess.run(['apt-get','download','firmware-amd-graphics=20250410-2'],cwd=out,check=True)
     finally:
         source.unlink(missing_ok=True)
+    package=next(out.glob('firmware-amd-graphics_20250410-2_all.deb'))
+    (out/'AMD-package-SHA256SUMS.txt').write_text(digest(package)+'  '+package.name+'\n')
+    local=root/'tmp'/package.name
+    shutil.copyfile(package,local)
+    try:run('chroot',root,'dpkg','--install','/tmp/'+package.name)
+    finally:local.unlink(missing_ok=True)
     copyright=root/'usr/share/doc/firmware-amd-graphics/copyright'
     if not copyright.is_file():raise ValueError('Firmware redistribution license missing')
     shutil.copyfile(copyright,out/'AMD-firmware-copyright.txt')
