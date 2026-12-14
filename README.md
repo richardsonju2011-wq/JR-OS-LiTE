@@ -1,3 +1,5 @@
+BARLA graphics candidate: see [private test instructions](docs/build020-barla-graphics.md). Physical text diagnostics passed by owner report; graphical desktop remains unverified. Public publication held.
+
 # JR OS Lite · Build 020 RC1 (incomplete)
 
 ## BARLA DIAGNOSTIC AVAILABLE — verified delivery90c7bdb3

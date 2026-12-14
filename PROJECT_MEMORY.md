@@ -1,3 +1,9 @@
+## BARLA physical text PASS; AMD graphics candidate prepared
+
+Owner confirms diagnostic90c7bdb3 physically reaches JR_BARLA_TRACE_COMPLETE, stays powered, amdgpu module loaded but EFI VGA framebuffer; native DRM binding not established. RTL8822CE/Realtek Bluetooth firmware missing, ACP DMIC GPIO/deferred probes; graphical trace pending. PDLOG not proven causal. New isolated barla-graphics020 workflow reuses original9898bab7 image and exact kernel/config, adds authenticated Debian firmware-amd-graphics20250410-2 from frozen snapshot, retains copyright/per-file firmware hashes and Mesa/Xorg package versions, rebuilds initramfs preserving old members. Trace now reports DRM bound-driver/PCI IDs/connectors and successful AMDGPU/DRM messages. No policy/auth/storage/kernel/Android changes; no forced GDM X11, nomodeset or blacklist. Genuine existing Lite remains available via native selector. Seven local diagnostic/hybrid regression tests PASS. Requires actual new ISO structure/four media/text VM passes and private staging/download hash before delivery. Physical graphics fix UNVERIFIED; public hold, Android off, Build021 deferred, $0. Do not duplicate workflow or repeat unrelated RC1 gates.
+
+# JR OS Lite development
+
 # Project memory
 
 ## BARLA DIAGNOSTIC AVAILABLE — verified delivery90c7bdb3
