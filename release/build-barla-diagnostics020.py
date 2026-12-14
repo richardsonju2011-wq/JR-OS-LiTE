@@ -89,6 +89,7 @@ def build(source,out,tools):
     run('chroot',root,'update-initramfs','-u','-k',version)
     shutil.copyfile(root/'boot'/('initrd.img-'+version),tree/'live/initrd')
     after=subprocess.check_output(['lsinitramfs',str(tree/'live/initrd')],text=True)
+    if graphics and not any('/firmware/amdgpu/' in l for l in after.splitlines()):raise ValueError('AMD firmware missing from early graphics initramfs')
     original_drivers={l for l in before.splitlines() if '.ko' in l or '/firmware/' in l}
     if not original_drivers.issubset(set(after.splitlines())):raise ValueError('Original initramfs driver/firmware member lost')
     for stage in stages:
